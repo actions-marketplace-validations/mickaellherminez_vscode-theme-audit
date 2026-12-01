@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - The README opens with the project banner, as the level 1 heading with alt text: a light and a dark version that follow the appearance of the operating system or browser, each on its own opaque background so that its text stays readable on any GitHub theme. The npm version badge stays below it, and the package contents do not change ([#40](https://github.com/mickaellherminez/vscode-theme-audit/issues/40)).
 - The README badges are centered below the banner: the npm version, and a new CI status for `main`. Both use the color `#0B7F7A`, so their text reaches 4.85:1 instead of 3.02:1 for the previous npm badge, and the CI status is given in words ([#44](https://github.com/mickaellherminez/vscode-theme-audit/issues/44)).
 
+### Fixed
+- The GitHub Action bundle (`action/dist/index.cjs`) embedded the whole `package.json`, so an update of a development dependency, such as `@types/yauzl` in #48, made it differ from its sources and failed the CI at `npm run check:action`. The bundle is rebuilt and now embeds only the package version: development dependency updates no longer change it, while a new version or a change of bundled code still does. The code of the action does not change ([#49](https://github.com/mickaellherminez/vscode-theme-audit/issues/49)).
+
 ## [0.2.0] - 2026-11-24
 
 ### Added
