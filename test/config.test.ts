@@ -181,7 +181,7 @@ describe('thresholds', () => {
     ]);
     const theme = dark(report);
     assert.equal(theme.summary?.confused, 0);
-    assert.match(textReport(report), /achromatopsia: 0 of 21 pairs under 0 \(information\)/);
+    assert.match(textReport(report), /Achromatopsia: 0 of 21 syntax pairs under 0 \(information\)/);
   });
 });
 

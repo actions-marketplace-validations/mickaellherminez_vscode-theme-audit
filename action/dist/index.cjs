@@ -1382,11 +1382,6 @@ var import_node_fs5 = require("node:fs");
 var import_node_os2 = require("node:os");
 var import_node_path6 = require("node:path");
 
-// src/report.ts
-var import_node_fs4 = require("node:fs");
-var import_node_os = require("node:os");
-var import_node_path5 = require("node:path");
-
 // src/color.ts
 var HEX = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 function roundHalfEven(value) {
@@ -1435,14 +1430,14 @@ var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
 
 // node_modules/jsonc-parser/lib/esm/impl/scanner.js
-function createScanner(text2, ignoreTrivia = false) {
-  const len = text2.length;
+function createScanner(text, ignoreTrivia = false) {
+  const len = text.length;
   let pos = 0, value = "", tokenOffset = 0, token = 16, lineNumber = 0, lineStartOffset = 0, tokenLineStartOffset = 0, prevTokenLineStartOffset = 0, scanError = 0;
-  function scanHexDigits(count, exact) {
+  function scanHexDigits(count2, exact) {
     let digits = 0;
     let value2 = 0;
-    while (digits < count || !exact) {
-      let ch = text2.charCodeAt(pos);
+    while (digits < count2 || !exact) {
+      let ch = text.charCodeAt(pos);
       if (ch >= 48 && ch <= 57) {
         value2 = value2 * 16 + ch - 48;
       } else if (ch >= 65 && ch <= 70) {
@@ -1455,7 +1450,7 @@ function createScanner(text2, ignoreTrivia = false) {
       pos++;
       digits++;
     }
-    if (digits < count) {
+    if (digits < count2) {
       value2 = -1;
     }
     return value2;
@@ -1469,35 +1464,35 @@ function createScanner(text2, ignoreTrivia = false) {
   }
   function scanNumber() {
     let start = pos;
-    if (text2.charCodeAt(pos) === 48) {
+    if (text.charCodeAt(pos) === 48) {
       pos++;
     } else {
       pos++;
-      while (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+      while (pos < text.length && isDigit(text.charCodeAt(pos))) {
         pos++;
       }
     }
-    if (pos < text2.length && text2.charCodeAt(pos) === 46) {
+    if (pos < text.length && text.charCodeAt(pos) === 46) {
       pos++;
-      if (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+      if (pos < text.length && isDigit(text.charCodeAt(pos))) {
         pos++;
-        while (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+        while (pos < text.length && isDigit(text.charCodeAt(pos))) {
           pos++;
         }
       } else {
         scanError = 3;
-        return text2.substring(start, pos);
+        return text.substring(start, pos);
       }
     }
     let end = pos;
-    if (pos < text2.length && (text2.charCodeAt(pos) === 69 || text2.charCodeAt(pos) === 101)) {
+    if (pos < text.length && (text.charCodeAt(pos) === 69 || text.charCodeAt(pos) === 101)) {
       pos++;
-      if (pos < text2.length && text2.charCodeAt(pos) === 43 || text2.charCodeAt(pos) === 45) {
+      if (pos < text.length && text.charCodeAt(pos) === 43 || text.charCodeAt(pos) === 45) {
         pos++;
       }
-      if (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+      if (pos < text.length && isDigit(text.charCodeAt(pos))) {
         pos++;
-        while (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+        while (pos < text.length && isDigit(text.charCodeAt(pos))) {
           pos++;
         }
         end = pos;
@@ -1505,30 +1500,30 @@ function createScanner(text2, ignoreTrivia = false) {
         scanError = 3;
       }
     }
-    return text2.substring(start, end);
+    return text.substring(start, end);
   }
   function scanString() {
     let result = "", start = pos;
     while (true) {
       if (pos >= len) {
-        result += text2.substring(start, pos);
+        result += text.substring(start, pos);
         scanError = 2;
         break;
       }
-      const ch = text2.charCodeAt(pos);
+      const ch = text.charCodeAt(pos);
       if (ch === 34) {
-        result += text2.substring(start, pos);
+        result += text.substring(start, pos);
         pos++;
         break;
       }
       if (ch === 92) {
-        result += text2.substring(start, pos);
+        result += text.substring(start, pos);
         pos++;
         if (pos >= len) {
           scanError = 2;
           break;
         }
-        const ch2 = text2.charCodeAt(pos++);
+        const ch2 = text.charCodeAt(pos++);
         switch (ch2) {
           case 34:
             result += '"';
@@ -1570,7 +1565,7 @@ function createScanner(text2, ignoreTrivia = false) {
       }
       if (ch >= 0 && ch <= 31) {
         if (isLineBreak(ch)) {
-          result += text2.substring(start, pos);
+          result += text.substring(start, pos);
           scanError = 2;
           break;
         } else {
@@ -1591,19 +1586,19 @@ function createScanner(text2, ignoreTrivia = false) {
       tokenOffset = len;
       return token = 17;
     }
-    let code = text2.charCodeAt(pos);
+    let code = text.charCodeAt(pos);
     if (isWhiteSpace(code)) {
       do {
         pos++;
         value += String.fromCharCode(code);
-        code = text2.charCodeAt(pos);
+        code = text.charCodeAt(pos);
       } while (isWhiteSpace(code));
       return token = 15;
     }
     if (isLineBreak(code)) {
       pos++;
       value += String.fromCharCode(code);
-      if (code === 13 && text2.charCodeAt(pos) === 10) {
+      if (code === 13 && text.charCodeAt(pos) === 10) {
         pos++;
         value += "\n";
       }
@@ -1639,31 +1634,31 @@ function createScanner(text2, ignoreTrivia = false) {
       // comments
       case 47:
         const start = pos - 1;
-        if (text2.charCodeAt(pos + 1) === 47) {
+        if (text.charCodeAt(pos + 1) === 47) {
           pos += 2;
           while (pos < len) {
-            if (isLineBreak(text2.charCodeAt(pos))) {
+            if (isLineBreak(text.charCodeAt(pos))) {
               break;
             }
             pos++;
           }
-          value = text2.substring(start, pos);
+          value = text.substring(start, pos);
           return token = 12;
         }
-        if (text2.charCodeAt(pos + 1) === 42) {
+        if (text.charCodeAt(pos + 1) === 42) {
           pos += 2;
           const safeLength = len - 1;
           let commentClosed = false;
           while (pos < safeLength) {
-            const ch = text2.charCodeAt(pos);
-            if (ch === 42 && text2.charCodeAt(pos + 1) === 47) {
+            const ch = text.charCodeAt(pos);
+            if (ch === 42 && text.charCodeAt(pos + 1) === 47) {
               pos += 2;
               commentClosed = true;
               break;
             }
             pos++;
             if (isLineBreak(ch)) {
-              if (ch === 13 && text2.charCodeAt(pos) === 10) {
+              if (ch === 13 && text.charCodeAt(pos) === 10) {
                 pos++;
               }
               lineNumber++;
@@ -1674,7 +1669,7 @@ function createScanner(text2, ignoreTrivia = false) {
             pos++;
             scanError = 1;
           }
-          value = text2.substring(start, pos);
+          value = text.substring(start, pos);
           return token = 13;
         }
         value += String.fromCharCode(code);
@@ -1684,7 +1679,7 @@ function createScanner(text2, ignoreTrivia = false) {
       case 45:
         value += String.fromCharCode(code);
         pos++;
-        if (pos === len || !isDigit(text2.charCodeAt(pos))) {
+        if (pos === len || !isDigit(text.charCodeAt(pos))) {
           return token = 16;
         }
       // found a minus, followed by a number so
@@ -1706,10 +1701,10 @@ function createScanner(text2, ignoreTrivia = false) {
       default:
         while (pos < len && isUnknownContentCharacter(code)) {
           pos++;
-          code = text2.charCodeAt(pos);
+          code = text.charCodeAt(pos);
         }
         if (tokenOffset !== pos) {
-          value = text2.substring(tokenOffset, pos);
+          value = text.substring(tokenOffset, pos);
           switch (value) {
             case "true":
               return token = 8;
@@ -1892,7 +1887,7 @@ var ParseOptions;
     allowTrailingComma: false
   };
 })(ParseOptions || (ParseOptions = {}));
-function parse2(text2, errors = [], options2 = ParseOptions.DEFAULT) {
+function parse2(text, errors = [], options2 = ParseOptions.DEFAULT) {
   let currentProperty = null;
   let currentParent = [];
   const previousParents = [];
@@ -1932,11 +1927,11 @@ function parse2(text2, errors = [], options2 = ParseOptions.DEFAULT) {
       errors.push({ error, offset, length });
     }
   };
-  visit(text2, visitor, options2);
+  visit(text, visitor, options2);
   return currentParent[0];
 }
-function visit(text2, visitor, options2 = ParseOptions.DEFAULT) {
-  const _scanner = createScanner(text2, false);
+function visit(text, visitor, options2 = ParseOptions.DEFAULT) {
+  const _scanner = createScanner(text, false);
   const _jsonPath = [];
   let suppressedCallbacks = 0;
   function toNoArgVisit(visitFunction) {
@@ -2375,21 +2370,21 @@ var SETTING_COLORS = {
 function isObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-function position(text2, offset) {
-  const before = text2.slice(0, offset).split("\n");
+function position(text, offset) {
+  const before = text.slice(0, offset).split("\n");
   return `${String(before.length)}:${String((before.at(-1)?.length ?? 0) + 1)}`;
 }
 function readJsonc(file) {
-  let text2;
+  let text;
   try {
-    text2 = (0, import_node_fs.readFileSync)(file, "utf8");
+    text = (0, import_node_fs.readFileSync)(file, "utf8");
   } catch (error) {
     throw new ThemeError(file, `cannot be read (${error.message})`);
   }
   const errors = [];
-  const value = parse3(text2, errors, { allowTrailingComma: true, disallowComments: false });
+  const value = parse3(text, errors, { allowTrailingComma: true, disallowComments: false });
   if (errors.length > 0) {
-    const list = errors.map((e) => `${printParseErrorCode(e.error)} at ${position(text2, e.offset)}`).join(", ");
+    const list = errors.map((e) => `${printParseErrorCode(e.error)} at ${position(text, e.offset)}`).join(", ");
     throw new ThemeError(file, `VS Code cannot parse this JSON: ${list}`);
   }
   return value;
@@ -4065,6 +4060,130 @@ function deltaE2000(a, b, simulation = null) {
   return ciede2000(lab(a, simulation), lab(b, simulation));
 }
 
+// src/presentation.ts
+var MAX_DECIMALS = 6;
+function formatMeasure(value, minimum, decimals) {
+  const below = value < minimum;
+  for (let digits = decimals; digits <= MAX_DECIMALS; digits++) {
+    const shown = value.toFixed(digits);
+    if (Number(shown) < minimum === below) return shown;
+  }
+  return String(value);
+}
+function wouldFail(check, strict) {
+  return check.information !== true && (check.status === "fail" || strict && check.status === "missing");
+}
+function checkCounts(checks2, strict) {
+  const counts = { total: checks2.length, passed: 0, failed: 0, notSet: 0, ignored: 0, information: 0, notShown: 0 };
+  for (const check of checks2) {
+    if (check.status === "pass") counts.passed++;
+    else if (check.information === true) counts.information++;
+    else if (check.status === "missing" && !strict) counts.notShown++;
+    else if (check.ignored !== void 0) counts.ignored++;
+    else {
+      counts.failed++;
+      if (check.status === "missing") counts.notSet++;
+    }
+  }
+  return counts;
+}
+function pairCounts(distinctions2, pairs) {
+  const measured = /* @__PURE__ */ new Set();
+  const confused = /* @__PURE__ */ new Set();
+  const ignored = /* @__PURE__ */ new Set();
+  let under = 0;
+  let ignoredResults = 0;
+  for (const result of distinctions2) {
+    const key = result.pair.join("\n");
+    measured.add(key);
+    if (result.status !== "fail") continue;
+    if (result.ignored === void 0) {
+      under++;
+      confused.add(key);
+    } else {
+      ignoredResults++;
+      ignored.add(key);
+    }
+  }
+  for (const key of confused) ignored.delete(key);
+  return {
+    pairs,
+    distinct: measured.size - confused.size - ignored.size,
+    confused: confused.size,
+    ignored: ignored.size,
+    notMeasured: pairs - measured.size,
+    results: distinctions2.length,
+    under,
+    ignoredResults
+  };
+}
+function pairGroups(distinctions2) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const result of distinctions2) {
+    if (result.status !== "fail") continue;
+    const key = JSON.stringify([result.pair, result.ignored !== void 0]);
+    const group = groups.get(key);
+    if (group) group.push(result);
+    else groups.set(key, [result]);
+  }
+  return [...groups.values()];
+}
+var count = (n, one, many = `${one}s`) => `${String(n)} ${n === 1 ? one : many}`;
+function checkSummary(counts) {
+  const notSet = counts.notSet > 0 ? ` (${count(counts.notSet, "color")} that the theme does not set)` : "";
+  const parts = [`${String(counts.passed)} pass`, `${String(counts.failed)} fail${notSet}`];
+  if (counts.ignored > 0) parts.push(`${String(counts.ignored)} ignored by the configuration`);
+  if (counts.information > 0) parts.push(`${count(counts.information, "style")} of WCAG 1.4.1 missing (information)`);
+  if (counts.notShown > 0) parts.push(`${count(counts.notShown, "color")} not resolved within the scope of the audit (information)`);
+  return `${count(counts.total, "check")}: ${parts.join(", ")}`;
+}
+function pairSummary(counts, minimum) {
+  const parts = [];
+  if (counts.pairs > counts.notMeasured) {
+    parts.push(`${String(counts.distinct)} distinct in every vision`, `${String(counts.confused)} confused in at least one vision`);
+  }
+  if (counts.ignored > 0) parts.push(`${String(counts.ignored)} ignored by the configuration`);
+  if (counts.notMeasured > 0) parts.push(`${String(counts.notMeasured)} not measured because a color is missing`);
+  let text = `${count(counts.pairs, "pair")} to tell apart: ${parts.join(", ")}`;
+  if (counts.results > 0) {
+    text += `; ${String(counts.under)} of ${count(counts.results, "pair\u2013vision result")} under \u0394E2000 ${String(minimum)}`;
+    if (counts.ignoredResults > 0) text += ` (${String(counts.ignoredResults)} more ignored)`;
+  }
+  return text;
+}
+function achromatopsiaSummary(achromatopsia, minimum) {
+  if (achromatopsia.length === 0) return "Achromatopsia: no syntax pair measured (information)";
+  const under = achromatopsia.filter((pair) => pair.deltaE2000 < minimum).length;
+  return `Achromatopsia: ${String(under)} of ${count(achromatopsia.length, "syntax pair")} under ${String(minimum)} (information)`;
+}
+function failureParts(report) {
+  let failed = 0;
+  let under = 0;
+  for (const theme of report.themes) {
+    failed += theme.summary?.failed ?? 0;
+    under += theme.summary?.confused ?? 0;
+  }
+  const variety = report.variety.reduce((sum, result) => sum + result.failures.length, 0);
+  const parts = [];
+  if (failed > 0) parts.push(count(failed, "failed check"));
+  if (under > 0) parts.push(`${count(under, "pair\u2013vision result")} under the minimum`);
+  if (variety > 0) parts.push(`${count(variety, "variety failure")} between themes, not counted in the themes with failures`);
+  return parts;
+}
+function markdownText(value) {
+  return Array.from(value, (character) => {
+    const code = character.codePointAt(0) ?? 0;
+    if (character === "\n" || character === "\r" || character === "\u2028" || character === "\u2029") return " \u21B5 ";
+    if (character === "	") return " ";
+    if (code < 32 || code === 127) return "\uFFFD";
+    if (character === "@") return "&#64;\u200B";
+    if (code >= 33 && code <= 47 || code >= 58 && code <= 64 || code >= 91 && code <= 96 || code >= 123 && code <= 126) {
+      return `&#${String(code)};`;
+    }
+    return character;
+  }).join("");
+}
+
 // src/textmate.ts
 var FontStyle = { NotSet: -1, None: 0, Italic: 1, Bold: 2, Underline: 4, Strikethrough: 8 };
 var VALID_HEX = /^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -4459,6 +4578,9 @@ var DISTINCT_ALERTS = [
   ["added", "modified"],
   ["modified", "deleted"]
 ];
+var GRAPH_LINES = [1, 2, 3, 4, 5].map((i) => `Git graph ${String(i)}`);
+var ALERT_PAIRS = [...DISTINCT_ALERTS, ["test passed", "test failed"], ...combinations(GRAPH_LINES)];
+var DISTINCT_PAIRS = [...combinations(DISTINCT_TOKENS), ...ALERT_PAIRS];
 var SEMANTIC_ROLES = [
   "variable.readonly",
   "parameter",
@@ -4610,7 +4732,7 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     rows.push({ label, value: ratio, minimum, status: ratio >= minimum ? "pass" : "fail", colors: [opaqueFg.toUpperCase(), opaqueBack.toUpperCase()] });
   };
   const onBg = (color) => color === void 0 ? void 0 : over(color, bg);
-  const text2 = hc ? 7 : 4.5;
+  const text = hc ? 7 : 4.5;
   const main = strict ? 7 : 4.5;
   const sel = g("editor.selectionBackground");
   const tbg = g("terminal.background", strict ? g("panel.background") : r("terminal.background"));
@@ -4636,7 +4758,7 @@ function checks(theme, uiTheme, strict, registry, tokens) {
   chk("Find: text / other matches", g("editor.foreground"), g("editor.findMatchHighlightBackground"), 4.5);
   chk("Occurrences: border", g("editor.selectionHighlightBorder") ?? g("editor.wordHighlightBorder"), bg, hc ? 3 : 2);
   chk("Line numbers", g("editorLineNumber.foreground"), bg, 4.5);
-  chk("Active line number", g("editorLineNumber.activeForeground"), bg, text2);
+  chk("Active line number", g("editorLineNumber.activeForeground"), bg, text);
   chk("Cursor", g("editorCursor.foreground"), bg, 3);
   for (const key of [
     "editorError.foreground",
@@ -4648,7 +4770,7 @@ function checks(theme, uiTheme, strict, registry, tokens) {
   ]) {
     chk(`Indicator ${key}`, g(key), bg, 3);
   }
-  for (const i of [1, 2, 3]) chk(`Bracket pair ${String(i)}`, g(`editorBracketHighlight.foreground${String(i)}`), bg, text2);
+  for (const i of [1, 2, 3]) chk(`Bracket pair ${String(i)}`, g(`editorBracketHighlight.foreground${String(i)}`), bg, text);
   chk("Focus indicator", g("focusBorder"), bg, 3);
   chk("Terminal: text / background", terminalText(g("terminal.foreground")), tbg, main);
   chk("Terminal: selection visible", onTerminal(tsel), tbg, hc ? 3 : 1.35);
@@ -4658,7 +4780,7 @@ function checks(theme, uiTheme, strict, registry, tokens) {
   for (const key of colors.keys("terminal.ansi", registry)) {
     const name = key.slice("terminal.ansi".length);
     if (light && !hc && (name === "White" || name === "BrightWhite") || !light && name === "Black") continue;
-    chk(`Terminal ANSI ${name}`, terminalText(g(key)), tbg, name.endsWith("Black") ? 3 : text2);
+    chk(`Terminal ANSI ${name}`, terminalText(g(key)), tbg, name.endsWith("Black") ? 3 : text);
   }
   chk("Debug console: selection visible", onTerminal(wsel), tbg, hc ? 2 : 1.35);
   for (const key of [
@@ -4669,52 +4791,52 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     "debugConsole.sourceForeground"
   ]) {
     const name = key.split(".").at(-1) ?? key;
-    chk(`Debug console: ${name}`, g(key), tbg, text2);
+    chk(`Debug console: ${name}`, g(key), tbg, text);
     chk(`Debug console: ${name} selected`, g(key), onTerminal(wsel), 4.5, true);
   }
   const side = g("sideBar.background", bg);
   const pairs = [
     ["sideBar.foreground", "sideBar.background", main],
-    ["list.activeSelectionForeground", "list.activeSelectionBackground", text2],
-    ["list.inactiveSelectionForeground", "list.inactiveSelectionBackground", text2],
-    ["list.hoverForeground", "list.hoverBackground", text2],
+    ["list.activeSelectionForeground", "list.activeSelectionBackground", text],
+    ["list.inactiveSelectionForeground", "list.inactiveSelectionBackground", text],
+    ["list.hoverForeground", "list.hoverBackground", text],
     ["list.highlightForeground", "sideBar.background", 4.5],
-    ["sideBarSectionHeader.foreground", "sideBarSectionHeader.background", text2],
-    ["activityBar.foreground", "activityBar.background", text2],
+    ["sideBarSectionHeader.foreground", "sideBarSectionHeader.background", text],
+    ["activityBar.foreground", "activityBar.background", text],
     ["activityBar.inactiveForeground", "activityBar.background", 4.5],
     ["activityBarBadge.foreground", "activityBarBadge.background", 4.5],
     ["badge.foreground", "badge.background", 4.5],
-    ["statusBar.foreground", "statusBar.background", text2],
+    ["statusBar.foreground", "statusBar.background", text],
     ["statusBar.debuggingForeground", "statusBar.debuggingBackground", 4.5],
     ["statusBarItem.remoteForeground", "statusBarItem.remoteBackground", 4.5],
     ["statusBarItem.prominentForeground", "statusBarItem.prominentBackground", 4.5],
     ["statusBarItem.prominentForeground", "statusBarItem.prominentHoverBackground", 4.5],
-    ["titleBar.activeForeground", "titleBar.activeBackground", text2],
+    ["titleBar.activeForeground", "titleBar.activeBackground", text],
     ["titleBar.inactiveForeground", "titleBar.inactiveBackground", 4.5],
-    ["tab.activeForeground", "tab.activeBackground", text2],
+    ["tab.activeForeground", "tab.activeBackground", text],
     ["tab.inactiveForeground", "tab.inactiveBackground", 4.5],
     ["tab.unfocusedActiveForeground", "tab.unfocusedActiveBackground", 4.5],
-    ["panelTitle.activeForeground", "panel.background", text2],
+    ["panelTitle.activeForeground", "panel.background", text],
     ["panelTitle.inactiveForeground", "panel.background", 4.5],
     ["button.foreground", "button.background", 4.5],
     ["button.foreground", "button.hoverBackground", 4.5],
     ["button.secondaryForeground", "button.secondaryBackground", 4.5],
     ["button.secondaryForeground", "button.secondaryHoverBackground", 4.5],
-    ["input.foreground", "input.background", text2],
+    ["input.foreground", "input.background", text],
     ["input.placeholderForeground", "input.background", 4.5],
-    ["dropdown.foreground", "dropdown.background", text2],
-    ["editorWidget.foreground", "editorWidget.background", text2],
-    ["editorSuggestWidget.foreground", "editorSuggestWidget.background", text2],
-    ["editorSuggestWidget.selectedForeground", "editorSuggestWidget.selectedBackground", text2],
+    ["dropdown.foreground", "dropdown.background", text],
+    ["editorWidget.foreground", "editorWidget.background", text],
+    ["editorSuggestWidget.foreground", "editorSuggestWidget.background", text],
+    ["editorSuggestWidget.selectedForeground", "editorSuggestWidget.selectedBackground", text],
     ["editorSuggestWidget.highlightForeground", "editorSuggestWidget.background", 4.5],
-    ["editorHoverWidget.foreground", "editorHoverWidget.background", text2],
-    ["notifications.foreground", "notifications.background", text2],
-    ["quickInput.foreground", "quickInput.background", text2],
-    ["quickInputList.focusForeground", "quickInputList.focusBackground", text2],
-    ["menu.foreground", "menu.background", text2],
-    ["menu.selectionForeground", "menu.selectionBackground", text2],
-    ["peekViewResult.selectionForeground", "peekViewResult.selectionBackground", text2],
-    ["peekViewTitleLabel.foreground", "peekViewTitle.background", text2],
+    ["editorHoverWidget.foreground", "editorHoverWidget.background", text],
+    ["notifications.foreground", "notifications.background", text],
+    ["quickInput.foreground", "quickInput.background", text],
+    ["quickInputList.focusForeground", "quickInputList.focusBackground", text],
+    ["menu.foreground", "menu.background", text],
+    ["menu.selectionForeground", "menu.selectionBackground", text],
+    ["peekViewResult.selectionForeground", "peekViewResult.selectionBackground", text],
+    ["peekViewTitleLabel.foreground", "peekViewTitle.background", text],
     ["breadcrumb.foreground", "breadcrumb.background", 4.5],
     ["textLink.foreground", "editor.background", 4.5],
     ["textPreformat.foreground", "textCodeBlock.background", 4.5],
@@ -4734,8 +4856,8 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     ["gitDecoration.conflictingResourceForeground", "list.activeSelectionBackground", 3],
     ["list.errorForeground", "sideBar.background", 4.5],
     ["list.warningForeground", "sideBar.background", 4.5],
-    ["settings.headerForeground", "editor.background", text2],
-    ["keybindingLabel.foreground", "keybindingLabel.background", text2]
+    ["settings.headerForeground", "editor.background", text],
+    ["keybindingLabel.foreground", "keybindingLabel.background", text]
   ];
   for (const [fgKey, bgKey, minimum] of pairs) {
     let back = g(bgKey);
@@ -4744,7 +4866,7 @@ function checks(theme, uiTheme, strict, registry, tokens) {
   }
   if (strict) {
     const button = g(STATUS_BAR_BUTTON);
-    chk("Status bar button / status bar", button, g("statusBar.background"), text2);
+    chk("Status bar button / status bar", button, g("statusBar.background"), text);
     const barText = g("statusBar.foreground");
     if (button !== void 0 && barText !== void 0) {
       const distance = deltaE(button, barText);
@@ -4761,11 +4883,11 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     }
   }
   chk("Chat: slash command / its background", g("chat.slashCommandForeground"), g("chat.slashCommandBackground"), 4.5);
-  chk("Chat: avatar", g("chat.avatarForeground"), g("chat.avatarBackground"), text2);
+  chk("Chat: avatar", g("chat.avatarForeground"), g("chat.avatarBackground"), text);
   for (const key of ["chat.editedFileForeground", "chat.linesAddedForeground", "chat.linesRemovedForeground"]) {
     chk(`Chat: ${key} / side bar`, g(key), side, 4.5);
   }
-  chk("Inline chat: text", r("inlineChat.foreground"), r("inlineChat.background"), text2);
+  chk("Inline chat: text", r("inlineChat.foreground"), r("inlineChat.background"), text);
   chk("Inline chat: placeholder", r("inlineChatInput.placeholderForeground"), r("inlineChatInput.background"), 4.5);
   for (const key of [
     "testing.iconPassed",
@@ -4780,7 +4902,7 @@ function checks(theme, uiTheme, strict, registry, tokens) {
   chk("Testing: testing.runAction / editor", g("testing.runAction"), bg, 3);
   const cell = r("notebook.cellEditorBackground");
   chk("Notebook: text / cell", g("editor.foreground"), cell, main);
-  for (const label of DISTINCT_TOKENS) chk(`Notebook: token ${label} / cell`, tokens.get(label), cell, text2);
+  for (const label of DISTINCT_TOKENS) chk(`Notebook: token ${label} / cell`, tokens.get(label), cell, text);
   chk("Notebook: border of the focused cell", r("notebook.focusedCellBorder"), r("notebook.editorBackground"), 3);
   for (const key of [
     "mergeEditor.change.background",
@@ -4789,11 +4911,11 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     "mergeEditor.changeBase.word.background",
     "mergeEditor.conflictingLines.background"
   ]) {
-    chk(`Merge: text / ${key}`, g("editor.foreground"), onBg(g(key)), text2);
+    chk(`Merge: text / ${key}`, g("editor.foreground"), onBg(g(key)), text);
   }
   chk("Merge: unhandled conflict", g("mergeEditor.conflict.unhandledFocused.border"), bg, 3);
   chk("Merge: handled conflict", g("mergeEditor.conflict.handledFocused.border"), bg, 3);
-  chk("Multi-diff: text / header", g("foreground"), g("multiDiffEditor.headerBackground"), text2);
+  chk("Multi-diff: text / header", g("foreground"), g("multiDiffEditor.headerBackground"), text);
   for (const key of colors.keys("symbolIcon.", registry)) {
     chk(`Symbol: ${key} / side bar`, g(key), side, 3);
     chk(`Symbol: ${key} / suggestions`, g(key), g("editorSuggestWidget.background"), 3);
@@ -4805,15 +4927,15 @@ function checks(theme, uiTheme, strict, registry, tokens) {
   for (const key of ["scmGraph.historyItemHoverAdditionsForeground", "scmGraph.historyItemHoverDeletionsForeground"]) {
     chk(`Git graph: ${key} / hover`, g(key), g("editorHoverWidget.background"), 4.5);
   }
-  chk("Command center: text", r("commandCenter.foreground"), g("titleBar.activeBackground"), text2);
+  chk("Command center: text", r("commandCenter.foreground"), g("titleBar.activeBackground"), text);
   chk("Command center: text (inactive window)", r("commandCenter.inactiveForeground"), g("titleBar.inactiveBackground"), 4.5);
-  chk("Agent sessions: panel text", r("agentsPanel.foreground"), r("agentsPanel.background"), text2);
-  chk("Agent sessions: input", r("agentsChatInput.foreground"), r("agentsChatInput.background"), text2);
+  chk("Agent sessions: panel text", r("agentsPanel.foreground"), r("agentsPanel.background"), text);
+  chk("Agent sessions: input", r("agentsChatInput.foreground"), r("agentsChatInput.background"), text);
   chk("Agent sessions: placeholder", r("agentsChatInput.placeholderForeground"), r("agentsChatInput.background"), 4.5);
   chk("Agent sessions: badges", r("agentsBadge.foreground"), r("agentsBadge.background"), 4.5);
   for (const label of Object.keys(TOKEN_PROBES)) {
     const color = tokens.get(label);
-    chk(`Token: ${label}`, color, bg, text2);
+    chk(`Token: ${label}`, color, bg, text);
     if (sel !== void 0 && color !== void 0) {
       chk(`Token: ${label} selected`, hc ? g("editor.selectionForeground") : color, sel, hc ? 7 : 3);
     }
@@ -4821,13 +4943,13 @@ function checks(theme, uiTheme, strict, registry, tokens) {
   const semantic = semanticColors(theme);
   if (strict) {
     for (const key of SEMANTIC_ROLES) {
-      if (!semantic.has(key)) rows.push({ label: `Semantic: ${key}`, value: null, minimum: text2, status: "missing" });
+      if (!semantic.has(key)) rows.push({ label: `Semantic: ${key}`, value: null, minimum: text, status: "missing" });
     }
   }
   if (strict || theme.semanticHighlighting) {
     for (const [key, color] of [...semantic].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
       if (color === void 0) continue;
-      chk(`Semantic: ${key}`, color, bg, text2);
+      chk(`Semantic: ${key}`, color, bg, text);
       if (sel !== void 0) chk(`Semantic: ${key} selected`, hc ? g("editor.selectionForeground") : color, sel, hc ? 7 : 3);
     }
   }
@@ -4841,7 +4963,7 @@ function checks(theme, uiTheme, strict, registry, tokens) {
         ["statusBarItem.warningForeground", true, "statusBarItem.warningBackground"]
       );
     }
-    for (const [fgKey, fgDefault, bgKey] of hcPairs) chk(`${fgKey} / ${bgKey}`, shownOr(fgKey, fgDefault), shownOr(bgKey, true), text2);
+    for (const [fgKey, fgDefault, bgKey] of hcPairs) chk(`${fgKey} / ${bgKey}`, shownOr(fgKey, fgDefault), shownOr(bgKey, true), text);
   }
   rows.push(...styleChecks(theme, uiTheme, strict).map((check) => strict ? check : { ...check, information: true }));
   return rows;
@@ -4890,12 +5012,10 @@ function distinctions(theme, uiTheme, strict, registry, tokens) {
   const alerts = new Map(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
   alerts.set("test passed", colors.get("testing.iconPassed"));
   alerts.set("test failed", colors.get("testing.iconFailed"));
-  const graph = [1, 2, 3, 4, 5].map((i) => `Git graph ${String(i)}`);
-  graph.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
-  const alertPairs = [...DISTINCT_ALERTS, ["test passed", "test failed"], ...combinations(graph)];
+  GRAPH_LINES.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
   const result = [];
   for (const [view, models] of Object.entries(VIEWS)) {
-    const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, alertPairs, models)];
+    const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)];
     for (const entry of found) result.push({ view, ...entry, status: entry.deltaE2000 >= MIN_DELTA_E_2000 ? "pass" : "fail" });
   }
   return result;
@@ -4979,7 +5099,9 @@ function varietyFailures(variety) {
   const failures = [];
   for (const { measure, threshold, pairs } of variety.measures) {
     if (threshold === null) continue;
-    for (const { themes, deltaE: d } of pairs) if (d < threshold) failures.push(`${measure}: ${themes.join(" / ")} ${d.toFixed(1)} < ${String(threshold)}`);
+    for (const { themes, deltaE: d } of pairs) {
+      if (d < threshold) failures.push(`${measure}: ${themes.join(" / ")} ${formatMeasure(d, threshold, 1)} < ${String(threshold)}`);
+    }
   }
   for (const [key, families] of Object.entries(variety.families)) {
     const counts = /* @__PURE__ */ new Map();
@@ -4989,6 +5111,11 @@ function varietyFailures(variety) {
   for (const name of variety.missing) failures.push(`${name}: a color or a syntax role that the variety needs is missing`);
   return failures;
 }
+
+// src/report.ts
+var import_node_fs4 = require("node:fs");
+var import_node_os = require("node:os");
+var import_node_path5 = require("node:path");
 
 // src/config.ts
 var import_node_fs2 = require("node:fs");
@@ -5212,7 +5339,7 @@ async function extractVsix(file, target, limits = VSIX_LIMITS) {
   }
   let entries = 0;
   let bytes = 0;
-  const count = (size) => {
+  const count2 = (size) => {
     bytes += size;
     if (bytes > limits.bytes) throw new ThemeError(file, `its files take more than ${String(limits.bytes / 1024 / 1024)} MB`);
   };
@@ -5223,7 +5350,7 @@ async function extractVsix(file, target, limits = VSIX_LIMITS) {
       zip.on("entry", (entry) => {
         const extract = async () => {
           if (++entries > limits.entries) throw new ThemeError(file, `it has more than ${String(limits.entries)} entries`);
-          await extractEntry(zip, entry, target, file, count);
+          await extractEntry(zip, entry, target, file, count2);
         };
         extract().then(() => {
           zip.readEntry();
@@ -5238,7 +5365,7 @@ async function extractVsix(file, target, limits = VSIX_LIMITS) {
     zip.close();
   }
 }
-async function extractEntry(zip, entry, target, file, count) {
+async function extractEntry(zip, entry, target, file, count2) {
   if (!entry.fileName.startsWith("extension")) return;
   const name = entry.fileName.slice("extension".length);
   const path = (0, import_node_path4.join)(target, name);
@@ -5248,7 +5375,7 @@ async function extractEntry(zip, entry, target, file, count) {
     (0, import_node_fs3.mkdirSync)(path, { recursive: true });
     return;
   }
-  count(entry.uncompressedSize);
+  count2(entry.uncompressedSize);
   (0, import_node_fs3.mkdirSync)((0, import_node_path4.dirname)(path), { recursive: true });
   let read = 0;
   const counter = new import_node_stream.Transform({
@@ -5456,25 +5583,6 @@ function exitCode(report) {
 // src/markdown.ts
 var MAX_BYTES = 6e4;
 var TRUNCATED = "\n**Details truncated:** this report is limited to 60,000 UTF-8 bytes. The totals above cover the complete audit. Use `--json` or `--format json` for every result.\n";
-function text(value) {
-  return Array.from(value, (character) => {
-    const code = character.codePointAt(0) ?? 0;
-    if (character === "\n" || character === "\r" || character === "\u2028" || character === "\u2029") return " \u21B5 ";
-    if (character === "	") return " ";
-    if (code < 32 || code === 127) return "\uFFFD";
-    if (character === "@") return "&#64;\u200B";
-    if (code >= 33 && code <= 47 || code >= 58 && code <= 64 || code >= 91 && code <= 96 || code >= 123 && code <= 126) {
-      return `&#${String(code)};`;
-    }
-    return character;
-  }).join("");
-}
-function measured(value, digits) {
-  return value === null ? "\u2014" : value.toFixed(digits);
-}
-function wouldFail(check, strict) {
-  return check.information !== true && (check.status === "fail" || strict && check.status === "missing");
-}
 function* checkLines(checks2, strict) {
   const failures = checks2.filter((check) => wouldFail(check, strict));
   if (failures.length === 0) return;
@@ -5485,19 +5593,12 @@ function* checkLines(checks2, strict) {
   yield "| --- | --- | --- | --- | --- | --- |";
   for (const check of failures) {
     const status = check.ignored === void 0 ? check.status === "missing" ? "MISSING" : "FAIL" : "IGNORED";
-    yield `| ${status} | ${text(check.label)} | ${text(check.colors?.join(" on ") ?? "\u2014")} | ${measured(check.value, 2)} | ${text(String(check.minimum))} | ${check.ignored === void 0 ? "\u2014" : text(check.ignored)} |`;
+    yield `| ${status} | ${markdownText(check.label)} | ${markdownText(check.colors?.join(" on ") ?? "\u2014")} | ${check.value === null || typeof check.minimum !== "number" ? "\u2014" : formatMeasure(check.value, check.minimum, 2)} | ${markdownText(String(check.minimum))} | ${check.ignored === void 0 ? "\u2014" : markdownText(check.ignored)} |`;
   }
 }
 function* pairLines(pairs, minimum) {
-  const groups = /* @__PURE__ */ new Map();
-  for (const pair of pairs) {
-    if (pair.status !== "fail") continue;
-    const key = JSON.stringify([pair.pair, pair.ignored !== void 0]);
-    const group = groups.get(key);
-    if (group) group.push(pair);
-    else groups.set(key, [pair]);
-  }
-  if (groups.size === 0) return;
+  const groups = pairGroups(pairs);
+  if (groups.length === 0) return;
   yield "";
   yield "### Color distinctions";
   yield "";
@@ -5505,24 +5606,24 @@ function* pairLines(pairs, minimum) {
   yield "";
   yield "| Result | Pair | Colors | Visions: \u0394E2000 (model) | Reason |";
   yield "| --- | --- | --- | --- | --- |";
-  for (const group of groups.values()) {
+  for (const group of groups) {
     const first = group[0];
     if (!first) continue;
     const status = first.ignored === void 0 ? "CONFUSED" : "IGNORED";
-    const visions = group.map((pair) => `${pair.view}: ${measured(pair.deltaE2000, 1)}${pair.model ? ` (${pair.model})` : ""}`).join("; ");
+    const visions = group.map((pair) => `${pair.view}: ${formatMeasure(pair.deltaE2000, minimum, 1)}${pair.model ? ` (${pair.model})` : ""}`).join("; ");
     const reasons = [...new Set(group.flatMap((pair) => pair.ignored === void 0 ? [] : [pair.ignored]))];
-    yield `| ${status} | ${text(first.pair.join(" / "))} | ${text(first.colors.join(" / "))} | ${text(visions)} | ${reasons.length === 0 ? "\u2014" : text(reasons.join("; "))} |`;
+    yield `| ${status} | ${markdownText(first.pair.join(" / "))} | ${markdownText(first.colors.join(" / "))} | ${markdownText(visions)} | ${reasons.length === 0 ? "\u2014" : markdownText(reasons.join("; "))} |`;
   }
 }
 function* themeLines(theme, report) {
   yield "";
-  yield `## ${text(theme.label)} (${text(theme.uiTheme)})`;
+  yield `## ${markdownText(theme.label)} (${markdownText(theme.uiTheme)})`;
   yield "";
-  yield `File: ${text(theme.file)}`;
-  for (const warning of theme.warnings) yield `- **WARNING:** ${text(warning)}`;
+  yield `File: ${markdownText(theme.file)}`;
+  for (const warning of theme.warnings) yield `- **WARNING:** ${markdownText(warning)}`;
   if (theme.config !== void 0) {
     yield "";
-    yield `Configuration: ${text(theme.config)}`;
+    yield `Configuration: ${markdownText(theme.config)}`;
     if (theme.thresholds) {
       const limits = theme.thresholds;
       yield `Thresholds: text ${String(limits.text)}, enhanced text ${String(limits.enhancedText)}, non-text ${String(limits.nonText)}, \u0394E2000 ${String(limits.deltaE2000)}.`;
@@ -5530,16 +5631,16 @@ function* themeLines(theme, report) {
   }
   if (theme.error !== void 0) {
     yield "";
-    yield `**ERROR:** ${text(theme.error)}`;
+    yield `**ERROR:** ${markdownText(theme.error)}`;
     return;
   }
   const { summary, checks: checks2 = [], distinctions: distinctions2 = [], achromatopsia = [] } = theme;
   if (!summary) return;
-  yield "";
-  yield `${String(summary.checks)} checks: ${String(summary.failed)} failed. ${String(summary.pairs)} color pairs across visions: ${String(summary.confused)} confused. ${String(summary.ignored)} ignored by the configuration.`;
   const minimum = theme.thresholds?.deltaE2000 ?? report.minimumDeltaE2000;
-  const grays = achromatopsia.filter((pair) => pair.deltaE2000 < minimum).length;
-  yield `Information: ${String(summary.missing)} colors that VS Code does not show; ${String(summary.information)} missing styles of WCAG 1.4.1; achromatopsia ${String(grays)} of ${String(achromatopsia.length)} pairs under ${String(minimum)}. Information does not count as a failure.`;
+  yield "";
+  yield `- ${checkSummary(checkCounts(checks2, report.strict))}.`;
+  yield `- ${pairSummary(pairCounts(distinctions2, DISTINCT_PAIRS.length), minimum)}.`;
+  yield `- ${achromatopsiaSummary(achromatopsia, minimum)}. Information does not count as a failure.`;
   yield* checkLines(checks2, report.strict);
   yield* pairLines(distinctions2, minimum);
 }
@@ -5549,32 +5650,38 @@ function* reportLines(report) {
   yield "# vscode-theme-audit";
   yield "";
   yield `**Result: ${status}. ${String(themes)} theme${themes === 1 ? "" : "s"}: ${String(themesWithFailures)} with failures, ${String(failures)} failure${failures === 1 ? "" : "s"}, ${String(unreadable)} unreadable.**`;
+  const parts = failureParts(report);
+  if (parts.length > 0) {
+    yield "";
+    yield `Failures: ${parts.join(", ")}.`;
+  }
   yield "";
-  yield `Tool version: ${text(report.tool.version)}. Colors of VS Code ${text(report.vscode.version)} (${text(report.vscode.commit)}).`;
+  yield `Tool version: ${markdownText(report.tool.version)}. Colors of VS Code ${markdownText(report.vscode.version)} (${markdownText(report.vscode.commit)}).`;
   yield report.strict ? "Mode: strict (rules of 365 Day & Night)." : "Mode: general.";
   if (report.warnings.length > 0) {
     yield "";
     yield "## Warnings";
     yield "";
-    for (const warning of report.warnings) yield `- **WARNING:** ${text(warning)}`;
+    for (const warning of report.warnings) yield `- **WARNING:** ${markdownText(warning)}`;
   }
   yield "";
   yield "## Themes";
   yield "";
-  yield "| Theme | Type | Failed checks | Confused pairs | Ignored | Unreadable |";
-  yield "| --- | --- | ---: | ---: | ---: | ---: |";
+  yield "| Theme | Type | Failed checks | Confused pairs | Pair\u2013vision failures | Ignored | Unreadable |";
+  yield "| --- | --- | ---: | ---: | ---: | ---: | ---: |";
   for (const theme of report.themes) {
     const summary = theme.summary;
-    yield `| ${text(theme.label)} | ${text(theme.uiTheme)} | ${summary ? String(summary.failed) : "\u2014"} | ${summary ? String(summary.confused) : "\u2014"} | ${summary ? String(summary.ignored) : "\u2014"} | ${theme.error === void 0 ? "0" : "1"} |`;
+    const pairs = summary ? String(pairCounts(theme.distinctions ?? [], DISTINCT_PAIRS.length).confused) : "\u2014";
+    yield `| ${markdownText(theme.label)} | ${markdownText(theme.uiTheme)} | ${summary ? String(summary.failed) : "\u2014"} | ${pairs} | ${summary ? String(summary.confused) : "\u2014"} | ${summary ? String(summary.ignored) : "\u2014"} | ${theme.error === void 0 ? "0" : "1"} |`;
   }
   for (const theme of report.themes) yield* themeLines(theme, report);
   for (const variety of report.variety) {
     yield "";
-    yield `## Variety: ${text(variety.folder)} (${text(variety.uiTheme)})`;
+    yield `## Variety: ${markdownText(variety.folder)} (${markdownText(variety.uiTheme)})`;
     yield "";
-    yield `${String(variety.themes.length)} themes compared. ${String(variety.failures.length)} variety failures.`;
+    yield `${String(variety.themes.length)} themes compared. ${String(variety.failures.length)} variety failures, counted in the failures of the report but not in the themes with failures.`;
     if (variety.failures.length === 0) yield "Every pair of themes stays distinct.";
-    for (const failure of variety.failures) yield `- **FAIL:** ${text(failure)}`;
+    for (const failure of variety.failures) yield `- **FAIL:** ${markdownText(failure)}`;
   }
 }
 function markdownReport(report) {
@@ -5592,8 +5699,8 @@ function markdownReport(report) {
 
 // action/run.ts
 var consoleOutput = {
-  out: (text2) => process.stdout.write(text2),
-  err: (text2) => process.stderr.write(text2)
+  out: (text) => process.stdout.write(text),
+  err: (text) => process.stderr.write(text)
 };
 function publishReport(markdown, code, env) {
   const folder = (0, import_node_fs5.mkdtempSync)((0, import_node_path6.join)(env.RUNNER_TEMP ?? (0, import_node_os2.tmpdir)(), "vscode-theme-audit-action-"));
@@ -5612,7 +5719,7 @@ exit-code=${String(code)}
   }
 }
 function errorReport(message) {
-  const text2 = message.slice(0, 4e3).replace(/[&<>@]/g, (character) => {
+  const text = message.slice(0, 4e3).replace(/[&<>@]/g, (character) => {
     switch (character) {
       case "&":
         return "&amp;";
@@ -5628,7 +5735,7 @@ function errorReport(message) {
 
 **ERROR:** The audit could not complete.
 
-<pre>${text2}${message.length > 4e3 ? "\n[Error message shortened.]" : ""}</pre>
+<pre>${text}${message.length > 4e3 ? "\n[Error message shortened.]" : ""}</pre>
 `;
 }
 async function runAction(options2) {

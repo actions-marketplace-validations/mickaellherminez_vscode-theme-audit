@@ -8,7 +8,7 @@
 
 `format` is the version of this format. **Format 1 can gain fields**: read the fields you need and ignore the others. A field removed, renamed or changing meaning gives format 2, with a new schema file, announced in the [CHANGELOG](../CHANGELOG.md). The schema of format 1 refuses unknown fields, so a report of a later 1.x release can fail the schema of an earlier one: validate a report with the schema of the package that wrote it.
 
-The numbers are not rounded: round them for display (the text report gives contrast ratios to 2 decimals and color differences to 1). Colors are uppercase, `#RRGGBB`, or `#RRGGBBAA` when transparent.
+The numbers are not rounded: round them for display, as the text and Markdown reports do (see [measures in the text and Markdown reports](#measures-in-the-text-and-markdown-reports)). Colors are uppercase, `#RRGGBB`, or `#RRGGBBAA` when transparent.
 
 When the command fails before the audit (a path that does not exist, a folder without themes, an unknown option), it exits with code 2 and prints no JSON: the reason is on the standard error. A theme that cannot be read is still in the report, with its `error`.
 
@@ -61,7 +61,7 @@ The report of a test theme of this repository, with each list cut to one entry:
 | `themes` | object[] | One entry per theme, in the order of the paths, then of `contributes.themes` (see [A theme](#a-theme)) |
 | `variety` | object[] | In strict mode, one entry per extension folder given as a path and per theme type with two themes or more (see [Variety](#variety)). Empty otherwise |
 | `summary.themes` | integer | Themes audited, unreadable ones included |
-| `summary.themesWithFailures` | integer | Themes with at least one failure |
+| `summary.themesWithFailures` | integer | Themes with at least one failed check or confused pair. A variety failure compares the themes of an extension with each other, so no theme counts it as its own: it counts in `summary.failures`, not here. In strict mode, a report can therefore have failures and 0 themes with failures |
 | `summary.failures` | integer | Failed checks, plus confused pairs counted once in each vision where they are confused, plus variety failures. The exit code is `1` when it is not 0 |
 | `summary.unreadable` | integer | Themes that cannot be read. The exit code is `2` when it is not 0 |
 
@@ -78,7 +78,7 @@ The report of a test theme of this repository, with each list cut to one entry:
 | `error` | string | Only when the theme cannot be read: why. The fields below are then absent |
 | `summary.checks` | integer | Number of checks |
 | `summary.failed` | integer | Checks that fail (in strict mode, missing colors included), without those that the configuration ignores |
-| `summary.missing` | integer | Outside strict mode: colors that VS Code does not show, for information |
+| `summary.missing` | integer | Outside strict mode: colors not resolved within the scope of the audit, for information. Neither the theme, nor the defaults of VS Code, nor the colors of the extension give one; a view may still choose a color in its own code |
 | `summary.information` | integer | Checks for information that do not pass: the styles of WCAG 1.4.1, outside strict mode |
 | `summary.pairs` | integer | Entries of `distinctions`: each pair of colors that must stay distinct, once in each of the 4 visions |
 | `summary.confused` | integer | Entries of `distinctions` that fail: a pair confused in 2 visions counts 2. Ignored pairs are not counted |
@@ -134,6 +134,47 @@ Strict mode only: the themes of one type in an extension compared with each othe
 | `maxPerFamily` | integer | The most themes allowed in one family: 3 |
 | `missing` | string[] | Themes without a color or a syntax category that a measure needs |
 | `failures` | string[] | Each variety failure, as the text report writes it |
+
+## Measures in the text and Markdown reports
+
+The status of a check or a pair always comes from the unrounded value, which the JSON report gives. The text and Markdown reports write a contrast ratio with 2 decimals and a color difference with 1, the same in the variety failures. When rounding would put a value on the other side of its minimum, or make it read as its minimum, they write the fewest more decimals that keep it on its side, up to 6, then the number in full:
+
+| Value | Minimum | Written |
+| --- | --- | --- |
+| 4.317608… | 4.5 | `4.32` |
+| 4.4993977… | 4.5 | `4.499`, not `4.50` |
+| 2.9999018… | 3 | `2.9999` |
+| 6.952183… (ΔE2000) | 7 | `6.95`, not `7.0` |
+| 4.5664 | 4.567 (configured) | `4.566` |
+
+A value that passes is never written under its minimum either: 1.2346 against a configured minimum of 1.2345 is written `1.235`.
+
+## Counts in the text and Markdown reports
+
+The text and Markdown reports count the checks and the pairs of each theme in groups that do not overlap, from the fields of this report. They add no field to it.
+
+| Group of checks | Rule | In this report |
+| --- | --- | --- |
+| pass | `status` is `"pass"`, including a style that is there and a check whose exception is no longer needed | |
+| fail | a failure (`isFailure`); in strict mode, a missing color too, also counted as a color that the theme does not set | `summary.failed` |
+| ignored by the configuration | would fail, and has `ignored` | `summary.ignored`, with the ignored pair–vision results |
+| styles of WCAG 1.4.1 missing (information) | `information` and `status` `"fail"` | `summary.information` |
+| colors not resolved within the scope of the audit (information) | outside strict mode, `status` `"missing"` | `summary.missing` |
+
+The groups add up to `summary.checks`.
+
+The 37 pairs of colors to tell apart (the 21 pairs of the 7 syntax colors, 2 of alerts, 3 of changes, 1 of tests and 10 of Git graph lines, see [docs/checks.md](checks.md#colors-that-must-stay-distinct)) are counted once each:
+
+| Group of pairs | Rule |
+| --- | --- |
+| distinct in every vision | measured, and every entry of `distinctions` for the pair has `status` `"pass"` |
+| confused in at least one vision | an entry with `status` `"fail"` and no `ignored` |
+| ignored by the configuration | entries with `status` `"fail"`, all with `ignored` |
+| not measured because a color is missing | no entry in `distinctions`: one of its colors is missing, and the pair is neither distinct nor confused |
+
+A pair whose exception covers one vision, but that is confused in another, counts as confused. The pair–vision results are the entries of `distinctions` (`summary.pairs`, each measured pair once in each of the 4 visions); those under the minimum without exception are `summary.confused`, and the report adds how many more an exception covers.
+
+The failures of a report, `summary.failures`, are the failed checks, plus the pair–vision results under the minimum, plus the variety failures in strict mode. The last line of the text report and the line after the result in Markdown give these three parts.
 
 ## Reading it in a script
 

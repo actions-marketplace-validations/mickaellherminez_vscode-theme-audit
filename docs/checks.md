@@ -7,7 +7,7 @@ Every check of the audit, with the colors it reads, its minimum and where that m
 - **Contrast:** the contrast ratio of [WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio), from the relative luminance of each color, between 1:1 and 21:1. A transparent background is first composed on the editor background (on the side bar for a list), and a transparent text on its background, as the screen shows them. The report gives both colors after composition.
 - **Minimums:** 4.5:1 for text ([1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum), level AA), 3:1 for indicators, borders, icons and lines ([1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast)). **In a high contrast theme** (`hc-black`, `hc-light`), every minimum of 4.5 becomes 7 ([1.4.6 Contrast (Enhanced)](https://www.w3.org/TR/WCAG22/#contrast-enhanced), level AAA), except the selected text of the debug console. The minimums for a selection or the current line (1.2 to 3) are project rules: they make sure that the selection shows, not that a text is readable.
 - **Main text:** the editor, the terminal, the side bar and the notebook cells need 4.5:1, or 7:1 in strict mode and in high contrast.
-- **Colors read:** by default, the colors that VS Code 1.147.0 shows: the theme, then the defaults of VS Code. A check whose color VS Code does not show at all has the status `missing`, which is information. In strict mode, only the colors that the theme sets count, and a missing one is a failure.
+- **Colors read:** by default, the colors that VS Code 1.147.0 shows: the theme, then the defaults of VS Code. A check whose color the audit cannot resolve has the status `missing`, which is information: neither the theme, nor the defaults of VS Code, nor the colors of the extension give one. It does not prove that VS Code shows nothing there: a view may choose a color in its own code, which the audit follows only for the terminal and the notebook cells. In strict mode, only the colors that the theme sets count, and a missing one is a failure.
 - **Color difference:** CIEDE2000 (ΔE2000), as specified in CIE 15:2004, implemented after G. Sharma, W. Wu and E. N. Dalal, *Color Research & Application* 30(1), 2005, and checked against their test data. The report also gives the CIE76 difference (the distance in CIELAB) for information.
 
 In the tables, *4.5* means 4.5:1, and 7:1 in high contrast. A configuration (`.vscode-theme-audit.json`, see the [README](../README.md#configuration)) can change the minimums 4.5, 7 and 3, and the CIEDE2000 minimum of 7, and ignore a check by its label with a reason.
@@ -164,7 +164,9 @@ These pairs are compared in each vision (`distinctions` in the JSON report). A p
 | Tests | `testing.iconPassed`, `testing.iconFailed` | test passed / test failed |
 | Git graph | `scmGraph.foreground1` to `5` | every pair of the five |
 
-The visions (`view`), and the models of each one: the smallest difference among the models counts, since the models disagree and the pair must stay distinct with all of them.
+A pair is measured only when both of its colors exist. A pair that is not measured has no entry in `distinctions`, and the reports count it apart, neither distinct nor confused.
+
+The visions (`view`), and the models of each one: the smallest difference among the models counts, since the models disagree and the pair must stay distinct with all of them. Only the complete forms of color blindness, the dichromacies, are simulated. The partial forms (protanomaly, deuteranomaly, tritanomaly), more frequent and less severe, are not evaluated: the audit of 365 Day & Night gives them in the scores of its own report, for information (Machado 2009, severities 0.1 to 0.9), and this package does not port those scores.
 
 | View | Models |
 | --- | --- |
@@ -203,3 +205,20 @@ The implementations are checked against the published matrices of Machado et al.
 | `statusBar.background` | information |
 
 At most 3 themes of one type may share a hue family, for the editor background and for the accent (`activityBarBadge.background`): 8 sectors of 45° of the CIELAB hue, or neutral when the chroma is under 4. A theme that does not set a color or a syntax category that a measure needs fails the variety. The CIEDE2000 means and the color blindness simulations of these measures (Machado 2009) are information. Variety reads only the colors that each theme sets.
+
+## Where the minimums come from
+
+The contrast minimums 4.5, 7 and 3 are those of [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (1.4.3, 1.4.6 and 1.4.11). The other minimums are rules of 365 Day & Night, ported with its audit. What its sources say about each of them, at the commit that the tests compare with ([`0db4fd4`](https://github.com/mickaellherminez/365-daynight-vscode-theme-ext/tree/0db4fd45e511c42f8e9bfc8bb3da5ba64f4cd3db)):
+
+| Minimum | Origin |
+| --- | --- |
+| ΔE2000 of 7 between colors that must stay distinct | Chosen from measured values, on the 48 themes of 365 Day & Night 1.0.5, when the audit moved to several simulation models and to CIEDE2000 ([issue #96 of 365 Day & Night](https://github.com/mickaellherminez/365-daynight-vscode-theme-ext/issues/96); comment of [`MIN_DELTA_E_2000` in `audit.py`](https://github.com/mickaellherminez/365-daynight-vscode-theme-ext/blob/0db4fd45e511c42f8e9bfc8bb3da5ba64f4cd3db/scripts/themes/audit.py#L89-L92)): 4 of those themes passed at 7, and retouching only their syntax colors reached 13 to 14. Before, the audit asked for a CIE76 difference of 12 with Machado 2009 alone. An empirical rule, calibrated on the themes of one project, not the result of a perception study |
+| Selection and current line visible: 1.35, 1.25, 1.2; occurrences border 2; 3 in high contrast (2 for the debug console) | Present since the first version of the audit of 365 Day & Night (October 2026). No written reason was found |
+| Syntax and semantic colors on the selection: 3 (7 in high contrast) | No written reason was found. 3 is the WCAG minimum for non-text contrast, while these colors are text |
+| ANSI `Black` and `BrightBlack`: 3 | No written reason was found. The sources explain only why black in a dark theme, and white in a light theme, are not checked: they are meant for the opposite background |
+| Selected text of the debug console: 4.5, also in high contrast | A documented compromise: requiring 7:1 on the background and on a visible selection would make the info, warning and error colors almost black in High Contrast Light ([`audit.py`](https://github.com/mickaellherminez/365-daynight-vscode-theme-ext/blob/0db4fd45e511c42f8e9bfc8bb3da5ba64f4cd3db/scripts/themes/audit.py#L183-L186)) |
+| Strict mode: status bar button distinct from the status bar text, CIE76 of 15 | No written reason was found. A rule of the status bar button of 365 Day & Night |
+| Strict mode: variety thresholds (CIE76 8, 7, 25 and 18; 4 in high contrast) | Set from the draft palettes of 365 Day & Night: the syntax threshold went from 10 to 18, the closest pairs of the draft being at 18.5 ([`scripts/themes/README.md`](https://github.com/mickaellherminez/365-daynight-vscode-theme-ext/blob/0db4fd45e511c42f8e9bfc8bb3da5ba64f4cd3db/scripts/themes/README.md)). Empirical, and specific to the twelve months of each variant of that extension |
+| Strict mode: at most 3 themes per hue family | A rule of the variety test of 365 Day & Night. No written reason was found |
+
+A configuration can change the minimums 4.5, 7 and 3 (`text`, `enhancedText`, `nonText`): every check whose minimum has one of these values follows it, including the checks above whose minimum of 3 is a rule of the project rather than WCAG, such as a selection in high contrast or a syntax color on the selection.

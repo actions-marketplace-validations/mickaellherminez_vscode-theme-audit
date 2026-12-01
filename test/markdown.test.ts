@@ -29,8 +29,13 @@ test('Markdown reports real failed checks, grouped color pairs and information',
   const pairs = markdown.split('\n').filter((line) => line.startsWith('| CONFUSED | keyword &#47; function |'));
   assert.equal(pairs.length, 1, 'the same pair was repeated for each vision');
   for (const view of ['normal', 'protan', 'deutan', 'tritan']) assert.ok(pairs[0]?.includes(`${view}&#58;`));
-  assert.match(markdown, /Information: 8 colors that VS Code does not show; 7 missing styles of WCAG 1\.4\.1/);
-  assert.match(markdown, /achromatopsia 21 of 21 pairs under 7/);
+  assert.ok(markdown.includes('\nFailures: 16 failed checks, 84 pair–vision results under the minimum.\n'));
+  assert.ok(markdown.includes('| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |'));
+  assert.ok(markdown.includes('| Oracle Dark | vs&#45;dark | 16 | 21 | 84 | 0 | 0 |'));
+  // Every check in exactly one group, and every pair to tell apart once
+  assert.ok(markdown.includes('\n- 263 checks: 232 pass, 16 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors not resolved within the scope of the audit (information).\n'));
+  assert.ok(markdown.includes('\n- 37 pairs to tell apart: 16 distinct in every vision, 21 confused in at least one vision; 84 of 148 pair–vision results under ΔE2000 7.\n'));
+  assert.ok(markdown.includes('\n- Achromatopsia: 21 of 21 syntax pairs under 7 (information). Information does not count as a failure.\n'));
   assert.doesNotMatch(markdown, /\| MISSING \|/);
   assert.doesNotMatch(markdown, /Details truncated/);
 });
@@ -55,7 +60,10 @@ test('Markdown uses the configured thresholds and keeps ignored checks and visio
   assert.match(markdown, /\| IGNORED \| Line numbers \| .* \| Dimmed on purpose \|/);
   assert.match(markdown, /\| IGNORED \| keyword &#47; function \| .* \| tritan&#58; .* \| Different styles \|/);
   assert.match(markdown, /\| CONFUSED \| keyword &#47; function \| .*normal&#58;.*protan&#58;.*deutan&#58;/);
-  assert.match(markdown, /2 ignored by the configuration/);
+  // The check and one vision of a pair are ignored: the pair, still confused in the other visions, counts once
+  assert.match(markdown, /: \d+ pass, \d+ fail, 1 ignored by the configuration, /);
+  assert.match(markdown, /37 pairs to tell apart: \d+ distinct in every vision, \d+ confused in at least one vision; \d+ of 148 pair–vision results under ΔE2000 10 \(1 more ignored\)\./);
+  assert.equal(report.themes[0]?.summary?.ignored, 2, 'the JSON still counts the ignored check and the ignored vision');
   assert.match(markdown, /CIEDE2000 minimum: 10/);
   assert.equal(JSON.stringify(report), before, 'rendering changed the audit or its failure counts');
   assert.equal(exitCode(report), 1);

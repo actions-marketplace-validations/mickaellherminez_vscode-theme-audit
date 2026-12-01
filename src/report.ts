@@ -5,13 +5,14 @@ import { existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
-import { MIN_DELTA_E_2000, auditTheme, auditVariety, isFailure, varietyFailures } from './audit.ts';
+import { DISTINCT_PAIRS, MIN_DELTA_E_2000, auditTheme, auditVariety, isFailure, varietyFailures } from './audit.ts';
 import type { Check, Distinction, ThemeAudit, Variety } from './audit.ts';
 import { extensionColors } from './colors.ts';
 import { DEFAULT_THRESHOLDS, applyConfig, exceptionName, findConfig, loadConfig, loweredThresholds } from './config.ts';
 import type { Config, ExceptionUse, Thresholds } from './config.ts';
 import type { ColorRegistry } from './colors.ts';
 import { downloadOpenVsx, isOpenVsxInput, openVsxLabel, parseOpenVsxInput } from './open-vsx.ts';
+import { achromatopsiaSummary, checkCounts, checkSummary, failureParts, formatMeasure, pairCounts, pairGroups, pairSummary, wouldFail } from './presentation.ts';
 import type { Fetcher } from './open-vsx.ts';
 import { ThemeError, extensionThemes, loadTheme, readJsonc } from './theme.ts';
 import type { ThemeWarning, UiTheme } from './theme.ts';
@@ -25,7 +26,10 @@ export interface ThemeSummary {
   checks: number;
   /** Checks that fail: a measure under its minimum, or a missing color in strict mode. */
   failed: number;
-  /** Colors that VS Code does not show at all, outside strict mode: information. */
+  /**
+   * Outside strict mode, colors not resolved within the scope of the audit: neither the theme, nor the defaults of VS
+   * Code, nor the colors of the extension give one. Information.
+   */
   missing: number;
   /** Checks given for information that do not pass, such as the styles of WCAG 1.4.1 outside strict mode. */
   information: number;
@@ -334,10 +338,6 @@ export function exitCode(report: Report): 0 | 1 | 2 {
   return report.summary.failures > 0 ? 1 : 0;
 }
 
-function number(value: number | null, digits: number): string {
-  return value === null ? '-' : value.toFixed(digits);
-}
-
 /** The text report: for each theme, every failure with its colors, the value and the minimum, then a summary. */
 export function textReport(report: Report): string {
   const lines: string[] = [];
@@ -359,9 +359,8 @@ export function textReport(report: Report): string {
       lines.push(`  configuration: ${theme.config}${t ? ` (thresholds: text ${String(t.text)}, enhanced text ${String(t.enhancedText)}, non-text ${String(t.nonText)}, ΔE2000 ${String(t.deltaE2000)})` : ''}`);
     }
     // A check that the configuration ignores is shown with its reason, where it would have failed
-    const wouldFail = (check: Check) => check.information === undefined && (check.status === 'fail' || (report.strict && check.status === 'missing'));
     for (const check of checks) {
-      if (!wouldFail(check)) continue;
+      if (!wouldFail(check, report.strict)) continue;
       const tag = check.ignored === undefined ? '' : `  (ignored: ${check.ignored})`;
       const kind = check.ignored === undefined ? (check.status === 'missing' ? 'MISSING ' : 'FAIL    ') : 'IGNORED ';
       if (check.status === 'missing') {
@@ -370,34 +369,22 @@ export function textReport(report: Report): string {
         lines.push(`  ${kind} ${check.label}: expected ${check.minimum}${tag}`);
       } else {
         const colors = check.colors ? `${check.colors[0]} on ${check.colors[1]}  ` : '';
-        lines.push(`  ${kind} ${check.label}: ${colors}${number(check.value, 2)} < ${String(check.minimum)}${tag}`);
+        const value = check.value === null ? '-' : formatMeasure(check.value, check.minimum, 2);
+        lines.push(`  ${kind} ${check.label}: ${colors}${value} < ${String(check.minimum)}${tag}`);
       }
     }
     // One line per pair of colors, with each vision that confuses it; the ignored ones apart, with their reason
-    const confused = new Map<string, Distinction[]>();
-    for (const pair of distinctions) {
-      if (pair.status !== 'fail') continue;
-      const key = `${pair.ignored === undefined ? '' : 'ignored\n'}${pair.pair.join(' / ')}`;
-      confused.set(key, [...(confused.get(key) ?? []), pair]);
-    }
-    for (const pairs of confused.values()) {
+    for (const pairs of pairGroups(distinctions)) {
       const [first] = pairs;
       if (!first) continue;
-      const views = pairs.map((p) => `${p.view} ${number(p.deltaE2000, 1)}${p.model ? ` (${p.model})` : ''}`).join(', ');
+      const views = pairs.map((p) => `${p.view} ${formatMeasure(p.deltaE2000, minimumDeltaE2000, 1)}${p.model ? ` (${p.model})` : ''}`).join(', ');
       const reasons = [...new Set(pairs.map((p) => p.ignored).filter((r) => r !== undefined))];
       const kind = first.ignored === undefined ? 'CONFUSED' : 'IGNORED ';
       lines.push(`  ${kind} ${first.pair.join(' / ')} (${first.colors.join(' / ')}): ΔE2000 under ${String(minimumDeltaE2000)}: ${views}${reasons.length > 0 ? `  (ignored: ${reasons.join('; ')})` : ''}`);
     }
-    const ignoredChecks = checks.filter((c) => c.ignored !== undefined && wouldFail(c)).length;
-    const ignoredPairs = summary.ignored - ignoredChecks;
-    const parts = [`${String(summary.checks - summary.failed - ignoredChecks)} of ${String(summary.checks)} checks pass`,
-      `${String(summary.pairs - summary.confused - ignoredPairs)} of ${String(summary.pairs)} pairs stay distinct`];
-    if (summary.ignored > 0) parts.push(`${String(summary.ignored)} ignored by the configuration`);
-    if (summary.missing > 0) parts.push(`${String(summary.missing)} colors that VS Code does not show (information)`);
-    if (summary.information > 0) parts.push(`${String(summary.information)} styles of WCAG 1.4.1 missing (information)`);
-    const grays = achromatopsia.filter((p) => p.deltaE2000 < minimumDeltaE2000).length;
-    parts.push(`achromatopsia: ${String(grays)} of ${String(achromatopsia.length)} pairs under ${String(minimumDeltaE2000)} (information)`);
-    lines.push(`  ${parts.join('; ')}`);
+    lines.push(`  ${checkSummary(checkCounts(checks, report.strict))}`);
+    lines.push(`  ${pairSummary(pairCounts(distinctions, DISTINCT_PAIRS.length), minimumDeltaE2000)}`);
+    lines.push(`  ${achromatopsiaSummary(achromatopsia, minimumDeltaE2000)}`);
   }
   for (const result of report.variety) {
     lines.push('', `Variety of ${result.folder}, ${result.uiTheme} (${String(result.themes.length)} themes)`);
@@ -405,7 +392,8 @@ export function textReport(report: Report): string {
     if (result.failures.length === 0) lines.push('  every pair of themes stays distinct');
   }
   const { themes, themesWithFailures, failures, unreadable } = report.summary;
-  lines.push('', `${String(themes)} theme${themes === 1 ? '' : 's'}: ${String(themesWithFailures)} with failures, ${String(failures)} failure${failures === 1 ? '' : 's'}${unreadable > 0 ? `, ${String(unreadable)} unreadable` : ''}`);
+  const parts = failureParts(report);
+  lines.push('', `${String(themes)} theme${themes === 1 ? '' : 's'}: ${String(themesWithFailures)} with failures, ${String(failures)} failure${failures === 1 ? '' : 's'}${parts.length > 0 ? ` (${parts.join(', ')})` : ''}${unreadable > 0 ? `, ${String(unreadable)} unreadable` : ''}`);
   return lines.join('\n') + '\n';
 }
 

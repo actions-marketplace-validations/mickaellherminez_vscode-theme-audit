@@ -102,7 +102,7 @@ describe('exit code 0: every check passes', () => {
     assert.equal(err, '');
     assert.equal(code, 0);
     assert.match(out, /^vscode-theme-audit .+, colors of VS Code 1\.147\.0, strict mode \(rules of 365 Day & Night\)\n/);
-    assert.match(out, /\n365 01-January Light \(vs\): test\/data\/365\/themes\/365-01-light-theme\.json\n {2}273 of 273 checks pass; 148 of 148 pairs stay distinct; /);
+    assert.match(out, /\n365 01-January Light \(vs\): test\/data\/365\/themes\/365-01-light-theme\.json\n {2}273 checks: 273 pass, 0 fail\n {2}37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7\n {2}Achromatopsia: \d+ of 21 syntax pairs under 7 \(information\)\n/);
     assert.match(out, /\nVariety of test\/data\/365, hc-light \(12 themes\)\n {2}every pair of themes stays distinct\n/);
     assert.ok(out.endsWith('\n48 themes: 0 with failures, 0 failures\n'));
   });
@@ -134,8 +134,8 @@ describe('exit code 1: a check fails', () => {
     assert.match(out, /\nOracle Light \(vs\): test\/data\/oracle-extension\/themes\/light\.json\n {2}warning: test\/data\/oracle-extension\/themes\/light\.json: "button\.background" is not a hexadecimal color \("blue"\): VS Code shows #FF0000\n/);
     assert.match(out, /\n {2}FAIL {5}Editor: text \/ background: #79898B on #FDF6E3 {2}3\.38 < 4\.5\n/);
     assert.match(out, /\n {2}FAIL {5}button\.foreground \/ button\.background: #FFFFFF on #FF0000 {2}4\.00 < 4\.5\n/);
-    assert.match(out, /\n {2}\d+ of \d+ checks pass; \d+ of \d+ pairs stay distinct; \d+ colors that VS Code does not show \(information\); /);
-    assert.match(out, /\n4 themes: 4 with failures, \d+ failures\n$/);
+    assert.match(out, /\n {2}\d+ checks: \d+ pass, \d+ fail, \d+ styles of WCAG 1\.4\.1 missing \(information\), \d+ colors not resolved within the scope of the audit \(information\)\n {2}37 pairs to tell apart: \d+ distinct in every vision, \d+ confused in at least one vision; \d+ of 148 pair–vision results under ΔE2000 7\n/);
+    assert.match(out, /\n4 themes: 4 with failures, \d+ failures \(\d+ failed checks, \d+ pair–vision results under the minimum\)\n$/);
   });
 
   test('confused colors, with their vision, colors, difference and model', async () => {
@@ -182,7 +182,7 @@ describe('exit code 2: a theme cannot be read, or the command is misused', () =>
     const { code, out } = await run(['broken'], temp);
     assert.equal(code, 2);
     assert.match(out, /\nBroken \(vs\): broken\/broken\.json\n {2}ERROR {4}VS Code cannot parse this JSON: /);
-    assert.match(out, /\nGood \(vs-dark\): broken\/good\.json\n(?: {2}.*\n)*? {2}\d+ of \d+ checks pass/);
+    assert.match(out, /\nGood \(vs-dark\): broken\/good\.json\n(?: {2}.*\n)*? {2}\d+ checks: \d+ pass/);
     assert.match(out, /, 1 unreadable\n$/);
     const { report } = await json(['broken'], temp);
     assert.equal(report.summary.unreadable, 1);

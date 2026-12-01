@@ -38,7 +38,7 @@ describe('the colors that the checks read', () => {
     assert.equal(check(audit, 'Editor: text / background').status, 'missing');
   });
 
-  test('a color that VS Code does not show is missing: information by default, a failure in strict mode', () => {
+  test('a color that the audit cannot resolve is missing: information by default, a failure in strict mode', () => {
     const missing = check(auditTheme(theme(DARK), 'vs-dark'), 'Find: border of the current match');
     assert.deepEqual(missing, { label: 'Find: border of the current match', value: null, minimum: 3, status: 'missing' });
     assert.equal(isFailure(missing), false);

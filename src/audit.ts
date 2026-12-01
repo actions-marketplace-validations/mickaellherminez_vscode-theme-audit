@@ -8,6 +8,7 @@ import { contrast, over } from './color.ts';
 import { WorkbenchColors } from './colors.ts';
 import type { ColorRegistry } from './colors.ts';
 import { deltaE, deltaE2000, lab } from './difference.ts';
+import { formatMeasure } from './presentation.ts';
 import { ACHROMATOPSIA, MACHADO, VIEWS } from './simulation.ts';
 import type { Deficiency, Simulation, View } from './simulation.ts';
 import { readColor } from './theme.ts';
@@ -165,6 +166,14 @@ const ALERT_KEYS: Readonly<Record<string, string>> = {
 const DISTINCT_ALERTS: readonly [string, string][] = [
   ['error', 'warning'], ['error', 'info'], ['added', 'deleted'], ['added', 'modified'], ['modified', 'deleted'],
 ];
+const GRAPH_LINES = [1, 2, 3, 4, 5].map((i) => `Git graph ${String(i)}`);
+/** The pairs of alerts, of test results and of Git graph lines to tell apart. */
+const ALERT_PAIRS: readonly [string, string][] = [...DISTINCT_ALERTS, ['test passed', 'test failed'], ...combinations(GRAPH_LINES)];
+/**
+ * Every pair of colors to tell apart, 37. A pair is measured only when both of its colors exist: the reports count
+ * the others as not measured, rather than distinct.
+ */
+export const DISTINCT_PAIRS: readonly [string, string][] = [...combinations(DISTINCT_TOKENS), ...ALERT_PAIRS];
 /** Rule of 365 Day & Night: semantic token rules that every theme must set. */
 export const SEMANTIC_ROLES = [
   'variable.readonly', 'parameter', 'function', 'method', 'class', 'enum', 'interface', 'namespace',
@@ -589,12 +598,10 @@ function distinctions(theme: Theme, uiTheme: UiTheme, strict: boolean, registry:
   const alerts = new Map<string, string | undefined>(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
   alerts.set('test passed', colors.get('testing.iconPassed'));
   alerts.set('test failed', colors.get('testing.iconFailed'));
-  const graph = [1, 2, 3, 4, 5].map((i) => `Git graph ${String(i)}`);
-  graph.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
-  const alertPairs: [string, string][] = [...DISTINCT_ALERTS, ['test passed', 'test failed'], ...combinations(graph)];
+  GRAPH_LINES.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
   const result: Distinction[] = [];
   for (const [view, models] of Object.entries(VIEWS) as [View, Readonly<Record<string, Simulation | null>>][]) {
-    const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, alertPairs, models)];
+    const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)];
     for (const entry of found) result.push({ view, ...entry, status: entry.deltaE2000 >= MIN_DELTA_E_2000 ? 'pass' : 'fail' });
   }
   return result;
@@ -727,7 +734,9 @@ export function varietyFailures(variety: Variety): string[] {
   const failures: string[] = [];
   for (const { measure, threshold, pairs } of variety.measures) {
     if (threshold === null) continue;
-    for (const { themes, deltaE: d } of pairs) if (d < threshold) failures.push(`${measure}: ${themes.join(' / ')} ${d.toFixed(1)} < ${String(threshold)}`);
+    for (const { themes, deltaE: d } of pairs) {
+      if (d < threshold) failures.push(`${measure}: ${themes.join(' / ')} ${formatMeasure(d, threshold, 1)} < ${String(threshold)}`);
+    }
   }
   for (const [key, families] of Object.entries(variety.families)) {
     const counts = new Map<string, string[]>();
