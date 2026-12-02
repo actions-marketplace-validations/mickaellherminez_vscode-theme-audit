@@ -35,7 +35,7 @@ The invitation sent to theme maintainers; only the theme name changed between in
 
 ## Prepare a reproducible report
 
-Use **vscode-theme-audit 0.2.0**, whose engine follows VS Code **1.147.0**, with Node.js 22.18 or later. Start in general mode: do not pass `--strict`, which applies the rules of 365 Day & Night. Record any discovered configuration; a configured report is not the default audit. Do not change thresholds or exceptions silently between participants.
+Use **vscode-theme-audit 0.2.2**, as npm publishes it, whose engine follows VS Code **1.147.0**, with Node.js 22.18 or later. Start in general mode: do not pass `--strict`, which applies the rules of 365 Day & Night. Record any discovered configuration; a configured report is not the default audit. Do not change thresholds or exceptions silently between participants.
 
 The frozen corpus contains 20 extensions and 178 declared themes. Run it as a technical baseline using the versions and SHA-256 values in [the corpus list](../test/corpus/extensions.json). It is a historical snapshot, not evidence of current theme quality or author feedback. Confirm the input version with each participant and audit it again if they choose a different version.
 
@@ -47,7 +47,7 @@ Keep one private record per audited input:
 | Tool | Exact audit package version, npm package integrity or source commit, and the report's VS Code version/commit |
 | Environment | Date, operating system, Node.js/npm versions and complete command |
 | Configuration | General/strict mode, configuration contents and SHA-256 or absence, effective thresholds and exceptions |
-| Output | JSON, Markdown, standard error, exit codes and report SHA-256 values |
+| Output | JSON, [maintainer review](maintainer-review.md), standard error, exit codes and report SHA-256 values |
 | Review | Private participant id, consent, report revision and dates of delivery and response |
 
 Run from a private working folder. This Bash example accepts an agreed extension folder, theme file or `.vsix`; replace the placeholder input. An Open VSX input must include its version, such as `open-vsx:publisher.name@1.2.3`.
@@ -55,16 +55,16 @@ Run from a private working folder. This Bash example accepts an agreed extension
 ```sh
 input='/path/to/theme.vsix'
 json_exit=0
-npx --yes vscode-theme-audit@0.2.0 "$input" --format json > report.json 2> report-json.stderr || json_exit=$?
-markdown_exit=0
-npx --yes vscode-theme-audit@0.2.0 "$input" --format markdown > report.md 2> report-markdown.stderr || markdown_exit=$?
+npx --yes vscode-theme-audit@0.2.2 "$input" --format json > report.json 2> report-json.stderr || json_exit=$?
+review_exit=0
+npx --yes vscode-theme-audit@0.2.2 "$input" --profile maintainer > review.md 2> review.stderr || review_exit=$?
 printf '%s\n' "$json_exit" > report-json.exit
-printf '%s\n' "$markdown_exit" > report-markdown.exit
+printf '%s\n' "$review_exit" > review.exit
 ```
 
 If an agreed configuration is required, add `--config /path/to/config.json` to both commands and retain that file. See [configuration](../README.md#configuration) for discovery and exceptions.
 
-Exit `0` means the checks pass; `1` means an audit finding; `2` means an input, configuration or usage error. Inspect standard error and require a valid JSON report before treating a nonzero `npx` result as an audit finding. Resolve execution errors before asking an author to assess results. The JSON retains every result; Markdown can truncate details at 60,000 UTF-8 bytes and says when it does. See [report format](report-format.md) and [check definitions and limits](checks.md).
+Exit `0` means the checks pass; `1` means an audit finding, with complete reports; `2` means an input, configuration or usage error. Inspect standard error and require a valid JSON report before treating a nonzero `npx` result as an audit finding. Resolve execution errors before asking an author to assess results. The JSON retains every result, and the maintainer review is never truncated. The review leaves out the folders of the computer, but it is not a check for confidential information: read it before sharing it. See [the maintainer review](maintainer-review.md), [report format](report-format.md) and [check definitions and limits](checks.md).
 
 Give the author the input/version, mode and configuration with both reports. Explain the difference between WCAG contrast requirements, project thresholds, simulated vision and observed rendering. Ask them to point to concrete examples; an author's disagreement is feedback to investigate, not automatically a confirmed engine defect.
 
