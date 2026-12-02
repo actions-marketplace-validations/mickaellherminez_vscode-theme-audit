@@ -1,6 +1,6 @@
 # GitHub Action
 
-The action is included in the 0.2.0 sources. It is JavaScript with the audit engine and dependencies bundled in `action/dist/index.cjs`, running with the GitHub Actions Node.js 24 runtime. It can run from a reviewed public commit before the corresponding npm release is published. The bundled engine follows the code at the chosen action commit, independently of which npm version is installed in the caller's project.
+The action is included in the sources of 0.2.0 and later versions. It is JavaScript with the audit engine and dependencies bundled in `action/dist/index.cjs`, running with the GitHub Actions Node.js 24 runtime. It can run from a reviewed public commit before the corresponding npm release is published. The bundled engine follows the code at the chosen action commit, independently of which npm version is installed in the caller's project.
 
 ## Run it
 

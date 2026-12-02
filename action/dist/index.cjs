@@ -1374,7 +1374,7 @@ var require_yauzl = __commonJS({
 });
 
 // package.json
-var package_default = { version: "0.2.0" };
+var package_default = { version: "0.2.1" };
 
 // action/run.ts
 var import_node_crypto2 = require("node:crypto");
