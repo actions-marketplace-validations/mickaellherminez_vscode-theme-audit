@@ -1,0 +1,5 @@
+{
+  "ignore": [
+    { "check": "Line numbers", "reason": "The line numbers of this test theme are dim on purpose." }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Golden Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1E1E1E",
+    "editor.foreground": "#D4D4D4",
+    "editorLineNumber.foreground": "#5A5A5A"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#6A9955", "fontStyle": "italic" } },
+    { "scope": "keyword", "settings": { "foreground": "#569CD6" } },
+    { "scope": "string", "settings": { "foreground": "#CE9178" } }
+  ]
+}

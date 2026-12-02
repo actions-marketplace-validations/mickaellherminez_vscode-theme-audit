@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+- Golden tests compare the command, run from its sources, with the published version 0.2.1 on 37 scenarios: the text, JSON and Markdown reports in general and strict mode, exit codes 0, 1 and 2, several inputs, configurations with exceptions and thresholds, the measures written with more decimals near a minimum, a truncated Markdown report, a theme that cannot be read, the errors that stop the command with their messages, help and version. Their outputs must stay the same byte for byte, except the version of the tool at the place where each format writes it, the folder where the command runs in the paths of stderr, and, outside the environment where the references were written, the last digits of the measures of the JSON report, which differ between Node.js 22 and 24 for 0.2.1 itself (at most 1e-12 of their value; minimums, thresholds, counts and statuses stay exact). `node scripts/golden.ts` writes the references again from npm, after checking the integrity of the package, and `--compare` compares the sources with 0.2.1 on other inputs, such as a private corpus, without naming them. The package, its outputs and the action do not change ([#59](https://github.com/mickaellherminez/vscode-theme-audit/issues/59)).
+
 ## [0.2.1] - 2026-12-02
 
 ### Added

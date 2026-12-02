@@ -1,0 +1,64 @@
+# vscode-theme-audit
+
+**Result: ERROR. 2 themes: 1 with failures, 38 failures, 1 unreadable.**
+
+Failures: 14 failed checks, 24 pair–vision results under the minimum.
+
+Tool version: 0&#46;2&#46;1. Colors of VS Code 1&#46;147&#46;0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5).
+Mode: general.
+
+## Themes
+
+| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Golden Dark | vs&#45;dark | 14 | 6 | 24 | 1 | 0 |
+| Golden Broken | vs | — | — | — | — | 1 |
+
+## Golden Dark (vs&#45;dark)
+
+File: test&#47;data&#47;golden&#47;fixtures&#47;extension&#47;themes&#47;dark&#46;json
+
+Configuration: test&#47;data&#47;golden&#47;fixtures&#47;extension&#47;&#46;vscode&#45;theme&#45;audit&#46;json
+
+- 263 checks: 228 pass, 14 fail, 1 ignored by the configuration, 6 styles of WCAG 1.4.1 missing (information), 14 colors not resolved within the scope of the audit (information).
+- 37 pairs to tell apart: 31 distinct in every vision, 6 confused in at least one vision; 24 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+### Checks
+
+| Result | Check | Colors | Measured | Minimum | Reason |
+| --- | --- | --- | --- | --- | --- |
+| IGNORED | Line numbers | &#35;5A5A5A on &#35;1E1E1E | 2.42 | 4&#46;5 | The line numbers of this test theme are dim on purpose&#46; |
+| FAIL | activityBar&#46;inactiveForeground &#47; activityBar&#46;background | &#35;858585 on &#35;333333 | 3.42 | 4&#46;5 | — |
+| FAIL | statusBar&#46;debuggingForeground &#47; statusBar&#46;debuggingBackground | &#35;FFFFFF on &#35;CC6633 | 3.81 | 4&#46;5 | — |
+| FAIL | titleBar&#46;inactiveForeground &#47; titleBar&#46;inactiveBackground | &#35;8E8E8E on &#35;303030 | 4.03 | 4&#46;5 | — |
+| FAIL | input&#46;placeholderForeground &#47; input&#46;background | &#35;848484 on &#35;3C3C3C | 2.95 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; sideBar&#46;background | &#35;C74E39 on &#35;252526 | 3.34 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; list&#46;activeSelectionBackground | &#35;C74E39 on &#35;04395E | 2.61 | 3 | — |
+| FAIL | Inline chat&#58; placeholder | &#35;848484 on &#35;3C3C3C | 2.95 | 4&#46;5 | — |
+| FAIL | Git graph&#58; line 3 | &#35;994F00 on &#35;252526 | 2.53 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemHoverDeletionsForeground &#47; hover | &#35;C74E39 on &#35;252526 | 3.34 | 4&#46;5 | — |
+| FAIL | Command center&#58; text &#40;inactive window&#41; | &#35;8E8E8E on &#35;303030 | 4.03 | 4&#46;5 | — |
+| FAIL | Agent sessions&#58; placeholder | &#35;848484 on &#35;3C3C3C | 2.95 | 4&#46;5 | — |
+| FAIL | Token&#58; comment selected | &#35;6A9955 on &#35;264F78 | 2.55 | 3 | — |
+| FAIL | Token&#58; keyword selected | &#35;569CD6 on &#35;264F78 | 2.88 | 3 | — |
+| FAIL | Token&#58; operator selected | &#35;569CD6 on &#35;264F78 | 2.88 | 3 | — |
+
+### Color distinctions
+
+CIEDE2000 minimum: 7. Each pair lists the visions where it falls below the minimum.
+
+| Result | Pair | Colors | Visions: ΔE2000 (model) | Reason |
+| --- | --- | --- | --- | --- |
+| CONFUSED | function &#47; number | &#35;D4D4D4 &#47; &#35;D4D4D4 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; class | &#35;D4D4D4 &#47; &#35;D4D4D4 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; variable | &#35;D4D4D4 &#47; &#35;D4D4D4 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; class | &#35;D4D4D4 &#47; &#35;D4D4D4 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; variable | &#35;D4D4D4 &#47; &#35;D4D4D4 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | class &#47; variable | &#35;D4D4D4 &#47; &#35;D4D4D4 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+
+## Golden Broken (vs)
+
+File: test&#47;data&#47;golden&#47;fixtures&#47;extension&#47;themes&#47;broken&#46;json
+
+**ERROR:** VS Code cannot parse this JSON&#58; PropertyNameExpected at 5&#58;1&#44; ValueExpected at 5&#58;1&#44; CloseBraceExpected at 5&#58;1&#44; CloseBraceExpected at 5&#58;1
