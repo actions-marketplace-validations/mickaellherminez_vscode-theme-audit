@@ -4705,10 +4705,11 @@ function auditTheme(theme, uiTheme, options2 = {}) {
   const strict = options2.strict === true;
   const registry = options2.registry ?? VSCODE_COLORS;
   const tokens = tokenColors(theme, uiTheme, strict);
+  const { syntax, alerts } = distinctColors(theme, uiTheme, strict, registry, tokens);
   return {
     checks: checks(theme, uiTheme, strict, registry, tokens),
-    distinctions: distinctions(theme, uiTheme, strict, registry, tokens),
-    achromatopsia: closest(distinctTokens(tokens), combinations(DISTINCT_TOKENS.filter((t) => tokens.has(t))), { "": ACHROMATOPSIA }).map(({ pair, deltaE2000: deltaE20002, cie76, colors }) => ({ pair, deltaE2000: deltaE20002, cie76, colors }))
+    distinctions: distinctions(syntax, alerts),
+    achromatopsia: closest(syntax, combinations([...syntax.keys()]), { "": ACHROMATOPSIA }).map(({ pair, deltaE2000: deltaE20002, cie76, colors }) => ({ pair, deltaE2000: deltaE20002, cie76, colors }))
   };
 }
 function checks(theme, uiTheme, strict, registry, tokens) {
@@ -4988,31 +4989,58 @@ function styleChecks(theme, uiTheme, strict) {
 function combinations(items) {
   return items.flatMap((a, i) => items.slice(i + 1).map((b) => [a, b]));
 }
-function distinctTokens(tokens) {
-  return new Map(DISTINCT_TOKENS.filter((t) => tokens.has(t)).map((t) => [t, tokens.get(t)]));
+var SYNTAX_BACKGROUNDS = ["editor.background"];
+var TEST_BACKGROUNDS = ["sideBar.background", "panel.background", "editorGutter.background"];
+var DISTINCTION_BACKGROUNDS = {
+  "error": SYNTAX_BACKGROUNDS,
+  "warning": SYNTAX_BACKGROUNDS,
+  "info": SYNTAX_BACKGROUNDS,
+  "added": ["editorGutter.background"],
+  "modified": ["editorGutter.background"],
+  "deleted": ["editorGutter.background"],
+  "test passed": TEST_BACKGROUNDS,
+  "test failed": TEST_BACKGROUNDS,
+  ...Object.fromEntries(GRAPH_LINES.map((name) => [name, ["sideBar.background"]]))
+};
+function shownOn(color, background, editor) {
+  if (color === void 0 || parse(color).alpha >= 1) return color;
+  if (background === void 0) return void 0;
+  if (parse(background).alpha >= 1) return over(color, background);
+  return editor === void 0 ? void 0 : over(color, over(background, editor));
 }
-function closest(colors, pairs, models) {
-  const result = [];
-  for (const [a, b] of pairs) {
-    const ca = colors.get(a);
-    const cb = colors.get(b);
-    if (ca === void 0 || cb === void 0) continue;
-    let best;
-    for (const [model, simulation] of Object.entries(models)) {
-      const delta = deltaE2000(ca, cb, simulation);
-      if (best === void 0 || delta < best.delta) best = { model, simulation, delta };
-    }
-    if (best) result.push({ pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(ca, cb, best.simulation), colors: [ca.toUpperCase(), cb.toUpperCase()] });
-  }
-  return result.sort((x, y) => x.deltaE2000 - y.deltaE2000);
-}
-function distinctions(theme, uiTheme, strict, registry, tokens) {
+function distinctColors(theme, uiTheme, strict, registry, tokens) {
   const colors = new Colors(theme, uiTheme, strict, registry);
-  const syntax = distinctTokens(tokens);
+  const editor = colors.shown("editor.background");
+  const shown = (color, backgrounds) => backgrounds.map((key) => shownOn(color, colors.shown(key), editor));
+  const syntax = new Map(DISTINCT_TOKENS.filter((t) => tokens.has(t)).map((t) => [t, shown(tokens.get(t), SYNTAX_BACKGROUNDS)]));
   const alerts = new Map(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
   alerts.set("test passed", colors.get("testing.iconPassed"));
   alerts.set("test failed", colors.get("testing.iconFailed"));
   GRAPH_LINES.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
+  const places = new Map([...alerts].map(([name, color]) => [name, shown(color, DISTINCTION_BACKGROUNDS[name] ?? SYNTAX_BACKGROUNDS)]));
+  return { syntax, alerts: places };
+}
+function closest(colors, pairs, models) {
+  const result = [];
+  for (const [a, b] of pairs) {
+    const placesA = colors.get(a) ?? [];
+    const placesB = colors.get(b) ?? [];
+    let best;
+    for (const [i, ca] of placesA.entries()) {
+      const cb = placesB[i];
+      if (ca === void 0 || cb === void 0) continue;
+      for (const [model, simulation] of Object.entries(models)) {
+        const delta = deltaE2000(ca, cb, simulation);
+        if (best === void 0 || delta < best.delta) best = { model, simulation, delta, ca, cb };
+      }
+    }
+    if (best) {
+      result.push({ pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(best.ca, best.cb, best.simulation), colors: [best.ca.toUpperCase(), best.cb.toUpperCase()] });
+    }
+  }
+  return result.sort((x, y) => x.deltaE2000 - y.deltaE2000);
+}
+function distinctions(syntax, alerts) {
   const result = [];
   for (const [view, models] of Object.entries(VIEWS)) {
     const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)];

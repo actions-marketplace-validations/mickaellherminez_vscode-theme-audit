@@ -110,11 +110,11 @@ A check is a failure when it has neither `information: true` nor `ignored`, and 
 | `deltaE2000` | number | The smallest CIEDE2000 difference among the models of this vision |
 | `model` | string or `null` | The model that gives it: `"Machado 2009"`, `"Brettel 1997"` or `"Viénot 1999"`; `null` in normal vision |
 | `cie76` | number | The CIE76 difference with the same model, for information |
-| `colors` | [string, string] | The two colors, as the theme shows them (not simulated) |
+| `colors` | [string, string] | The two colors measured, as they show: opaque, a transparent color composed on the background where VS Code draws it ([docs/checks.md](checks.md#colors-that-must-stay-distinct)); for test results, in the place where the pair is the closest. Not simulated: `deltaE2000` is measured again from them with the simulation of `model`. An opaque color is the one that the theme or VS Code gives |
 | `status` | `"pass"`, `"fail"` | `fail` when `deltaE2000` is under `minimumDeltaE2000`, or under the `deltaE2000` threshold of the configuration |
 | `ignored` | string | Present only on pairs that the configuration ignores: its reason. They are never failures |
 
-An entry of `achromatopsia` has `pair`, `deltaE2000`, `cie76` (both measured on the colors seen without color) and `colors` (as the theme shows them), and no `status`.
+An entry of `achromatopsia` has `pair`, `deltaE2000`, `cie76` (both measured on the colors seen without color) and `colors` (as they show, like the colors of a pair), and no `status`.
 
 ## Variety
 

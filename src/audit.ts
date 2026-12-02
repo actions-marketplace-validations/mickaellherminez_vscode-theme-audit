@@ -4,7 +4,7 @@
 // The minimum contrast of the terminal is ported from src/common/Color.ts of xterm.js 6.1.0-beta.337, which VS Code
 // 1.147.0 uses. Copyright (c) The xterm.js authors. Licensed under the MIT License: see THIRD-PARTY-NOTICES.md.
 
-import { contrast, over } from './color.ts';
+import { contrast, over, parse } from './color.ts';
 import { WorkbenchColors } from './colors.ts';
 import type { ColorRegistry } from './colors.ts';
 import { deltaE, deltaE2000, lab } from './difference.ts';
@@ -44,7 +44,10 @@ export interface Distinction {
   model: string | null;
   /** CIE76 difference with the same model, for information. */
   cie76: number;
-  /** The two colors, as the theme or VS Code gives them. */
+  /**
+   * The two colors measured, as they show: opaque, a transparent one composed on the background where VS Code draws
+   * it (for test results, the place where the pair is the closest). Not simulated.
+   */
   colors: [string, string];
   status: 'pass' | 'fail';
   /** Ignored by the configuration, with its reason: never a failure, still reported. */
@@ -273,10 +276,11 @@ export function auditTheme(theme: Theme, uiTheme: UiTheme, options: AuditOptions
   const strict = options.strict === true;
   const registry = options.registry ?? VSCODE_COLORS;
   const tokens = tokenColors(theme, uiTheme, strict);
+  const { syntax, alerts } = distinctColors(theme, uiTheme, strict, registry, tokens);
   return {
     checks: checks(theme, uiTheme, strict, registry, tokens),
-    distinctions: distinctions(theme, uiTheme, strict, registry, tokens),
-    achromatopsia: closest(distinctTokens(tokens), combinations(DISTINCT_TOKENS.filter((t) => tokens.has(t))), { '': ACHROMATOPSIA })
+    distinctions: distinctions(syntax, alerts),
+    achromatopsia: closest(syntax, combinations([...syntax.keys()]), { '': ACHROMATOPSIA })
       .map(({ pair, deltaE2000, cie76, colors }) => ({ pair, deltaE2000, cie76, colors })),
   };
 }
@@ -570,35 +574,80 @@ function combinations<T>(items: readonly T[]): [T, T][] {
   return items.flatMap((a, i) => items.slice(i + 1).map((b): [T, T] => [a, b]));
 }
 
-function distinctTokens(tokens: Map<string, string>): Map<string, string | undefined> {
-  return new Map(DISTINCT_TOKENS.filter((t) => tokens.has(t)).map((t) => [t, tokens.get(t)]));
+/**
+ * Where VS Code 1.147.0 draws the colors to tell apart, so that a transparent one is measured on what is under it:
+ * - the syntax colors, and the squiggles of errors, warnings and infos, on the editor (`.monaco-editor` in editor.css,
+ *   the squiggles of codeEditorWidget.ts);
+ * - the changes in the gutter of the editor (`.monaco-editor .margin` in margin.css, dirtydiffDecorator.css);
+ * - the test results in three places: the Test Explorer in the side bar and the Test Results in the panel
+ *   (testing.contribution.ts), and the gutter of the editor (testingDecorations.ts). A pair must stay distinct in each;
+ * - the Git graph lines in the Source Control views, in the side bar unless the user moves them (scm.contribution.ts).
+ */
+const SYNTAX_BACKGROUNDS = ['editor.background'];
+const TEST_BACKGROUNDS = ['sideBar.background', 'panel.background', 'editorGutter.background'];
+const DISTINCTION_BACKGROUNDS: Readonly<Record<string, readonly string[]>> = {
+  'error': SYNTAX_BACKGROUNDS, 'warning': SYNTAX_BACKGROUNDS, 'info': SYNTAX_BACKGROUNDS,
+  'added': ['editorGutter.background'], 'modified': ['editorGutter.background'], 'deleted': ['editorGutter.background'],
+  'test passed': TEST_BACKGROUNDS, 'test failed': TEST_BACKGROUNDS,
+  ...Object.fromEntries(GRAPH_LINES.map((name) => [name, ['sideBar.background']])),
+};
+
+/** Each color to tell apart, as each place where VS Code draws it shows it (see DISTINCTION_BACKGROUNDS). */
+type ShownColors = Map<string, (string | undefined)[]>;
+
+/**
+ * A color as it shows on a background: unchanged when it is opaque, composed on the background when it is transparent,
+ * as the contrast checks do (a transparent background is first composed on the editor background). Undefined when
+ * there is no color, or no background to show a transparent one on.
+ */
+function shownOn(color: string | undefined, background: string | undefined, editor: string | undefined): string | undefined {
+  if (color === undefined || parse(color).alpha >= 1) return color;
+  if (background === undefined) return undefined;
+  if (parse(background).alpha >= 1) return over(color, background);
+  return editor === undefined ? undefined : over(color, over(background, editor));
 }
 
-/** For each pair, the model that brings its two colors the closest (the first one on a tie), from closest to farthest. */
-function closest(colors: Map<string, string | undefined>, pairs: readonly [string, string][], models: Readonly<Record<string, Simulation | null>>) {
+/** The colors to tell apart as they show: the syntax colors, then the alerts, test results and Git graph lines. */
+function distinctColors(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: ColorRegistry, tokens: Map<string, string>) {
+  const colors = new Colors(theme, uiTheme, strict, registry);
+  const editor = colors.shown('editor.background');
+  const shown = (color: string | undefined, backgrounds: readonly string[]) => backgrounds.map((key) => shownOn(color, colors.shown(key), editor));
+  const syntax: ShownColors = new Map(DISTINCT_TOKENS.filter((t) => tokens.has(t)).map((t) => [t, shown(tokens.get(t), SYNTAX_BACKGROUNDS)]));
+  const alerts = new Map<string, string | undefined>(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
+  alerts.set('test passed', colors.get('testing.iconPassed'));
+  alerts.set('test failed', colors.get('testing.iconFailed'));
+  GRAPH_LINES.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
+  const places: ShownColors = new Map([...alerts].map(([name, color]) => [name, shown(color, DISTINCTION_BACKGROUNDS[name] ?? SYNTAX_BACKGROUNDS)]));
+  return { syntax, alerts: places };
+}
+
+/**
+ * For each pair, the model that brings its two colors the closest (the first one on a tie), in the place where they
+ * are the closest, from closest to farthest. The colors given are those measured: opaque, as that place shows them.
+ */
+function closest(colors: ShownColors, pairs: readonly [string, string][], models: Readonly<Record<string, Simulation | null>>) {
   const result: { pair: [string, string]; deltaE2000: number; model: string | null; cie76: number; colors: [string, string] }[] = [];
   for (const [a, b] of pairs) {
-    const ca = colors.get(a);
-    const cb = colors.get(b);
-    if (ca === undefined || cb === undefined) continue;
-    let best: { model: string; simulation: Simulation | null; delta: number } | undefined;
-    for (const [model, simulation] of Object.entries(models)) {
-      const delta = deltaE2000(ca, cb, simulation);
-      if (best === undefined || delta < best.delta) best = { model, simulation, delta };
+    const placesA = colors.get(a) ?? [];
+    const placesB = colors.get(b) ?? [];
+    let best: { model: string; simulation: Simulation | null; delta: number; ca: string; cb: string } | undefined;
+    for (const [i, ca] of placesA.entries()) {
+      const cb = placesB[i];
+      if (ca === undefined || cb === undefined) continue;
+      for (const [model, simulation] of Object.entries(models)) {
+        const delta = deltaE2000(ca, cb, simulation);
+        if (best === undefined || delta < best.delta) best = { model, simulation, delta, ca, cb };
+      }
     }
-    if (best) result.push({ pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(ca, cb, best.simulation), colors: [ca.toUpperCase(), cb.toUpperCase()] });
+    if (best) {
+      result.push({ pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(best.ca, best.cb, best.simulation), colors: [best.ca.toUpperCase(), best.cb.toUpperCase()] });
+    }
   }
   return result.sort((x, y) => x.deltaE2000 - y.deltaE2000);
 }
 
 /** The pairs to tell apart in each vision: syntax categories, then alerts, test results and Git graph lines. */
-function distinctions(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: ColorRegistry, tokens: Map<string, string>): Distinction[] {
-  const colors = new Colors(theme, uiTheme, strict, registry);
-  const syntax = distinctTokens(tokens);
-  const alerts = new Map<string, string | undefined>(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
-  alerts.set('test passed', colors.get('testing.iconPassed'));
-  alerts.set('test failed', colors.get('testing.iconFailed'));
-  GRAPH_LINES.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
+function distinctions(syntax: ShownColors, alerts: ShownColors): Distinction[] {
   const result: Distinction[] = [];
   for (const [view, models] of Object.entries(VIEWS) as [View, Readonly<Record<string, Simulation | null>>][]) {
     const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)];

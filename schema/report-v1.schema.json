@@ -134,7 +134,7 @@
         "deltaE2000": { "type": "number", "description": "The smallest CIEDE2000 difference among the models of this vision." },
         "model": { "type": ["string", "null"], "description": "The simulation model that gives it; null in normal vision." },
         "cie76": { "type": "number" },
-        "colors": { "$ref": "#/$defs/colors" },
+        "colors": { "$ref": "#/$defs/colors", "description": "The two colors measured, as shown: opaque, a transparent one composed on the background where VS Code draws it." },
         "status": { "enum": ["pass", "fail"] },
         "ignored": { "type": "string", "description": "Ignored by the configuration, with this reason: never a failure, still reported." }
       }

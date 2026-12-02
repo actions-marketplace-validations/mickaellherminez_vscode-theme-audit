@@ -166,6 +166,18 @@ These pairs are compared in each vision (`distinctions` in the JSON report). A p
 
 A pair is measured only when both of its colors exist. A pair that is not measured has no entry in `distinctions`, and the reports count it apart, neither distinct nor confused.
 
+A transparent color is measured as it shows: composed on the background where VS Code 1.147.0 draws it, then simulated and compared, as the contrast checks compose theirs. An opaque color is measured as it is. A transparent background is first composed on the editor background. The colors that the report gives for a pair (`colors`) are those measured, so that its difference can be measured again from them.
+
+| Colors | Background | Where VS Code draws them |
+| --- | --- | --- |
+| Syntax colors | `editor.background` | The text of the editor (`.monaco-editor`, `editor.css`). Confirmed in the sources |
+| Error, warning, info | `editor.background` | The squiggles under the text of the editor (`codeEditorWidget.ts`). Confirmed |
+| Added, modified, deleted | `editorGutter.background`, whose default is the editor background | The gutter of the editor (`.monaco-editor .margin` in `margin.css`, `dirtydiffDecorator.css`). Confirmed |
+| Test passed, test failed | `sideBar.background`, `panel.background` and `editorGutter.background`: the place where the pair is the closest counts | The Test Explorer in the side bar, the Test Results in the panel (`testing.contribution.ts`) and the gutter of the editor (`testingDecorations.ts`). Confirmed in their default places |
+| Git graph lines | `sideBar.background` | The Source Control views, in the side bar by default (`scm.contribution.ts`). An approximation: a user can move these views to the panel |
+
+What is under a color can also depend on what the user does: a line highlighted as current or selected, a view moved to another place. The audit measures the default places above. Before version 0.2.1, the transparency of these colors was ignored, as in the audit of 365 Day & Night, whose colors to tell apart are all opaque: the colors and the minimum do not change, only what is measured.
+
 The visions (`view`), and the models of each one: the smallest difference among the models counts, since the models disagree and the pair must stay distinct with all of them. Only the complete forms of color blindness, the dichromacies, are simulated. The partial forms (protanomaly, deuteranomaly, tritanomaly), more frequent and less severe, are not evaluated: the audit of 365 Day & Night gives them in the scores of its own report, for information (Machado 2009, severities 0.1 to 0.9), and this package does not port those scores.
 
 | View | Models |

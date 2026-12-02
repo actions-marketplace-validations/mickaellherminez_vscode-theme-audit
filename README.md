@@ -280,7 +280,7 @@ The same measures as the audit of 365 Day & Night, with the same results on its 
 | Styles (WCAG 1.4.1) | Comments in italics, invalid code underlined, deprecated code struck through, links underlined, Markdown headings and bold in bold, Markdown italics in italics | Information (a failure in strict mode) |
 | Achromatopsia | The same difference between the syntax colors, seen without color | Information |
 
-The colors measured are those that VS Code 1.147.0 shows: the theme, then the defaults of VS Code for the colors that the theme leaves out (see [Colors that a theme leaves out](#colors-that-a-theme-leaves-out)). In the terminal, the color measured is the one VS Code shows after its minimum contrast of 4.5:1. The semantic colors are checked when the theme enables semantic highlighting, since VS Code shows them only then.
+The colors measured are those that VS Code 1.147.0 shows: the theme, then the defaults of VS Code for the colors that the theme leaves out (see [Colors that a theme leaves out](#colors-that-a-theme-leaves-out)). In the terminal, the color measured is the one VS Code shows after its minimum contrast of 4.5:1. The semantic colors are checked when the theme enables semantic highlighting, since VS Code shows them only then. A transparent color is composed on what is under it, also for the colors that must stay distinct, which are measured on the background where VS Code draws them (the editor, its gutter, the side bar or the panel).
 
 Each check, its keys, its minimum and its references are listed in [docs/checks.md](docs/checks.md). The references:
 
@@ -367,6 +367,7 @@ Before version 1.0.0, the API can change in any release, as [Semantic Versioning
 - **Defaults of one version of VS Code.** The defaults change from one version to the next, a few keys at a time. The version used is written in the report (`vscode`) and in the package (`VSCODE_SOURCE`).
 - **Colors of the theme, not choices made in the code of a view.** When a key has no color, some views choose another one in their own code: the terminal, for example, takes the background of the panel when `terminal.background` has none. The audit gives the color of the key, except for the terminal and the notebook cells, whose replacement it follows.
 - **Files, not what an extension does when it runs.** The audit runs no code of the extension. An extension that changes colors once installed, for example by writing `workbench.colorCustomizations` or by adding its own styles to the window, is measured as its theme files declare it, without those changes.
+- **Default places.** A transparent color to tell apart is measured on the background where VS Code draws it by default: the Git graph on the side bar, though a user can move it to the panel; a highlighted or selected line is not considered (see [docs/checks.md](docs/checks.md#colors-that-must-stay-distinct)).
 - **Colors, not rendering.** The audit reads the theme files. It does not look at a rendered window, antialiasing or a display. Its token colors were checked against the editor of VS Code itself on five themes (see [CONTRIBUTING](CONTRIBUTING.md#checked-in-the-editor-of-vs-code)).
 
 ## Pilot with theme authors
