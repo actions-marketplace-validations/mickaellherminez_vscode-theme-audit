@@ -4,16 +4,19 @@
 // The minimum contrast of the terminal is ported from src/common/Color.ts of xterm.js 6.1.0-beta.337, which VS Code
 // 1.147.0 uses. Copyright (c) The xterm.js authors. Licensed under the MIT License: see THIRD-PARTY-NOTICES.md.
 
-import { contrast, over, parse } from './color.ts';
+import { contrast, parse } from './color.ts';
 import { WorkbenchColors } from './colors.ts';
 import type { ColorRegistry } from './colors.ts';
+import { MINIMUMS, compose, differenceMinimum, either, styleMinimum } from './details.ts';
+import type { Area, AuditDetails, CheckDetails, DistinctionDetails, Minimum, ThemeSources, TokenRule, TracedColor } from './details.ts';
 import { deltaE, deltaE2000, lab } from './difference.ts';
 import { formatMeasure } from './presentation.ts';
 import { ACHROMATOPSIA, MACHADO, VIEWS } from './simulation.ts';
 import type { Deficiency, Simulation, View } from './simulation.ts';
-import { readColor } from './theme.ts';
+import { FontStyle, TextMateTheme, traceStyle } from './textmate.ts';
+import { THEME_TYPES, readColor } from './theme.ts';
 import type { Theme, UiTheme } from './theme.ts';
-import { TokenColors } from './tokens.ts';
+import { ruleFinder, textMateRules } from './tokens.ts';
 import { VSCODE_COLORS } from './vscode-colors.ts';
 
 /** `pass` and `fail` for a measure; `missing` when a color is not there (a failure only in strict mode). */
@@ -75,8 +78,6 @@ export interface AuditOptions {
 
 /** CIEDE2000 difference under which two colors to tell apart count as confused (a project rule, not a standard). */
 export const MIN_DELTA_E_2000 = 7;
-/** CIE76 difference between the status bar button of 365 Day & Night and the status bar text. */
-const MIN_BUTTON_DELTA_E = 15;
 /** The default of terminal.integrated.minimumContrastRatio in VS Code. */
 export const TERMINAL_MINIMUM_CONTRAST = 4.5;
 
@@ -161,6 +162,7 @@ const REQUIRED_STYLES = [
   ['Markdown bold in bold', 'markup.bold', 'bold'],
   ['Markdown italic in italic', 'markup.italic', 'italic'],
 ] as const;
+const FONT_STYLES = { italic: FontStyle.Italic, bold: FontStyle.Bold, underline: FontStyle.Underline, strikethrough: FontStyle.Strikethrough } as const;
 const ALERT_KEYS: Readonly<Record<string, string>> = {
   'error': 'editorError.foreground', 'warning': 'editorWarning.foreground', 'info': 'editorInfo.foreground',
   'added': 'editorGutter.addedBackground', 'modified': 'editorGutter.modifiedBackground',
@@ -211,30 +213,60 @@ const VIEW_FALLBACKS: Readonly<Record<string, string>> = {
   'notebook.editorBackground': 'editor.background',
 };
 
-/** The colors the checks read: in strict mode, those that the theme sets; otherwise, those that VS Code shows. */
+/**
+ * The colors the checks read, each with where it comes from: in strict mode, those that the theme sets; otherwise,
+ * those that VS Code shows.
+ */
 class Colors {
   readonly strict: boolean;
   private readonly theme: Theme;
-  readonly workbench: WorkbenchColors;
+  private readonly workbench: WorkbenchColors;
+  private readonly sources: ThemeSources | undefined;
+  private readonly traced = new Map<string, TracedColor>();
 
-  constructor(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: ColorRegistry) {
+  constructor(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: ColorRegistry, sources?: ThemeSources) {
     this.theme = theme;
     this.strict = strict;
     this.workbench = new WorkbenchColors(theme, uiTheme, registry);
+    this.sources = sources;
   }
 
   /** The color of a key, or the fallback when it has none. */
-  get(key: string, fallback?: string): string | undefined {
-    const color = this.strict ? this.theme.colors[key] : this.workbench.get(key).color;
-    return color ?? fallback;
+  get(key: string, fallback?: TracedColor): TracedColor {
+    const color = this.strict ? this.set(key) ?? { color: undefined, source: { kind: 'key', key, origin: 'unset' } } : this.known(key);
+    return fallback === undefined ? color : either(color, fallback);
   }
 
   /** The color that VS Code shows for a key, from the theme or derived from it, with the fallbacks of the views. */
-  shown(key: string): string | undefined {
-    const color = this.strict ? this.theme.colors[key] ?? this.workbench.get(key).color : this.workbench.get(key).color;
-    if (color !== undefined) return color;
+  shown(key: string): TracedColor {
+    const color = (this.strict ? this.set(key) : undefined) ?? this.known(key);
     const fallback = VIEW_FALLBACKS[key];
-    return fallback === undefined ? undefined : this.shown(fallback);
+    return color.color !== undefined || fallback === undefined ? color : either(color, this.shown(fallback), 'vscode');
+  }
+
+  /** The color that the theme sets, as it writes it. */
+  private set(key: string): TracedColor | undefined {
+    const color = this.theme.colors[key];
+    return color === undefined ? undefined : { color, source: { kind: 'key', key, origin: 'theme', ...this.sources?.colors.get(key) } };
+  }
+
+  /** The color of the theme, or the default of VS Code or of the extension with the keys that it reads. */
+  private known(key: string): TracedColor {
+    const found = this.traced.get(key);
+    if (found) return found;
+    const { color, origin, from } = this.workbench.get(key);
+    const contributed = origin !== 'theme' && this.workbench.registry[key] !== VSCODE_COLORS[key];
+    const traced: TracedColor = {
+      color,
+      source: {
+        kind: 'key', key, origin,
+        ...(origin === 'theme' ? this.sources?.colors.get(key) : {}),
+        ...(contributed ? { contributed } : {}),
+        ...(from.length > 0 ? { reads: from.map((name) => this.known(name)) } : {}),
+      },
+    };
+    this.traced.set(key, traced);
+    return traced;
   }
 
   /** Keys with a prefix: those that the theme sets in strict mode, otherwise also those that VS Code knows. */
@@ -247,166 +279,248 @@ class Colors {
 
 /** The color of each syntax category. In strict mode, a category that no rule colors has none, except variables. */
 export function tokenColors(theme: Theme, uiTheme: UiTheme, strict = false): Map<string, string> {
-  const tokens = new TokenColors(theme, uiTheme);
   const found = new Map<string, string>();
-  for (const [label, scope] of Object.entries(TOKEN_PROBES)) {
-    if (!strict || tokens.colors(scope)) found.set(label, tokens.style([scope]).foreground);
-  }
-  const editor = theme.colors['editor.foreground'];
-  if (strict && !found.has('variable') && editor !== undefined) found.set('variable', editor);
+  for (const [label, { color }] of syntaxColors(theme, uiTheme, strict).tokens) if (color !== undefined) found.set(label, color);
   return found;
 }
 
+/** The syntax of a theme: the color of each category, and the style of a scope, with the rules that set them. */
+interface Syntax {
+  /** Every category of TOKEN_PROBES; in strict mode, without color for those that no rule colors. */
+  tokens: Map<string, TracedColor>;
+  /** The flags of FontStyle of a scope, and the rule that sets them. */
+  style: (scope: string) => { fontStyle: number; rule: ReturnType<ReturnType<typeof ruleFinder>> };
+}
+
+function syntaxColors(theme: Theme, uiTheme: UiTheme, strict: boolean, sources?: ThemeSources): Syntax {
+  const textMate = new TextMateTheme(textMateRules(theme, THEME_TYPES[uiTheme]));
+  const find = ruleFinder(theme, sources);
+  // The text color of the editor as vscode-textmate receives it, without the colors of the extension
+  const editor = new Colors(theme, uiTheme, strict, VSCODE_COLORS, sources);
+  const tokens = new Map<string, TracedColor>();
+  for (const [label, scope] of Object.entries(TOKEN_PROBES)) {
+    const { foreground, setBy } = traceStyle(textMate, [scope]);
+    const rule = find(setBy.foreground);
+    const uncolored: TracedColor = { color: undefined, source: { kind: 'token', scope } };
+    // A rule with an empty scope gives the default color of every scope: strict mode does not count it
+    if (strict && (setBy.foreground === null || setBy.foreground.scope === '')) tokens.set(label, uncolored);
+    else if (rule) tokens.set(label, { color: foreground, source: { kind: 'token', scope, rule } });
+    else tokens.set(label, { color: foreground, source: either(uncolored, editor.shown('editor.foreground'), 'vscode').source });
+  }
+  const variable = tokens.get('variable');
+  if (strict && variable && variable.color === undefined) {
+    tokens.delete('variable');
+    tokens.set('variable', either(variable, editor.get('editor.foreground')));
+  }
+  return {
+    tokens,
+    style: (scope) => {
+      const { fontStyle, setBy } = traceStyle(textMate, [scope]);
+      return { fontStyle, rule: find(setBy.fontStyle) };
+    },
+  };
+}
+
 /** The semantic rules of a theme with their color, the last rule of a selector winning (as in a JSON object). */
-function semanticColors(theme: Theme): Map<string, string | undefined> {
-  const found = new Map<string, string | undefined>();
+function semanticColors(theme: Theme): Map<string, TracedColor> {
+  const found = new Map<string, TracedColor>();
   for (const { selector, style, file } of theme.semanticTokenColors) {
     found.delete(selector);
-    if (typeof style === 'string') found.set(selector, readColor(style, file, selector, []));
-    else if (typeof style === 'object' && style !== null) {
-      const foreground = (style as { foreground?: unknown }).foreground;
-      found.set(selector, typeof foreground === 'string' ? readColor(foreground, file, selector, []) : undefined);
-    }
+    if (typeof style !== 'string' && (typeof style !== 'object' || style === null)) continue;
+    const written = typeof style === 'string' ? style : (style as { foreground?: unknown }).foreground;
+    const color = typeof written === 'string' ? readColor(written, file, selector, []) : undefined;
+    const index = theme.files.indexOf(file);
+    found.set(selector, {
+      color,
+      source: { kind: 'semantic', selector, ...(index < 0 ? {} : { file: index }), ...(typeof written === 'string' && written !== color ? { written } : {}) },
+    });
   }
   return found;
 }
 
 /** The checks of one theme. */
 export function auditTheme(theme: Theme, uiTheme: UiTheme, options: AuditOptions = {}): ThemeAudit {
+  return auditWithDetails(theme, uiTheme, options).audit;
+}
+
+/** A result and its details, created together: separate() keeps them at the same index of two lists. */
+interface Entry<Result, Details> {
+  result: Result;
+  details: Details;
+}
+
+function separate<Result, Details>(entries: readonly Entry<Result, Details>[]): [Result[], Details[]] {
+  return [entries.map((entry) => entry.result), entries.map((entry) => entry.details)];
+}
+
+/** auditTheme(), with the details of each result, from the same measures. `sources` gives the files of the theme. */
+export function auditWithDetails(theme: Theme, uiTheme: UiTheme, options: AuditOptions = {}, sources?: ThemeSources): { audit: ThemeAudit; details: AuditDetails } {
   const strict = options.strict === true;
   const registry = options.registry ?? VSCODE_COLORS;
-  const tokens = tokenColors(theme, uiTheme, strict);
-  const { syntax, alerts } = distinctColors(theme, uiTheme, strict, registry, tokens);
+  const syntax = syntaxColors(theme, uiTheme, strict, sources);
+  const colors = new Colors(theme, uiTheme, strict, registry, sources);
+  const distinct = distinctColors(colors, syntax.tokens);
+  const [checkResults, checkDetails] = separate(checks(theme, uiTheme, colors, registry, syntax));
+  const [distinctionResults, distinctionDetails] = separate(distinctions(distinct.syntax, distinct.alerts));
+  const [achromatopsia, achromatopsiaDetails] = separate(closest(distinct.syntax, combinations([...distinct.syntax.keys()]), { '': ACHROMATOPSIA }));
   return {
-    checks: checks(theme, uiTheme, strict, registry, tokens),
-    distinctions: distinctions(syntax, alerts),
-    achromatopsia: closest(syntax, combinations([...syntax.keys()]), { '': ACHROMATOPSIA })
-      .map(({ pair, deltaE2000, cie76, colors }) => ({ pair, deltaE2000, cie76, colors })),
+    audit: {
+      checks: checkResults,
+      distinctions: distinctionResults,
+      achromatopsia: achromatopsia.map(({ pair, deltaE2000, cie76, colors: measured }) => ({ pair, deltaE2000, cie76, colors: measured })),
+    },
+    details: {
+      checks: checkDetails,
+      distinctions: distinctionDetails,
+      achromatopsia: achromatopsiaDetails.map((details) => ({ ...details, minimum: differenceMinimum(MIN_DELTA_E_2000, true) })),
+    },
   };
 }
 
-function checks(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: ColorRegistry, tokens: Map<string, string>): Check[] {
+function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorRegistry, syntax: Syntax): Entry<Check, CheckDetails>[] {
+  const { strict } = colors;
+  const { tokens } = syntax;
   const hc = uiTheme === 'hc-black' || uiTheme === 'hc-light';
   const light = uiTheme === 'vs' || uiTheme === 'hc-light';
-  const colors = new Colors(theme, uiTheme, strict, registry);
-  const g = (key: string, fallback?: string) => colors.get(key, fallback);
+  const g = (key: string, fallback?: TracedColor) => colors.get(key, fallback);
   const r = (key: string) => colors.shown(key);
+  // The second key is read only when the first one has no color: its default may be one that cannot be resolved
+  const firstOf = (key: string, other: string) => {
+    const color = g(key);
+    return color.color === undefined ? either(color, g(other)) : color;
+  };
   const bg = g('editor.background');
-  const rows: Check[] = [];
-  if (bg === undefined) return [{ label: 'editor.background', value: null, minimum: 0, status: 'missing' }];
+  const rows: Entry<Check, CheckDetails>[] = [];
+  let area: Area = 'editor';
+  if (bg.color === undefined) {
+    return [{
+      result: { label: 'editor.background', value: null, minimum: 0, status: 'missing' },
+      details: { area, measure: 'presence', minimum: MINIMUMS.editorBackground, key: 'editor.background' },
+    }];
+  }
 
-  const chk = (label: string, fg: string | undefined, back: string | undefined, minimum: number, aaOnly = false) => {
-    // In high contrast, all text needs 7:1 (WCAG AAA), the text of the interface too. The only exception (aaOnly):
-    // the selected text of the debug console keeps its color on the selection
-    if (hc && minimum === 4.5 && !aaOnly) minimum = 7;
-    if (fg === undefined || back === undefined) {
-      rows.push({ label, value: null, minimum, status: 'missing' });
+  const chk = (label: string, fg: TracedColor, back: TracedColor, rule: Minimum & { value: number }) => {
+    // In high contrast, all text needs 7:1 (WCAG AAA), the text of the interface too. The only exception: the selected
+    // text of the debug console keeps its color on the selection (consoleSelectedText)
+    const minimum = hc && rule === MINIMUMS.text ? MINIMUMS.textHighContrast : rule;
+    if (fg.color === undefined || back.color === undefined) {
+      rows.push({ result: { label, value: null, minimum: minimum.value, status: 'missing' }, details: { area, measure: 'contrast', minimum, colors: [fg, back] } });
       return;
     }
-    const opaqueBack = back.length === 7 ? back : over(back, bg);
-    const opaqueFg = fg.length === 7 ? fg : over(fg, opaqueBack);
-    const ratio = contrast(opaqueFg, opaqueBack);
-    rows.push({ label, value: ratio, minimum, status: ratio >= minimum ? 'pass' : 'fail', colors: [opaqueFg.toUpperCase(), opaqueBack.toUpperCase()] });
+    const under = opaque(back, bg);
+    const top = opaque(fg, under);
+    const ratio = contrast(top.color, under.color);
+    rows.push({
+      result: { label, value: ratio, minimum: minimum.value, status: ratio >= minimum.value ? 'pass' : 'fail', colors: [top.color.toUpperCase(), under.color.toUpperCase()] },
+      details: { area, measure: 'contrast', minimum, colors: [top, under] },
+    });
   };
-  const onBg = (color: string | undefined) => color === undefined ? undefined : over(color, bg);
+  const onBg = (color: TracedColor) => compose(color, bg);
+  const token = (label: string): TracedColor => tokens.get(label) ?? { color: undefined, source: { kind: 'token', scope: TOKEN_PROBES[label] ?? label } };
 
-  const text = hc ? 7 : 4.5;
+  const { text: aa, nonText } = MINIMUMS;
+  const text = hc ? MINIMUMS.textHighContrast : aa;
   // The main text: 7:1 (WCAG AAA) is a rule of 365 Day & Night; otherwise WCAG AA, and 7:1 in high contrast
-  const main = strict ? 7 : 4.5;
+  const main = hc ? MINIMUMS.textHighContrast : strict ? MINIMUMS.textStrict : aa;
   const sel = g('editor.selectionBackground');
-  const tbg = g('terminal.background', strict ? g('panel.background') : r('terminal.background'));
+  const tbg = strict ? g('terminal.background', g('panel.background')) : r('terminal.background');
   const tsel = g('terminal.selectionBackground');
   const wsel = g('selection.background');
-  const onTerminal = (color: string | undefined) => color !== undefined && tbg !== undefined ? over(color, tbg) : undefined;
+  const onTerminal = (color: TracedColor) => compose(color, tbg);
   // The text of the terminal as VS Code shows it, with its minimum contrast; strict mode measures the theme colors
-  const terminalText = (color: string | undefined) => {
-    if (strict || color === undefined || tbg === undefined) return color;
-    const opaqueBack = tbg.length === 7 ? tbg : over(tbg, bg);
-    return terminalColor(color.length === 7 ? color : over(color, opaqueBack), opaqueBack);
+  const terminalText = (color: TracedColor): TracedColor => {
+    if (strict || color.color === undefined || tbg.color === undefined) return color;
+    const under = opaque(tbg, bg);
+    const top = opaque(color, under);
+    const adjusted = terminalColor(top.color, under.color);
+    return adjusted === top.color ? top : { color: adjusted, source: { kind: 'terminal', color: top, on: under, minimum: TERMINAL_MINIMUM_CONTRAST } };
   };
 
   // Editor
   chk('Editor: text / background', g('editor.foreground'), bg, main);
   chk('Editor: text / current line', g('editor.foreground'), g('editor.lineHighlightBackground', bg), main);
-  chk('Editor: selection visible on the background', onBg(sel), bg, hc ? 3 : 1.35);
-  chk('Editor: selected text', hc ? g('editor.selectionForeground') : g('editor.foreground'), sel, hc ? 7 : 4.5);
+  chk('Editor: selection visible on the background', onBg(sel), bg, hc ? MINIMUMS.selectionVisibleHighContrast : MINIMUMS.selectionVisible);
+  chk('Editor: selected text', hc ? g('editor.selectionForeground') : g('editor.foreground'), sel, aa);
   const isel = g('editor.inactiveSelectionBackground');
-  chk('Editor: inactive selection visible', onBg(isel), bg, 1.25);
-  chk('Editor: text / inactive selection', g('editor.foreground'), isel, 4.5);
-  const line = over(g('editor.lineHighlightBackground', bg) ?? bg, bg);
-  chk('Editor: selection distinct from the current line', onBg(sel), line, 1.2);
-  chk('Find: text / current match', g('editor.foreground'), g('editor.findMatchBackground'), 4.5);
-  chk('Find: border of the current match', g('editor.findMatchBorder'), bg, 3);
-  chk('Find: text / other matches', g('editor.foreground'), g('editor.findMatchHighlightBackground'), 4.5);
-  chk('Occurrences: border', g('editor.selectionHighlightBorder') ?? g('editor.wordHighlightBorder'), bg, hc ? 3 : 2);
-  chk('Line numbers', g('editorLineNumber.foreground'), bg, 4.5);
+  chk('Editor: inactive selection visible', onBg(isel), bg, MINIMUMS.inactiveSelectionVisible);
+  chk('Editor: text / inactive selection', g('editor.foreground'), isel, aa);
+  const line = onBg(g('editor.lineHighlightBackground', bg));
+  chk('Editor: selection distinct from the current line', onBg(sel), line, MINIMUMS.selectionOnLine);
+  chk('Find: text / current match', g('editor.foreground'), g('editor.findMatchBackground'), aa);
+  chk('Find: border of the current match', g('editor.findMatchBorder'), bg, nonText);
+  chk('Find: text / other matches', g('editor.foreground'), g('editor.findMatchHighlightBackground'), aa);
+  chk('Occurrences: border', firstOf('editor.selectionHighlightBorder', 'editor.wordHighlightBorder'), bg, hc ? MINIMUMS.occurrencesHighContrast : MINIMUMS.occurrences);
+  chk('Line numbers', g('editorLineNumber.foreground'), bg, aa);
   chk('Active line number', g('editorLineNumber.activeForeground'), bg, text);
-  chk('Cursor', g('editorCursor.foreground'), bg, 3);
+  chk('Cursor', g('editorCursor.foreground'), bg, nonText);
   for (const key of ['editorError.foreground', 'editorWarning.foreground', 'editorInfo.foreground',
     'editorGutter.addedBackground', 'editorGutter.modifiedBackground', 'editorGutter.deletedBackground']) {
-    chk(`Indicator ${key}`, g(key), bg, 3);
+    chk(`Indicator ${key}`, g(key), bg, nonText);
   }
   for (const i of [1, 2, 3]) chk(`Bracket pair ${String(i)}`, g(`editorBracketHighlight.foreground${String(i)}`), bg, text);
-  chk('Focus indicator', g('focusBorder'), bg, 3);
+  chk('Focus indicator', g('focusBorder'), bg, nonText);
 
   // Terminal
+  area = 'terminal';
   chk('Terminal: text / background', terminalText(g('terminal.foreground')), tbg, main);
-  chk('Terminal: selection visible', onTerminal(tsel), tbg, hc ? 3 : 1.35);
-  chk('Terminal: selected text', g('terminal.selectionForeground') ?? g('terminal.foreground'), onTerminal(tsel), hc ? 7 : 4.5);
+  chk('Terminal: selection visible', onTerminal(tsel), tbg, hc ? MINIMUMS.selectionVisibleHighContrast : MINIMUMS.selectionVisible);
+  chk('Terminal: selected text', firstOf('terminal.selectionForeground', 'terminal.foreground'), onTerminal(tsel), aa);
   const tisel = g('terminal.inactiveSelectionBackground');
-  chk('Terminal: inactive selection visible', onTerminal(tisel), tbg, 1.25);
+  chk('Terminal: inactive selection visible', onTerminal(tisel), tbg, MINIMUMS.inactiveSelectionVisible);
   for (const key of colors.keys('terminal.ansi', registry)) {
     const name = key.slice('terminal.ansi'.length);
     // Black on a dark theme and white on a light theme are meant for the opposite background
     if ((light && !hc && (name === 'White' || name === 'BrightWhite')) || (!light && name === 'Black')) continue;
-    chk(`Terminal ANSI ${name}`, terminalText(g(key)), tbg, name.endsWith('Black') ? 3 : text);
+    chk(`Terminal ANSI ${name}`, terminalText(g(key)), tbg, name.endsWith('Black') ? MINIMUMS.ansiBlack : text);
   }
 
   // Debug console (the text keeps its color on the selection)
-  chk('Debug console: selection visible', onTerminal(wsel), tbg, hc ? 2 : 1.35);
+  area = 'debug';
+  chk('Debug console: selection visible', onTerminal(wsel), tbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
   for (const key of ['terminal.foreground', 'debugConsole.infoForeground', 'debugConsole.warningForeground',
     'debugConsole.errorForeground', 'debugConsole.sourceForeground']) {
     const name = key.split('.').at(-1) ?? key;
     chk(`Debug console: ${name}`, g(key), tbg, text);
-    chk(`Debug console: ${name} selected`, g(key), onTerminal(wsel), 4.5, true);
+    chk(`Debug console: ${name} selected`, g(key), onTerminal(wsel), hc ? MINIMUMS.consoleSelectedText : aa);
   }
 
   // Interface
+  area = 'workbench';
   const side = g('sideBar.background', bg);
-  const pairs: [string, string, number][] = [
+  const pairs: [string, string, Minimum & { value: number }][] = [
     ['sideBar.foreground', 'sideBar.background', main],
     ['list.activeSelectionForeground', 'list.activeSelectionBackground', text],
     ['list.inactiveSelectionForeground', 'list.inactiveSelectionBackground', text],
     ['list.hoverForeground', 'list.hoverBackground', text],
-    ['list.highlightForeground', 'sideBar.background', 4.5],
+    ['list.highlightForeground', 'sideBar.background', aa],
     ['sideBarSectionHeader.foreground', 'sideBarSectionHeader.background', text],
     ['activityBar.foreground', 'activityBar.background', text],
-    ['activityBar.inactiveForeground', 'activityBar.background', 4.5],
-    ['activityBarBadge.foreground', 'activityBarBadge.background', 4.5],
-    ['badge.foreground', 'badge.background', 4.5],
+    ['activityBar.inactiveForeground', 'activityBar.background', aa],
+    ['activityBarBadge.foreground', 'activityBarBadge.background', aa],
+    ['badge.foreground', 'badge.background', aa],
     ['statusBar.foreground', 'statusBar.background', text],
-    ['statusBar.debuggingForeground', 'statusBar.debuggingBackground', 4.5],
-    ['statusBarItem.remoteForeground', 'statusBarItem.remoteBackground', 4.5],
-    ['statusBarItem.prominentForeground', 'statusBarItem.prominentBackground', 4.5],
-    ['statusBarItem.prominentForeground', 'statusBarItem.prominentHoverBackground', 4.5],
+    ['statusBar.debuggingForeground', 'statusBar.debuggingBackground', aa],
+    ['statusBarItem.remoteForeground', 'statusBarItem.remoteBackground', aa],
+    ['statusBarItem.prominentForeground', 'statusBarItem.prominentBackground', aa],
+    ['statusBarItem.prominentForeground', 'statusBarItem.prominentHoverBackground', aa],
     ['titleBar.activeForeground', 'titleBar.activeBackground', text],
-    ['titleBar.inactiveForeground', 'titleBar.inactiveBackground', 4.5],
+    ['titleBar.inactiveForeground', 'titleBar.inactiveBackground', aa],
     ['tab.activeForeground', 'tab.activeBackground', text],
-    ['tab.inactiveForeground', 'tab.inactiveBackground', 4.5],
-    ['tab.unfocusedActiveForeground', 'tab.unfocusedActiveBackground', 4.5],
+    ['tab.inactiveForeground', 'tab.inactiveBackground', aa],
+    ['tab.unfocusedActiveForeground', 'tab.unfocusedActiveBackground', aa],
     ['panelTitle.activeForeground', 'panel.background', text],
-    ['panelTitle.inactiveForeground', 'panel.background', 4.5],
-    ['button.foreground', 'button.background', 4.5],
-    ['button.foreground', 'button.hoverBackground', 4.5],
-    ['button.secondaryForeground', 'button.secondaryBackground', 4.5],
-    ['button.secondaryForeground', 'button.secondaryHoverBackground', 4.5],
+    ['panelTitle.inactiveForeground', 'panel.background', aa],
+    ['button.foreground', 'button.background', aa],
+    ['button.foreground', 'button.hoverBackground', aa],
+    ['button.secondaryForeground', 'button.secondaryBackground', aa],
+    ['button.secondaryForeground', 'button.secondaryHoverBackground', aa],
     ['input.foreground', 'input.background', text],
-    ['input.placeholderForeground', 'input.background', 4.5],
+    ['input.placeholderForeground', 'input.background', aa],
     ['dropdown.foreground', 'dropdown.background', text],
     ['editorWidget.foreground', 'editorWidget.background', text],
     ['editorSuggestWidget.foreground', 'editorSuggestWidget.background', text],
     ['editorSuggestWidget.selectedForeground', 'editorSuggestWidget.selectedBackground', text],
-    ['editorSuggestWidget.highlightForeground', 'editorSuggestWidget.background', 4.5],
+    ['editorSuggestWidget.highlightForeground', 'editorSuggestWidget.background', aa],
     ['editorHoverWidget.foreground', 'editorHoverWidget.background', text],
     ['notifications.foreground', 'notifications.background', text],
     ['quickInput.foreground', 'quickInput.background', text],
@@ -415,106 +529,125 @@ function checks(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: Color
     ['menu.selectionForeground', 'menu.selectionBackground', text],
     ['peekViewResult.selectionForeground', 'peekViewResult.selectionBackground', text],
     ['peekViewTitleLabel.foreground', 'peekViewTitle.background', text],
-    ['breadcrumb.foreground', 'breadcrumb.background', 4.5],
-    ['textLink.foreground', 'editor.background', 4.5],
-    ['textPreformat.foreground', 'textCodeBlock.background', 4.5],
-    ['inputValidation.errorForeground', 'inputValidation.errorBackground', 4.5],
-    ['descriptionForeground', 'sideBar.background', 4.5],
-    ['gitDecoration.modifiedResourceForeground', 'sideBar.background', 4.5],
-    ['gitDecoration.addedResourceForeground', 'sideBar.background', 4.5],
-    ['gitDecoration.deletedResourceForeground', 'sideBar.background', 4.5],
-    ['gitDecoration.untrackedResourceForeground', 'sideBar.background', 4.5],
-    ['gitDecoration.conflictingResourceForeground', 'sideBar.background', 4.5],
-    ['gitDecoration.ignoredResourceForeground', 'sideBar.background', 3],
+    ['breadcrumb.foreground', 'breadcrumb.background', aa],
+    ['textLink.foreground', 'editor.background', aa],
+    ['textPreformat.foreground', 'textCodeBlock.background', aa],
+    ['inputValidation.errorForeground', 'inputValidation.errorBackground', aa],
+    ['descriptionForeground', 'sideBar.background', aa],
+    ['gitDecoration.modifiedResourceForeground', 'sideBar.background', aa],
+    ['gitDecoration.addedResourceForeground', 'sideBar.background', aa],
+    ['gitDecoration.deletedResourceForeground', 'sideBar.background', aa],
+    ['gitDecoration.untrackedResourceForeground', 'sideBar.background', aa],
+    ['gitDecoration.conflictingResourceForeground', 'sideBar.background', aa],
+    ['gitDecoration.ignoredResourceForeground', 'sideBar.background', MINIMUMS.gitIgnored],
     // A selected file keeps the color of its Git state: it must stay visible on the selection
-    ['gitDecoration.modifiedResourceForeground', 'list.activeSelectionBackground', 3],
-    ['gitDecoration.addedResourceForeground', 'list.activeSelectionBackground', 3],
-    ['gitDecoration.deletedResourceForeground', 'list.activeSelectionBackground', 3],
-    ['gitDecoration.untrackedResourceForeground', 'list.activeSelectionBackground', 3],
-    ['gitDecoration.conflictingResourceForeground', 'list.activeSelectionBackground', 3],
-    ['list.errorForeground', 'sideBar.background', 4.5],
-    ['list.warningForeground', 'sideBar.background', 4.5],
+    ['gitDecoration.modifiedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
+    ['gitDecoration.addedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
+    ['gitDecoration.deletedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
+    ['gitDecoration.untrackedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
+    ['gitDecoration.conflictingResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
+    ['list.errorForeground', 'sideBar.background', aa],
+    ['list.warningForeground', 'sideBar.background', aa],
     ['settings.headerForeground', 'editor.background', text],
     ['keybindingLabel.foreground', 'keybindingLabel.background', text],
   ];
   for (const [fgKey, bgKey, minimum] of pairs) {
-    let back = g(bgKey);
-    if (back !== undefined && back.length === 9) back = over(back, bgKey.startsWith('list') ? side ?? bg : bg);
-    chk(`${fgKey} / ${bgKey}`, g(fgKey), back, minimum);
+    area = fgKey.startsWith('gitDecoration.') ? 'git' : 'workbench';
+    const back = g(bgKey);
+    chk(`${fgKey} / ${bgKey}`, g(fgKey), back.color?.length === 9 ? compose(back, bgKey.startsWith('list') ? side : bg) : back, minimum);
   }
+  area = 'workbench';
 
   // Rule of 365 Day & Night: the button of its extension in the status bar, readable and distinct from the bar text
   if (strict) {
     const button = g(STATUS_BAR_BUTTON);
     chk('Status bar button / status bar', button, g('statusBar.background'), text);
     const barText = g('statusBar.foreground');
-    if (button !== undefined && barText !== undefined) {
-      const distance = deltaE(button, barText);
+    if (button.color !== undefined && barText.color !== undefined) {
+      const distance = deltaE(button.color, barText.color);
+      const minimum = MINIMUMS.buttonDifference;
       rows.push({
-        label: 'Status bar button distinct from the status bar text', value: distance, minimum: MIN_BUTTON_DELTA_E,
-        status: distance >= MIN_BUTTON_DELTA_E ? 'pass' : 'fail', colors: [button.toUpperCase(), barText.toUpperCase()],
+        result: {
+          label: 'Status bar button distinct from the status bar text', value: distance, minimum: minimum.value,
+          status: distance >= minimum.value ? 'pass' : 'fail', colors: [button.color.toUpperCase(), barText.color.toUpperCase()],
+        },
+        details: { area, measure: 'difference', metric: 'CIE76', minimum, colors: [button, barText] },
       });
     }
     // Recent surfaces: keys whose defaults in VS Code ignore the theme must be set
     for (const key of PRIORITY_KEYS) {
-      if (theme.colors[key] === undefined) rows.push({ label: `Required key: ${key}`, value: null, minimum: 0, status: 'missing' });
+      if (theme.colors[key] !== undefined) continue;
+      rows.push({
+        result: { label: `Required key: ${key}`, value: null, minimum: 0, status: 'missing' },
+        details: { area, measure: 'presence', minimum: MINIMUMS.requiredKey, key },
+      });
     }
   }
 
   // Chat
-  chk('Chat: slash command / its background', g('chat.slashCommandForeground'), g('chat.slashCommandBackground'), 4.5);
+  area = 'chat';
+  chk('Chat: slash command / its background', g('chat.slashCommandForeground'), g('chat.slashCommandBackground'), aa);
   chk('Chat: avatar', g('chat.avatarForeground'), g('chat.avatarBackground'), text);
   for (const key of ['chat.editedFileForeground', 'chat.linesAddedForeground', 'chat.linesRemovedForeground']) {
-    chk(`Chat: ${key} / side bar`, g(key), side, 4.5);
+    chk(`Chat: ${key} / side bar`, g(key), side, aa);
   }
   chk('Inline chat: text', r('inlineChat.foreground'), r('inlineChat.background'), text);
-  chk('Inline chat: placeholder', r('inlineChatInput.placeholderForeground'), r('inlineChatInput.background'), 4.5);
+  chk('Inline chat: placeholder', r('inlineChatInput.placeholderForeground'), r('inlineChatInput.background'), aa);
   // Testing: result icons in the explorer, run icon in the gutter
+  area = 'testing';
   for (const key of ['testing.iconPassed', 'testing.iconFailed', 'testing.iconErrored', 'testing.iconQueued',
     'testing.iconSkipped', 'testing.iconUnset']) {
-    chk(`Testing: ${key} / side bar`, g(key), side, 3);
+    chk(`Testing: ${key} / side bar`, g(key), side, nonText);
   }
-  chk('Testing: testing.runAction / editor', g('testing.runAction'), bg, 3);
+  chk('Testing: testing.runAction / editor', g('testing.runAction'), bg, nonText);
   // Notebooks: the text and the syntax stay readable on the background of the cells
+  area = 'notebook';
   const cell = r('notebook.cellEditorBackground');
   chk('Notebook: text / cell', g('editor.foreground'), cell, main);
-  for (const label of DISTINCT_TOKENS) chk(`Notebook: token ${label} / cell`, tokens.get(label), cell, text);
-  chk('Notebook: border of the focused cell', r('notebook.focusedCellBorder'), r('notebook.editorBackground'), 3);
+  for (const label of DISTINCT_TOKENS) chk(`Notebook: token ${label} / cell`, token(label), cell, text);
+  chk('Notebook: border of the focused cell', r('notebook.focusedCellBorder'), r('notebook.editorBackground'), nonText);
   // Merge editor and multi-diff editor
+  area = 'git';
   for (const key of ['mergeEditor.change.background', 'mergeEditor.change.word.background', 'mergeEditor.changeBase.background',
     'mergeEditor.changeBase.word.background', 'mergeEditor.conflictingLines.background']) {
     chk(`Merge: text / ${key}`, g('editor.foreground'), onBg(g(key)), text);
   }
-  chk('Merge: unhandled conflict', g('mergeEditor.conflict.unhandledFocused.border'), bg, 3);
-  chk('Merge: handled conflict', g('mergeEditor.conflict.handledFocused.border'), bg, 3);
+  chk('Merge: unhandled conflict', g('mergeEditor.conflict.unhandledFocused.border'), bg, nonText);
+  chk('Merge: handled conflict', g('mergeEditor.conflict.handledFocused.border'), bg, nonText);
   chk('Multi-diff: text / header', g('foreground'), g('multiDiffEditor.headerBackground'), text);
   // Symbol icons: outline (side bar) and suggestions
+  area = 'workbench';
   for (const key of colors.keys('symbolIcon.', registry)) {
-    chk(`Symbol: ${key} / side bar`, g(key), side, 3);
-    chk(`Symbol: ${key} / suggestions`, g(key), g('editorSuggestWidget.background'), 3);
+    chk(`Symbol: ${key} / side bar`, g(key), side, nonText);
+    chk(`Symbol: ${key} / suggestions`, g(key), g('editorSuggestWidget.background'), nonText);
   }
   // Git graph
-  for (const i of [1, 2, 3, 4, 5]) chk(`Git graph: line ${String(i)}`, g(`scmGraph.foreground${String(i)}`), side, 3);
+  area = 'git';
+  for (const i of [1, 2, 3, 4, 5]) chk(`Git graph: line ${String(i)}`, g(`scmGraph.foreground${String(i)}`), side, nonText);
   for (const key of ['scmGraph.historyItemRefColor', 'scmGraph.historyItemRemoteRefColor', 'scmGraph.historyItemBaseRefColor']) {
-    chk(`Git graph: ${key}`, g(key), side, 3);
+    chk(`Git graph: ${key}`, g(key), side, nonText);
   }
   for (const key of ['scmGraph.historyItemHoverAdditionsForeground', 'scmGraph.historyItemHoverDeletionsForeground']) {
-    chk(`Git graph: ${key} / hover`, g(key), g('editorHoverWidget.background'), 4.5);
+    chk(`Git graph: ${key} / hover`, g(key), g('editorHoverWidget.background'), aa);
   }
   // Command center and agent sessions
+  area = 'workbench';
   chk('Command center: text', r('commandCenter.foreground'), g('titleBar.activeBackground'), text);
-  chk('Command center: text (inactive window)', r('commandCenter.inactiveForeground'), g('titleBar.inactiveBackground'), 4.5);
+  chk('Command center: text (inactive window)', r('commandCenter.inactiveForeground'), g('titleBar.inactiveBackground'), aa);
+  area = 'chat';
   chk('Agent sessions: panel text', r('agentsPanel.foreground'), r('agentsPanel.background'), text);
   chk('Agent sessions: input', r('agentsChatInput.foreground'), r('agentsChatInput.background'), text);
-  chk('Agent sessions: placeholder', r('agentsChatInput.placeholderForeground'), r('agentsChatInput.background'), 4.5);
-  chk('Agent sessions: badges', r('agentsBadge.foreground'), r('agentsBadge.background'), 4.5);
+  chk('Agent sessions: placeholder', r('agentsChatInput.placeholderForeground'), r('agentsChatInput.background'), aa);
+  chk('Agent sessions: badges', r('agentsBadge.foreground'), r('agentsBadge.background'), aa);
 
   // Syntax: in strict mode, a category without a color fails, since it would take the color of the text
+  area = 'syntax';
+  const selected = hc ? MINIMUMS.textHighContrast : MINIMUMS.syntaxSelected;
   for (const label of Object.keys(TOKEN_PROBES)) {
-    const color = tokens.get(label);
+    const color = token(label);
     chk(`Token: ${label}`, color, bg, text);
-    if (sel !== undefined && color !== undefined) {
-      chk(`Token: ${label} selected`, hc ? g('editor.selectionForeground') : color, sel, hc ? 7 : 3);
+    if (sel.color !== undefined && color.color !== undefined) {
+      chk(`Token: ${label} selected`, hc ? g('editor.selectionForeground') : color, sel, selected);
     }
   }
 
@@ -522,14 +655,18 @@ function checks(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: Color
   const semantic = semanticColors(theme);
   if (strict) {
     for (const key of SEMANTIC_ROLES) {
-      if (!semantic.has(key)) rows.push({ label: `Semantic: ${key}`, value: null, minimum: text, status: 'missing' });
+      if (semantic.has(key)) continue;
+      rows.push({
+        result: { label: `Semantic: ${key}`, value: null, minimum: text.value, status: 'missing' },
+        details: { area, measure: 'presence', minimum: MINIMUMS.requiredSemantic, selector: key },
+      });
     }
   }
   if (strict || theme.semanticHighlighting) {
     for (const [key, color] of [...semantic].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
-      if (color === undefined) continue;
+      if (color.color === undefined) continue;
       chk(`Semantic: ${key}`, color, bg, text);
-      if (sel !== undefined) chk(`Semantic: ${key} selected`, hc ? g('editor.selectionForeground') : color, sel, hc ? 7 : 3);
+      if (sel.color !== undefined) chk(`Semantic: ${key} selected`, hc ? g('editor.selectionForeground') : color, sel, selected);
     }
   }
 
@@ -537,27 +674,42 @@ function checks(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: Color
     // Defaults of VS Code in high contrast, meant for another text: a theme that does not set them shows, for
     // example, inline code in dark text on navy blue. In strict mode, these defaults count.
     const shownOr = (key: string, useDefault: boolean) => strict && !useDefault ? g(key) : r(key);
-    const hcPairs: [string, boolean, string][] = [['terminal.foreground', false, 'terminalStickyScrollHover.background']];
+    const hcPairs: [string, boolean, string, Area][] = [['terminal.foreground', false, 'terminalStickyScrollHover.background', 'terminal']];
     if (light) {
-      hcPairs.push(['textPreformat.foreground', false, 'textPreformat.background'],
-        ['debugView.exceptionLabelForeground', true, 'debugView.exceptionLabelBackground'],
-        ['statusBarItem.warningForeground', true, 'statusBarItem.warningBackground']);
+      hcPairs.push(['textPreformat.foreground', false, 'textPreformat.background', 'workbench'],
+        ['debugView.exceptionLabelForeground', true, 'debugView.exceptionLabelBackground', 'debug'],
+        ['statusBarItem.warningForeground', true, 'statusBarItem.warningBackground', 'workbench']);
     }
-    for (const [fgKey, fgDefault, bgKey] of hcPairs) chk(`${fgKey} / ${bgKey}`, shownOr(fgKey, fgDefault), shownOr(bgKey, true), text);
+    for (const [fgKey, fgDefault, bgKey, shownIn] of hcPairs) {
+      area = shownIn;
+      chk(`${fgKey} / ${bgKey}`, shownOr(fgKey, fgDefault), shownOr(bgKey, true), text);
+    }
   }
 
   // WCAG 1.4.1: the styles are a rule of 365 Day & Night. For other themes they are information: the syntax shows
   // these tokens too (`//`, `#`...), and VS Code strikes through deprecated code and underlines errors itself
-  rows.push(...styleChecks(theme, uiTheme, strict).map((check): Check => strict ? check : { ...check, information: true }));
+  rows.push(...styleChecks(theme, syntax, strict));
   return rows;
 }
 
+/** A color as chk() and the terminal measure it: unchanged in '#RRGGBB', otherwise composed on what is under it. */
+function opaque(color: TracedColor, on: TracedColor): TracedColor & { color: string } {
+  const result = color.color?.length === 7 ? color : compose(color, on);
+  if (result.color === undefined) throw new Error('a color to measure is missing');
+  return { color: result.color, source: result.source };
+}
+
 /** WCAG 1.4.1: the styles of the TextMate scopes, and the semantic rule for deprecated code. */
-function styleChecks(theme: Theme, uiTheme: UiTheme, strict: boolean): Check[] {
-  const tokens = new TokenColors(theme, uiTheme);
-  const rows: Check[] = REQUIRED_STYLES.map(([label, scope, style]) => ({
-    label: `Style (WCAG 1.4.1): ${label}`, value: null, minimum: style, status: tokens.style([scope])[style] ? 'pass' : 'fail',
-  }));
+function styleChecks(theme: Theme, syntax: Syntax, strict: boolean): Entry<Check, CheckDetails>[] {
+  const row = (label: string, style: string, present: boolean, details: { scope?: string; rule?: TokenRule; selector?: string }): Entry<Check, CheckDetails> => ({
+    result: { label: `Style (WCAG 1.4.1): ${label}`, value: null, minimum: style, status: present ? 'pass' : 'fail', ...(strict ? {} : { information: true }) },
+    details: { area: 'syntax', measure: 'style', minimum: styleMinimum(style, strict), ...details },
+  });
+  const rows = REQUIRED_STYLES.map(([label, scope, style]) => {
+    const { fontStyle, rule } = syntax.style(scope);
+    const present = fontStyle !== FontStyle.NotSet && (fontStyle & FONT_STYLES[style]) !== 0;
+    return row(label, style, present, { scope, ...(rule ? { rule } : {}) });
+  });
   // TypeScript and other languages mark deprecated code with a semantic token: the rule `*.deprecated` covers them all
   if (strict || theme.semanticHighlighting) {
     let deprecated: unknown;
@@ -565,7 +717,7 @@ function styleChecks(theme: Theme, uiTheme: UiTheme, strict: boolean): Check[] {
     const style = typeof deprecated === 'object' && deprecated !== null ? deprecated as Record<string, unknown> : undefined;
     const present = style !== undefined && (style.strikethrough === true
       || (typeof style.fontStyle === 'string' && style.fontStyle.split(/\s+/).includes('strikethrough')));
-    rows.push({ label: 'Style (WCAG 1.4.1): deprecated semantic token struck through', value: null, minimum: 'strikethrough', status: present ? 'pass' : 'fail' });
+    rows.push(row('deprecated semantic token struck through', 'strikethrough', present, { selector: '*.deprecated' }));
   }
   return rows;
 }
@@ -584,76 +736,85 @@ function combinations<T>(items: readonly T[]): [T, T][] {
  * - the Git graph lines in the Source Control views, in the side bar unless the user moves them (scm.contribution.ts).
  */
 const SYNTAX_BACKGROUNDS = ['editor.background'];
+const GUTTER_BACKGROUNDS = ['editorGutter.background'];
 const TEST_BACKGROUNDS = ['sideBar.background', 'panel.background', 'editorGutter.background'];
-const DISTINCTION_BACKGROUNDS: Readonly<Record<string, readonly string[]>> = {
-  'error': SYNTAX_BACKGROUNDS, 'warning': SYNTAX_BACKGROUNDS, 'info': SYNTAX_BACKGROUNDS,
-  'added': ['editorGutter.background'], 'modified': ['editorGutter.background'], 'deleted': ['editorGutter.background'],
-  'test passed': TEST_BACKGROUNDS, 'test failed': TEST_BACKGROUNDS,
-  ...Object.fromEntries(GRAPH_LINES.map((name) => [name, ['sideBar.background']])),
+const DISTINCTION_PLACES: Readonly<Record<string, { area: Area; backgrounds: readonly string[] }>> = {
+  ...Object.fromEntries(['error', 'warning', 'info'].map((name) => [name, { area: 'editor', backgrounds: SYNTAX_BACKGROUNDS }])),
+  ...Object.fromEntries(['added', 'modified', 'deleted'].map((name) => [name, { area: 'editor', backgrounds: GUTTER_BACKGROUNDS }])),
+  ...Object.fromEntries(['test passed', 'test failed'].map((name) => [name, { area: 'testing', backgrounds: TEST_BACKGROUNDS }])),
+  ...Object.fromEntries(GRAPH_LINES.map((name) => [name, { area: 'git', backgrounds: ['sideBar.background'] }])),
 };
+const SYNTAX_PLACES = { area: 'syntax', backgrounds: SYNTAX_BACKGROUNDS } as const;
 
-/** Each color to tell apart, as each place where VS Code draws it shows it (see DISTINCTION_BACKGROUNDS). */
-type ShownColors = Map<string, (string | undefined)[]>;
+/** Each color to tell apart, as each place where VS Code draws it shows it (see DISTINCTION_PLACES). */
+type ShownColors = Map<string, { area: Area; backgrounds: readonly string[]; colors: TracedColor[] }>;
 
 /**
  * A color as it shows on a background: unchanged when it is opaque, composed on the background when it is transparent,
- * as the contrast checks do (a transparent background is first composed on the editor background). Undefined when
- * there is no color, or no background to show a transparent one on.
+ * as the contrast checks do (a transparent background is first composed on the editor background). Without color when
+ * there is none, or no background to show a transparent one on.
  */
-function shownOn(color: string | undefined, background: string | undefined, editor: string | undefined): string | undefined {
-  if (color === undefined || parse(color).alpha >= 1) return color;
-  if (background === undefined) return undefined;
-  if (parse(background).alpha >= 1) return over(color, background);
-  return editor === undefined ? undefined : over(color, over(background, editor));
+function shownOn(color: TracedColor, background: TracedColor, editor: TracedColor): TracedColor {
+  if (color.color === undefined || parse(color.color).alpha >= 1) return color;
+  return compose(color, background.color === undefined || parse(background.color).alpha >= 1 ? background : compose(background, editor));
 }
 
 /** The colors to tell apart as they show: the syntax colors, then the alerts, test results and Git graph lines. */
-function distinctColors(theme: Theme, uiTheme: UiTheme, strict: boolean, registry: ColorRegistry, tokens: Map<string, string>) {
-  const colors = new Colors(theme, uiTheme, strict, registry);
+function distinctColors(colors: Colors, tokens: Map<string, TracedColor>): { syntax: ShownColors; alerts: ShownColors } {
   const editor = colors.shown('editor.background');
-  const shown = (color: string | undefined, backgrounds: readonly string[]) => backgrounds.map((key) => shownOn(color, colors.shown(key), editor));
-  const syntax: ShownColors = new Map(DISTINCT_TOKENS.filter((t) => tokens.has(t)).map((t) => [t, shown(tokens.get(t), SYNTAX_BACKGROUNDS)]));
-  const alerts = new Map<string, string | undefined>(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
+  const shown = (color: TracedColor, places: { area: Area; backgrounds: readonly string[] }) => (
+    { ...places, colors: places.backgrounds.map((key) => shownOn(color, colors.shown(key), editor)) }
+  );
+  const syntax: ShownColors = new Map(DISTINCT_TOKENS.flatMap((name) => {
+    const color = tokens.get(name);
+    return color?.color === undefined ? [] : [[name, shown(color, SYNTAX_PLACES)] as const];
+  }));
+  const alerts = new Map(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
   alerts.set('test passed', colors.get('testing.iconPassed'));
   alerts.set('test failed', colors.get('testing.iconFailed'));
   GRAPH_LINES.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
-  const places: ShownColors = new Map([...alerts].map(([name, color]) => [name, shown(color, DISTINCTION_BACKGROUNDS[name] ?? SYNTAX_BACKGROUNDS)]));
-  return { syntax, alerts: places };
+  return { syntax, alerts: new Map([...alerts].map(([name, color]) => [name, shown(color, DISTINCTION_PLACES[name] ?? SYNTAX_PLACES)])) };
 }
+
+type Closest = Omit<Distinction, 'view' | 'status'>;
 
 /**
  * For each pair, the model that brings its two colors the closest (the first one on a tie), in the place where they
  * are the closest, from closest to farthest. The colors given are those measured: opaque, as that place shows them.
  */
-function closest(colors: ShownColors, pairs: readonly [string, string][], models: Readonly<Record<string, Simulation | null>>) {
-  const result: { pair: [string, string]; deltaE2000: number; model: string | null; cie76: number; colors: [string, string] }[] = [];
+function closest(colors: ShownColors, pairs: readonly [string, string][], models: Readonly<Record<string, Simulation | null>>): Entry<Closest, DistinctionDetails>[] {
+  const found: Entry<Closest, DistinctionDetails>[] = [];
   for (const [a, b] of pairs) {
-    const placesA = colors.get(a) ?? [];
-    const placesB = colors.get(b) ?? [];
-    let best: { model: string; simulation: Simulation | null; delta: number; ca: string; cb: string } | undefined;
-    for (const [i, ca] of placesA.entries()) {
-      const cb = placesB[i];
-      if (ca === undefined || cb === undefined) continue;
+    const shownA = colors.get(a);
+    const shownB = colors.get(b);
+    if (!shownA || !shownB) continue;
+    let best: { model: string; simulation: Simulation | null; delta: number; ca: string; cb: string; traced: [TracedColor, TracedColor] } | undefined;
+    for (const [i, tracedA] of shownA.colors.entries()) {
+      const tracedB = shownB.colors[i];
+      if (tracedA.color === undefined || tracedB?.color === undefined) continue;
       for (const [model, simulation] of Object.entries(models)) {
-        const delta = deltaE2000(ca, cb, simulation);
-        if (best === undefined || delta < best.delta) best = { model, simulation, delta, ca, cb };
+        const delta = deltaE2000(tracedA.color, tracedB.color, simulation);
+        if (best === undefined || delta < best.delta) best = { model, simulation, delta, ca: tracedA.color, cb: tracedB.color, traced: [tracedA, tracedB] };
       }
     }
-    if (best) {
-      result.push({ pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(best.ca, best.cb, best.simulation), colors: [best.ca.toUpperCase(), best.cb.toUpperCase()] });
-    }
+    if (!best) continue;
+    found.push({
+      result: { pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(best.ca, best.cb, best.simulation), colors: [best.ca.toUpperCase(), best.cb.toUpperCase()] },
+      details: { area: shownA.area, metric: 'CIEDE2000', minimum: differenceMinimum(MIN_DELTA_E_2000), colors: best.traced, places: shownA.backgrounds },
+    });
   }
-  return result.sort((x, y) => x.deltaE2000 - y.deltaE2000);
+  return found.sort((x, y) => x.result.deltaE2000 - y.result.deltaE2000);
 }
 
 /** The pairs to tell apart in each vision: syntax categories, then alerts, test results and Git graph lines. */
-function distinctions(syntax: ShownColors, alerts: ShownColors): Distinction[] {
-  const result: Distinction[] = [];
+function distinctions(syntax: ShownColors, alerts: ShownColors): Entry<Distinction, DistinctionDetails>[] {
+  const found: Entry<Distinction, DistinctionDetails>[] = [];
   for (const [view, models] of Object.entries(VIEWS) as [View, Readonly<Record<string, Simulation | null>>][]) {
-    const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)];
-    for (const entry of found) result.push({ view, ...entry, status: entry.deltaE2000 >= MIN_DELTA_E_2000 ? 'pass' : 'fail' });
+    for (const { result, details } of [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)]) {
+      found.push({ result: { view, ...result, status: result.deltaE2000 >= MIN_DELTA_E_2000 ? 'pass' : 'fail' }, details });
+    }
   }
-  return result;
+  return found;
 }
 
 /**

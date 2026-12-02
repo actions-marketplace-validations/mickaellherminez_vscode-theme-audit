@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { maintainerReport } from './maintainer.ts';
 import { markdownReport } from './markdown.ts';
 import type { Fetcher } from './open-vsx.ts';
-import { auditInputs, exitCode, textReport } from './report.ts';
+import { auditInputsWithDetails, exitCode, textReport } from './report.ts';
 import { ThemeError } from './theme.ts';
 import { VSCODE_SOURCE } from './vscode-colors.ts';
 
@@ -141,17 +141,19 @@ export async function main(args: readonly string[], output: Output = consoleOutp
     output.err(HELP);
     return 2;
   }
-  let report;
+  let audit;
   try {
-    report = await auditInputs(inputs, {
-      strict: flags.has('--strict'), version: packageVersion(), cwd, ...(config === undefined ? {} : { config }), ...(fetcher ? { fetcher } : {}),
+    audit = await auditInputsWithDetails(inputs, {
+      strict: flags.has('--strict'), version: packageVersion(), cwd, fingerprint: profile === 'maintainer',
+      ...(config === undefined ? {} : { config }), ...(fetcher ? { fetcher } : {}),
     });
   } catch (error) {
     if (!(error instanceof ThemeError)) throw error;
     output.err(`vscode-theme-audit: ${error.message}\n`);
     return 2;
   }
-  if (profile === 'maintainer') output.out(maintainerReport(report));
+  const { report, details } = audit;
+  if (profile === 'maintainer') output.out(maintainerReport(report, details));
   else output.out(format === 'json' ? JSON.stringify(report, null, 2) + '\n' : format === 'markdown' ? markdownReport(report) : textReport(report));
   return exitCode(report);
 }

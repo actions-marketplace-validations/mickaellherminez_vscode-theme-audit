@@ -1,12 +1,13 @@
 // The report of the maintainer profile (`--profile maintainer`): GitHub Markdown for the maintainers of a theme, with
 // the results of the same audit as the other reports, their context, and what is needed to reproduce them. Internal:
 // src/index.ts does not export it, and the JSON report does not change. A development skeleton: its first sections
-// only, every value taken from the report.
+// only, every value taken from the report and its details (src/details.ts).
 
 import { DISTINCT_PAIRS } from './audit.ts';
 import type { Check } from './audit.ts';
 import { DEFAULT_THRESHOLDS } from './config.ts';
 import type { Thresholds } from './config.ts';
+import type { ExtensionIdentity, InputDetails, ReportDetails } from './details.ts';
 import { checkCounts, failureParts, markdownText as text, pairCounts, wouldFail } from './presentation.ts';
 import { exitCode } from './report.ts';
 import type { Report, ThemeReport } from './report.ts';
@@ -19,13 +20,19 @@ const themeType = (uiTheme: string) => `${TYPES[uiTheme] ?? 'unknown'}, ${text(u
 
 const THRESHOLD_NAMES: Record<keyof Thresholds, string> = { text: 'text', enhancedText: 'enhanced text', nonText: 'non-text elements', deltaE2000: 'CIEDE2000' };
 
-function* identification(report: Report): Generator<string> {
+/** `publisher.name 1.2.3`, with the parts that the package.json gives. */
+function extensionName({ publisher, name, version }: ExtensionIdentity): string {
+  return text([[publisher, name].filter((part) => part !== undefined).join('.'), version].filter((part) => part !== undefined && part !== '').join(' '));
+}
+
+function* identification(report: Report, details: ReportDetails): Generator<string> {
   yield '## Themes audited';
   yield '';
-  yield '| Theme | Type | File | Configuration |';
-  yield '| --- | --- | --- | --- |';
-  for (const theme of report.themes) {
-    yield `| ${text(theme.label)} | ${themeType(theme.uiTheme)} | ${text(theme.file)} | ${theme.config === undefined ? 'none' : text(theme.config)} |`;
+  yield '| Theme | Type | File | Extension | Configuration |';
+  yield '| --- | --- | --- | --- | --- |';
+  for (const [index, theme] of report.themes.entries()) {
+    const extension = details.themes[index]?.extension;
+    yield `| ${text(theme.label)} | ${themeType(theme.uiTheme)} | ${text(theme.file)} | ${extension ? extensionName(extension) : 'none'} | ${theme.config === undefined ? 'none' : text(theme.config)} |`;
   }
 }
 
@@ -154,27 +161,34 @@ function* result(report: Report): Generator<string> {
   }
 }
 
-function* reproducibility(report: Report): Generator<string> {
+const INPUTS: Record<InputDetails['kind'], string> = {
+  'theme file': 'theme file', 'extension folder': 'extension folder', vsix: 'packaged extension', 'open-vsx': 'extension of Open VSX',
+};
+
+function* reproducibility(report: Report, details: ReportDetails): Generator<string> {
   const configs = [...new Set(report.themes.flatMap((theme) => (theme.config === undefined ? [] : [theme.config])))];
   yield '## Reproducibility';
   yield '';
   yield `- vscode-theme-audit ${text(report.tool.version)}, with the colors of VS Code ${text(report.vscode.version)} (commit ${text(report.vscode.commit)}), in ${report.strict ? 'strict mode (`--strict`)' : 'general mode'}.`;
   yield `- Configuration: ${configs.length === 0 ? 'none' : configs.map((config) => text(config)).join(', ')}.`;
+  for (const { kind, name, sha256 } of details.inputs) {
+    yield `- Input: ${INPUTS[kind]} ${text(name)}${sha256 === undefined ? '' : ` (SHA-256 of its .vsix file: ${sha256})`}.`;
+  }
   yield '- The paths of the files are relative to the folder where the command ran.';
   yield '- Every measure: the same inputs and options with `--format json` instead of `--profile maintainer` write the JSON report, format 1, described by `schema/report-v1.schema.json` in the package. Its measures can differ in their last digits between versions of Node.js.';
 }
 
-function* lines(report: Report): Generator<string> {
+function* lines(report: Report, details: ReportDetails): Generator<string> {
   yield '# Accessibility audit for theme maintainers';
   yield '';
   yield '> **Development skeleton** of the maintainer profile of vscode-theme-audit: its sections and wording will change, and it is not meant to be shared yet.';
-  for (const section of [identification(report), context(report), scope(), summary(report), result(report), reproducibility(report)]) {
+  for (const section of [identification(report, details), context(report), scope(), summary(report), result(report), reproducibility(report, details)]) {
     yield '';
     yield* section;
   }
 }
 
 /** The report of the maintainer profile, in GitHub Markdown. */
-export function maintainerReport(report: Report): string {
-  return `${[...lines(report)].join('\n')}\n`;
+export function maintainerReport(report: Report, details: ReportDetails): string {
+  return `${[...lines(report, details)].join('\n')}\n`;
 }

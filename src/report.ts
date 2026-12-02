@@ -1,21 +1,23 @@
 // The report of the command: the audit of theme files and extension folders, as a versioned JSON document for CI
 // (schema/report-v1.schema.json) or as a text for people, and the exit code.
 
-import { existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createReadStream, existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
-import { DISTINCT_PAIRS, MIN_DELTA_E_2000, auditTheme, auditVariety, isFailure, varietyFailures } from './audit.ts';
+import { DISTINCT_PAIRS, MIN_DELTA_E_2000, auditVariety, auditWithDetails, isFailure, varietyFailures } from './audit.ts';
 import type { Check, Distinction, ThemeAudit, Variety } from './audit.ts';
 import { extensionColors } from './colors.ts';
 import { DEFAULT_THRESHOLDS, applyConfig, exceptionName, findConfig, loadConfig, loweredThresholds } from './config.ts';
 import type { Config, ExceptionUse, Thresholds } from './config.ts';
 import type { ColorRegistry } from './colors.ts';
+import type { ExtensionIdentity, InputDetails, ReportDetails, ThemeDetails } from './details.ts';
 import { downloadOpenVsx, isOpenVsxInput, openVsxLabel, parseOpenVsxInput } from './open-vsx.ts';
 import { achromatopsiaSummary, checkCounts, checkSummary, failureParts, formatMeasure, pairCounts, pairGroups, pairSummary, wouldFail } from './presentation.ts';
 import type { Fetcher } from './open-vsx.ts';
-import { ThemeError, extensionThemes, loadTheme, readJsonc } from './theme.ts';
-import type { ThemeWarning, UiTheme } from './theme.ts';
+import { ThemeError, extensionIdentity, extensionThemes, loadThemeSources, readJsonc } from './theme.ts';
+import type { Theme, ThemeWarning, UiTheme } from './theme.ts';
 import { VSCODE_COLORS, VSCODE_SOURCE } from './vscode-colors.ts';
 import { extractVsix } from './vsix.ts';
 
@@ -90,6 +92,8 @@ interface Target {
   uiTheme: UiTheme;
   registry: ColorRegistry;
   warnings: string[];
+  /** The extension that declares the theme, if any. */
+  extension?: ExtensionIdentity;
 }
 
 const TYPES: Readonly<Record<string, UiTheme>> = {
@@ -124,7 +128,8 @@ function folderTargets(folder: string, show: Display, warnings: string[]): Targe
   const { colors, warnings: colorWarnings } = extensionColors(folder);
   warnings.push(...[...manifestWarnings, ...colorWarnings].map((w) => warningText(w, show)));
   const registry = { ...VSCODE_COLORS, ...colors };
-  return themes.map((theme) => ({ label: theme.label, file: theme.path, uiTheme: theme.uiTheme, registry, warnings: [] }));
+  const extension = extensionIdentity(folder);
+  return themes.map((theme) => ({ label: theme.label, file: theme.path, uiTheme: theme.uiTheme, registry, warnings: [], ...(extension ? { extension } : {}) }));
 }
 
 /**
@@ -181,6 +186,14 @@ interface Entry {
   /** An absolute path: a theme file, or an extension folder (an extracted .vsix too). */
   path: string;
   show: Display;
+  /** What the command was given, when it is not this path. */
+  input?: InputDetails;
+}
+
+/** A report, and what the audit knows about its results: `details.themes[i]` is about `report.themes[i]`. */
+export interface DetailedReport {
+  report: Report;
+  details: ReportDetails;
 }
 
 export interface AuditPathOptions {
@@ -205,7 +218,7 @@ export interface AuditPathOptions {
 export function auditPaths(paths: readonly string[], options: AuditPathOptions): Report {
   const cwd = options.cwd ?? process.cwd();
   const show = relativeDisplay(cwd);
-  return auditEntries(paths.map((path) => ({ path: resolve(cwd, path), show })), options, cwd);
+  return auditEntries(paths.map((path) => ({ path: resolve(cwd, path), show })), options, cwd).report;
 }
 
 /** Whether a path names a .vsix file. */
@@ -219,6 +232,19 @@ function isVsixFile(path: string): boolean {
  * folder, deleted at the end. A .vsix or an Open VSX id that cannot be read throws a ThemeError, like a missing path.
  */
 export async function auditInputs(inputs: readonly string[], options: AuditPathOptions & { fetcher?: Fetcher }): Promise<Report> {
+  return (await auditInputsWithDetails(inputs, options)).report;
+}
+
+async function fileSha256(path: string): Promise<string> {
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(path)) hash.update(chunk as Buffer);
+  return hash.digest('hex');
+}
+
+/** auditInputs(), with the details of the results, from the same audit. `fingerprint` hashes the .vsix files too. */
+export async function auditInputsWithDetails(
+  inputs: readonly string[], options: AuditPathOptions & { fetcher?: Fetcher; fingerprint?: boolean },
+): Promise<DetailedReport> {
   const cwd = options.cwd ?? process.cwd();
   const show = relativeDisplay(cwd);
   const temp = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-'));
@@ -232,13 +258,16 @@ export async function auditInputs(inputs: readonly string[], options: AuditPathO
         const file = `${folder}.vsix`;
         writeFileSync(file, data);
         await extractVsix(file, folder);
-        entries.push({ path: folder, show: vsixDisplay(folder, `${openVsxLabel(ref, version)}/extension`, show) });
+        const name = openVsxLabel(ref, version);
+        const origin: InputDetails = { kind: 'open-vsx', name, ...(options.fingerprint === true ? { sha256: await fileSha256(file) } : {}) };
+        entries.push({ path: folder, show: vsixDisplay(folder, `${name}/extension`, show), input: origin });
         continue;
       }
       const path = resolve(cwd, input);
       if (isVsixFile(path)) {
         await extractVsix(path, folder);
-        entries.push({ path: folder, show: vsixDisplay(folder, `${show(path)}/extension`, show) });
+        const origin: InputDetails = { kind: 'vsix', name: show(path), ...(options.fingerprint === true ? { sha256: await fileSha256(path) } : {}) };
+        entries.push({ path: folder, show: vsixDisplay(folder, `${show(path)}/extension`, show), input: origin });
         continue;
       }
       entries.push({ path, show });
@@ -249,11 +278,12 @@ export async function auditInputs(inputs: readonly string[], options: AuditPathO
   }
 }
 
-function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd: string): Report {
+function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd: string): DetailedReport {
   const strict = options.strict === true;
   const warnings: string[] = [];
   const themes: ThemeReport[] = [];
   const variety: VarietyReport[] = [];
+  const details: ReportDetails = { inputs: [], themes: [] };
   // Each configuration is read once, and reports the exceptions that named nothing once, after every input
   const configs = new Map<string, { config: Config; show: Display; use: ExceptionUse }>();
   const given = options.config === undefined ? undefined : resolve(cwd, options.config);
@@ -271,25 +301,33 @@ function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd:
     }
     return found;
   };
-  for (const { path: absolute, show } of entries) {
+  for (const { path: absolute, show, input } of entries) {
     if (!existsSync(absolute)) throw new ThemeError(absolute, 'no such file or folder');
     const isFolder = statSync(absolute).isDirectory();
     const configuration = configFor(absolute, isFolder, show);
     const targets = isFolder ? folderTargets(absolute, show, warnings) : [fileTarget(absolute, show, warnings)];
-    const loaded: { name: string; uiTheme: UiTheme; theme: ReturnType<typeof loadTheme> }[] = [];
+    details.inputs.push(input ?? { kind: isFolder ? 'extension folder' : 'theme file', name: show(absolute) });
+    const loaded: { name: string; uiTheme: UiTheme; theme: Theme }[] = [];
     for (const target of targets) {
       const entry: ThemeReport = { label: target.label, file: show(target.file), uiTheme: target.uiTheme, warnings: [...target.warnings] };
       themes.push(entry);
+      const known: ThemeDetails = { input: details.inputs.length - 1, ...(target.extension ? { extension: target.extension } : {}), files: [] };
+      details.themes.push(known);
       let theme;
+      let sources;
       try {
-        theme = loadTheme(target.file);
+        ({ theme, sources } = loadThemeSources(target.file));
       } catch (error) {
         if (!(error instanceof ThemeError)) throw error;
         entry.error = error.message.startsWith(`${target.file}: `) ? error.message.slice(target.file.length + 2) : error.message;
         continue;
       }
       entry.warnings.push(...theme.warnings.map((w) => warningText(w, show)));
-      let result = auditTheme(theme, target.uiTheme, { strict, registry: target.registry });
+      const measured = auditWithDetails(theme, target.uiTheme, { strict, registry: target.registry }, sources);
+      known.files = theme.files.map(show);
+      known.audit = measured.details;
+      // applyConfig() keeps the order of the results, and so their place in the details
+      let result = measured.audit;
       if (configuration) {
         const { config } = configuration;
         result = applyConfig(result, config, target.label, configuration.use, strict);
@@ -313,7 +351,7 @@ function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd:
     }
   }
   const failing = themes.filter((t) => t.summary && (t.summary.failed > 0 || t.summary.confused > 0));
-  return {
+  const report: Report = {
     format: REPORT_FORMAT,
     tool: { name: 'vscode-theme-audit', version: options.version },
     vscode: { version: VSCODE_SOURCE.version, commit: VSCODE_SOURCE.commit },
@@ -330,6 +368,7 @@ function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd:
       unreadable: themes.filter((t) => t.error !== undefined).length,
     },
   };
+  return { report, details };
 }
 
 /** 0 when every check passes, 1 when one fails, 2 when a theme cannot be read. */

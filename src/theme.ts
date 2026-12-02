@@ -8,6 +8,8 @@ import { dirname, extname, join, parse, resolve, sep } from 'node:path';
 import { parse as parseJsonc, printParseErrorCode } from 'jsonc-parser';
 import type { ParseError } from 'jsonc-parser';
 
+import type { ExtensionIdentity, ThemeSources } from './details.ts';
+
 /** Base theme of VS Code: light, dark, high contrast dark, high contrast light. */
 export type UiTheme = 'vs' | 'vs-dark' | 'hc-black' | 'hc-light';
 export const UI_THEMES: readonly UiTheme[] = ['vs', 'vs-dark', 'hc-black', 'hc-light'];
@@ -140,11 +142,19 @@ export function readColor(value: string, file: string, key: string, warnings: Th
   return color;
 }
 
+/** Sets a workbench color as VS Code reads it, and records the file that sets it. */
+function setColor(theme: Theme, sources: ThemeSources, colorId: string, value: string, file: string, key: string): void {
+  const color = readColor(value, file, key, theme.warnings);
+  theme.colors[colorId] = color;
+  sources.colors.set(colorId, { file: theme.files.indexOf(file), ...(color === value ? {} : { written: value }) });
+}
+
 /** Old format: rules in `settings`; a rule without scope sets workbench colors (convertSettings of VS Code). */
-function convertSettings(rules: unknown[], file: string, theme: Theme): void {
+function convertSettings(rules: unknown[], file: string, theme: Theme, sources: ThemeSources): void {
   for (const rule of rules) {
     if (!isObject(rule)) continue;
     theme.tokenColors.push(rule);
+    sources.tokenColors.push(theme.files.indexOf(file));
     if (rule.scope) continue;
     if (!isObject(rule.settings)) {
       rule.settings = {};
@@ -154,7 +164,7 @@ function convertSettings(rules: unknown[], file: string, theme: Theme): void {
     for (const key of Object.keys(settings)) {
       const value = settings[key];
       if (typeof value === 'string') {
-        for (const colorId of SETTING_COLORS[key] ?? []) theme.colors[colorId] = readColor(value, file, key, theme.warnings);
+        for (const colorId of SETTING_COLORS[key] ?? []) setColor(theme, sources, colorId, value, file, key);
       }
       if (key !== 'foreground' && key !== 'background' && key !== 'fontStyle') Reflect.deleteProperty(settings, key);
     }
@@ -218,7 +228,7 @@ function onDisk(file: string): { path: string; renamed: string[] } {
   return { path, renamed };
 }
 
-function load(requested: string, theme: Theme, chain: readonly string[]): void {
+function load(requested: string, theme: Theme, sources: ThemeSources, chain: readonly string[]): void {
   const { path: file, renamed } = onDisk(requested);
   if (renamed.length > 0) {
     theme.warnings.push({ file: requested, message: `${renamed.join(', ')} on disk: VS Code finds this file on macOS and Windows, but not on Linux, where file names do not ignore case` });
@@ -231,9 +241,9 @@ function load(requested: string, theme: Theme, chain: readonly string[]): void {
   const content = readJsonc(file);
   if (!isObject(content)) throw new ThemeError(file, 'VS Code expects an object in a JSON theme file');
 
-  if (typeof content.include === 'string') load(resolve(dirname(file), content.include), theme, [...chain, file]);
+  if (typeof content.include === 'string') load(resolve(dirname(file), content.include), theme, sources, [...chain, file]);
   if (Array.isArray(content.settings)) {
-    convertSettings(content.settings, file, theme);
+    convertSettings(content.settings, file, theme, sources);
     return;
   }
   theme.semanticHighlighting ||= Boolean(content.semanticHighlighting);
@@ -244,8 +254,9 @@ function load(requested: string, theme: Theme, chain: readonly string[]): void {
     for (const [key, value] of Object.entries(colors)) {
       if (value === DEFAULT_COLOR) {
         Reflect.deleteProperty(theme.colors, key);
+        sources.colors.delete(key);
       } else if (typeof value === 'string') {
-        theme.colors[key] = readColor(value, file, key, theme.warnings);
+        setColor(theme, sources, key, value, file, key);
       } else {
         const kind = value === null ? 'null' : Array.isArray(value) ? 'an array' : typeof value === 'object' ? 'an object' : `a ${typeof value}`;
         theme.warnings.push({ file, message: `"${key}" is ${kind}, not a color: VS Code ignores it` });
@@ -255,7 +266,9 @@ function load(requested: string, theme: Theme, chain: readonly string[]): void {
 
   const tokenColors = content.tokenColors;
   if (Array.isArray(tokenColors)) {
-    theme.tokenColors.push(...tokenColors.filter(isObject));
+    const rules = tokenColors.filter(isObject);
+    theme.tokenColors.push(...rules);
+    sources.tokenColors.push(...rules.map(() => theme.files.indexOf(file)));
   } else if (typeof tokenColors === 'string') {
     throw new ThemeError(file, `'tokenColors' points to a TextMate theme file (${tokenColors}), which is not supported yet`);
   } else if (tokenColors) {
@@ -272,9 +285,27 @@ function load(requested: string, theme: Theme, chain: readonly string[]): void {
 
 /** Reads a JSON color theme file and the files it includes, as VS Code does. */
 export function loadTheme(file: string): Theme {
+  return loadThemeSources(file).theme;
+}
+
+/** loadTheme(), with the file that sets each color and each rule. */
+export function loadThemeSources(file: string): { theme: Theme; sources: ThemeSources } {
   const theme: Theme = { files: [], colors: {}, tokenColors: [], semanticTokenColors: [], semanticHighlighting: false, warnings: [] };
-  load(resolve(file), theme, []);
-  return theme;
+  const sources: ThemeSources = { colors: new Map(), tokenColors: [] };
+  load(resolve(file), theme, sources, []);
+  return { theme, sources };
+}
+
+/** The publisher, name and version that an extension gives in its package.json; undefined when it gives none. */
+export function extensionIdentity(folder: string): ExtensionIdentity | undefined {
+  const manifest = readJsonc(resolve(folder, 'package.json'));
+  if (!isObject(manifest)) return undefined;
+  const identity: ExtensionIdentity = {};
+  for (const key of ['publisher', 'name', 'version'] as const) {
+    const value = manifest[key];
+    if (typeof value === 'string' && value !== '') identity[key] = value;
+  }
+  return Object.keys(identity).length > 0 ? identity : undefined;
 }
 
 /** A color theme contributed by an extension (`contributes.themes` of its package.json). */

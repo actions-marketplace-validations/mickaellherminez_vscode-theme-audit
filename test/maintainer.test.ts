@@ -3,6 +3,10 @@
 // same audit, with the same exit code, and refuses the formats that it does not write.
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -10,8 +14,9 @@ import { DISTINCT_PAIRS } from '../src/audit.ts';
 import * as api from '../src/index.ts';
 import { HELP, main } from '../src/main.ts';
 import { maintainerReport } from '../src/maintainer.ts';
-import { exitCode } from '../src/report.ts';
+import { auditInputsWithDetails, exitCode } from '../src/report.ts';
 import type { Report } from '../src/report.ts';
+import { EXTENSION, zip } from './zip.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ORACLE = 'test/data/oracle-extension';
@@ -21,10 +26,10 @@ const EXCEPTIONS = `${FIXTURES}/exceptions.json`;
 const PRECISION = `${FIXTURES}/precision.json`;
 const MAINTAINER = ['--profile', 'maintainer'];
 
-async function run(args: readonly string[]) {
+async function run(args: readonly string[], cwd = ROOT) {
   let out = '';
   let err = '';
-  const code = await main(args, { out: (text) => { out += text; }, err: (text) => { err += text; } }, ROOT);
+  const code = await main(args, { out: (text) => { out += text; }, err: (text) => { err += text; } }, cwd);
   return { code, out, err };
 }
 
@@ -116,7 +121,7 @@ function numberOf(line: string, phrase: RegExp): number {
 test('the counts of the maintainer report are those of the audit, in groups that add up', async () => {
   for (const args of [[ORACLE], [ORACLE, '--strict'], ['--config', EXCEPTIONS, ORACLE], ['--config', EXCEPTIONS, ORACLE, '--strict'], [`${FIXTURES}/extension`]]) {
     const report = await jsonReport(args);
-    const markdown = maintainerReport(report);
+    const markdown = (await run([...args, ...MAINTAINER])).out;
     const { strict } = report;
     for (const theme of report.themes) {
       const section = markdown.split(`\n### ${theme.label} (`)[1]?.split('\n### ')[0] ?? '';
@@ -226,6 +231,27 @@ test('the context says which minimums come from this project, and the checks agr
   assert.ok(selected.length > 0 && selected.every((check) => check.minimum === 3 || check.minimum === 7));
 });
 
+test('the report names the extension of each theme and what was audited, with what is known of them only', async () => {
+  const folder = (await run([ORACLE, ...MAINTAINER])).out;
+  const rows = folder.split('\n').filter((line) => line.startsWith('| Oracle '));
+  assert.equal(rows.length, 4);
+  for (const row of rows) assert.equal(row.split(' | ')[3], 'vscode&#45;theme&#45;audit&#46;vscode&#45;theme&#45;audit&#45;oracle 0&#46;0&#46;0');
+  assert.match(folder, /\n- Input: extension folder test&#47;data&#47;oracle&#45;extension\.\n/);
+  assert.doesNotMatch(folder, /SHA-256/);
+  const temp = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-maintainer-'));
+  try {
+    const vsix = zip(EXTENSION);
+    writeFileSync(join(temp, 'packaged.vsix'), vsix);
+    writeFileSync(join(temp, 'alone.json'), JSON.stringify({ name: 'Alone', type: 'dark', colors: { 'editor.background': '#1E1E2E' } }));
+    const { out } = await run(['packaged.vsix', 'alone.json', ...MAINTAINER], temp);
+    const sha256 = createHash('sha256').update(vsix).digest('hex');
+    assert.ok(out.includes(`\n- Input: packaged extension packaged&#46;vsix (SHA-256 of its .vsix file: ${sha256}).\n- Input: theme file alone&#46;json.\n`));
+    assert.match(out, /\n\| Alone \| dark, vs&#45;dark \| alone&#46;json \| none \| none \|\n/);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
 test('an unreadable theme and several inputs are reported as such', async () => {
   const unreadable = await run([`${FIXTURES}/extension`, ...MAINTAINER]);
   assert.equal(unreadable.code, 2);
@@ -237,15 +263,19 @@ test('an unreadable theme and several inputs are reported as such', async () => 
 });
 
 test('the text of themes, warnings, errors and configurations stays inert in Markdown', async () => {
-  const report = await jsonReport([`${FIXTURES}/extension`]);
+  const { report, details } = await auditInputsWithDetails([`${FIXTURES}/extension`], { version: 'test', cwd: ROOT });
   const [readable, broken] = report.themes;
-  assert.ok(readable && broken);
+  const [input] = details.inputs;
+  const [known] = details.themes;
+  assert.ok(readable && broken && input && known);
+  input.name = '<i>input</i> @input';
+  known.extension = { publisher: '@publisher', name: '<u>name</u> | cell', version: '[1](https://example.com)' };
   readable.label = '@team <img src=x> [link](https://example.com) `code` | cell';
   readable.config = '<b>config</b>.json';
   readable.warnings.push('@someone **bold**');
   broken.error = '<script>alert(1)</script>';
-  const markdown = maintainerReport(report);
-  for (const raw of ['@team', '<img', '](', '`code`', '| cell', '<b>', '@someone', '**bold**', '<script>']) assert.ok(!markdown.includes(raw), raw);
+  const markdown = maintainerReport(report, details);
+  for (const raw of ['@team', '<img', '](', '`code`', '| cell', '<b>', '@someone', '**bold**', '<script>', '<i>', '@input', '@publisher', '<u>']) assert.ok(!markdown.includes(raw), raw);
   assert.ok(markdown.includes('&#64;​team'));
 });
 

@@ -5,8 +5,9 @@
 
 import { WorkbenchColors } from './colors.ts';
 import { parse, toHex } from './color.ts';
+import type { ThemeSources, TokenRule } from './details.ts';
 import { FontStyle, TextMateTheme } from './textmate.ts';
-import type { RawRule } from './textmate.ts';
+import type { ParsedRule, RawRule } from './textmate.ts';
 import { THEME_TYPES } from './theme.ts';
 import type { Theme, ThemeType, UiTheme } from './theme.ts';
 
@@ -56,6 +57,31 @@ export function workbenchColor(value: string): string {
   return a === 255 ? toHex(rgb) : toHex(rgb) + a.toString(16).padStart(2, '0').toUpperCase();
 }
 
+/** VS Code gives only the rules with a scope and settings to vscode-textmate. */
+function hasScope(rule: RawRule): rule is RawRule & { settings: NonNullable<RawRule['settings']> } {
+  return Boolean(rule.scope) && Boolean(rule.settings);
+}
+
+/**
+ * The rule of `tokenColors` behind each rule of textMateRules(), from the index that vscode-textmate gives it:
+ * undefined for the default rule (the colors of the editor) and for the rules that VS Code adds.
+ */
+export function ruleFinder(theme: Theme, sources?: ThemeSources): (rule: ParsedRule | null) => TokenRule | undefined {
+  const indexes = theme.tokenColors.flatMap((rule, index) => (hasScope(rule) ? [index] : []));
+  return (rule) => {
+    const index = rule === null ? undefined : indexes[rule.index - 1];
+    if (rule === null || index === undefined) return undefined;
+    const name = theme.tokenColors[index]?.name;
+    const file = sources?.tokenColors[index];
+    return {
+      index,
+      selector: [...(rule.parentScopes ?? []).toReversed(), rule.scope].join(' '),
+      ...(typeof name === 'string' && name !== '' ? { name } : {}),
+      ...(file === undefined ? {} : { file }),
+    };
+  };
+}
+
 /** The TextMate rules that VS Code gives to vscode-textmate for a theme. */
 export function textMateRules(theme: Theme, type: ThemeType): RawRule[] {
   // The editor colors of the theme, or their defaults: in High Contrast Light, the default of editor.foreground is
@@ -69,7 +95,7 @@ export function textMateRules(theme: Theme, type: ThemeType): RawRule[] {
     },
   }];
   const add = (rule: RawRule) => {
-    if (!rule.scope || !rule.settings) return;
+    if (!hasScope(rule)) return;
     rules.push({
       scope: rule.scope,
       settings: {
