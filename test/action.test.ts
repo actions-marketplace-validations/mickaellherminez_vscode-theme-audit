@@ -174,3 +174,12 @@ test('a missing or unwritable summary fails instead of reporting success without
   assert.match(directory.err, /could not write the job summary/);
   assert.ok(existsSync(temp));
 });
+
+test('the public action test calls the reviewed action commit that the README names', () => {
+  const pinned = (text: string) => [...text.matchAll(/mickaellherminez\/vscode-theme-audit@([0-9a-f]{40})/g)].map((match) => match[1]);
+  const readme = pinned(readFileSync(join(ROOT, 'README.md'), 'utf8'));
+  const workflow = pinned(readFileSync(join(ROOT, '.github/workflows/action-public.yml'), 'utf8'));
+  assert.equal(new Set(readme).size, 1, 'the README names one reviewed commit');
+  assert.equal(workflow.length, 3);
+  assert.deepEqual(new Set(workflow), new Set(readme));
+});

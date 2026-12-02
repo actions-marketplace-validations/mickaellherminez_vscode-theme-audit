@@ -22,6 +22,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The public action test pins a reviewed release of this action, updated by hand at each release (CONTRIBUTING)
+    ignore:
+      - dependency-name: mickaellherminez/vscode-theme-audit
     groups:
       actions:
         patterns: ["*"]
