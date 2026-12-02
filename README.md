@@ -12,9 +12,9 @@
 
 Accessibility audit for Visual Studio Code color themes, for theme authors and their CI: WCAG contrast of the text and the code, and color pairs that must stay distinct with color blindness simulations.
 
-> **Status: early releases (0.2).** Version 0.2.0 added `.vsix` and Eclipse Open VSX™ inputs, configuration, Markdown reports and a GitHub Action; version 0.2.1 makes the counts and the measures of the reports exact, and measures transparent colors to tell apart as they show ([milestones](https://github.com/mickaellherminez/vscode-theme-audit/milestones)).
+> **Status: early releases (0.2).** Version 0.2.0 added `.vsix` and Eclipse Open VSX™ inputs, configuration, Markdown reports and a GitHub Action; version 0.2.1 makes the counts and the measures of the reports exact, and measures transparent colors to tell apart as they show; version 0.2.2 adds an accessibility review for theme maintainers, `--profile maintainer` ([milestones](https://github.com/mickaellherminez/vscode-theme-audit/milestones)).
 
-These documents describe version **0.2.1**; the [CHANGELOG](CHANGELOG.md) lists the changes of each version. To try changes that are not released yet, run the [sources](#from-the-sources). The action workflows in this repository demonstrate its GitHub Action independently of npm publication.
+These documents describe version **0.2.2**; the [CHANGELOG](CHANGELOG.md) lists the changes of each version. To try changes that are not released yet, run the [sources](#from-the-sources). The action workflows in this repository demonstrate its GitHub Action independently of npm publication.
 
 ## Where it comes from
 
@@ -110,7 +110,7 @@ Outside strict mode, a color that the audit cannot resolve (neither the theme no
 The text report starts with the version of the package and of VS Code whose colors it uses. Then, for each theme, its name, its type and its file, followed by one line per problem. This is an excerpt of the report of a test theme of this repository (`test/data/oracle-extension/themes/dark.json`), which sets few colors:
 
 ```text
-vscode-theme-audit 0.2.1, colors of VS Code 1.147.0
+vscode-theme-audit 0.2.2, colors of VS Code 1.147.0
 
 Oracle Dark (vs-dark): test/data/oracle-extension/themes/dark.json
   FAIL     Line numbers: #858585 on #1B2230  4.32 < 4.5
@@ -149,7 +149,7 @@ To fix a failure, change the color named in the line: a check named `foreground 
 ```jsonc
 {
   "format": 1,                                   // the version of this format
-  "tool": { "name": "vscode-theme-audit", "version": "0.2.1" },
+  "tool": { "name": "vscode-theme-audit", "version": "0.2.2" },
   "vscode": { "version": "1.147.0", "commit": "8a14f0cc1b08d531eb83255ea3764ae22aa932b5" },
   "strict": false,
   "minimumDeltaE2000": 7,
@@ -225,7 +225,7 @@ The [public action test](.github/workflows/action-public.yml) uses that exact SH
 
 ### The published command
 
-A job for version 0.2.1 of npm, auditing the themes on each push and pull request and keeping the JSON report as an artifact:
+A job for version 0.2.2 of npm, auditing the themes on each push and pull request and keeping the JSON report as an artifact:
 
 ```yaml
 name: Theme audit
@@ -238,8 +238,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npx --yes vscode-theme-audit@0.2.1 .
-      - run: npx --yes vscode-theme-audit@0.2.1 . --json > theme-audit.json
+      - run: npx --yes vscode-theme-audit@0.2.2 .
+      - run: npx --yes vscode-theme-audit@0.2.2 . --json > theme-audit.json
         if: always()
       - uses: actions/upload-artifact@v7
         if: always()
@@ -248,7 +248,7 @@ jobs:
           path: theme-audit.json
 ```
 
-The first step fails the job when a check fails (exit code `1`) or a theme cannot be read (`2`). Give a fixed version (`@0.2.1`), so that a new release of the package, with new checks or the colors of a newer VS Code, does not change the result of a commit. With the package in `devDependencies`, `npm ci` then `npx vscode-theme-audit .` uses the version of `package-lock.json`.
+The first step fails the job when a check fails (exit code `1`) or a theme cannot be read (`2`). Give a fixed version (`@0.2.2`), so that a new release of the package, with new checks or the colors of a newer VS Code, does not change the result of a commit. With the package in `devDependencies`, `npm ci` then `npx vscode-theme-audit .` uses the version of `package-lock.json`.
 
 ## Configuration
 

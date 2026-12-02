@@ -9,7 +9,7 @@ The findings are based on automated measurements and simulations. They are inten
 - **Theme:** Oracle Dark, dark, in `dark.json`.
 - **Extension:** `vscode-theme-audit.vscode-theme-audit-oracle 0.0.0`.
 - **Source:** the theme file `dark.json`.
-- **Audited with:** a development version of vscode-theme-audit, after `0.2.1`, and the colors of VS Code `1.147.0`, in general mode, without configuration.
+- **Audited with:** vscode-theme-audit `0.2.2` and the colors of VS Code `1.147.0`, in general mode, without configuration.
 
 ## At a glance
 
@@ -129,7 +129,7 @@ The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 differenc
 
 - **A measure** is a calculation on two colors: a WCAG 2 contrast ratio, from 1:1 to 21:1, or a color difference. It does not depend on the minimum that it is compared with.
 - **A WCAG reference** is the success criterion whose value the audit uses: 4.5:1 for text (1.4.3, level AA), 3:1 for indicators, borders, icons and lines (1.4.11, level AA), 7:1 for enhanced contrast (1.4.6, level AAA). Whether each criterion applies to each part of VS Code was not studied: a measure below one of these values does not establish non-conformance with WCAG.
-- **Project-defined thresholds** are not WCAG requirements. Applying 7:1 to the text of high contrast themes is a project choice. The minimums for selections and the CIEDE2000 difference of 7 are project rules, and for some of them, [no written reason was found](https://github.com/mickaellherminez/vscode-theme-audit/blob/main/docs/checks.md#where-the-minimums-come-from).
+- **Project-defined thresholds** are not WCAG requirements. Applying 7:1 to the text of high contrast themes is a project choice. The minimums for selections and the CIEDE2000 difference of 7 are project rules, and for some of them, [no written reason was found](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
 - **A strict mode rule** comes from 365 Day & Night, the themes that this audit was first written for. Strict mode expects more than general mode, including things that only these themes need.
 - **A configured value** replaces a minimum of the audit in this review. It does not change the measure, and the minimum of the audit is shown next to it.
 - **Information** never counts in the technical result.
@@ -154,7 +154,7 @@ Where their colors come from, and what it means for a change:
 - **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules when the theme enables them. Real code has more scopes, and grammars differ.
 - **Terminal text** is measured after the minimum contrast of VS Code (4.5 by default), except for selected text.
 - **Color vision** is simulated with models of dichromacy, the complete forms of color blindness. The models disagree with one another, and the smallest difference counts. The partial forms, which are more common, are not evaluated.
-- **Project-defined thresholds** are practical. The CIEDE2000 difference of 7 was chosen from measures on one family of themes, not from a perception study. See [where the minimums come from](https://github.com/mickaellherminez/vscode-theme-audit/blob/main/docs/checks.md#where-the-minimums-come-from).
+- **Project-defined thresholds** are practical. The CIEDE2000 difference of 7 was chosen from measures on one family of themes, not from a perception study. See [where the minimums come from](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
 - **Not covered:** testing with people, actual rendering, fonts and antialiasing, user settings, other extensions, and anything that the extension changes when it runs.
 
 ## Technical audit result
@@ -167,11 +167,9 @@ The result that the same audit gives to a program, such as a CI job. It counts t
 
 ## How to reproduce this review
 
-This review was written by a development version: no published version has `--profile maintainer` yet. These commands run from the sources of vscode-theme-audit.
-
 ```sh
-node src/cli.ts path/to/dark.json --profile maintainer > review.md
-node src/cli.ts path/to/dark.json --json > audit.json  # every measure, for a program
+npx vscode-theme-audit@0.2.2 path/to/dark.json --profile maintainer > review.md
+npx vscode-theme-audit@0.2.2 path/to/dark.json --json > audit.json  # every measure, for a program
 ```
 
 - The commands are written for a POSIX shell, such as bash or zsh. Quotes and redirections can differ in another one, such as PowerShell or cmd.exe. Replace `path/to` with the folder of the files.

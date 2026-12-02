@@ -349,13 +349,13 @@ Versions are published to npm only by the [release workflow](.github/workflows/r
 
 To release a version:
 
-1. **A pull request for the release**, from a branch such as `release/0.2.1`. It changes the version with `npm version 0.2.1 --no-git-tag-version`, which writes `package.json` and `package-lock.json`, then runs `npm run build:action` to update the version embedded in the shipped action, and `node scripts/example.ts` for the one of the example of the maintainer review. In the CHANGELOG, it renames `## [Unreleased]` to `## [0.2.1] - YYYY-MM-DD`, with the planned day of the release, and adds an empty `## [Unreleased]` above it. It also updates the README and the examples in `docs/` to describe the new version, without claiming that npm serves it before publication. Include the generated action files in the version commit. A second commit pins the public action test and the matching documentation to that reviewed version commit's full SHA; push both commits together and run the test. The pinned action bundle must be identical to the candidate bundle after this documentation update. Merge once the CI passes and the release has been approved. If publication moves to another day, update the CHANGELOG date before pushing the version tag.
+1. **A pull request for the release**, from a branch such as `release/0.2.2`. It changes the version with `npm version 0.2.2 --no-git-tag-version`, which writes `package.json` and `package-lock.json`, then runs `npm run build:action` to update the version embedded in the shipped action, and `node scripts/example.ts` for the one of the example of the maintainer review. In the CHANGELOG, it renames `## [Unreleased]` to `## [0.2.2] - YYYY-MM-DD`, with the planned day of the release, and adds an empty `## [Unreleased]` above it. It also updates the README and the examples in `docs/` to describe the new version, without claiming that npm serves it before publication. Include the generated action files in the version commit. A second commit pins the public action test and the matching documentation to that reviewed version commit's full SHA; push both commits together and run the test. The pinned action bundle must be identical to the candidate bundle after this documentation update. Merge once the CI passes and the release has been approved. If publication moves to another day, update the CHANGELOG date before pushing the version tag.
 2. **The tag**, on the merged commit of `main`:
 
    ```sh
    git switch main && git pull --ff-only
-   git tag -a v0.2.1 -m "0.2.1"
-   git push origin v0.2.1
+   git tag -a v0.2.2 -m "0.2.2"
+   git push origin v0.2.2
    ```
 
 3. **The workflow** then runs, in the `npm` environment of the repository. It checks that the tag is on `main` and names the version of `package.json`, and that npm is recent enough for trusted publishing (11.5.1 or later). It then runs `npm run check` and publishes to npm. Last, it creates the GitHub release, whose notes are the section of the CHANGELOG for that version (`scripts/release-notes.ts`). A failed step stops the release before anything is published, except the GitHub release, which comes last: if it fails, run its command again from the workflow file.
