@@ -40,8 +40,8 @@ Options:
                  schema/report-v1.schema.json in the package)
   --profile <ci|maintainer>
                  Choose the report profile (ci by default). ci writes the
-                 report in the format above; maintainer writes a Markdown
-                 report for theme maintainers (in development)
+                 report in the format above; maintainer writes a complete
+                 accessibility review in Markdown, for theme maintainers
   --config <file>
                  Use this configuration for every theme, instead of the
                  .vscode-theme-audit.json of each extension folder:

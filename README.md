@@ -75,6 +75,7 @@ vscode-theme-audit open-vsx:publisher.name@1.2.3          # a version of it
 vscode-theme-audit ext-one ext-two/themes/night.json      # several at once
 vscode-theme-audit path/to/my-extension --json > audit.json   # the report as JSON, for CI
 vscode-theme-audit path/to/my-extension --format markdown > audit.md  # a PR comment or job summary
+vscode-theme-audit path/to/my-extension --profile maintainer > review.md  # an accessibility review, to read (from 0.2.2)
 vscode-theme-audit path/to/my-extension --strict          # the rules of 365 Day & Night
 ```
 
@@ -90,7 +91,7 @@ Each argument is a theme file, an extension folder, a `.vsix` file or an Open VS
 | --- | --- |
 | `--json` | Prints the report as JSON instead of text: format 1, described by [`schema/report-v1.schema.json`](schema/report-v1.schema.json), which the package contains. It gives every check, not only the failures. See [The JSON report](#the-json-report) |
 | `--format text\|json\|markdown` | Chooses the report format. Text is the default; `--json` remains an alias for `--format json`. Markdown is for PR comments and job summaries. Both `--format markdown` and `--format=markdown` work. Contradictory choices are an error (exit code `2`) |
-| `--profile ci\|maintainer` | Chooses who the report is for. `ci`, the default, gives the reports above, unchanged. `maintainer` gives a Markdown report for the maintainers of a theme, from the same audit and with the same exit code: it is in development for version 0.2.2, and its content will change. It writes Markdown only, so `--profile maintainer` with `--json`, `--format json` or `--format text` is an error (exit code `2`); for the JSON report, leave out `--profile maintainer`. Both `--profile maintainer` and `--profile=maintainer` work |
+| `--profile ci\|maintainer` | Chooses who the report is for. `ci`, the default, gives the reports above, unchanged. `maintainer`, from version 0.2.2, gives an accessibility review in Markdown for the maintainers of a theme, from the same audit and with the same exit code (see [The maintainer review](#the-maintainer-review)). It writes Markdown only, so `--profile maintainer` with `--json`, `--format json` or `--format text` is an error (exit code `2`); for the JSON report, leave out `--profile maintainer`. Both `--profile maintainer` and `--profile=maintainer` work |
 | `--strict` | Applies the rules of 365 Day & Night (see [Strict mode](#strict-mode)) |
 | `--config <file>` | Uses this configuration for every theme, instead of the `.vscode-theme-audit.json` of each extension folder (see [Configuration](#configuration)) |
 | `-h`, `--help` | Shows the help |
@@ -176,6 +177,20 @@ A check fails when it has neither `"information": true` nor `ignored`, and its `
 `--format markdown` prints the audit as GitHub Markdown: the result and complete totals, what the failures are made of, the tool and VS Code versions, the mode, a table of themes, then for each theme the same counts as the text report, its failures, confused pairs by vision, configuration and ignored reasons, warnings, unreadable themes and strict variety. The table of themes gives the failed checks, the pairs confused in at least one vision, and the pair–vision failures, which count each vision where a pair is confused. Missing colors outside strict mode, missing styles and achromatopsia remain information. The exit codes are the same as for text and JSON.
 
 The report is limited to 60,000 UTF-8 bytes, so it fits a PR comment and a job summary. If details do not fit, a notice says so; the global totals still cover the complete audit. Use JSON for every result. Theme names, warnings and exception reasons are escaped, including mentions. The command only prints the Markdown; it does not post a PR comment. For a local report, redirect it to `audit.md`; remove that file when it is no longer needed. To return to text, remove `--format markdown` or use `--format text`.
+
+## The maintainer review
+
+`--profile maintainer` writes the same audit for the people who make a theme, as a document to read:
+
+```sh
+vscode-theme-audit path/to/my-extension --profile maintainer > review.md
+```
+
+This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option. Before npm serves 0.2.2, run it [from the sources](#from-the-sources), with `node src/cli.ts`.
+
+The review starts with what was reviewed and a summary that keeps each kind of result apart, then gives what already works well, the contrast ratios below their minimum, the color distinctions that may deserve attention, and the rest for information. For each contrast ratio, it says which keys or rules the two colors come from, whether the theme, defaults or both provide them, and whether the minimum is a WCAG reference, a project-defined threshold or a value of the configuration. It suggests what to look at, never a new color, a score or a severity. It is not a certification, and it asks for no change.
+
+The review is complete, however long it is: keep it in a file rather than in a comment, and audit one theme file for a shorter one. It leaves out the folders of the computer that ran the audit, but it is not a check for confidential information: read it before you share it. [docs/maintainer-review.md](docs/maintainer-review.md) describes each part, and [docs/maintainer-review-example.md](docs/maintainer-review-example.md) is a real one. To go back to the other reports, leave out `--profile maintainer`.
 
 ## In a CI
 

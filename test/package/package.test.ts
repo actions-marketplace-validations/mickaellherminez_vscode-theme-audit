@@ -9,9 +9,12 @@ import { test } from 'node:test';
 
 interface PackResult { size: number; unpackedSize: number; files: { path: string; size: number }[] }
 
-/** The largest package accepted, compressed and unpacked, in bytes: about 1.5 times the size of 0.1.1. */
-const MAX_SIZE = 120_000;
-const MAX_UNPACKED_SIZE = 500_000;
+/**
+ * The largest package accepted, compressed and unpacked, in bytes. Raised from 120,000 and 500,000 for the maintainer
+ * review of 0.2.2: its modules, the details of the results and their documentation add about 30 kB to the 101 kB of 0.2.1.
+ */
+const MAX_SIZE = 140_000;
+const MAX_UNPACKED_SIZE = 580_000;
 
 const ROOT = new URL('../../', import.meta.url);
 // execSync runs a shell, which finds npm on every system (npm.cmd on Windows)

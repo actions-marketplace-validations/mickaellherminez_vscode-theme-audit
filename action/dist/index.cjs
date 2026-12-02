@@ -5479,6 +5479,37 @@ function exceptionName(exception) {
   return exception.theme === void 0 ? what : `${what} of the theme "${exception.theme}"`;
 }
 
+// src/paths.ts
+function slashes(path) {
+  const result = path.replaceAll("\\", "/");
+  let end = result.length;
+  while (end > 1 && result[end - 1] === "/") end--;
+  return result.slice(0, end);
+}
+var baseName = (path) => slashes(path).split("/").at(-1) ?? path;
+var isOutside = (path) => /^(?:\.\.(?:\/|$)|\/|[A-Za-z]:(?:\/|$))/.test(slashes(path));
+function insideOrName(path, folder) {
+  const file = slashes(path);
+  if (folder !== void 0 && file.startsWith(`${slashes(folder)}/`)) return file.slice(slashes(folder).length + 1);
+  return isOutside(file) ? baseName(file) : file;
+}
+var UNTIL_END = String.raw`(?:(?!: |' ?|["\n\r]| -> |\)).)`;
+var PATHS = [
+  // C:\folder\file, \\server\folder\file, /folder/file, at the start, or after a space, a quote or a parenthesis: not `4.5 / 1`, `https://` or `</b>`
+  new RegExp(String.raw`(?<![\w.:/\\<])(?:[A-Za-z]:[\\/]|\\\\(?=[\w?.])|/(?=[^\s/]))${UNTIL_END}+`, "g"),
+  // ../folder/file
+  new RegExp(String.raw`(?<![\w./\\])\.\.[\\/]${UNTIL_END}+`, "g")
+];
+function withoutFolders(message, folder, files = []) {
+  let result = message;
+  for (const file of [...files].sort((a, b) => b.length - a.length)) if (file.length > 1) result = result.replaceAll(file, insideOrName(file, folder));
+  for (const start of /* @__PURE__ */ new Set([folder, slashes(folder)])) {
+    for (const separator of ["/", "\\"]) if (start.length > 1) result = result.replaceAll(`${start}${separator}`, "");
+  }
+  for (const path of PATHS) result = result.replace(path, (found) => baseName(found));
+  return result;
+}
+
 // src/open-vsx.ts
 var import_node_crypto = require("node:crypto");
 var import_promises = require("node:timers/promises");
@@ -5763,6 +5794,7 @@ function auditEntries(entries, options2, cwd) {
   const configs = /* @__PURE__ */ new Map();
   const given = options2.config === void 0 ? void 0 : (0, import_node_path5.resolve)(cwd, options2.config);
   if (given !== void 0 && !(0, import_node_fs4.existsSync)(given)) throw new ThemeError(given, "no such configuration file");
+  if (given !== void 0) details.config = relativeDisplay(cwd)(given);
   const configFor = (path, isFolder, show) => {
     const file = given ?? findConfig(path, isFolder);
     if (file === void 0) return void 0;
@@ -5795,6 +5827,7 @@ function auditEntries(entries, options2, cwd) {
       } catch (error) {
         if (!(error instanceof ThemeError)) throw error;
         entry.error = error.message.startsWith(`${target.file}: `) ? error.message.slice(target.file.length + 2) : error.message;
+        known.error = withoutFolders(entry.error, isFolder ? absolute : (0, import_node_path5.dirname)(absolute), [error.file, target.file]);
         continue;
       }
       entry.warnings.push(...theme.warnings.map((w) => warningText(w, show)));

@@ -1,0 +1,72 @@
+# The maintainer review
+
+`--profile maintainer` writes the result of an audit for the people who make a theme. The audit is the same as with the other reports: the same checks, minimums and exit code. Only the report changes. [A real review](maintainer-review-example.md), of a test theme of this repository, shows each part.
+
+This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option. Before npm serves 0.2.2, run the command [from the sources](../README.md#from-the-sources) of this repository, with `node src/cli.ts` instead of `vscode-theme-audit`. A review written that way says that a development version wrote it, and its commands run from the sources.
+
+```sh
+vscode-theme-audit path/to/my-extension --profile maintainer > review.md          # every theme of an extension
+vscode-theme-audit path/to/themes/my-theme.json --profile maintainer > review.md  # one theme, for a shorter review
+vscode-theme-audit open-vsx:publisher.name --profile maintainer > review.md       # a published extension
+```
+
+`--strict` and `--config` work as with the other reports. The review is in Markdown only: `--profile maintainer` with `--json`, `--format json` or `--format text` is an error, and `--json` alone gives every measure, for a program.
+
+## What it is, and what it is not
+
+It measures colors, says where they come from, and suggests what to look at. It is not a certification and not a judgment of the design. It has no score, no severity and no suggested color, and it asks for no change: the maintainers know what their theme is for.
+
+A measure below a minimum does not establish non-conformance with WCAG: whether each criterion applies to each part of VS Code was not studied. A theme that reaches every minimum is not accessible for that reason alone either.
+
+## Its parts
+
+With several themes, a table gives them with a number, and each theme has the first five parts. The others are common.
+
+| Part | What it gives |
+| --- | --- |
+| At a glance | How many results of each kind: contrast ratios, styles, color pairs, results of a pair in a vision, and, in strict mode, color differences and required keys. Each kind says how many are at or above the minimum, below it, below it and ignored, or not measured. Their totals never mix |
+| What already works well | Main measures that reach their minimum (text, cursor, focus...), and groups where each result was measured and reaches it. A group with one result below its minimum or not measured is not there, even when the configuration ignores it |
+| Contrast opportunities | Each contrast ratio below its minimum, with the two colors measured and their sources, in three groups: theme-defined colors, theme colors combined with defaults, and default-provided colors. A suggested next step for each group. Then the keys and rules that several of them use: changing one may affect all of them |
+| Color distinction observations | The pairs below the minimum CIEDE2000 difference, with each of their results: normal vision, and protanopia, deuteranopia and tritanopia, simulated. The pairs that share one rule, or that no rule colors, are together |
+| Additional observations | Styles, colors that were not resolved or that the theme does not set, what the configuration ignores with its reasons, syntax color distinctions under simulated achromatopsia, and the color differences of strict mode |
+| Variety between the themes | Strict mode only: the comparison of the themes of one type |
+| Understanding the findings | What a measure, a WCAG reference, a project-defined threshold, a strict mode rule and a configured value are, and what each minimum and source of the review means |
+| Methodology and limitations | How the colors are resolved and compared, and what the audit does not cover |
+| Technical audit result | The status, the exit code and the results that block under the current policy, as in a CI, without the exceptions and the information. Then the warnings |
+| How to reproduce this review | The commands for the same review, and what each SHA-256 covers |
+
+## How to read a source
+
+`#7B7F86` `input.placeholderForeground` (VS Code default, which reads `foreground` (VS Code default)), transparent (`#CCCCCC80`) over `#2A3140` (`input.background`)
+
+The color measured is `#7B7F86`. The theme does not set `input.placeholderForeground`. Its default is transparent, and reads `foreground`, which the theme does not set either. It was composed over `#2A3140`, the color of `input.background`, which is behind it.
+
+The three groups follow every color that has a part in the measure, the one under a transparent color included:
+
+- **Theme-defined colors:** nothing but keys and rules of the theme, or of the files that it includes.
+- **Default-provided colors:** nothing but defaults, of VS Code or of the extension.
+- **Theme colors combined with defaults:** everything else. A default that reads a key of the theme is there, even when it may have kept another key, and so are a transparent default over a color of the theme, a scope that no rule colors, and a color that the terminal adjusts.
+
+A source says only what the audit knows. A default can read several keys and keep one of them: it gives the keys, not which one counted. Two colors that are the same do not have one cause for that reason: the review says that results go together only when their sources prove it. Checks share a line only when they are the same measure before rounding, with the same minimum and the same sources.
+
+## Sharing it
+
+A review has the names of the themes, files and extension. A file inside what was audited keeps its path there, and any other file keeps its last name only: the review leaves out the folders of the computer that ran the audit, such as the home folder or the temporary folder of a `.vsix`.
+
+It is not a check for confidential information. The names that a theme, a rule or a file has, the reasons of a configuration and the messages of warnings and errors are in the review, as inert text. **Read it before you share it**, above all when the theme is not published, and look for names of clients, people or projects.
+
+The other reports do not change: the text, JSON and Markdown reports of the `ci` profile name the files as the command was given them, and can have absolute paths.
+
+It can be long, up to more than 1 MB for an extension with many themes: attach the file instead of pasting it in an issue.
+
+## Getting the same review again
+
+In a review written by a published version, the links to the method of the audit go to the documentation of that version, not to the latest one. The last part gives its commands, with the version of vscode-theme-audit, the options, and the configuration given with `--config`. A configuration in the extension needs no option. Replace `path/to` with the folder of the files. When two inputs have the same name, each has its own folder in the commands, such as `path/to/input-1`.
+
+| What was audited | In the command | What identifies it |
+| --- | --- | --- |
+| An extension of Open VSX | `open-vsx:publisher.name@1.2.3`, with the version that was found | The SHA-256 of the `.vsix` that Open VSX serves |
+| A `.vsix` file | Its name | The SHA-256 of the file |
+| A folder or a theme file | Its name | Nothing: keep the files, or the commit that they come from |
+
+The commands are for a POSIX shell, such as bash or zsh, and quote the names that need it. They were not tested in other shells: Windows PowerShell 5.1 writes a `>` redirection in UTF-16, for example, and cmd.exe needs double quotes and has no `#` comments. A name with a quote or a backtick gives no command, only the options.

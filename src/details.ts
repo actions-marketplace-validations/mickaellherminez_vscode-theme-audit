@@ -212,12 +212,16 @@ export interface ThemeDetails {
   files: string[];
   /** Absent when the theme cannot be read. */
   audit?: AuditDetails;
+  /** Why it cannot be read, as in the report, without the folders of this computer: those of a .vsix are temporary. */
+  error?: string;
 }
 
 /** The details of a Report: `themes[i]` is about `report.themes[i]`. */
 export interface ReportDetails {
   inputs: InputDetails[];
   themes: ThemeDetails[];
+  /** The configuration given with `--config`, as the report names it. */
+  config?: string;
 }
 
 /** Where loadTheme() read what a theme sets: kept apart from the Theme, whose type is public. */

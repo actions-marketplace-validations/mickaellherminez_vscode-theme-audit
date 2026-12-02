@@ -13,6 +13,7 @@ import { DEFAULT_THRESHOLDS, applyConfig, exceptionName, findConfig, loadConfig,
 import type { Config, ExceptionUse, Thresholds } from './config.ts';
 import type { ColorRegistry } from './colors.ts';
 import type { ExtensionIdentity, InputDetails, ReportDetails, ThemeDetails } from './details.ts';
+import { withoutFolders } from './paths.ts';
 import { downloadOpenVsx, isOpenVsxInput, openVsxLabel, parseOpenVsxInput } from './open-vsx.ts';
 import { achromatopsiaSummary, checkCounts, checkSummary, failureParts, formatMeasure, pairCounts, pairGroups, pairSummary, wouldFail } from './presentation.ts';
 import type { Fetcher } from './open-vsx.ts';
@@ -288,6 +289,7 @@ function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd:
   const configs = new Map<string, { config: Config; show: Display; use: ExceptionUse }>();
   const given = options.config === undefined ? undefined : resolve(cwd, options.config);
   if (given !== undefined && !existsSync(given)) throw new ThemeError(given, 'no such configuration file');
+  if (given !== undefined) details.config = relativeDisplay(cwd)(given);
   const configFor = (path: string, isFolder: boolean, show: Display) => {
     const file = given ?? findConfig(path, isFolder);
     if (file === undefined) return undefined;
@@ -320,6 +322,7 @@ function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd:
       } catch (error) {
         if (!(error instanceof ThemeError)) throw error;
         entry.error = error.message.startsWith(`${target.file}: `) ? error.message.slice(target.file.length + 2) : error.message;
+        known.error = withoutFolders(entry.error, isFolder ? absolute : dirname(absolute), [error.file, target.file]);
         continue;
       }
       entry.warnings.push(...theme.warnings.map((w) => warningText(w, show)));

@@ -746,6 +746,11 @@ const DISTINCTION_PLACES: Readonly<Record<string, { area: Area; backgrounds: rea
 };
 const SYNTAX_PLACES = { area: 'syntax', backgrounds: SYNTAX_BACKGROUNDS } as const;
 
+/** The area of a color to tell apart, also of one that was not measured. */
+export function distinctionArea(name: string): Area {
+  return (DISTINCTION_PLACES[name] ?? SYNTAX_PLACES).area;
+}
+
 /** Each color to tell apart, as each place where VS Code draws it shows it (see DISTINCTION_PLACES). */
 type ShownColors = Map<string, { area: Area; backgrounds: readonly string[]; colors: TracedColor[] }>;
 
