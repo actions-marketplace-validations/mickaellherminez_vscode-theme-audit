@@ -30,7 +30,7 @@ jobs:
 
       - name: Passing themes, in strict mode
         id: passing
-        uses: mickaellherminez/vscode-theme-audit@b204d0bdd283786608d9b828914eb4eb91b41278
+        uses: mickaellherminez/vscode-theme-audit@69c2ba6f2e64810d1f6e56903bd53a5d7204b9cd
         with:
           path: test/data/365
           strict: 'true'
@@ -38,7 +38,7 @@ jobs:
       - name: A failure with a visible exception
         id: failing
         continue-on-error: true
-        uses: mickaellherminez/vscode-theme-audit@b204d0bdd283786608d9b828914eb4eb91b41278
+        uses: mickaellherminez/vscode-theme-audit@69c2ba6f2e64810d1f6e56903bd53a5d7204b9cd
         with:
           path: test/data/oracle-extension/themes/dark.json
           config: test/data/action/config.json
@@ -46,7 +46,7 @@ jobs:
       - name: A configuration error
         id: error
         continue-on-error: true
-        uses: mickaellherminez/vscode-theme-audit@b204d0bdd283786608d9b828914eb4eb91b41278
+        uses: mickaellherminez/vscode-theme-audit@69c2ba6f2e64810d1f6e56903bd53a5d7204b9cd
         with:
           path: test/data/365
           config: missing-action-config.json
