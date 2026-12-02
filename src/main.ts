@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 
+import { maintainerReport } from './maintainer.ts';
 import { markdownReport } from './markdown.ts';
 import type { Fetcher } from './open-vsx.ts';
 import { auditInputs, exitCode, textReport } from './report.ts';
@@ -37,6 +38,10 @@ Options:
                  for pull request comments and GitHub Actions job summaries
   --json         Alias for --format json (format 1, described by
                  schema/report-v1.schema.json in the package)
+  --profile <ci|maintainer>
+                 Choose the report profile (ci by default). ci writes the
+                 report in the format above; maintainer writes a Markdown
+                 report for theme maintainers (in development)
   --config <file>
                  Use this configuration for every theme, instead of the
                  .vscode-theme-audit.json of each extension folder:
@@ -58,12 +63,19 @@ const OPTIONS = new Set(['-h', '--help', '-v', '--version', '--strict']);
 
 type Format = 'text' | 'json' | 'markdown';
 
+/**
+ * Who the report is for: `ci`, the default, writes the text, JSON or Markdown report of the format; `maintainer`
+ * writes the Markdown report of src/maintainer.ts. Both come from the same audit and give the same exit code.
+ */
+type Profile = 'ci' | 'maintainer';
+
 /** Options with values accept both `--option value` and `--option=value`. */
-function parseArgs(args: readonly string[]): { flags: Set<string>; config?: string; format?: Format; inputs: string[]; error?: string } {
+function parseArgs(args: readonly string[]): { flags: Set<string>; config?: string; format?: Format; profile?: Profile; inputs: string[]; error?: string } {
   const flags = new Set<string>();
   const inputs: string[] = [];
   let config: string | undefined;
   let format: Format | undefined;
+  let profile: Profile | undefined;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i] ?? '';
     if (arg === '--json' || arg === '--format' || arg.startsWith('--format=')) {
@@ -74,6 +86,12 @@ function parseArgs(args: readonly string[]): { flags: Set<string>; config?: stri
       if (value !== 'text' && value !== 'json' && value !== 'markdown') return { flags, inputs, error: `Unknown report format: ${value}` };
       if (format !== undefined && format !== value) return { flags, inputs, error: `Conflicting report formats: ${format} and ${value}` };
       format = value;
+    } else if (arg === '--profile' || arg.startsWith('--profile=')) {
+      const value = arg === '--profile' ? args[++i] : arg.slice('--profile='.length);
+      if (value === undefined || value === '' || (arg === '--profile' && value.startsWith('-'))) return { flags, inputs, error: '--profile needs ci or maintainer' };
+      if (value !== 'ci' && value !== 'maintainer') return { flags, inputs, error: `Unknown profile: ${value} (ci or maintainer)` };
+      if (profile !== undefined && profile !== value) return { flags, inputs, error: `Conflicting profiles: ${profile} and ${value}` };
+      profile = value;
     } else if (arg === '--config' || arg.startsWith('--config=')) {
       const value = arg === '--config' ? args[++i] : arg.slice('--config='.length);
       if (value === undefined || value === '' || (arg === '--config' && value.startsWith('-'))) return { flags, inputs, error: '--config needs a file' };
@@ -86,7 +104,13 @@ function parseArgs(args: readonly string[]): { flags: Set<string>; config?: stri
       inputs.push(arg);
     }
   }
-  return { flags, inputs, ...(config === undefined ? {} : { config }), ...(format === undefined ? {} : { format }) };
+  if (profile === 'maintainer' && format !== undefined && format !== 'markdown') {
+    return {
+      flags, inputs,
+      error: `The maintainer profile writes Markdown only, not ${format}. Use the ci profile, the default, for the text report or for the standard JSON report: --format json (or --json) without --profile maintainer`,
+    };
+  }
+  return { flags, inputs, ...(config === undefined ? {} : { config }), ...(format === undefined ? {} : { format }), ...(profile === undefined ? {} : { profile }) };
 }
 
 /** Version of the package, read from its package.json (one folder above src/ and dist/). */
@@ -108,7 +132,7 @@ export async function main(args: readonly string[], output: Output = consoleOutp
     output.out(`${packageVersion()}\n`);
     return 0;
   }
-  const { flags, config, format = 'text', inputs, error } = parseArgs(args);
+  const { flags, config, format = 'text', profile = 'ci', inputs, error } = parseArgs(args);
   if (error !== undefined) {
     output.err(`${error}\n\n${HELP}`);
     return 2;
@@ -127,6 +151,7 @@ export async function main(args: readonly string[], output: Output = consoleOutp
     output.err(`vscode-theme-audit: ${error.message}\n`);
     return 2;
   }
-  output.out(format === 'json' ? JSON.stringify(report, null, 2) + '\n' : format === 'markdown' ? markdownReport(report) : textReport(report));
+  if (profile === 'maintainer') output.out(maintainerReport(report));
+  else output.out(format === 'json' ? JSON.stringify(report, null, 2) + '\n' : format === 'markdown' ? markdownReport(report) : textReport(report));
   return exitCode(report);
 }

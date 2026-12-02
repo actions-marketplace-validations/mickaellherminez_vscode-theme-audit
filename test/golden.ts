@@ -109,6 +109,55 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('version', ['--version'], 'version', 0),
 ];
 
+/**
+ * A change of a public behavior made on purpose since the reference, by the pull request that makes it. In the output
+ * of each scenario that it names, stdout or stderr, the text that the reference writes, `before`, found exactly once,
+ * becomes `after`; no other scenario may write `before`, so that the change is described completely. The references
+ * themselves stay those of the reference.
+ */
+export interface IntendedChange {
+  why: string;
+  before: string;
+  after: string;
+  scenarios: readonly string[];
+}
+
+export const INTENDED_CHANGES: readonly IntendedChange[] = [
+  {
+    why: 'The help gives --profile, which chooses the reporting profile: ci by default, or maintainer (#61)',
+    before: '\n  --config <file>\n',
+    after: [
+      '',
+      '  --profile <ci|maintainer>',
+      '                 Choose the report profile (ci by default). ci writes the',
+      '                 report in the format above; maintainer writes a Markdown',
+      '                 report for theme maintainers (in development)',
+      '  --config <file>',
+      '',
+    ].join('\n'),
+    scenarios: [
+      'no-input', 'unknown-option', 'unknown-format', 'conflicting-formats', 'format-without-value', 'config-without-file', 'config-twice',
+      'help', 'help-after-unknown-option',
+    ],
+  },
+];
+
+/** What the sources must write for a scenario: the outputs of the reference, with the intended changes that name it. */
+export function withIntendedChanges(name: string, outputs: { stdout: string; stderr: string }): { stdout: string; stderr: string } {
+  const result = { ...outputs };
+  for (const change of INTENDED_CHANGES.filter((c) => c.scenarios.includes(name))) {
+    const found = (['stdout', 'stderr'] as const).flatMap((stream) => {
+      const at = result[stream].indexOf(change.before);
+      return at < 0 ? [] : [{ stream, at, again: result[stream].includes(change.before, at + 1) }];
+    });
+    const [only] = found;
+    if (found.length !== 1 || !only || only.again) throw new Error(`${name}: the reference does not write once what this change replaces (${change.why})`);
+    const text = result[only.stream];
+    result[only.stream] = text.slice(0, only.at) + change.after + text.slice(only.at + change.before.length);
+  }
+  return result;
+}
+
 /** A version as npm accepts it, which the Markdown report escapes character by character. */
 const VERSION = /^[0-9A-Za-z.+-]+$/;
 

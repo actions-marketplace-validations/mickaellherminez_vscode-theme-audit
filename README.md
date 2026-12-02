@@ -90,6 +90,7 @@ Each argument is a theme file, an extension folder, a `.vsix` file or an Open VS
 | --- | --- |
 | `--json` | Prints the report as JSON instead of text: format 1, described by [`schema/report-v1.schema.json`](schema/report-v1.schema.json), which the package contains. It gives every check, not only the failures. See [The JSON report](#the-json-report) |
 | `--format text\|json\|markdown` | Chooses the report format. Text is the default; `--json` remains an alias for `--format json`. Markdown is for PR comments and job summaries. Both `--format markdown` and `--format=markdown` work. Contradictory choices are an error (exit code `2`) |
+| `--profile ci\|maintainer` | Chooses who the report is for. `ci`, the default, gives the reports above, unchanged. `maintainer` gives a Markdown report for the maintainers of a theme, from the same audit and with the same exit code: it is in development for version 0.2.2, and its content will change. It writes Markdown only, so `--profile maintainer` with `--json`, `--format json` or `--format text` is an error (exit code `2`); for the JSON report, leave out `--profile maintainer`. Both `--profile maintainer` and `--profile=maintainer` work |
 | `--strict` | Applies the rules of 365 Day & Night (see [Strict mode](#strict-mode)) |
 | `--config <file>` | Uses this configuration for every theme, instead of the `.vscode-theme-audit.json` of each extension folder (see [Configuration](#configuration)) |
 | `-h`, `--help` | Shows the help |

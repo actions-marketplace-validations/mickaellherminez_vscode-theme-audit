@@ -12,10 +12,11 @@ import { describe, test } from 'node:test';
 import type { TestContext } from 'node:test';
 
 import {
-  GOLDEN, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, ROOT, SCENARIOS, commandCwd, compareJson, firstDifference,
-  readManifest, run, sameEnvironment, sha256, storedText, withCwdPlaceholder, withReferenceVersion,
+  GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, ROOT, SCENARIOS, commandCwd, compareJson,
+  firstDifference, readManifest, run, sameEnvironment, sha256, storedText, withCwdPlaceholder, withIntendedChanges,
+  withReferenceVersion,
 } from './golden.ts';
-import type { StoredOutput } from './golden.ts';
+import type { Scenario } from './golden.ts';
 
 const manifest = readManifest();
 const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string };
@@ -96,13 +97,12 @@ test('only the measures of a JSON report may differ, in their last digits, and o
     : `references written on ${manifest.environment.platform} ${manifest.environment.arch}, Node.js ${manifest.environment.node}: measures of the JSON reports compared within ${String(MEASURE_TOLERANCE)}`);
 });
 
-/** Fails when an output differs from that of the reference, at the first line that differs. */
-function assertSame(t: TestContext, name: string, actual: string, expected: StoredOutput, json: boolean): void {
-  const stored = storedText(expected);
-  if (actual === stored) return;
+/** Fails when an output differs from what the sources must write, at the first line that differs. */
+function assertSame(t: TestContext, name: string, actual: string, expected: string, json: boolean): void {
+  if (actual === expected) return;
   let note = '';
   if (json && !exact) {
-    const { same, differing, largest, problem } = compareJson(stored, actual);
+    const { same, differing, largest, problem } = compareJson(expected, actual);
     if (same) {
       t.diagnostic(`${name}: ${String(differing)} measures differ from ${REFERENCE.version} in their last digits, by ${String(largest)} of their value at most, with Node.js ${process.version} on ${process.platform}`);
       return;
@@ -113,20 +113,45 @@ function assertSame(t: TestContext, name: string, actual: string, expected: Stor
   }
   // A truncated Markdown report keeps whole lines up to 60,000 bytes: a version of another length can move its end
   if (version.length !== REFERENCE.version.length) note += ` (the version ${version} is not as long as ${REFERENCE.version})`;
-  assert.fail(`${name} differs from ${REFERENCE.version}${note} at ${firstDifference(stored, actual)}`);
+  assert.fail(`${name} differs from ${REFERENCE.version}${note} at ${firstDifference(expected, actual)}`);
 }
+
+/** Runs a scenario with these arguments, and compares its exit code and outputs with those of the reference. */
+async function check(t: TestContext, scenario: Scenario, args: readonly string[]): Promise<void> {
+  const entry = manifest.scenarios[scenario.name];
+  assert.ok(entry, `${scenario.name} is not in ${GOLDEN}`);
+  const expected = withIntendedChanges(scenario.name, { stdout: storedText(entry.stdout), stderr: storedText(entry.stderr) });
+  const folder = join(ROOT, scenario.cwd);
+  const result = await run(CLI, args, folder);
+  assert.equal(result.exitCode, entry.exitCode, `exit code; stderr: ${result.stderr}`);
+  assertSame(t, `${scenario.name}: stdout`, withReferenceVersion(result.stdout, scenario.stdout, version), expected.stdout, scenario.stdout === 'json');
+  assertSame(t, `${scenario.name}: stderr`, withCwdPlaceholder(result.stderr, commandCwd(folder)), expected.stderr, false);
+}
+
+const shown = (args: readonly string[]) => args.map((arg) => (arg === '' || /\s/.test(arg) ? JSON.stringify(arg) : arg)).join(' ');
+const where = (scenario: Scenario) => (scenario.cwd === '.' ? '' : ` (in ${scenario.cwd})`);
+
+test('each intended change names exactly the scenarios whose references write what it replaces', () => {
+  for (const change of INTENDED_CHANGES) {
+    const writing = SCENARIOS.filter((scenario) => {
+      const entry = manifest.scenarios[scenario.name];
+      return entry !== undefined && (storedText(entry.stdout).includes(change.before) || storedText(entry.stderr).includes(change.before));
+    }).map((scenario) => scenario.name);
+    assert.deepEqual(writing, [...change.scenarios], change.why);
+    assert.notEqual(change.before, change.after);
+  }
+});
 
 describe(`the command writes what ${REFERENCE.name} ${REFERENCE.version} wrote`, { concurrency: availableParallelism() }, () => {
   for (const scenario of SCENARIOS) {
-    const shown = scenario.args.map((arg) => (arg === '' || /\s/.test(arg) ? JSON.stringify(arg) : arg)).join(' ');
-    test(`${scenario.name}: vscode-theme-audit ${shown}${scenario.cwd === '.' ? '' : ` (in ${scenario.cwd})`}`, async (t) => {
-      const entry = manifest.scenarios[scenario.name];
-      assert.ok(entry, `${scenario.name} is not in ${GOLDEN}`);
-      const folder = join(ROOT, scenario.cwd);
-      const result = await run(CLI, scenario.args, folder);
-      assert.equal(result.exitCode, entry.exitCode, `exit code; stderr: ${result.stderr}`);
-      assertSame(t, `${scenario.name}: stdout`, withReferenceVersion(result.stdout, scenario.stdout, version), entry.stdout, scenario.stdout === 'json');
-      assertSame(t, `${scenario.name}: stderr`, withCwdPlaceholder(result.stderr, commandCwd(folder)), entry.stderr, false);
-    });
+    test(`${scenario.name}: vscode-theme-audit ${shown(scenario.args)}${where(scenario)}`, (t) => check(t, scenario, scenario.args));
+  }
+});
+
+// The ci profile is the default: given explicitly, in either form, it writes the same outputs, with the same exit codes
+describe(`with --profile ci, the command writes what ${REFERENCE.name} ${REFERENCE.version} wrote`, { concurrency: availableParallelism() }, () => {
+  for (const [index, scenario] of SCENARIOS.entries()) {
+    const args = [...scenario.args, ...(index % 2 === 0 ? ['--profile', 'ci'] : ['--profile=ci'])];
+    test(`${scenario.name}: vscode-theme-audit ${shown(args)}${where(scenario)}`, (t) => check(t, scenario, args));
   }
 });
