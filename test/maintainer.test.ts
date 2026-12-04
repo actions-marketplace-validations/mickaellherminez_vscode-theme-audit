@@ -154,8 +154,8 @@ test('several themes have a table with their own numbers and links, then each it
   for (const id of ['understanding', 'methodology', 'technical', 'reproduce']) assert.ok(out.includes(`](#${id})`) && out.split(`<a id="${id}"></a>`).length === 2, id);
   // Two themes with one name keep their own files and numbers
   const rows = out.split('\n').filter((line) => /^\| \d \|/.test(line));
-  assert.match(rows[1] ?? '', /^\| 2 \| \[Oracle Dark\]\(#theme-2\) \| dark \| `themes\/dark\.json` \| 16 of 248 \| 21 of 37 \|$/);
-  assert.match(rows[4] ?? '', /^\| 5 \| \[Oracle Dark\]\(#theme-5\) \| dark \| `dark\.json` \| 16 of 248 \| 21 of 37 \|$/);
+  assert.match(rows[1] ?? '', /^\| 2 \| \[Oracle Dark\]\(#theme-2\) \| dark \| `themes\/dark\.json` \| 15 of 248 \| 21 of 37 \|$/);
+  assert.match(rows[4] ?? '', /^\| 5 \| \[Oracle Dark\]\(#theme-5\) \| dark \| `dark\.json` \| 15 of 248 \| 21 of 37 \|$/);
   const strict = await run([ORACLE, '--strict', ...MAINTAINER]);
   assert.ok(strict.out.includes('| dark | `themes/dark.json` | 3 of 15 | 0 of 0 |'), 'nothing measured is not zero below');
 });
@@ -310,6 +310,17 @@ test('files with the same name stay distinct, and a path outside what was audite
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+});
+
+test('the method says what VS Code does to the text of the terminal and to the text found, where the audit follows it', async () => {
+  const method = async (...args: string[]) => part((await run([DARK, ...args, ...MAINTAINER])).out, '## Methodology and limitations').split('\n');
+  const [general, strict] = [await method(), await method('--strict')];
+  const about = (lines: string[], subject: string) => lines.filter((line) => line.startsWith(`- **${subject}**`));
+  assert.deepEqual(about(general, 'Terminal text'), ['- **Terminal text** is measured after the minimum contrast of VS Code (4.5 by default), also when it is selected. VS Code makes this correction, not the theme: the color of the theme can have less contrast than the one measured.']);
+  assert.deepEqual(about(general, 'Find matches'), ['- **Find matches** have the text color that the theme gives them: `editor.findMatchForeground` for the current one, and `editor.findMatchHighlightForeground` for the others. Without it, VS Code keeps the syntax colors there, and only the text color of the editor is measured, not each syntax color.']);
+  // Strict mode measures neither: its method does not change
+  assert.deepEqual(about(strict, 'Terminal text'), ['- **Terminal text** is measured as the theme sets it, in strict mode.']);
+  assert.deepEqual(about(strict, 'Find matches'), []);
 });
 
 test('a theme that cannot be read says so, and nothing else about its colors', async () => {

@@ -14,7 +14,7 @@ Accessibility audit for Visual Studio Code color themes, for theme authors and t
 
 > **Status: early releases (0.2).** Version 0.2.0 added `.vsix` and Eclipse Open VSX™ inputs, configuration, Markdown reports and a GitHub Action; version 0.2.1 makes the counts and the measures of the reports exact, and measures transparent colors to tell apart as they show; version 0.2.2 adds an accessibility review for theme maintainers, `--profile maintainer` ([milestones](https://github.com/mickaellherminez/vscode-theme-audit/milestones)).
 
-These documents describe version **0.2.2**; the [CHANGELOG](CHANGELOG.md) lists the changes of each version. To try changes that are not released yet, run the [sources](#from-the-sources). The action workflows in this repository demonstrate its GitHub Action independently of npm publication.
+These documents describe the `main` branch. The latest version on npm is **0.2.2**, described by [its own documents](https://github.com/mickaellherminez/vscode-theme-audit/tree/v0.2.2#readme); the [CHANGELOG](CHANGELOG.md) lists what has changed since, under `Unreleased`, such as the colors and backgrounds that several checks measure. To try those changes before the next release, run the [sources](#from-the-sources): until then, their reports give the number 0.2.2 too. The action workflows in this repository demonstrate its GitHub Action independently of npm publication.
 
 ## Where it comes from
 
@@ -117,11 +117,11 @@ Oracle Dark (vs-dark): test/data/oracle-extension/themes/dark.json
   FAIL     activityBarBadge.foreground / activityBarBadge.background: #FFFFFF on #8FBCBB  2.08 < 4.5
   FAIL     Git graph: line 3: #994F00 on #151B26  2.85 < 3
   CONFUSED keyword / function (#D8DEE9 / #D8DEE9): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
-  263 checks: 232 pass, 16 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors not resolved within the scope of the audit (information)
+  263 checks: 233 pass, 15 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors not resolved within the scope of the audit (information)
   37 pairs to tell apart: 16 distinct in every vision, 21 confused in at least one vision; 84 of 148 pair–vision results under ΔE2000 7
   Achromatopsia: 21 of 21 syntax pairs under 7 (information)
 
-1 theme: 1 with failures, 100 failures (16 failed checks, 84 pair–vision results under the minimum)
+1 theme: 1 with failures, 99 failures (15 failed checks, 84 pair–vision results under the minimum)
 ```
 
 | Line | Meaning |
@@ -156,7 +156,7 @@ To fix a failure, change the color named in the line: a check named `foreground 
   "warnings": [],                                // about the extensions: their package.json and colors
   "themes": [{
     "label": "Oracle Dark", "file": "test/data/oracle-extension/themes/dark.json", "uiTheme": "vs-dark", "warnings": [],
-    "summary": { "checks": 263, "failed": 16, "missing": 8, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
+    "summary": { "checks": 263, "failed": 15, "missing": 8, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
     "checks": [
       { "label": "Line numbers", "value": 4.317608886674965, "minimum": 4.5, "status": "fail", "colors": ["#858585", "#1B2230"] }
     ],
@@ -166,7 +166,7 @@ To fix a failure, change the color named in the line: a check named `foreground 
     "achromatopsia": [{ "pair": ["keyword", "function"], "deltaE2000": 0, "cie76": 0, "colors": ["#D8DEE9", "#D8DEE9"] }]
   }],
   "variety": [],                                 // strict mode: the themes of one type compared with each other
-  "summary": { "themes": 1, "themesWithFailures": 1, "failures": 100, "unreadable": 0 }
+  "summary": { "themes": 1, "themesWithFailures": 1, "failures": 99, "unreadable": 0 }
 }
 ```
 
@@ -281,13 +281,13 @@ With the package installed in the project, `"$schema": "./node_modules/vscode-th
 
 A threshold can be raised freely. A lower one gives a warning at the top of the report, since the audit then no longer follows WCAG or the rule. The other minimums, such as those for a selection to stay visible (1.2 to 2), do not change: an exception covers a particular case.
 
-**Exceptions.** Each entry of `ignore` names a check by its exact label, as the report writes it, or a pair of colors, in either order. It applies to every theme of the extension unless `theme` names one, and to every vision unless `view` names one (`normal`, `protan`, `deutan` or `tritan`). Its `reason` is required. The report keeps each ignored check and pair: the text report shows them as `IGNORED` with their reason, and the JSON report gives them an `ignored` field with it. They do not count as failures, so they do not change the exit code. An exception that names nothing, such as a label with a typo, or that names only checks that pass, gives a warning: it can be removed before it hides a future failure.
+**Exceptions.** Each entry of `ignore` names a check by its exact label, as the report writes it, or a pair of colors, in either order. It applies to every theme of the extension unless `theme` names one, and to every vision unless `view` names one (`normal`, `protan`, `deutan` or `tritan`). Its `reason` is required. The report keeps each ignored check and pair: the text report shows them as `IGNORED` with their reason, and the JSON report gives them an `ignored` field with it. They do not count as failures, so they do not change the exit code. An exception that names nothing, such as a label with a typo, or that names only checks that pass, gives a warning: it can be removed before it hides a future failure. Five checks have another label in strict mode, the Git colors on the selection of a list: a configuration used in both modes needs an entry for each label (see [the differences between the two modes](docs/checks.md#differences-between-the-two-modes)).
 
 An invalid configuration stops the command with exit code `2` and says what is wrong. To go back to the defaults, delete the file, or the entries you no longer want. To keep the file out of the `.vsix` you publish, list it in `.vscodeignore`; the audit of that `.vsix` then uses the defaults, unless you give `--config`.
 
 ## What it checks
 
-The same measures as the audit of 365 Day & Night, with the same results on its 48 themes:
+The checks of the audit of 365 Day & Night. In [strict mode](#strict-mode), they give the same results as that audit on its 48 themes. By default, several of them follow what VS Code shows instead (see [the differences between the two modes](docs/checks.md#differences-between-the-two-modes)):
 
 | Check | What it measures | Minimum |
 | --- | --- | --- |
@@ -296,7 +296,7 @@ The same measures as the audit of 365 Day & Night, with the same results on its 
 | Styles (WCAG 1.4.1) | Comments in italics, invalid code underlined, deprecated code struck through, links underlined, Markdown headings and bold in bold, Markdown italics in italics | Information (a failure in strict mode) |
 | Achromatopsia | The same difference between the syntax colors, seen without color | Information |
 
-The colors measured are those that VS Code 1.147.0 shows: the theme, then the defaults of VS Code for the colors that the theme leaves out (see [Colors that a theme leaves out](#colors-that-a-theme-leaves-out)). In the terminal, the color measured is the one VS Code shows after its minimum contrast of 4.5:1. The semantic colors are checked when the theme enables semantic highlighting, since VS Code shows them only then. A transparent color is composed on what is under it, also for the colors that must stay distinct, which are measured on the background where VS Code draws them (the editor, its gutter, the side bar or the panel).
+The colors measured are those that VS Code 1.147.0 shows: the theme, then the defaults of VS Code for the colors that the theme leaves out (see [Colors that a theme leaves out](#colors-that-a-theme-leaves-out)). In the terminal, the color measured is the one VS Code shows after its minimum contrast of 4.5:1, also for a selected text: VS Code makes this correction, not the theme. The semantic colors are checked when the theme enables semantic highlighting, since VS Code shows them only then. A transparent color is composed on what is under it, also for the colors that must stay distinct, which are measured on the background where VS Code draws them (the editor, its gutter, the side bar or the panel).
 
 Each check, its keys, its minimum and its references are listed in [docs/checks.md](docs/checks.md). The references:
 
@@ -312,6 +312,7 @@ There will be no score, ranking or badge before a pilot with theme authors.
 
 - every color that a check uses must be set by the theme: a missing one is a failure, and the defaults of VS Code do not count;
 - the main text (editor, terminal, side bar, notebook cells) needs 7:1, and the terminal is measured with the colors of the theme, without the minimum contrast of VS Code;
+- several checks keep the color, the background or the minimum of the audit of 365 Day & Night, where general mode follows what VS Code shows: the find matches, the gutter, the debug console, the icons of the Activity Bar, the Git colors on the selection of a list, and the selections on a transparent part of the window ([each difference](docs/checks.md#differences-between-the-two-modes));
 - the styles of WCAG 1.4.1 are failures;
 - some recent keys and semantic rules must be set, and the status bar button of 365 Day & Night must be readable;
 - the themes of one type in an extension must look different from each other (variety).
@@ -378,12 +379,13 @@ Before version 1.0.0, the API can change in any release, as [Semantic Versioning
 - **Thresholds are project rules.** WCAG sets the contrast minimums. The color distinction threshold (ΔE2000 of 7) and the minimums for selections are practical rules, not standards: the ΔE2000 of 7 was chosen from the themes of 365 Day & Night, and no written reason was found for some of the others (see [where the minimums come from](docs/checks.md#where-the-minimums-come-from)). A configuration can change four thresholds, and ignore checks with a reason: a report made with one says so (see [Configuration](#configuration)).
 - **JSON themes only.** TextMate theme files (`.tmTheme`), an older format, are not read yet. Product icon and file icon themes are not color themes and are not read.
 - **Open VSX, not the Visual Studio Marketplace.** Extensions are downloaded from Open VSX only (see [Usage](#usage)). A `.vsix` must take less than 200 MB once extracted, in 10,000 files at most: a limit against archives made to fill the disk; theme extensions take a few megabytes.
-- **Default settings of VS Code.** The terminal is measured with its default minimum contrast (`terminal.integrated.minimumContrastRatio`: 4.5), and the selected text of the terminal without the adjustments of xterm.js.
+- **Default settings of VS Code.** The terminal is measured with its default minimum contrast (`terminal.integrated.minimumContrastRatio`: 4.5), its selected text too. A user who lowers this setting sees colors closer to those of the theme, which strict mode measures.
+- **The text found, without a color of its own.** VS Code keeps the syntax colors on a find match when the theme gives it no text color (`editor.findMatchForeground`, `editor.findMatchHighlightForeground`). The audit measures the text color of the editor there, not each syntax color.
 - **Settings of the user are not read.** The audit measures the theme as published, without `workbench.colorCustomizations`, `editor.tokenColorCustomizations` or `editor.semanticTokenColorCustomizations`. The semantic token types and scopes added by extensions other than the built-in JavaScript and TypeScript ones are not read either.
 - **Defaults of one version of VS Code.** The defaults change from one version to the next, a few keys at a time. The version used is written in the report (`vscode`) and in the package (`VSCODE_SOURCE`).
 - **Colors of the theme, not choices made in the code of a view.** When a key has no color, some views choose another one in their own code: the terminal, for example, takes the background of the panel when `terminal.background` has none. The audit gives the color of the key, except for the terminal and the notebook cells, whose replacement it follows.
 - **Files, not what an extension does when it runs.** The audit runs no code of the extension. An extension that changes colors once installed, for example by writing `workbench.colorCustomizations` or by adding its own styles to the window, is measured as its theme files declare it, without those changes.
-- **Default places.** A transparent color to tell apart is measured on the background where VS Code draws it by default: the Git graph on the side bar, though a user can move it to the panel; a highlighted or selected line is not considered (see [docs/checks.md](docs/checks.md#colors-that-must-stay-distinct)).
+- **Default places.** A transparent color to tell apart is measured on the background where VS Code draws it by default: the Git graph on the side bar, though a user can move it to the panel; a highlighted or selected line is not considered (see [docs/checks.md](docs/checks.md#colors-that-must-stay-distinct)). A transparent side bar, panel or terminal is composed on the editor background, which is not what VS Code draws there (see [how a check is measured](docs/checks.md#how-a-check-is-measured)).
 - **Colors, not rendering.** The audit reads the theme files. It does not look at a rendered window, antialiasing or a display. Its token colors were checked against the editor of VS Code itself on five themes (see [CONTRIBUTING](CONTRIBUTING.md#checked-in-the-editor-of-vs-code)).
 
 ## Pilot with theme authors

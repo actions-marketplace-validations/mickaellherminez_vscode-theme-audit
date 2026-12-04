@@ -5,19 +5,22 @@
 // a result, the output expected is the one of the reference itself.
 //
 // What a rule declares is measured here from its keys, never read in the report of the sources: the two colors as they
-// show, their contrast and the status, then the thresholds and the exceptions of the configuration. The summaries and
-// the exit code are counted again from the results. The text and Markdown reports are written from the same data as the
-// JSON report. The control first checks that the sources still write those of the reference from its JSON report, byte
-// for byte: no rule can change their wording. Then it writes the expected ones from the expected report, with the
-// functions of the sources in the golden tests, which run without npm, and with those of the reference in --compare.
+// show, with the correction of the terminal when the rule declares it, their contrast and the status, then the
+// thresholds and the exceptions of the configuration. The summaries and the exit code are counted again from the
+// results. The text and Markdown reports are written from the same data as the JSON report. The control first checks
+// that the sources still write those of the reference from its JSON report, byte for byte: no rule can change their
+// wording. Then it writes the expected ones from the expected report, with the functions of the sources in the golden
+// tests, which run without npm, and with those of the reference in --compare.
 //
 // The control uses the functions of the package that read a theme, find the color of a key, compose and compare two
-// colors, and apply a configuration, which have their own tests. It proves that the sources do what the rules say, not
-// that a rule is what VS Code shows: the pull request that adds the rule gives that proof.
+// colors, correct a text as the terminal does, and apply a configuration, which have their own tests. It proves that the
+// sources do what the rules say, not that a rule is what VS Code shows: the pull request that adds the rule gives that
+// proof.
 
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+import { terminalColor } from '../src/audit.ts';
 import type { Check, Distinction } from '../src/audit.ts';
 import { contrast, over, parse } from '../src/color.ts';
 import { WorkbenchColors, extensionColors } from '../src/colors.ts';
@@ -58,7 +61,7 @@ function themeColors(file: string, uiTheme: UiTheme): WorkbenchColors {
 }
 
 /** The check that a rule gives for a theme, before its configuration. */
-function measure({ label, color, on, minimum, information }: Measure, colors: WorkbenchColors, uiTheme: UiTheme): Check {
+function measure({ label, color, on, terminalContrast, minimum, information }: Measure, colors: WorkbenchColors, uiTheme: UiTheme): Check {
   const find = (key: Key) => [key].flat().map((name) => colors.get(name).color).find((found) => found !== undefined);
   // Each color over the one under it, from the last one, whose transparency the audit ignores. A color that is not
   // there, or that is transparent over nothing, gives a missing result.
@@ -71,8 +74,10 @@ function measure({ label, color, on, minimum, information }: Measure, colors: Wo
   const needed = typeof minimum === 'number' ? minimum : minimum[uiTheme];
   const more = information ? { information: true as const } : {};
   if (top === undefined || under === undefined) return { label, value: null, minimum: needed, status: 'missing', ...more };
-  const value = contrast(top, under);
-  return { label, value, minimum: needed, status: value >= needed ? 'pass' : 'fail', colors: [top, under], ...more };
+  // The terminal only changes a text under its own minimum contrast, which is not the one of the check
+  const shown = terminalContrast === undefined ? top : terminalColor(top, under, terminalContrast);
+  const value = contrast(shown, under);
+  return { label, value, minimum: needed, status: value >= needed ? 'pass' : 'fail', colors: [shown, under], ...more };
 }
 
 /** Measures the rules of a theme, with its configuration; its files are read at the first rule. */

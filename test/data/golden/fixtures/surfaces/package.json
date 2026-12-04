@@ -1,0 +1,18 @@
+{
+  "name": "vscode-theme-audit-golden-surfaces",
+  "displayName": "vscode-theme-audit golden surfaces",
+  "description": "Test extension of vscode-theme-audit: four themes, one per type, where each part of the window has a background of its own, opaque or transparent.",
+  "version": "0.0.0",
+  "publisher": "vscode-theme-audit",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Surfaces Dark", "uiTheme": "vs-dark", "path": "./themes/dark.json" },
+      { "label": "Surfaces Light", "uiTheme": "vs", "path": "./themes/light.json" },
+      { "label": "Surfaces High Contrast Dark", "uiTheme": "hc-black", "path": "./themes/hc-dark.json" },
+      { "label": "Surfaces High Contrast Light", "uiTheme": "hc-light", "path": "./themes/hc-light.json" }
+    ]
+  }
+}

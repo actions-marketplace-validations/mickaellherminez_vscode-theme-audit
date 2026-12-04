@@ -6,7 +6,8 @@
 //
 // A change made on purpose is declared, and nothing else may change: in the reports of general mode, the results that
 // test/golden-rules.ts names (test/golden-control.ts computes the report expected), not the wording; in the maintainer
-// review, the help and the messages, the texts of INTENDED_CHANGES; in the reports of strict mode, nothing.
+// review, the help and the messages, the texts of INTENDED_CHANGES, and for the inputs that are not scenarios the notes
+// of REVIEW_NOTES; in the reports of strict mode, nothing.
 //
 // Two differences are replaced, each where it is checked: the version of the tool, at the places where each format
 // writes it, and the folder where the command runs, at the start of the absolute paths of stderr. A third one is
@@ -100,13 +101,20 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('precision-markdown', [`--config=${FIXTURES}/precision.json`, ORACLE, '--format=markdown'], 'markdown', 1),
   scenario('precision-json', [`--config=${FIXTURES}/precision.json`, `${ORACLE}/themes/dark.json`, '--json'], 'json', 1),
   scenario('precision-extension-json', [`--config=${FIXTURES}/precision.json`, ORACLE, '--json'], 'json', 1),
+  // Four themes, one per type, where each part of the window has a background of its own, opaque or transparent: in
+  // general mode, each rule of test/golden-rules.ts changes one of their results, also those that change nothing in the
+  // other scenarios or in the corpus
+  scenario('surfaces-json', [`${FIXTURES}/surfaces`, '--json'], 'json', 1),
+  scenario('surfaces-json-strict', [`${FIXTURES}/surfaces`, '--json', '--strict'], 'json', 1),
   // An extension with its own .vscode-theme-audit.json, a theme that can be read and one that cannot: exit code 2,
   // with the report
   scenario('unreadable-theme-text', [`${FIXTURES}/extension`], 'text', 2),
   scenario('unreadable-theme-json', [`${FIXTURES}/extension`, '--json'], 'json', 2),
   scenario('unreadable-theme-markdown', [`${FIXTURES}/extension`, '--format=markdown'], 'markdown', 2),
-  // The maintainer review in strict mode: four themes that fail, the 48 themes of 365 Day & Night, and the variety
+  // The maintainer review in strict mode: four themes that fail, four others that set the colors of the debug console,
+  // the 48 themes of 365 Day & Night, and the variety
   scenario('oracle-review-strict', [ORACLE, '--strict', '--profile', 'maintainer'], 'review', 1),
+  scenario('surfaces-review-strict', [`${FIXTURES}/surfaces`, '--strict', '--profile=maintainer'], 'review', 1),
   scenario('365-review-strict', [DAY_NIGHT, '--profile=maintainer', '--strict'], 'review', 0),
   scenario('variety-review-strict', ['--profile', 'maintainer', `${FIXTURES}/variety`, '--strict'], 'review', 0),
   // Errors that stop the command: nothing on stdout, a message on stderr, exit code 2. The paths that they give are
@@ -161,7 +169,63 @@ export interface IntendedChange {
   scenarios: readonly string[];
 }
 
-export const INTENDED_CHANGES: readonly IntendedChange[] = [];
+/** The review says what else has the color of the two checks below, in both modes: general mode has no scenario. */
+const STANDARD_OUTPUT = 'part 2, standard output of a debugged program (#68): it has the class info, so the color debugConsole.infoForeground (debugSession.ts, replViewer.ts)';
+
+export const INTENDED_CHANGES: readonly IntendedChange[] = [
+  {
+    why: STANDARD_OUTPUT,
+    before: '| `Debug console: infoForeground`<br>Debug: **4.03:1**, minimum 4.5:1<br>WCAG 1.4.3 |',
+    after: '| `Debug console: infoForeground`<br>Debug: **4.03:1**, minimum 4.5:1<br>WCAG 1.4.3<br>The standard output of a debugged program has this color too. |',
+    scenarios: ['surfaces-review-strict'],
+  },
+  {
+    why: STANDARD_OUTPUT,
+    before: '| `Debug console: infoForeground selected`<br>Debug: **2.32:1**, minimum 4.5:1<br>WCAG 1.4.3 |',
+    after: '| `Debug console: infoForeground selected`<br>Debug: **2.32:1**, minimum 4.5:1<br>WCAG 1.4.3<br>The standard output of a debugged program has this color too. |',
+    scenarios: ['surfaces-review-strict'],
+  },
+];
+
+/**
+ * A note that the maintainer review writes next to some results, and that the reference does not write. The intended
+ * changes give the exact text of each scenario, with its measures; this says the same for any input, so that `--compare`
+ * can check the reviews of a corpus. Both must give the same text for the scenarios.
+ */
+export interface ReviewNote {
+  /** The task of the issue that adds it. */
+  task: string;
+  /** Why the review says it. */
+  why: string;
+  /** The labels of the checks, as the review of the reference names them. */
+  checks: readonly string[];
+  /** The note, at the end of the first cell of each row of the review about one of these checks. */
+  note: string;
+}
+
+export const REVIEW_NOTES: readonly ReviewNote[] = [
+  {
+    task: 'Part 2, standard output of a debugged program (#68)',
+    why: 'it has the class info, so the color debugConsole.infoForeground (debugSession.ts, replViewer.ts), which its name does not say',
+    checks: ['Debug console: infoForeground', 'Debug console: infoForeground selected'],
+    note: 'The standard output of a debugged program has this color too.',
+  },
+];
+
+/**
+ * What the sources must write for a strict review of the reference, whatever its input: the same text, with the notes
+ * declared. A row about a measure starts with its checks, then their measure: ``| `<check>`, `<check>`<br>… | … |``.
+ */
+export function withReviewNotes(review: string, notes: readonly ReviewNote[] = REVIEW_NOTES): string {
+  return review.split('\n').map((line) => {
+    const [cell = '', ...others] = line.split(' | ');
+    const [checks = '', ...measure] = cell.split('<br>');
+    if (!checks.startsWith('| `') || measure.length === 0 || others.length === 0) return line;
+    const named = checks.slice('| '.length).split(', ');
+    const added = notes.filter((note) => note.checks.some((check) => named.includes(`\`${check}\``))).map(({ note }) => `<br>${note}`);
+    return [cell + added.join(''), ...others].join(' | ');
+  }).join('\n');
+}
 
 interface Texts {
   stdout: string;

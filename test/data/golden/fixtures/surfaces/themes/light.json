@@ -1,0 +1,43 @@
+{
+  // A transparent side bar, panel and terminal: the selections are transparent too, and show on what is under both.
+  "name": "Surfaces Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#FAF9F5",
+    "editor.foreground": "#2B2B33",
+    "foreground": "#3A3A44",
+    "sideBar.background": "#00000000",
+    "list.activeSelectionBackground": "#3F6FD633",
+    "list.activeSelectionForeground": "#1B2440",
+    "list.inactiveSelectionBackground": "#3F6FD61F",
+    "list.inactiveSelectionForeground": "#1B2440",
+    "list.hoverBackground": "#3F6FD614",
+    "list.hoverForeground": "#1B2440",
+    "gitDecoration.modifiedResourceForeground": "#7A5200",
+    "gitDecoration.addedResourceForeground": "#2F6B1E",
+    "gitDecoration.deletedResourceForeground": "#A3211C",
+    "gitDecoration.untrackedResourceForeground": "#14663F",
+    "gitDecoration.conflictingResourceForeground": "#8A2E9B",
+    "terminal.background": "#1B244014",
+    "terminal.foreground": "#2B2B33",
+    "terminal.selectionBackground": "#3F6FD64D",
+    "terminal.inactiveSelectionBackground": "#3F6FD633",
+    "panel.background": "#1B24400F",
+    "selection.background": "#3F6FD64D",
+    "debugConsole.warningForeground": "#7A5200",
+    "debugConsole.errorForeground": "#A3211C",
+    "debugConsole.sourceForeground": "#4A4A57",
+    "editorGutter.background": "#1B24400A",
+    // The text found keeps its own color: the theme gives it none
+    "editor.findMatchBackground": "#F2C94C",
+    "editor.findMatchHighlightBackground": "#F2C94C66",
+    "activityBar.background": "#00000000",
+    "activityBar.foreground": "#6E6E7A",
+    "activityBar.inactiveForeground": "#8A8A96"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#6B6B78", "fontStyle": "italic" } },
+    { "scope": "keyword", "settings": { "foreground": "#7A2EA0" } },
+    { "scope": "string", "settings": { "foreground": "#2F6B1E" } }
+  ]
+}

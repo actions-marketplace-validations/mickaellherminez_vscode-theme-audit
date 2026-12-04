@@ -1,0 +1,27 @@
+{
+  // In high contrast, text needs 7:1, icons need 3:1, and the terminal still corrects its text to 4.5:1.
+  "name": "Surfaces High Contrast Dark",
+  "type": "hcDark",
+  "colors": {
+    "editor.background": "#000000",
+    "editor.foreground": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "terminal.selectionBackground": "#65116E",
+    "terminal.selectionForeground": "#6524E9",
+    // The terminal has the background of the panel
+    "panel.background": "#14182B",
+    "selection.background": "#2F4FA8",
+    "editorGutter.background": "#30343F",
+    "editorLineNumber.foreground": "#A0A0A0",
+    "activityBar.background": "#000000",
+    "activityBar.foreground": "#8C8C8C",
+    "activityBar.inactiveForeground": "#767676",
+    "list.activeSelectionBackground": "#1F3FA0",
+    "list.inactiveSelectionBackground": "#1C1C1C"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#9FD89F", "fontStyle": "italic" } },
+    { "scope": "keyword", "settings": { "foreground": "#FFB3FF" } },
+    { "scope": "string", "settings": { "foreground": "#FFD28A" } }
+  ]
+}

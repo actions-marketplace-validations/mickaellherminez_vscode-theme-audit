@@ -1,0 +1,57 @@
+{
+  // Opaque backgrounds, a different one for each part of the window: a color measured on the wrong one shows.
+  "name": "Surfaces Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1D2433",
+    "editor.foreground": "#D6DCEB",
+    "foreground": "#8791A6",
+    // The gutter is lighter than the editor
+    "editorGutter.background": "#566179",
+    "editorLineNumber.foreground": "#8E99B3",
+    "editorLineNumber.activeForeground": "#A9B4CC",
+    "editorGutter.addedBackground": "#4F9A66",
+    "editorGutter.modifiedBackground": "#3E93B8",
+    "editorGutter.deletedBackground": "#D0605E",
+    "testing.runAction": "#63B27A",
+    // The theme gives a color to the text of the current match, and another one to the text of the others
+    "editor.findMatchBackground": "#F2C94C",
+    "editor.findMatchForeground": "#1A1A1A",
+    "editor.findMatchHighlightBackground": "#4A5F2E",
+    "editor.findMatchHighlightForeground": "#A3AD6B",
+    // The terminal and the panel, where the debug console is
+    "terminal.background": "#0E1119",
+    "terminal.foreground": "#DDE2EE",
+    "terminal.selectionBackground": "#65116E",
+    "terminal.selectionForeground": "#6524E9",
+    "terminal.inactiveSelectionBackground": "#3A1140",
+    "panel.background": "#3B4356",
+    "selection.background": "#6C7BC466",
+    "debugConsole.infoForeground": "#4B6FD0",
+    "debugConsole.warningForeground": "#B58A2A",
+    "debugConsole.errorForeground": "#D96A63",
+    "debugConsole.sourceForeground": "#8F98AB",
+    // The lists of the side bar
+    "sideBar.background": "#161B27",
+    "list.activeSelectionBackground": "#7A5AE0",
+    "list.activeSelectionForeground": "#FFFFFF",
+    "list.inactiveSelectionBackground": "#2A3147",
+    "list.inactiveSelectionForeground": "#D6DCEB",
+    "list.hoverBackground": "#222940",
+    "list.hoverForeground": "#D6DCEB",
+    "gitDecoration.modifiedResourceForeground": "#D9B26A",
+    "gitDecoration.addedResourceForeground": "#79C08A",
+    "gitDecoration.deletedResourceForeground": "#E07A74",
+    "gitDecoration.untrackedResourceForeground": "#69C7A8",
+    "gitDecoration.conflictingResourceForeground": "#D79BE6",
+    // Icons between 3:1 and 4.5:1
+    "activityBar.background": "#2B3346",
+    "activityBar.foreground": "#8A93A8",
+    "activityBar.inactiveForeground": "#7C859B"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#7F8AA3", "fontStyle": "italic" } },
+    { "scope": "keyword", "settings": { "foreground": "#C792EA" } },
+    { "scope": "string", "settings": { "foreground": "#A5D6A7" } }
+  ]
+}

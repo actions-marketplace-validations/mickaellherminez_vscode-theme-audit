@@ -19,9 +19,9 @@ import { expectedOutput, expectedReport, reportDifferences, unusedRules } from '
 import type { Expected } from './golden-control.ts';
 import { RULES } from './golden-rules.ts';
 import {
-  GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, ROOT, SCENARIOS, commandCwd, compareJson,
+  GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareJson,
   compareOutput, firstDifference, generalFormat, intendedChangeProblem, jsonScenario, readManifest, run, sameEnvironment,
-  sha256, storedText, withCwdPlaceholder, withIntendedChanges, withReferenceVersion,
+  sha256, storedText, withCwdPlaceholder, withIntendedChanges, withReferenceVersion, withReviewNotes,
 } from './golden.ts';
 import type { IntendedChange, Run, Scenario } from './golden.ts';
 
@@ -187,7 +187,7 @@ const shown = (args: readonly string[]) => args.map((arg) => (arg === '' || /\s/
 const where = (scenario: Scenario) => (scenario.cwd === '.' ? '' : ` (in ${scenario.cwd})`);
 
 test(`without a rule, the control expects the outputs and the exit codes of ${REFERENCE.version} in general mode`, () => {
-  assert.equal(GENERAL.length, 19);
+  assert.equal(GENERAL.length, 20);
   for (const scenario of GENERAL) {
     const { exitCode, stdout } = reference(scenario);
     const json = jsonScenario(scenario);
@@ -208,7 +208,7 @@ test('each intended change is about the maintainer review, the help or a message
   for (const change of INTENDED_CHANGES) assert.equal(problem(change), undefined, change.why);
 
   // Changes written for this test
-  const scenarios = ['oracle-review-strict', '365-review-strict', 'variety-review-strict'];
+  const scenarios = ['oracle-review-strict', 'surfaces-review-strict', '365-review-strict', 'variety-review-strict'];
   const title = { why: 'another title', before: '\n## Methodology and limitations\n', after: '\n## How it was measured\n', scenarios };
   assert.equal(problem(title), undefined);
   for (const name of scenarios) {
@@ -224,9 +224,32 @@ test('each intended change is about the maintainer review, the help or a message
     }
   }
   assert.match(String(problem({ ...title, after: title.before })), /changes nothing/);
-  assert.match(String(problem({ ...title, scenarios: scenarios.slice(1) })), /the references that write it are those of oracle-review-strict, 365-review-strict, variety-review-strict, not 365-review-strict, variety-review-strict/);
+  assert.match(String(problem({ ...title, scenarios: scenarios.slice(1) })), /the references that write it are those of oracle-review-strict, surfaces-review-strict, 365-review-strict, variety-review-strict, not surfaces-review-strict, 365-review-strict, variety-review-strict/);
   // The reports have rules in general mode, and do not change in strict mode
   assert.match(String(problem({ ...title, scenarios: ['oracle-text', 'oracle-text-strict', ...scenarios] })), /it names reports.*: oracle-text, oracle-text-strict$/);
+});
+
+test('the notes of the review, declared for any input of --compare, are the intended changes of the scenarios', () => {
+  const reviews = SCENARIOS.filter(({ stdout }) => stdout === 'review').map((scenario) => ({ name: scenario.name, outputs: reference(scenario) }));
+  for (const { name, outputs } of reviews) assert.equal(withReviewNotes(outputs.stdout), withIntendedChanges(name, outputs).stdout, name);
+  // Each check of a note is in a scenario: the test above shows that the sources write it
+  for (const note of REVIEW_NOTES) {
+    for (const check of note.checks) {
+      assert.deepEqual(reviews.filter(({ outputs: { stdout } }) => withReviewNotes(stdout, [{ ...note, checks: [check] }]) !== stdout).map(({ name }) => name), ['surfaces-review-strict'], check);
+    }
+  }
+
+  const note = { task: 'a task', why: 'a reason', checks: ['Text: a', 'Text: b'], note: 'A note.' };
+  const colors = '`#111111` `a.foreground` (set by the theme)<br>`#000000` `a.background` (set by the theme) |';
+  const row = (checks: string, more = '') => `| ${checks}<br>Debug: **1.11:1**, minimum 4.5:1<br>WCAG 1.4.3${more} | ${colors}`;
+  // Once at the end of the first cell of each row about one of its checks, alone or with others
+  for (const checks of ['`Text: a`', '`Text: b`', '`Text: a`, `Text: b`', '`Text: 0`, `Text: b`']) {
+    assert.equal(withReviewNotes(`before\n${row(checks)}\nafter\n`, [note]), `before\n${row(checks, '<br>A note.')}\nafter\n`, checks);
+  }
+  // Nowhere else: another check, even with a close name, the same name in a paragraph, or a row without a measure
+  for (const line of [row('`Text: ab`'), row('`Text: a selected`'), row('Text: a'), 'About `Text: a`<br>Debug | x |', '| `Text: a` | `Text: b`<br>x |', '| Debug<br>`Text: a` | x |', '| --- | --- |']) {
+    assert.equal(withReviewNotes(line, [note]), line, line);
+  }
 });
 
 describe(`the command writes what ${REFERENCE.name} ${REFERENCE.version} wrote`, { concurrency: availableParallelism() }, () => {

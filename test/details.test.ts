@@ -40,6 +40,9 @@ function write(path: string, content: unknown): string {
 }
 
 const BASE = { 'editor.background': '#1E1E2E', 'editor.foreground': '#CDD6F4' };
+const BACKGROUND: TracedColor = { color: '#1E1E2E', source: { kind: 'key', key: 'editor.background', origin: 'theme', file: 0 } };
+/** The gutter of a theme that gives it no background: the default reads the one of the editor. */
+const GUTTER: TracedColor = { color: '#1E1E2E', source: { kind: 'key', key: 'editorGutter.background', origin: 'derived', reads: [BACKGROUND] } };
 let files = 0;
 
 /** A theme written in a file, audited with its details. */
@@ -66,11 +69,12 @@ function colorsOf(detail: CheckDetails): [TracedColor, TracedColor] {
 
 describe('where a color comes from', () => {
   test('a key that the theme sets, and one that VS Code gives, alone or from other keys', () => {
-    const { check } = audit({ colors: { 'editorLineNumber.foreground': '#585B70', 'badge.foreground': '#FFFFFF' } });
-    assert.deepEqual(check('Line numbers').colors, [
-      { color: '#585B70', source: { kind: 'key', key: 'editorLineNumber.foreground', origin: 'theme', file: 0 } },
-      { color: '#1E1E2E', source: { kind: 'key', key: 'editor.background', origin: 'theme', file: 0 } },
-    ]);
+    const content = { colors: { 'editorLineNumber.foreground': '#585B70', 'badge.foreground': '#FFFFFF' } };
+    const { check } = audit(content);
+    const number = { color: '#585B70', source: { kind: 'key', key: 'editorLineNumber.foreground', origin: 'theme', file: 0 } };
+    assert.deepEqual(check('Line numbers').colors, [number, GUTTER]);
+    // Strict mode measures them on the editor, not on its gutter
+    assert.deepEqual(audit(content, 'vs-dark', { strict: true }).check('Line numbers').colors, [number, BACKGROUND]);
     assert.deepEqual(check('badge.foreground / badge.background').colors[1], { color: '#4D4D4D', source: { kind: 'key', key: 'badge.background', origin: 'default' } });
     // A chain of defaults, down to the color that it starts from, then composed since it is transparent
     const placeholder = check('Inline chat: placeholder').colors[0];
@@ -130,6 +134,15 @@ describe('where a color comes from', () => {
     // The audit: the selected text of the terminal keeps its color when the theme gives no other
     const selected = audit({ colors: { 'terminal.selectionBackground': '#45475A' } }).check('Terminal: selected text').colors[0].source;
     assert.ok(selected.kind === 'fallback' && selected.by === 'audit' && selected.missing.source.kind === 'key' && selected.missing.source.key === 'terminal.selectionForeground');
+    // The same for the text found, which keeps its syntax color when the theme gives no other
+    for (const [label, key, background] of [['Find: text / current match', 'editor.findMatchForeground', 'editor.findMatchBackground'], ['Find: text / other matches', 'editor.findMatchHighlightForeground', 'editor.findMatchHighlightBackground']] as const) {
+      const found = (colors: Record<string, string>) => audit({ colors: { [background]: '#3A3320', ...colors } }).check(label).colors[0];
+      assert.deepEqual(found({}), {
+        color: '#CDD6F4',
+        source: { kind: 'fallback', by: 'audit', missing: { color: undefined, source: { kind: 'key', key, origin: 'none' } }, used: { color: '#CDD6F4', source: { kind: 'key', key: 'editor.foreground', origin: 'theme', file: 0 } } },
+      });
+      assert.deepEqual(found({ [key]: '#FFF4D6' }), { color: '#FFF4D6', source: { kind: 'key', key, origin: 'theme', file: 0 } });
+    }
   });
 
   test('a second key is not read when the first one has a color: its default may be one that cannot be resolved', () => {
@@ -146,11 +159,14 @@ describe('where a color comes from', () => {
 
   test('a transparent color, composed on what is under it', () => {
     const { check } = audit({ colors: { 'editor.selectionBackground': '#CDD6F440', 'editorLineNumber.foreground': '#CDD6F480' } });
-    const background = { color: '#1E1E2E', source: { kind: 'key', key: 'editor.background', origin: 'theme', file: 0 } };
-    const selection = { color: '#4A4C60', source: { kind: 'composed', color: { color: '#CDD6F440', source: { kind: 'key', key: 'editor.selectionBackground', origin: 'theme', file: 0 } }, on: background } };
+    const selection = { color: '#4A4C60', source: { kind: 'composed', color: { color: '#CDD6F440', source: { kind: 'key', key: 'editor.selectionBackground', origin: 'theme', file: 0 } }, on: BACKGROUND } };
     assert.deepEqual(check('Editor: selected text').colors[1], selection);
-    assert.deepEqual(check('Editor: selection visible on the background').colors, [selection, background]);
-    assert.deepEqual(check('Line numbers').colors[0], { color: '#767A91', source: { kind: 'composed', color: { color: '#CDD6F480', source: { kind: 'key', key: 'editorLineNumber.foreground', origin: 'theme', file: 0 } }, on: background } });
+    assert.deepEqual(check('Editor: selection visible on the background').colors, [selection, BACKGROUND]);
+    assert.deepEqual(check('Line numbers').colors[0], { color: '#767A91', source: { kind: 'composed', color: { color: '#CDD6F480', source: { kind: 'key', key: 'editorLineNumber.foreground', origin: 'theme', file: 0 } }, on: GUTTER } });
+    // A transparent side bar is on the editor, and the selection of its list on both
+    const list = audit({ colors: { 'sideBar.background': '#CDD6F41A', 'list.activeSelectionBackground': '#89B4FA40', 'list.activeSelectionForeground': '#FFFFFF' } }).check('list.activeSelectionForeground / list.activeSelectionBackground').colors[1];
+    const side = { color: '#303142', source: { kind: 'composed', color: { color: '#CDD6F41A', source: { kind: 'key', key: 'sideBar.background', origin: 'theme', file: 0 } }, on: BACKGROUND } };
+    assert.deepEqual(list, { color: '#465270', source: { kind: 'composed', color: { color: '#89B4FA40', source: { kind: 'key', key: 'list.activeSelectionBackground', origin: 'theme', file: 0 } }, on: side } });
     // An alpha of FF is not a composition
     assert.deepEqual(audit({ colors: { 'editorLineNumber.foreground': '#585B70FF' } }).check('Line numbers').colors[0].source, { kind: 'key', key: 'editorLineNumber.foreground', origin: 'theme', file: 0 });
   });
@@ -167,6 +183,12 @@ describe('where a color comes from', () => {
     assert.equal(check('Terminal ANSI Green').colors[0].source.kind, 'key');
     // Strict mode measures the color of the theme
     assert.deepEqual(audit({ colors }, 'vs-dark', { strict: true }).check('Terminal ANSI Blue').colors[0], { color: '#2A2A5A', source: { kind: 'key', key: 'terminal.ansiBlue', origin: 'theme', file: 0 } });
+    // The selected text is adjusted too, on its selection
+    const selection = { 'terminal.background': '#0E1119', 'terminal.selectionBackground': '#65116E', 'terminal.selectionForeground': '#6524E9' };
+    const written = { color: '#6524E9', source: { kind: 'key', key: 'terminal.selectionForeground', origin: 'theme', file: 0 } };
+    const on = { color: '#65116E', source: { kind: 'key', key: 'terminal.selectionBackground', origin: 'theme', file: 0 } };
+    assert.deepEqual(audit({ colors: selection }).check('Terminal: selected text').colors, [{ color: '#B798F7', source: { kind: 'terminal', color: written, on, minimum: 4.5 } }, on]);
+    assert.deepEqual(audit({ colors: selection }, 'vs-dark', { strict: true }).check('Terminal: selected text').colors, [written, on]);
   });
 
   test('the TextMate rule that sets a color, which may not be the most specific one', () => {
@@ -245,10 +267,11 @@ describe('what a check measures, and where its minimum comes from', () => {
       });
     }
     assert.deepEqual(Object.fromEntries([...labels].map(([name, set]) => [name, [...set].sort()])), {
-      nonText: ['Cursor', 'Find: border of the current match', 'Focus indicator', 'Git graph: …', 'Indicator …', 'Merge: handled conflict', 'Merge: unhandled conflict', 'Notebook: border of the focused cell', 'Symbol: …', 'Testing: …'],
+      nonText: ['Cursor', 'Find: border of the current match', 'Focus indicator', 'Git graph: …', 'Indicator …', 'Merge: handled conflict', 'Merge: unhandled conflict', 'Notebook: border of the focused cell', 'Symbol: …', 'Testing: …',
+        'activityBar.foreground / activityBar.background', 'activityBar.inactiveForeground / activityBar.background'],
       ansiBlack: ['Terminal ANSI Black', 'Terminal ANSI BrightBlack'],
       gitIgnored: ['gitDecoration.ignoredResourceForeground / sideBar.background'],
-      gitSelected: ['added', 'conflicting', 'deleted', 'modified', 'untracked'].map((state) => `gitDecoration.${state}ResourceForeground / list.activeSelectionBackground`),
+      gitSelected: ['added', 'conflicting', 'deleted', 'modified', 'untracked'].map((state) => `gitDecoration.${state}ResourceForeground / list.inactiveSelectionBackground`),
       syntaxSelected: ['Semantic: parameter selected', 'Token: … selected'],
       occurrencesHighContrast: ['Occurrences: border'],
       selectionVisibleHighContrast: ['Editor: selection visible on the background', 'Terminal: selection visible'],

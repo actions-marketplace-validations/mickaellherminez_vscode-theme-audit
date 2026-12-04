@@ -1,6 +1,7 @@
-// The automatic control of general mode (test/golden-control.ts), with rules written for these tests only: none of them is
-// about VS Code. The outputs that it must accept are written by hand from those of the reference, with colors that the
-// theme files give and contrasts computed apart, so that the control does not prove itself.
+// The automatic control of general mode (test/golden-control.ts), with rules written for these tests only: none of them
+// is about VS Code, except the text that the terminal corrects. The outputs that it must accept are written by hand from
+// those of the reference, with colors that the theme files give, or that VS Code showed, and contrasts computed apart,
+// so that the control does not prove itself.
 
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
@@ -219,6 +220,102 @@ test('the configuration applies to the result of a rule: its thresholds, and its
   // precision.json sets the threshold of text to 4.32: it replaces the minimum of 4.5, and no other one
   isClose(result('precision-extension-json', numbers('Test: text', 4.5)).check, { label: 'Test: text', value: measured.value, minimum: 4.32, status: 'fail', colors: measured.colors });
   isClose(result('precision-extension-json', numbers('Test: other', 4.3)).check, { label: 'Test: other', value: measured.value, minimum: 4.3, status: 'pass', colors: measured.colors });
+});
+
+describe('a text that the terminal corrects', () => {
+  // VS Code 1.147.0 shows #B798F7 for the selected text #6524E9 on #65116E, with both renderers of its terminal: read on
+  // the screen. #D7C5FC is what the same steps of 10% give for 7:1, computed apart, like each contrast.
+  const LABEL = 'Terminal: selected text';
+  const [DARK, HIGH_CONTRAST] = ['Surfaces Dark', 'Surfaces High Contrast Dark'];
+  const shown = { value: 4.760282468614882, colors: ['#B798F7', '#65116E'] } satisfies Partial<Check>;
+  const written = { value: 1.6045435804332036, colors: ['#6524E9', '#65116E'] } satisfies Partial<Check>;
+  const reached7 = { value: 7.1457095456634505, colors: ['#D7C5FC', '#65116E'] } satisfies Partial<Check>;
+  const other = { value: 4.7669442544839065, colors: ['#B798F8', '#65116E'] } satisfies Partial<Check>;
+  const measured = {
+    label: LABEL, color: ['terminal.selectionForeground', 'terminal.foreground'],
+    on: ['terminal.selectionBackground', ['terminal.background', 'panel.background'], 'editor.background'],
+    minimum: { vs: 4.5, 'vs-dark': 4.5, 'hc-black': 7, 'hc-light': 7 }, information: false,
+  } satisfies Measure;
+  // The minimum of the check is 7 in high contrast, and the one of the terminal stays 4.5
+  const corrected: Rule = { ...rule(LABEL, { ...measured, terminalContrast: 4.5 }), types: ['vs-dark', 'hc-black'] };
+
+  const surfaces = output('surfaces-json');
+  /** A report with another result in a theme, and the counts that follow. */
+  const give = (json: string, name: string, result: Partial<Check>) => edit(json, (report) => {
+    const theme = themeOf(report, name);
+    const before = checkOf(theme, LABEL);
+    const after = { ...before, ...result };
+    theme.checks[indexOf(theme, LABEL)] = after;
+    const failures = Number(after.status === 'fail') - Number(before.status === 'fail');
+    (theme.summary ?? assert.fail()).failed += failures;
+    report.summary.failures += failures;
+  });
+  const right = give(give(surfaces, DARK, { ...shown, status: 'pass' }), HIGH_CONTRAST, { ...shown, status: 'fail' });
+  const refuses = (rules: readonly Rule[], json: string, name: string, message: string) => {
+    const expected = expect(surfaces, rules);
+    for (const exact of [true, false]) assert.ok(!accepts(expected, surfaces, json, exact));
+    const found = reportDifferences(expected, json);
+    assert.ok(found.some((line) => line.startsWith(`${name}: the check "${LABEL}" ${message}`)), found.join('\n'));
+  };
+
+  test('the color that VS Code shows is accepted, with a minimum of 7 in high contrast', () => {
+    // The control computes it: the reference does not give it
+    assert.ok(!surfaces.includes('#B798F7'));
+    assert.deepEqual([DARK, HIGH_CONTRAST].map((name) => {
+      const { minimum, status, colors } = checkOf(themeOf(JSON.parse(surfaces) as Report, name), LABEL);
+      return { minimum, status, colors };
+    }), [{ minimum: 4.5, status: 'fail', colors: written.colors }, { minimum: 7, status: 'fail', colors: written.colors }]);
+    const expected = expect(surfaces, [corrected]);
+    assert.ok(accepts(expected, surfaces, right, false));
+    assert.deepEqual(reportDifferences(expected, right), []);
+    assert.deepEqual(expected.changed, new Map([[corrected, 2]]));
+    assert.deepEqual([DARK, HIGH_CONTRAST].map((name) => checkOf(themeOf(expected.report, name), LABEL).status), ['pass', 'fail']);
+  });
+
+  const errors: [string, string, Partial<Check>][] = [
+    ['the color that the theme writes', DARK, { ...written, status: 'fail' }],
+    ['the color that the theme writes, in high contrast', HIGH_CONTRAST, { ...written, status: 'fail' }],
+    ['another color', DARK, { ...other, status: 'pass' }],
+    ['another color, in high contrast', HIGH_CONTRAST, { ...other, status: 'fail' }],
+    ['a color corrected to the minimum of the check, in high contrast', HIGH_CONTRAST, { ...reached7, status: 'pass' }],
+    ['another status', DARK, { ...shown, status: 'fail' }],
+    ['another status, in high contrast', HIGH_CONTRAST, { ...shown, status: 'pass' }],
+    ['the minimum of the terminal, in high contrast', HIGH_CONTRAST, { ...shown, minimum: 4.5, status: 'pass' }],
+  ];
+  for (const [error, name, result] of errors) {
+    test(`refused: ${error}`, () => {
+      const wrong = give(right, name, result);
+      assert.notEqual(wrong, right);
+      refuses([corrected], wrong, name, `is not what its rule gives (Test: ${LABEL})`);
+    });
+  }
+
+  test('refused: a correction that no rule declares, or that its rule leaves out or gives with another ratio', () => {
+    const without = { ...corrected, after: measured };
+    const other7 = { ...corrected, after: { ...measured, terminalContrast: 7 } };
+    for (const name of [DARK, HIGH_CONTRAST]) {
+      refuses([], right, name, 'changes without a rule');
+      refuses([without], right, name, 'is not what its rule gives');
+      refuses([other7], right, name, 'is not what its rule gives');
+    }
+    // What these two rules give: the color of the theme, and the one corrected to 7
+    const results = (r: Rule) => [DARK, HIGH_CONTRAST].map((name) => checkOf(themeOf(expect(surfaces, [r]).report, name), LABEL).colors);
+    assert.deepEqual(results(without), [written.colors, written.colors]);
+    assert.deepEqual(results(other7), [reached7.colors, reached7.colors]);
+  });
+
+  test('a text that already has the contrast of the terminal keeps its color', () => {
+    const text: Rule = {
+      ...rule('Terminal: text / background', {
+        label: 'Terminal: text / background', color: 'terminal.foreground', on: [['terminal.background', 'panel.background'], 'editor.background'],
+        terminalContrast: 4.5, minimum: 4.5, information: false,
+      }), types: ['vs-dark', 'vs'],
+    };
+    const expected = expect(surfaces, [text]);
+    assert.equal(expected.ruled.size, 2);
+    assert.deepEqual(unusedRules([text], [expected]), [text]);
+    assert.equal(expectedOutput(expected, 'json', surfaces), surfaces);
+  });
 });
 
 test('the exit code follows the results', () => {

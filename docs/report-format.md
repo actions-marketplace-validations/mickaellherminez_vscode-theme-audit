@@ -30,7 +30,7 @@ The report of a test theme of this repository, with each list cut to one entry:
       "file": "test/data/oracle-extension/themes/dark.json",
       "uiTheme": "vs-dark",
       "warnings": [],
-      "summary": { "checks": 263, "failed": 16, "missing": 8, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
+      "summary": { "checks": 263, "failed": 15, "missing": 8, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
       "checks": [
         { "label": "Line numbers", "value": 4.317608886674965, "minimum": 4.5, "status": "fail", "colors": ["#858585", "#1B2230"] }
       ],
@@ -43,7 +43,7 @@ The report of a test theme of this repository, with each list cut to one entry:
     }
   ],
   "variety": [],
-  "summary": { "themes": 1, "themesWithFailures": 1, "failures": 100, "unreadable": 0 }
+  "summary": { "themes": 1, "themesWithFailures": 1, "failures": 99, "unreadable": 0 }
 }
 ```
 

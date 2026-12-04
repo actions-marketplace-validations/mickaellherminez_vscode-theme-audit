@@ -1,6 +1,7 @@
 // The checks of the audit: WCAG contrast of the text and of the syntax colors, the styles that carry a meaning
 // (WCAG 1.4.1), the colors that must stay distinct with color blindness, and, in strict mode, the rules of 365 Day &
-// Night. Ported from scripts/themes/audit.py and variety.py of 365 Day & Night, with the same results on its themes.
+// Night. Ported from scripts/themes/audit.py and variety.py of 365 Day & Night, with the same results on its themes in
+// strict mode; general mode measures each color where VS Code shows it.
 // The minimum contrast of the terminal is ported from src/common/Color.ts of xterm.js 6.1.0-beta.337, which VS Code
 // 1.147.0 uses. Copyright (c) The xterm.js authors. Licensed under the MIT License: see THIRD-PARTY-NOTICES.md.
 
@@ -69,7 +70,8 @@ export interface AuditOptions {
    * The rules of 365 Day & Night: every color that a check uses must be set by the theme (a missing color is a
    * failure, and a default of VS Code does not count), the main text needs 7:1, the styles of WCAG 1.4.1 are
    * required, the terminal is measured without the minimum contrast of VS Code, and the required keys and semantic
-   * roles must be there.
+   * roles must be there. Some checks also keep a color, a background or a minimum of audit.py, where general mode
+   * follows what VS Code shows: docs/checks.md gives each of them.
    */
   strict?: boolean;
   /** The registered colors: those of VS Code by default, plus those of the extension (extensionColors). */
@@ -416,6 +418,9 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
     });
   };
   const onBg = (color: TracedColor) => compose(color, bg);
+  // A background of the window as it shows: a transparent one is on the editor background, before what is on it. Strict
+  // mode ignores its transparency under a selection, as audit.py does
+  const behind = (color: TracedColor) => (strict ? color : onBg(color));
   const token = (label: string): TracedColor => tokens.get(label) ?? { color: undefined, source: { kind: 'token', scope: TOKEN_PROBES[label] ?? label } };
 
   const { text: aa, nonText } = MINIMUMS;
@@ -423,14 +428,15 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   // The main text: 7:1 (WCAG AAA) is a rule of 365 Day & Night; otherwise WCAG AA, and 7:1 in high contrast
   const main = hc ? MINIMUMS.textHighContrast : strict ? MINIMUMS.textStrict : aa;
   const sel = g('editor.selectionBackground');
-  const tbg = strict ? g('terminal.background', g('panel.background')) : r('terminal.background');
+  const tbg = strict ? g('terminal.background', g('panel.background')) : behind(r('terminal.background'));
   const tsel = g('terminal.selectionBackground');
   const wsel = g('selection.background');
   const onTerminal = (color: TracedColor) => compose(color, tbg);
-  // The text of the terminal as VS Code shows it, with its minimum contrast; strict mode measures the theme colors
-  const terminalText = (color: TracedColor): TracedColor => {
-    if (strict || color.color === undefined || tbg.color === undefined) return color;
-    const under = opaque(tbg, bg);
+  // The text of the terminal as VS Code shows it, with its minimum contrast, on its background or on a selection.
+  // Strict mode measures the theme colors
+  const terminalText = (color: TracedColor, on: TracedColor): TracedColor => {
+    if (strict || color.color === undefined || on.color === undefined) return color;
+    const under = opaque(on, bg);
     const top = opaque(color, under);
     const adjusted = terminalColor(top.color, under.color);
     return adjusted === top.color ? top : { color: adjusted, source: { kind: 'terminal', color: top, on: under, minimum: TERMINAL_MINIMUM_CONTRAST } };
@@ -446,47 +452,60 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   chk('Editor: text / inactive selection', g('editor.foreground'), isel, aa);
   const line = onBg(g('editor.lineHighlightBackground', bg));
   chk('Editor: selection distinct from the current line', onBg(sel), line, MINIMUMS.selectionOnLine);
-  chk('Find: text / current match', g('editor.foreground'), g('editor.findMatchBackground'), aa);
+  // The text found has the color that the theme gives to the matches (findWidget.ts). Otherwise it keeps its syntax
+  // color: the text color of the editor is measured there, and not each syntax color
+  const found = (key: string) => (strict ? g('editor.foreground') : firstOf(key, 'editor.foreground'));
+  chk('Find: text / current match', found('editor.findMatchForeground'), g('editor.findMatchBackground'), aa);
   chk('Find: border of the current match', g('editor.findMatchBorder'), bg, nonText);
-  chk('Find: text / other matches', g('editor.foreground'), g('editor.findMatchHighlightBackground'), aa);
+  chk('Find: text / other matches', found('editor.findMatchHighlightForeground'), g('editor.findMatchHighlightBackground'), aa);
   chk('Occurrences: border', firstOf('editor.selectionHighlightBorder', 'editor.wordHighlightBorder'), bg, hc ? MINIMUMS.occurrencesHighContrast : MINIMUMS.occurrences);
-  chk('Line numbers', g('editorLineNumber.foreground'), bg, aa);
-  chk('Active line number', g('editorLineNumber.activeForeground'), bg, text);
+  // The gutter has its own background (margin.css), under the line numbers, the changes and the icon that runs a test
+  const gutter = strict ? bg : behind(g('editorGutter.background'));
+  chk('Line numbers', g('editorLineNumber.foreground'), gutter, aa);
+  chk('Active line number', g('editorLineNumber.activeForeground'), gutter, text);
   chk('Cursor', g('editorCursor.foreground'), bg, nonText);
   for (const key of ['editorError.foreground', 'editorWarning.foreground', 'editorInfo.foreground',
     'editorGutter.addedBackground', 'editorGutter.modifiedBackground', 'editorGutter.deletedBackground']) {
-    chk(`Indicator ${key}`, g(key), bg, nonText);
+    chk(`Indicator ${key}`, g(key), key.startsWith('editorGutter.') ? gutter : bg, nonText);
   }
   for (const i of [1, 2, 3]) chk(`Bracket pair ${String(i)}`, g(`editorBracketHighlight.foreground${String(i)}`), bg, text);
   chk('Focus indicator', g('focusBorder'), bg, nonText);
 
   // Terminal
   area = 'terminal';
-  chk('Terminal: text / background', terminalText(g('terminal.foreground')), tbg, main);
+  chk('Terminal: text / background', terminalText(g('terminal.foreground'), tbg), tbg, main);
   chk('Terminal: selection visible', onTerminal(tsel), tbg, hc ? MINIMUMS.selectionVisibleHighContrast : MINIMUMS.selectionVisible);
-  chk('Terminal: selected text', firstOf('terminal.selectionForeground', 'terminal.foreground'), onTerminal(tsel), aa);
+  chk('Terminal: selected text', terminalText(firstOf('terminal.selectionForeground', 'terminal.foreground'), onTerminal(tsel)), onTerminal(tsel), aa);
   const tisel = g('terminal.inactiveSelectionBackground');
   chk('Terminal: inactive selection visible', onTerminal(tisel), tbg, MINIMUMS.inactiveSelectionVisible);
   for (const key of colors.keys('terminal.ansi', registry)) {
     const name = key.slice('terminal.ansi'.length);
     // Black on a dark theme and white on a light theme are meant for the opposite background
     if ((light && !hc && (name === 'White' || name === 'BrightWhite')) || (!light && name === 'Black')) continue;
-    chk(`Terminal ANSI ${name}`, terminalText(g(key)), tbg, name.endsWith('Black') ? MINIMUMS.ansiBlack : text);
+    chk(`Terminal ANSI ${name}`, terminalText(g(key), tbg), tbg, name.endsWith('Black') ? MINIMUMS.ansiBlack : text);
   }
 
-  // Debug console (the text keeps its color on the selection)
+  // Debug console: a view of the panel (debug.contribution.ts, viewPane.ts). A text without a color of its own has the
+  // one of the interface, and each text keeps its color on the selection. Strict mode measures it as in the terminal
   area = 'debug';
-  chk('Debug console: selection visible', onTerminal(wsel), tbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
-  for (const key of ['terminal.foreground', 'debugConsole.infoForeground', 'debugConsole.warningForeground',
+  const dbg = strict ? tbg : behind(g('panel.background'));
+  const onConsole = compose(wsel, dbg);
+  chk('Debug console: selection visible', onConsole, dbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
+  for (const key of [strict ? 'terminal.foreground' : 'foreground', 'debugConsole.infoForeground', 'debugConsole.warningForeground',
     'debugConsole.errorForeground', 'debugConsole.sourceForeground']) {
     const name = key.split('.').at(-1) ?? key;
-    chk(`Debug console: ${name}`, g(key), tbg, text);
-    chk(`Debug console: ${name} selected`, g(key), onTerminal(wsel), hc ? MINIMUMS.consoleSelectedText : aa);
+    chk(`Debug console: ${name}`, g(key), dbg, text);
+    chk(`Debug console: ${name} selected`, g(key), onConsole, hc ? MINIMUMS.consoleSelectedText : aa);
   }
 
   // Interface
   area = 'workbench';
-  const side = g('sideBar.background', bg);
+  const side = behind(g('sideBar.background', bg));
+  // The icons of the Activity Bar, not its badge, which shows text. Strict mode measures them as text
+  const [activeIcon, inactiveIcon] = strict ? [text, aa] : [nonText, nonText];
+  // A selected file keeps the color of its Git state when its list does not have the focus: it must stay visible on the
+  // selection. In a focused list, the color of the selection replaces it (iconlabel.css): strict mode measures it there
+  const gitSelection = strict ? 'list.activeSelectionBackground' : 'list.inactiveSelectionBackground';
   const pairs: [string, string, Minimum & { value: number }][] = [
     ['sideBar.foreground', 'sideBar.background', main],
     ['list.activeSelectionForeground', 'list.activeSelectionBackground', text],
@@ -494,8 +513,8 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
     ['list.hoverForeground', 'list.hoverBackground', text],
     ['list.highlightForeground', 'sideBar.background', aa],
     ['sideBarSectionHeader.foreground', 'sideBarSectionHeader.background', text],
-    ['activityBar.foreground', 'activityBar.background', text],
-    ['activityBar.inactiveForeground', 'activityBar.background', aa],
+    ['activityBar.foreground', 'activityBar.background', activeIcon],
+    ['activityBar.inactiveForeground', 'activityBar.background', inactiveIcon],
     ['activityBarBadge.foreground', 'activityBarBadge.background', aa],
     ['badge.foreground', 'badge.background', aa],
     ['statusBar.foreground', 'statusBar.background', text],
@@ -540,12 +559,11 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
     ['gitDecoration.untrackedResourceForeground', 'sideBar.background', aa],
     ['gitDecoration.conflictingResourceForeground', 'sideBar.background', aa],
     ['gitDecoration.ignoredResourceForeground', 'sideBar.background', MINIMUMS.gitIgnored],
-    // A selected file keeps the color of its Git state: it must stay visible on the selection
-    ['gitDecoration.modifiedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
-    ['gitDecoration.addedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
-    ['gitDecoration.deletedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
-    ['gitDecoration.untrackedResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
-    ['gitDecoration.conflictingResourceForeground', 'list.activeSelectionBackground', MINIMUMS.gitSelected],
+    ['gitDecoration.modifiedResourceForeground', gitSelection, MINIMUMS.gitSelected],
+    ['gitDecoration.addedResourceForeground', gitSelection, MINIMUMS.gitSelected],
+    ['gitDecoration.deletedResourceForeground', gitSelection, MINIMUMS.gitSelected],
+    ['gitDecoration.untrackedResourceForeground', gitSelection, MINIMUMS.gitSelected],
+    ['gitDecoration.conflictingResourceForeground', gitSelection, MINIMUMS.gitSelected],
     ['list.errorForeground', 'sideBar.background', aa],
     ['list.warningForeground', 'sideBar.background', aa],
     ['settings.headerForeground', 'editor.background', text],
@@ -599,7 +617,7 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
     'testing.iconSkipped', 'testing.iconUnset']) {
     chk(`Testing: ${key} / side bar`, g(key), side, nonText);
   }
-  chk('Testing: testing.runAction / editor', g('testing.runAction'), bg, nonText);
+  chk('Testing: testing.runAction / editor', g('testing.runAction'), gutter, nonText);
   // Notebooks: the text and the syntax stay readable on the background of the cells
   area = 'notebook';
   const cell = r('notebook.cellEditorBackground');

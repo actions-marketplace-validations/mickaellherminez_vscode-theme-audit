@@ -22,18 +22,18 @@ test('Markdown reports real failed checks, grouped color pairs and information',
   const report = audit(['test/data/oracle-extension/themes/dark.json']);
   const markdown = markdownReport(report);
   assert.ok(markdown.startsWith('# vscode-theme-audit\n\n**Result: FAIL.'));
-  assert.ok(markdown.includes('1 theme: 1 with failures, 100 failures, 0 unreadable.'));
+  assert.ok(markdown.includes('1 theme: 1 with failures, 99 failures, 0 unreadable.'));
   assert.match(markdown, /Colors of VS Code 1&#46;147&#46;0/);
   assert.match(markdown, /\| FAIL \| Line numbers \| .* \| 4\.32 \| 4&#46;5 \| — \|/);
   assert.match(markdown, /keyword &#47; function/);
   const pairs = markdown.split('\n').filter((line) => line.startsWith('| CONFUSED | keyword &#47; function |'));
   assert.equal(pairs.length, 1, 'the same pair was repeated for each vision');
   for (const view of ['normal', 'protan', 'deutan', 'tritan']) assert.ok(pairs[0]?.includes(`${view}&#58;`));
-  assert.ok(markdown.includes('\nFailures: 16 failed checks, 84 pair–vision results under the minimum.\n'));
+  assert.ok(markdown.includes('\nFailures: 15 failed checks, 84 pair–vision results under the minimum.\n'));
   assert.ok(markdown.includes('| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |'));
-  assert.ok(markdown.includes('| Oracle Dark | vs&#45;dark | 16 | 21 | 84 | 0 | 0 |'));
+  assert.ok(markdown.includes('| Oracle Dark | vs&#45;dark | 15 | 21 | 84 | 0 | 0 |'));
   // Every check in exactly one group, and every pair to tell apart once
-  assert.ok(markdown.includes('\n- 263 checks: 232 pass, 16 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors not resolved within the scope of the audit (information).\n'));
+  assert.ok(markdown.includes('\n- 263 checks: 233 pass, 15 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors not resolved within the scope of the audit (information).\n'));
   assert.ok(markdown.includes('\n- 37 pairs to tell apart: 16 distinct in every vision, 21 confused in at least one vision; 84 of 148 pair–vision results under ΔE2000 7.\n'));
   assert.ok(markdown.includes('\n- Achromatopsia: 21 of 21 syntax pairs under 7 (information). Information does not count as a failure.\n'));
   assert.doesNotMatch(markdown, /\| MISSING \|/);

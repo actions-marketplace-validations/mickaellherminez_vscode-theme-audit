@@ -424,6 +424,41 @@
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
+    "surfaces-json": {
+      "args": [
+        "test/data/golden/fixtures/surfaces",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 484524,
+        "sha256": "c4f02095ca76f6bac740001bc3d6df5f7aa6d9c06901115113326539ffeda3c2",
+        "file": "surfaces-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "surfaces-json-strict": {
+      "args": [
+        "test/data/golden/fixtures/surfaces",
+        "--json",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 207377,
+        "sha256": "c41caa5a6b512ce55a830b280b07278b290795e4f226554505ec1ab84fc607b2",
+        "file": "surfaces-json-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
     "unreadable-theme-text": {
       "args": [
         "test/data/golden/fixtures/extension"
@@ -487,6 +522,24 @@
         "bytes": 50399,
         "sha256": "af7d6b459676b29db401879bb02886b83c1131e09890aa02d391eeacc3ad5b7a",
         "file": "oracle-review-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "surfaces-review-strict": {
+      "args": [
+        "test/data/golden/fixtures/surfaces",
+        "--strict",
+        "--profile=maintainer"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 64063,
+        "sha256": "faee6c41557e9dfc516c34116b2af8d2e9c69d474c7110e25783e6d6ae266fa2",
+        "file": "surfaces-review-strict.stdout"
       },
       "stderr": {
         "bytes": 0,

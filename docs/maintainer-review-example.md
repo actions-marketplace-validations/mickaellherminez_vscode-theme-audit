@@ -15,7 +15,7 @@ The findings are based on automated measurements and simulations. They are inten
 
 | Kind of result | Total | Of which |
 | --- | ---: | --- |
-| Contrast ratios | 256 | 232 at or above the applied minimum<br>16 below it<br>8 not measured: a color is not resolved within the scope of the audit |
+| Contrast ratios | 256 | 233 at or above the applied minimum<br>15 below it<br>8 not measured: a color is not resolved within the scope of the audit |
 | Styles (information) | 7 | 0 set by the theme<br>7 not set |
 | Color pairs | 37 | 16 at or above 7 in every vision<br>21 below it in at least one |
 | Pair × vision results | 148 | 64 at or above 7<br>84 below it |
@@ -29,7 +29,7 @@ Contrast ratios by area:
 | Syntax | 28 | 0 | 0 | 0 |
 | Terminal | 19 | 0 | 0 | 0 |
 | Debug | 10 | 1 | 0 | 0 |
-| Interface | 106 | 7 | 0 | 5 |
+| Interface | 107 | 6 | 0 | 5 |
 | Git | 25 | 4 | 0 | 0 |
 | Tests | 7 | 0 | 0 | 0 |
 | Chat | 7 | 3 | 0 | 1 |
@@ -51,22 +51,21 @@ These results reach the minimums applied by the audit. They do not mean that the
 
 ## Contrast opportunities
 
-16 of the 248 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
+15 of the 248 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
 
-### Theme colors combined with defaults (14)
+### Theme colors combined with defaults (13)
 
 Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
 
 | Check and measure | Text or element, then what is behind it |
 | --- | --- |
-| `Line numbers`<br>Editor: **4.32:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#858585` `editorLineNumber.foreground` (VS Code default)<br>`#1B2230` `editor.background` (set by the theme) |
-| `Debug console: infoForeground selected`<br>Debug: **4.27:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#59A4F9` `debugConsole.infoForeground` (VS Code default, which reads `editorInfo.foreground` (VS Code default))<br>`#343C4D` `selection.background` (set by the theme), transparent (`#4C566A80`) over `#1B2230` (`terminal.background`) |
+| `Line numbers`<br>Editor: **4.32:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#858585` `editorLineNumber.foreground` (VS Code default)<br>`#1B2230` `editorGutter.background` (VS Code default, which reads `editor.background` (set by the theme)) |
+| `Debug console: infoForeground selected`<br>Debug: **4.27:1**, minimum 4.5:1<br>WCAG 1.4.3<br>The standard output of a debugged program has this color too. | `#59A4F9` `debugConsole.infoForeground` (VS Code default, which reads `editorInfo.foreground` (VS Code default))<br>`#343C4D` `selection.background` (set by the theme), transparent (`#4C566A80`) over `#1B2230` (`panel.background`) |
 | `activityBarBadge.foreground / activityBarBadge.background`<br>Interface: **2.08:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#FFFFFF` `activityBarBadge.foreground` (VS Code default)<br>`#8FBCBB` `activityBarBadge.background` (set by the theme) |
 | `statusBarItem.remoteForeground / statusBarItem.remoteBackground`<br>Interface: **2.08:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#FFFFFF` `statusBarItem.remoteForeground` (VS Code default, which reads `activityBarBadge.foreground` (VS Code default))<br>`#8FBCBB` `statusBarItem.remoteBackground` (VS Code default, which reads `activityBarBadge.background` (set by the theme)) |
 | `titleBar.inactiveForeground / titleBar.inactiveBackground`<br>Interface: **3.92:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#8D8E90` `titleBar.inactiveForeground` (VS Code default, which reads `titleBar.activeForeground` (VS Code default)), transparent (`#CCCCCC99`) over `#2F3237` (`titleBar.inactiveBackground`)<br>`#2F3237` `titleBar.inactiveBackground` (VS Code default, which reads `titleBar.activeBackground` (VS Code default)), transparent (`#3C3C3C99`) over `#1B2230` (`editor.background`) |
 | `input.placeholderForeground / input.background`<br>Interface: **3.24:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#7B7F86` `input.placeholderForeground` (VS Code default, which reads `foreground` (VS Code default)), transparent (`#CCCCCC80`) over `#2A3140` (`input.background`)<br>`#2A3140` `input.background` (set by `dark-base.json`, which the theme includes) |
 | `gitDecoration.deletedResourceForeground / sideBar.background`<br>Git: **3.76:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#C74E39` `gitDecoration.deletedResourceForeground` (VS Code default)<br>`#151B26` `sideBar.background` (set by `dark-base.json`, which the theme includes) |
-| `gitDecoration.deletedResourceForeground / list.activeSelectionBackground`<br>Git: **2.19:1**, minimum 3:1<br>project rule | `#C74E39` `gitDecoration.deletedResourceForeground` (VS Code default)<br>`#3B4252` `list.activeSelectionBackground` (set by the theme) |
 | `Inline chat: placeholder`<br>Chat: **3.24:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#7B7F86` `inlineChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (VS Code default))), transparent (`#CCCCCC80`) over `#2A3140` (`inlineChatInput.background`)<br>`#2A3140` `inlineChatInput.background` (VS Code default, which reads `input.background` (set by `dark-base.json`, which the theme includes)) |
 | `Git graph: line 3`<br>Git: **2.85:1**, minimum 3:1<br>WCAG 1.4.11 | `#994F00` `scmGraph.foreground3` (VS Code default)<br>`#151B26` `sideBar.background` (set by `dark-base.json`, which the theme includes) |
 | `Git graph: scmGraph.historyItemHoverDeletionsForeground / hover`<br>Git: **3.14:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#C74E39` `scmGraph.historyItemHoverDeletionsForeground` (VS Code default)<br>`#232A38` `editorHoverWidget.background` (VS Code default, which reads `editorWidget.background` (set by `dark-base.json`, which the theme includes)) |
@@ -82,8 +81,8 @@ The theme defines neither color: defaults of VS Code, or of the extension, provi
 
 | Check and measure | Text or element, then what is behind it |
 | --- | --- |
-| `activityBar.inactiveForeground / activityBar.background`<br>Interface: **3.42:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#858585` `activityBar.inactiveForeground` (VS Code default, which reads `activityBar.foreground` (VS Code default)), transparent (`#FFFFFF66`) over `#333333` (`activityBar.background`)<br>`#333333` `activityBar.background` (VS Code default) |
 | `statusBar.debuggingForeground / statusBar.debuggingBackground`<br>Interface: **3.81:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#FFFFFF` `statusBar.debuggingForeground` (VS Code default, which reads `statusBar.foreground` (VS Code default))<br>`#CC6633` `statusBar.debuggingBackground` (VS Code default) |
+| `gitDecoration.deletedResourceForeground / list.inactiveSelectionBackground`<br>Git: **2.58:1**, minimum 3:1<br>project rule | `#C74E39` `gitDecoration.deletedResourceForeground` (VS Code default)<br>`#37373D` `list.inactiveSelectionBackground` (VS Code default) |
 
 **Suggested next step:** decide whether the theme is meant to cover these parts of the interface. A value in the `colors` of the theme would be used instead of a default.
 
@@ -152,7 +151,8 @@ Where their colors come from, and what it means for a change:
 - **Colors** are resolved statically, from the theme files, following how VS Code `1.147.0` (commit `8a14f0cc1b`) reads them, with its defaults and those of the extension. Another version may have other defaults.
 - **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.
 - **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules when the theme enables them. Real code has more scopes, and grammars differ.
-- **Terminal text** is measured after the minimum contrast of VS Code (4.5 by default), except for selected text.
+- **Find matches** have the text color that the theme gives them: `editor.findMatchForeground` for the current one, and `editor.findMatchHighlightForeground` for the others. Without it, VS Code keeps the syntax colors there, and only the text color of the editor is measured, not each syntax color.
+- **Terminal text** is measured after the minimum contrast of VS Code (4.5 by default), also when it is selected. VS Code makes this correction, not the theme: the color of the theme can have less contrast than the one measured.
 - **Color vision** is simulated with models of dichromacy, the complete forms of color blindness. The models disagree with one another, and the smallest difference counts. The partial forms, which are more common, are not evaluated.
 - **Project-defined thresholds** are practical. The CIEDE2000 difference of 7 was chosen from measures on one family of themes, not from a perception study. See [where the minimums come from](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
 - **Not covered:** testing with people, actual rendering, fonts and antialiasing, user settings, other extensions, and anything that the extension changes when it runs.
@@ -163,7 +163,7 @@ The result that the same audit gives to a program, such as a CI job. It counts t
 
 - **Status:** FAIL, exit code 1, the same for every profile.
 - **Themes:** 1, 1 with failures, 0 that cannot be read.
-- **Failures:** 100: 16 failed checks, 84 pair–vision results under the minimum.
+- **Failures:** 99: 15 failed checks, 84 pair–vision results under the minimum.
 
 ## How to reproduce this review
 

@@ -4910,18 +4910,19 @@ function checks(theme, uiTheme, colors, registry, syntax) {
     });
   };
   const onBg = (color) => compose(color, bg);
+  const behind = (color) => strict ? color : onBg(color);
   const token = (label) => tokens.get(label) ?? { color: void 0, source: { kind: "token", scope: TOKEN_PROBES[label] ?? label } };
   const { text: aa, nonText } = MINIMUMS;
   const text = hc ? MINIMUMS.textHighContrast : aa;
   const main = hc ? MINIMUMS.textHighContrast : strict ? MINIMUMS.textStrict : aa;
   const sel = g("editor.selectionBackground");
-  const tbg = strict ? g("terminal.background", g("panel.background")) : r("terminal.background");
+  const tbg = strict ? g("terminal.background", g("panel.background")) : behind(r("terminal.background"));
   const tsel = g("terminal.selectionBackground");
   const wsel = g("selection.background");
   const onTerminal = (color) => compose(color, tbg);
-  const terminalText = (color) => {
-    if (strict || color.color === void 0 || tbg.color === void 0) return color;
-    const under = opaque(tbg, bg);
+  const terminalText = (color, on) => {
+    if (strict || color.color === void 0 || on.color === void 0) return color;
+    const under = opaque(on, bg);
     const top = opaque(color, under);
     const adjusted = terminalColor(top.color, under.color);
     return adjusted === top.color ? top : { color: adjusted, source: { kind: "terminal", color: top, on: under, minimum: TERMINAL_MINIMUM_CONTRAST } };
@@ -4935,12 +4936,14 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   chk("Editor: text / inactive selection", g("editor.foreground"), isel, aa);
   const line = onBg(g("editor.lineHighlightBackground", bg));
   chk("Editor: selection distinct from the current line", onBg(sel), line, MINIMUMS.selectionOnLine);
-  chk("Find: text / current match", g("editor.foreground"), g("editor.findMatchBackground"), aa);
+  const found = (key) => strict ? g("editor.foreground") : firstOf(key, "editor.foreground");
+  chk("Find: text / current match", found("editor.findMatchForeground"), g("editor.findMatchBackground"), aa);
   chk("Find: border of the current match", g("editor.findMatchBorder"), bg, nonText);
-  chk("Find: text / other matches", g("editor.foreground"), g("editor.findMatchHighlightBackground"), aa);
+  chk("Find: text / other matches", found("editor.findMatchHighlightForeground"), g("editor.findMatchHighlightBackground"), aa);
   chk("Occurrences: border", firstOf("editor.selectionHighlightBorder", "editor.wordHighlightBorder"), bg, hc ? MINIMUMS.occurrencesHighContrast : MINIMUMS.occurrences);
-  chk("Line numbers", g("editorLineNumber.foreground"), bg, aa);
-  chk("Active line number", g("editorLineNumber.activeForeground"), bg, text);
+  const gutter = strict ? bg : behind(g("editorGutter.background"));
+  chk("Line numbers", g("editorLineNumber.foreground"), gutter, aa);
+  chk("Active line number", g("editorLineNumber.activeForeground"), gutter, text);
   chk("Cursor", g("editorCursor.foreground"), bg, nonText);
   for (const key of [
     "editorError.foreground",
@@ -4950,36 +4953,40 @@ function checks(theme, uiTheme, colors, registry, syntax) {
     "editorGutter.modifiedBackground",
     "editorGutter.deletedBackground"
   ]) {
-    chk(`Indicator ${key}`, g(key), bg, nonText);
+    chk(`Indicator ${key}`, g(key), key.startsWith("editorGutter.") ? gutter : bg, nonText);
   }
   for (const i of [1, 2, 3]) chk(`Bracket pair ${String(i)}`, g(`editorBracketHighlight.foreground${String(i)}`), bg, text);
   chk("Focus indicator", g("focusBorder"), bg, nonText);
   area = "terminal";
-  chk("Terminal: text / background", terminalText(g("terminal.foreground")), tbg, main);
+  chk("Terminal: text / background", terminalText(g("terminal.foreground"), tbg), tbg, main);
   chk("Terminal: selection visible", onTerminal(tsel), tbg, hc ? MINIMUMS.selectionVisibleHighContrast : MINIMUMS.selectionVisible);
-  chk("Terminal: selected text", firstOf("terminal.selectionForeground", "terminal.foreground"), onTerminal(tsel), aa);
+  chk("Terminal: selected text", terminalText(firstOf("terminal.selectionForeground", "terminal.foreground"), onTerminal(tsel)), onTerminal(tsel), aa);
   const tisel = g("terminal.inactiveSelectionBackground");
   chk("Terminal: inactive selection visible", onTerminal(tisel), tbg, MINIMUMS.inactiveSelectionVisible);
   for (const key of colors.keys("terminal.ansi", registry)) {
     const name = key.slice("terminal.ansi".length);
     if (light && !hc && (name === "White" || name === "BrightWhite") || !light && name === "Black") continue;
-    chk(`Terminal ANSI ${name}`, terminalText(g(key)), tbg, name.endsWith("Black") ? MINIMUMS.ansiBlack : text);
+    chk(`Terminal ANSI ${name}`, terminalText(g(key), tbg), tbg, name.endsWith("Black") ? MINIMUMS.ansiBlack : text);
   }
   area = "debug";
-  chk("Debug console: selection visible", onTerminal(wsel), tbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
+  const dbg = strict ? tbg : behind(g("panel.background"));
+  const onConsole = compose(wsel, dbg);
+  chk("Debug console: selection visible", onConsole, dbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
   for (const key of [
-    "terminal.foreground",
+    strict ? "terminal.foreground" : "foreground",
     "debugConsole.infoForeground",
     "debugConsole.warningForeground",
     "debugConsole.errorForeground",
     "debugConsole.sourceForeground"
   ]) {
     const name = key.split(".").at(-1) ?? key;
-    chk(`Debug console: ${name}`, g(key), tbg, text);
-    chk(`Debug console: ${name} selected`, g(key), onTerminal(wsel), hc ? MINIMUMS.consoleSelectedText : aa);
+    chk(`Debug console: ${name}`, g(key), dbg, text);
+    chk(`Debug console: ${name} selected`, g(key), onConsole, hc ? MINIMUMS.consoleSelectedText : aa);
   }
   area = "workbench";
-  const side = g("sideBar.background", bg);
+  const side = behind(g("sideBar.background", bg));
+  const [activeIcon, inactiveIcon] = strict ? [text, aa] : [nonText, nonText];
+  const gitSelection = strict ? "list.activeSelectionBackground" : "list.inactiveSelectionBackground";
   const pairs = [
     ["sideBar.foreground", "sideBar.background", main],
     ["list.activeSelectionForeground", "list.activeSelectionBackground", text],
@@ -4987,8 +4994,8 @@ function checks(theme, uiTheme, colors, registry, syntax) {
     ["list.hoverForeground", "list.hoverBackground", text],
     ["list.highlightForeground", "sideBar.background", aa],
     ["sideBarSectionHeader.foreground", "sideBarSectionHeader.background", text],
-    ["activityBar.foreground", "activityBar.background", text],
-    ["activityBar.inactiveForeground", "activityBar.background", aa],
+    ["activityBar.foreground", "activityBar.background", activeIcon],
+    ["activityBar.inactiveForeground", "activityBar.background", inactiveIcon],
     ["activityBarBadge.foreground", "activityBarBadge.background", aa],
     ["badge.foreground", "badge.background", aa],
     ["statusBar.foreground", "statusBar.background", text],
@@ -5033,12 +5040,11 @@ function checks(theme, uiTheme, colors, registry, syntax) {
     ["gitDecoration.untrackedResourceForeground", "sideBar.background", aa],
     ["gitDecoration.conflictingResourceForeground", "sideBar.background", aa],
     ["gitDecoration.ignoredResourceForeground", "sideBar.background", MINIMUMS.gitIgnored],
-    // A selected file keeps the color of its Git state: it must stay visible on the selection
-    ["gitDecoration.modifiedResourceForeground", "list.activeSelectionBackground", MINIMUMS.gitSelected],
-    ["gitDecoration.addedResourceForeground", "list.activeSelectionBackground", MINIMUMS.gitSelected],
-    ["gitDecoration.deletedResourceForeground", "list.activeSelectionBackground", MINIMUMS.gitSelected],
-    ["gitDecoration.untrackedResourceForeground", "list.activeSelectionBackground", MINIMUMS.gitSelected],
-    ["gitDecoration.conflictingResourceForeground", "list.activeSelectionBackground", MINIMUMS.gitSelected],
+    ["gitDecoration.modifiedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.addedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.deletedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.untrackedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.conflictingResourceForeground", gitSelection, MINIMUMS.gitSelected],
     ["list.errorForeground", "sideBar.background", aa],
     ["list.warningForeground", "sideBar.background", aa],
     ["settings.headerForeground", "editor.background", text],
@@ -5095,7 +5101,7 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   ]) {
     chk(`Testing: ${key} / side bar`, g(key), side, nonText);
   }
-  chk("Testing: testing.runAction / editor", g("testing.runAction"), bg, nonText);
+  chk("Testing: testing.runAction / editor", g("testing.runAction"), gutter, nonText);
   area = "notebook";
   const cell = r("notebook.cellEditorBackground");
   chk("Notebook: text / cell", g("editor.foreground"), cell, main);

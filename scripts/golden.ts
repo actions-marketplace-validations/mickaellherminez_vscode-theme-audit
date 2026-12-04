@@ -11,10 +11,11 @@
 //                                              or .vsix): the text, JSON and Markdown reports in both modes, and the
 //                                              maintainer review in strict mode. Print only whether the sources give
 //                                              the exit code and the bytes of 0.2.2, with what test/golden-rules.ts
-//                                              declares in general mode, as 0.2.2 itself would write it. With --out,
-//                                              write both outputs of each difference into that folder, which must be
-//                                              outside the repository. For a private corpus: the printed lines name no
-//                                              theme, no input and no result.
+//                                              declares in general mode, as 0.2.2 itself would write it, and with the
+//                                              notes that REVIEW_NOTES declares in the review. With --out, write both
+//                                              outputs of each difference into that folder, which must be outside the
+//                                              repository. For a private corpus: the printed lines name no theme, no
+//                                              input and no result.
 
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -29,8 +30,8 @@ import { expectedOutput, expectedReport, reportDifferences, unusedRules } from '
 import type { Expected, PathOf, Writers } from '../test/golden-control.ts';
 import { RULES } from '../test/golden-rules.ts';
 import {
-  CWD, GOLDEN, MANIFEST, MAX_BYTES, MEASURE_TOLERANCE, REFERENCE, ROOT, SCENARIOS, commandCwd, compareOutput, environment, firstDifference, pool, readManifest,
-  run, storedOutput, storedText, sameEnvironment, withCwdPlaceholder, withReferenceVersion, writeOutput,
+  CWD, GOLDEN, MANIFEST, MAX_BYTES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareOutput, environment, firstDifference, pool, readManifest,
+  run, storedOutput, storedText, sameEnvironment, withCwdPlaceholder, withReferenceVersion, withReviewNotes, writeOutput,
 } from '../test/golden.ts';
 import type { Manifest, ReportFormat, Run, Scenario, Stdout, StoredOutput } from '../test/golden.ts';
 
@@ -161,7 +162,7 @@ async function writeReferences(cli: string, check: boolean): Promise<number> {
   return 0;
 }
 
-/** What --compare runs on each input. The reports of general mode go through the rules; the others do not change. */
+/** What --compare runs on each input: the rules apply to the reports of general mode, and the notes to the review. */
 interface Variant {
   label: string;
   args: readonly string[];
@@ -206,7 +207,7 @@ interface Comparison {
   old: Run;
   now: Run;
   result: 'identical' | 'declared' | 'different';
-  /** For --out: what differs, in a report of general mode. */
+  /** For --out: what differs from the output expected, in a report of general mode or in the review. */
   why: string[];
 }
 
@@ -214,6 +215,11 @@ function compareRun(variant: Variant, old: Run, now: Run, expected: Expected | E
   const output = converted(now, variant.stdout, version);
   const identical = old.exitCode === now.exitCode && old.stdout === output && old.stderr === now.stderr;
   const is = (result: Comparison['result'], why: string[] = []): Comparison => ({ variant, old, now, result, why });
+  if (variant.stdout === 'review') {
+    const wanted = withReviewNotes(old.stdout);
+    if (old.exitCode === now.exitCode && wanted === output && old.stderr === now.stderr) return is(identical ? 'identical' : 'declared');
+    return is('different', output === undefined || output === wanted ? [] : [`the review is not the one expected, at ${firstDifference(wanted, output)}`]);
+  }
   if (variant.general === undefined || expected === undefined) return is(identical ? 'identical' : 'different');
   if (expected instanceof Error) return is('different', [expected.message]);
   try {
@@ -233,6 +239,7 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
   console.log(`sources ${version} against ${REFERENCE.version}, with ${RULES.length === 0 ? 'no declared change' : `${String(RULES.length)} rules`}`);
   const counts = { identical: 0, declared: 0, different: 0 };
   const reports: Expected[] = [];
+  const reviews: string[] = [];
   for (const [index, input] of inputs.entries()) {
     const label = `input ${String(index + 1)} of ${String(inputs.length)}`;
     const runs = await pool(VARIANTS.map(({ args }) => async () => ({
@@ -256,6 +263,7 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
     });
     const of = (result: Comparison['result']) => results.filter((r) => r.result === result);
     for (const result of ['identical', 'declared', 'different'] as const) counts[result] += of(result).length;
+    reviews.push(...of('declared').filter(({ variant }) => variant.stdout === 'review').map(({ now }) => now.stdout));
     console.log([
       `${label}: ${String(of('identical').length)} of ${String(results.length)} runs identical`,
       ...(of('declared').length > 0 ? [`${String(of('declared').length)} with declared changes only`] : []),
@@ -278,6 +286,10 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
   const tasks = new Map<string, number>();
   for (const { changed } of reports) for (const [rule, results] of changed) tasks.set(rule.task, (tasks.get(rule.task) ?? 0) + results);
   for (const [task, results] of tasks) console.log(`${task}: ${String(results)} results`);
+  for (const { task, note } of REVIEW_NOTES) {
+    const added = reviews.reduce((sum, review) => sum + review.split(note).length - 1, 0);
+    if (added > 0) console.log(`${task}: ${String(added)} notes in the strict reviews`);
+  }
   const unused = unusedRules(RULES, reports).length;
   if (unused > 0) console.log(`${String(unused)} of ${String(RULES.length)} rules change no result of these inputs`);
   return counts.different === 0 ? 0 : 1;

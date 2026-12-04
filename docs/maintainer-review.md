@@ -1,6 +1,6 @@
 # The maintainer review
 
-`--profile maintainer` writes the result of an audit for the people who make a theme. The audit is the same as with the other reports: the same checks, minimums and exit code. Only the report changes. [A real review](maintainer-review-example.md), of a test theme of this repository, shows each part.
+`--profile maintainer` writes the result of an audit for the people who make a theme. The audit is the same as with the other reports: the same checks, minimums and exit code. Only the report changes. [A real review](maintainer-review-example.md), of a test theme of this repository, shows each part. The sources write it: between two releases, it can have changes that the version it names does not have yet (see the [CHANGELOG](../CHANGELOG.md)).
 
 This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option.
 
@@ -26,12 +26,12 @@ With several themes, a table gives them with a number, and each theme has the fi
 | --- | --- |
 | At a glance | How many results of each kind: contrast ratios, styles, color pairs, results of a pair in a vision, and, in strict mode, color differences and required keys. Each kind says how many are at or above the minimum, below it, below it and ignored, or not measured. Their totals never mix |
 | What already works well | Main measures that reach their minimum (text, cursor, focus...), and groups where each result was measured and reaches it. A group with one result below its minimum or not measured is not there, even when the configuration ignores it |
-| Contrast opportunities | Each contrast ratio below its minimum, with the two colors measured and their sources, in three groups: theme-defined colors, theme colors combined with defaults, and default-provided colors. A suggested next step for each group. Then the keys and rules that several of them use: changing one may affect all of them |
+| Contrast opportunities | Each contrast ratio below its minimum, with the two colors measured and their sources, in three groups: theme-defined colors, theme colors combined with defaults, and default-provided colors. When a key also colors something that its name does not say, the row says it: `debugConsole.infoForeground` is the color of the standard output of a debugged program too. A suggested next step for each group. Then the keys and rules that several of them use: changing one may affect all of them |
 | Color distinction observations | The pairs below the minimum CIEDE2000 difference, with each of their results: normal vision, and protanopia, deuteranopia and tritanopia, simulated. The pairs that share one rule, or that no rule colors, are together |
 | Additional observations | Styles, colors that were not resolved or that the theme does not set, what the configuration ignores with its reasons, syntax color distinctions under simulated achromatopsia, and the color differences of strict mode |
 | Variety between the themes | Strict mode only: the comparison of the themes of one type |
 | Understanding the findings | What a measure, a WCAG reference, a project-defined threshold, a strict mode rule and a configured value are, and what each minimum and source of the review means |
-| Methodology and limitations | How the colors are resolved and compared, and what the audit does not cover |
+| Methodology and limitations | How the colors are resolved and compared, what VS Code does to them, such as the correction of the text of the terminal, and what the audit does not cover |
 | Technical audit result | The status, the exit code and the results that block under the current policy, as in a CI, without the exceptions and the information. Then the warnings |
 | How to reproduce this review | The commands for the same review, and what each SHA-256 covers |
 
