@@ -186,7 +186,7 @@ The report is limited to 60,000 UTF-8 bytes, so it fits a PR comment and a job s
 vscode-theme-audit path/to/my-extension --profile maintainer > review.md
 ```
 
-This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option. Before npm serves 0.2.2, run it [from the sources](#from-the-sources), with `node src/cli.ts`.
+This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option.
 
 The review starts with what was reviewed and a summary that keeps each kind of result apart, then gives what already works well, the contrast ratios below their minimum, the color distinctions that may deserve attention, and the rest for information. For each contrast ratio, it says which keys or rules the two colors come from, whether the theme, defaults or both provide them, and whether the minimum is a WCAG reference, a project-defined threshold or a value of the configuration. It suggests what to look at, never a new color, a score or a severity. It is not a certification, and it asks for no change.
 

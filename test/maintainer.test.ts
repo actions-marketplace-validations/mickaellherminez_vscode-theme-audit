@@ -1,6 +1,6 @@
-// The reporting profiles. --profile ci, the default, keeps the reports of 0.2.1: test/golden.test.ts compares them
-// byte for byte with and without it. --profile maintainer writes the Markdown report of src/maintainer.ts from the
-// same audit, with the same exit code, and refuses the formats that it does not write.
+// The reporting profiles. --profile ci, the default, keeps the reports of the published version: test/golden.test.ts
+// compares them with and without it. --profile maintainer writes the Markdown report of src/maintainer.ts from the same
+// audit, with the same exit code, and refuses the formats that it does not write.
 
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

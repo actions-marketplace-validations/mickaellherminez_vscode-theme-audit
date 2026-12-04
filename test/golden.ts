@@ -1,40 +1,53 @@
 // The golden tests: what the command writes for a set of scenarios, compared byte for byte with what the published
-// vscode-theme-audit 0.2.1 wrote for them, so that a change of the code cannot change a public behavior of 0.2.1
-// unnoticed: the text, JSON and Markdown reports, the exit codes, and the messages on stderr. `test/golden.test.ts`
-// runs the scenarios with the sources; `scripts/golden.ts` writes the references again from npm, and compares the
-// sources with 0.2.1 on other inputs, such as a private corpus.
+// vscode-theme-audit 0.2.2 wrote for them, so that a change of the code cannot change a public behavior of 0.2.2
+// unnoticed: the text, JSON and Markdown reports, the maintainer review in strict mode, the exit codes, and the
+// messages on stderr. `test/golden.test.ts` runs the scenarios with the sources; `scripts/golden.ts` writes the
+// references again from npm, and compares the sources with 0.2.2 on other inputs, such as a private corpus.
 //
-// Two differences are replaced, each at one place where it is checked: the version of the tool, where each format
+// A change made on purpose is declared, and nothing else may change: in the reports of general mode, the results that
+// test/golden-rules.ts names (test/golden-control.ts computes the report expected), not the wording; in the maintainer
+// review, the help and the messages, the texts of INTENDED_CHANGES; in the reports of strict mode, nothing.
+//
+// Two differences are replaced, each where it is checked: the version of the tool, at the places where each format
 // writes it, and the folder where the command runs, at the start of the absolute paths of stderr. A third one is
 // measured, outside the environment where the reference ran: the measures of the JSON report may differ in their last
-// digits, as those of 0.2.1 itself do from one version of Node.js to another (MEASURE_TOLERANCE).
+// digits, as those of 0.2.2 itself do from one version of Node.js to another (MEASURE_TOLERANCE).
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
 
 /** The release that the references come from, as npm publishes it, and the dependencies it runs with. */
 export const REFERENCE = {
   name: 'vscode-theme-audit',
-  version: '0.2.1',
+  version: '0.2.2',
   /** `dist.integrity` of the package on npm: the SHA-512 of its .tgz. */
-  integrity: 'sha512-glkVCwStbTtEjxH8ElFl2f7UM+VAsV2fK5/PPPaPIVCCqEfO/6EpnpIU4K6p1IIQgN7jYpxrCjgB+sCdtZeaIQ==',
-  /** The versions of package-lock.json when 0.2.1 was published, so that only the code of the package differs. */
+  integrity: 'sha512-Q3htSYZu2ZU25hG6PW7dSsMEcfEHBt5d9Qt9VWkFujKEuHNmA0MfqO70B0yfMRjRNxj6EvxMvha2vvNoIZ0o/g==',
+  /** The versions of package-lock.json when 0.2.2 was published, so that only the code of the package differs. */
   dependencies: { 'jsonc-parser': '3.3.1', yauzl: '3.4.0', pend: '1.2.0' },
 } as const;
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 /** The outputs of the reference, and manifest.json, which describes them. */
 export const GOLDEN = join(ROOT, 'test', 'data', 'golden', REFERENCE.version);
-/** The largest output of a scenario, in bytes, so that every reference stays a readable file of a reasonable size. */
+/**
+ * The largest file of a reference, in bytes, so that each one keeps a reasonable size. A larger output, such as the
+ * JSON report of the 48 themes of 365 Day & Night, is compressed: the test reads it, rather than people.
+ */
 export const MAX_BYTES = 1_000_000;
 /** What stands for the folder where the command runs, and the separator after it, in the stored stderr. */
 export const CWD = '<cwd>/';
 
-/** What the command writes on stdout, which tells where the version of the tool is: `plain` has none. */
-export type Stdout = 'text' | 'json' | 'markdown' | 'version' | 'plain';
+/** The formats of the reports of the ci profile. */
+export type ReportFormat = 'text' | 'json' | 'markdown';
+/**
+ * What the command writes on stdout, which tells where the version of the tool is: `review` is the review of the
+ * maintainer profile, and `plain` has no version.
+ */
+export type Stdout = ReportFormat | 'review' | 'version' | 'plain';
 
 export interface Scenario {
   name: string;
@@ -63,15 +76,17 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('oracle-markdown', [ORACLE, '--format=markdown'], 'markdown', 1),
   scenario('oracle-markdown-strict', [ORACLE, '--format', 'markdown', '--strict'], 'markdown', 1),
   // The 48 themes of 365 Day & Night pass in both modes: exit code 0. Strict mode adds the variety of each theme type.
-  // Their JSON reports are over 6 MB: two of their dark themes, copied as an extension of their own, give the variety
-  // in a JSON report that passes.
+  // Their JSON report is over 6 MB, and stored compressed. In strict mode, two of their dark themes, copied as an
+  // extension of their own, give the variety in a JSON report that passes.
   scenario('365-text', [DAY_NIGHT], 'text', 0),
   scenario('365-text-strict', [DAY_NIGHT, '--strict'], 'text', 0),
+  scenario('365-json', [DAY_NIGHT, '--json'], 'json', 0),
   scenario('365-markdown', [DAY_NIGHT, '--format=markdown'], 'markdown', 0),
   scenario('365-markdown-strict', [DAY_NIGHT, '--strict', '--format=markdown'], 'markdown', 0),
   scenario('variety-json-strict', [`${FIXTURES}/variety`, '--strict', '--format=json'], 'json', 0),
   // Theme files of two extensions in one command
   scenario('several-inputs-text', [`${ORACLE}/themes/hc-dark.json`, `${DAY_NIGHT}/themes/365-01-hc-dark-theme.json`], 'text', 1),
+  scenario('several-inputs-json', [`${ORACLE}/themes/hc-dark.json`, `${DAY_NIGHT}/themes/365-01-hc-dark-theme.json`, '--json'], 'json', 1),
   scenario('several-inputs-markdown', [`${ORACLE}/themes/hc-dark.json`, `${DAY_NIGHT}/themes/365-01-hc-dark-theme.json`, '--format=markdown'], 'markdown', 1),
   // --config with exceptions: a check and a pair ignored with their reason, in one theme or one vision, and the
   // warnings of those that pass or that match nothing
@@ -84,11 +99,16 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('precision-text', [`--config=${FIXTURES}/precision.json`, ORACLE], 'text', 1),
   scenario('precision-markdown', [`--config=${FIXTURES}/precision.json`, ORACLE, '--format=markdown'], 'markdown', 1),
   scenario('precision-json', [`--config=${FIXTURES}/precision.json`, `${ORACLE}/themes/dark.json`, '--json'], 'json', 1),
+  scenario('precision-extension-json', [`--config=${FIXTURES}/precision.json`, ORACLE, '--json'], 'json', 1),
   // An extension with its own .vscode-theme-audit.json, a theme that can be read and one that cannot: exit code 2,
   // with the report
   scenario('unreadable-theme-text', [`${FIXTURES}/extension`], 'text', 2),
   scenario('unreadable-theme-json', [`${FIXTURES}/extension`, '--json'], 'json', 2),
   scenario('unreadable-theme-markdown', [`${FIXTURES}/extension`, '--format=markdown'], 'markdown', 2),
+  // The maintainer review in strict mode: four themes that fail, the 48 themes of 365 Day & Night, and the variety
+  scenario('oracle-review-strict', [ORACLE, '--strict', '--profile', 'maintainer'], 'review', 1),
+  scenario('365-review-strict', [DAY_NIGHT, '--profile=maintainer', '--strict'], 'review', 0),
+  scenario('variety-review-strict', ['--profile', 'maintainer', `${FIXTURES}/variety`, '--strict'], 'review', 0),
   // Errors that stop the command: nothing on stdout, a message on stderr, exit code 2. The paths that they give are
   // one name in the folder where the command runs, so that they are the same on every system once that folder is
   // replaced.
@@ -109,11 +129,30 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('version', ['--version'], 'version', 0),
 ];
 
+/** The formats in which the reports of general mode are compared through the rules of test/golden-rules.ts. */
+const isReport = (kind: Stdout): kind is ReportFormat => kind === 'text' || kind === 'json' || kind === 'markdown';
+
+/** The format of a report of general mode; undefined for anything else. */
+export function generalFormat(scenario: Scenario): ReportFormat | undefined {
+  return isReport(scenario.stdout) && !scenario.args.includes('--strict') ? scenario.stdout : undefined;
+}
+
+/** The scenario that gives the JSON report of the same audit: the same arguments but the format, in the same folder. */
+export function jsonScenario(scenario: Scenario): Scenario {
+  const audit = ({ args, cwd }: Scenario) => JSON.stringify([
+    cwd, ...args.filter((arg, i) => arg !== '--json' && !arg.startsWith('--format') && args[i - 1] !== '--format'),
+  ]);
+  const [found, ...others] = SCENARIOS.filter((other) => other.stdout === 'json' && audit(other) === audit(scenario));
+  if (!found || others.length > 0) throw new Error(`${scenario.name}: one scenario must give the JSON report of the same audit`);
+  return found;
+}
+
 /**
- * A change of a public behavior made on purpose since the reference, by the pull request that makes it. In the output
- * of each scenario that it names, stdout or stderr, the text that the reference writes, `before`, found exactly once,
- * becomes `after`; no other scenario may write `before`, so that the change is described completely. The references
- * themselves stay those of the reference.
+ * A change of a public text made on purpose since the reference, by the pull request that makes it: in the maintainer
+ * review, the help or a message. In the output of each scenario that it names, stdout or stderr, the text that the
+ * reference writes, `before`, found exactly once, becomes `after`; no other scenario may write `before`, so that the
+ * change is described completely. The references themselves stay those of the reference. The reports of general mode
+ * have rules instead (test/golden-rules.ts), and those of strict mode do not change.
  */
 export interface IntendedChange {
   why: string;
@@ -122,30 +161,17 @@ export interface IntendedChange {
   scenarios: readonly string[];
 }
 
-export const INTENDED_CHANGES: readonly IntendedChange[] = [
-  {
-    why: 'The help gives --profile, which chooses the reporting profile: ci by default, or maintainer (#61)',
-    before: '\n  --config <file>\n',
-    after: [
-      '',
-      '  --profile <ci|maintainer>',
-      '                 Choose the report profile (ci by default). ci writes the',
-      '                 report in the format above; maintainer writes a complete',
-      '                 accessibility review in Markdown, for theme maintainers',
-      '  --config <file>',
-      '',
-    ].join('\n'),
-    scenarios: [
-      'no-input', 'unknown-option', 'unknown-format', 'conflicting-formats', 'format-without-value', 'config-without-file', 'config-twice',
-      'help', 'help-after-unknown-option',
-    ],
-  },
-];
+export const INTENDED_CHANGES: readonly IntendedChange[] = [];
+
+interface Texts {
+  stdout: string;
+  stderr: string;
+}
 
 /** What the sources must write for a scenario: the outputs of the reference, with the intended changes that name it. */
-export function withIntendedChanges(name: string, outputs: { stdout: string; stderr: string }): { stdout: string; stderr: string } {
+export function withIntendedChanges(name: string, outputs: Texts, changes: readonly IntendedChange[] = INTENDED_CHANGES): Texts {
   const result = { ...outputs };
-  for (const change of INTENDED_CHANGES.filter((c) => c.scenarios.includes(name))) {
+  for (const change of changes.filter((c) => c.scenarios.includes(name))) {
     const found = (['stdout', 'stderr'] as const).flatMap((stream) => {
       const at = result[stream].indexOf(change.before);
       return at < 0 ? [] : [{ stream, at, again: result[stream].includes(change.before, at + 1) }];
@@ -158,35 +184,67 @@ export function withIntendedChanges(name: string, outputs: { stdout: string; std
   return result;
 }
 
+/** Why an intended change is not described completely, or is not about a text that may change; undefined when it is. */
+export function intendedChangeProblem(change: IntendedChange, outputs: (scenario: Scenario) => Texts): string | undefined {
+  if (change.before === '' || change.before === change.after) return 'it changes nothing';
+  const reports = change.scenarios.filter((name) => SCENARIOS.some((s) => s.name === name && isReport(s.stdout)));
+  if (reports.length > 0) return `it names reports, which have rules in general mode and do not change in strict mode: ${reports.join(', ')}`;
+  const writing = SCENARIOS.filter((scenario) => {
+    const { stdout, stderr } = outputs(scenario);
+    return stdout.includes(change.before) || stderr.includes(change.before);
+  }).map((scenario) => scenario.name);
+  if (writing.join() !== change.scenarios.join()) return `the references that write it are those of ${writing.join(', ') || 'no scenario'}, not ${change.scenarios.join(', ') || 'none'}`;
+  return undefined;
+}
+
 /** A version as npm accepts it, which the Markdown report escapes character by character. */
 const VERSION = /^[0-9A-Za-z.+-]+$/;
 
-/** Where a format writes the version of the tool: at the start of the output, or on a line of its own (Markdown). */
-function versionAnchor(kind: Stdout, version: string): string | undefined {
-  if (!VERSION.test(version)) throw new Error(`unexpected version: ${version}`);
-  switch (kind) {
-    case 'text': return `vscode-theme-audit ${version}, colors of VS Code `;
-    case 'json': return `{\n  "format": 1,\n  "tool": {\n    "name": "vscode-theme-audit",\n    "version": "${version}"\n  },\n`;
-    case 'markdown': return `\nTool version: ${version.replace(/[.+-]/g, (c) => `&#${String(c.codePointAt(0))};`)}. Colors of VS Code `;
-    case 'version': return `${version}\n`;
-    case 'plain': return undefined;
-  }
+/** A place where a format writes the version of the tool. */
+interface VersionPlace {
+  /** The text of the output that gives the version there. */
+  text: (version: string) => string;
+  /** How many times the output has this text. */
+  times: number;
+  /** Where the text is: it starts the output, it comes after its start, or it is the whole output. */
+  at: 'start' | 'inside' | 'all';
 }
 
 /**
- * The output, with the version of the tool written as the reference writes it. The version is replaced at the one
- * place where its format writes it, where it must be exactly once; anywhere else, it stays as it is, and differs.
- * Throws when the output does not give the version at that place.
+ * At the start of the output, on a line of its own (Markdown), or, in a review, at five places: what it was written
+ * with, two links to the documentation of that version, and two commands.
+ */
+const VERSION_PLACES: Readonly<Record<Stdout, readonly VersionPlace[]>> = {
+  text: [{ text: (version) => `vscode-theme-audit ${version}, colors of VS Code `, times: 1, at: 'start' }],
+  json: [{ text: (version) => `{\n  "format": 1,\n  "tool": {\n    "name": "vscode-theme-audit",\n    "version": "${version}"\n  },\n`, times: 1, at: 'start' }],
+  markdown: [{ text: (version) => `\nTool version: ${version.replace(/[.+-]/g, (c) => `&#${String(c.codePointAt(0))};`)}. Colors of VS Code `, times: 1, at: 'inside' }],
+  review: [
+    { text: (version) => `\n- **Audited with:** vscode-theme-audit \`${version}\` and the colors of VS Code `, times: 1, at: 'inside' },
+    { text: (version) => `(https://github.com/mickaellherminez/vscode-theme-audit/blob/v${version}/docs/checks.md#where-the-minimums-come-from)`, times: 2, at: 'inside' },
+    { text: (version) => `\nnpx vscode-theme-audit@${version} `, times: 2, at: 'inside' },
+  ],
+  version: [{ text: (version) => `${version}\n`, times: 1, at: 'all' }],
+  plain: [],
+};
+
+/**
+ * The output, with the version of the tool written as the reference writes it. The version is replaced at the places
+ * where its format writes it, which must be in the output as many times as the reference writes them; anywhere else, it
+ * stays as it is, and differs. Throws when the output does not give the version at these places.
  */
 export function withReferenceVersion(output: string, kind: Stdout, version: string): string {
-  const from = versionAnchor(kind, version);
-  const to = versionAnchor(kind, REFERENCE.version);
-  if (from === undefined || to === undefined) return output;
-  const at = output.indexOf(from);
-  const once = at >= 0 && !output.includes(from, at + 1);
-  const where = kind === 'markdown' ? at > 0 : kind === 'version' ? output === from : at === 0;
-  if (!once || !where) throw new Error(`the ${kind} output does not give the version ${version} once, where ${REFERENCE.version} gives it`);
-  return output.slice(0, at) + to + output.slice(at + from.length);
+  if (!VERSION.test(version)) throw new Error(`unexpected version: ${version}`);
+  let result = output;
+  for (const { text, times, at } of VERSION_PLACES[kind]) {
+    const parts = result.split(text(version));
+    const placed = at === 'all' ? result === text(version) : (parts[0] === '') === (at === 'start');
+    if (parts.length !== times + 1 || !placed) {
+      const often = times === 1 ? 'once' : `${String(times)} times`;
+      throw new Error(`the ${kind} output does not give the version ${version} ${often}, where ${REFERENCE.version} gives it: ${JSON.stringify(text(version))}`);
+    }
+    result = parts.join(text(REFERENCE.version));
+  }
+  return result;
 }
 
 /** Stderr, with each path in the folder where the command ran starting with `<cwd>/` instead of that folder. */
@@ -247,11 +305,25 @@ export async function pool<T>(tasks: readonly (() => Promise<T>)[], limit: numbe
 
 export const sha256 = (text: string): string => createHash('sha256').update(text, 'utf8').digest('hex');
 
-/** An output of the reference: its size in UTF-8 bytes, its SHA-256, and the file that holds it unless it is empty. */
+/**
+ * An output of the reference: its size in UTF-8 bytes, its SHA-256, and the file that holds it unless it is empty. A
+ * file whose name ends with .br is compressed with Brotli; the size and the SHA-256 are those of the output itself.
+ */
 export interface StoredOutput {
   bytes: number;
   sha256: string;
   file?: string;
+}
+
+/** How an output is stored: as it is, or compressed when it is over MAX_BYTES. */
+export function storedOutput(name: string, text: string): StoredOutput {
+  const bytes = Buffer.byteLength(text, 'utf8');
+  return { bytes, sha256: sha256(text), ...(bytes > 0 ? { file: bytes > MAX_BYTES ? `${name}.br` : name } : {}) };
+}
+
+/** Writes the file of an output, compressed when its name says so. */
+export function writeOutput(file: string, text: string): void {
+  writeFileSync(join(GOLDEN, file), file.endsWith('.br') ? brotliCompressSync(text) : text);
 }
 
 /** Where the reference ran. */
@@ -288,9 +360,11 @@ export function sameEnvironment(reference: Environment): boolean {
   return here.v8 === reference.v8 && here.platform === reference.platform && here.arch === reference.arch;
 }
 
-/** The stored output of a scenario. */
+/** The stored output of a scenario, as the reference wrote it. */
 export function storedText(output: StoredOutput): string {
-  return output.file === undefined ? '' : readFileSync(join(GOLDEN, output.file), 'utf8');
+  if (output.file === undefined) return '';
+  const content = readFileSync(join(GOLDEN, output.file));
+  return (output.file.endsWith('.br') ? brotliDecompressSync(content) : content).toString('utf8');
 }
 
 /**
@@ -303,7 +377,7 @@ export const MEASURES: ReadonlySet<string> = new Set(['value', 'deltaE2000', 'ci
 /**
  * How far apart a measure of a JSON report may be from that of the reference, relative to its value, when the tests do
  * not run where the reference ran. Math.pow differs in its last bit between the V8 of Node.js 22 and that of Node.js
- * 24, which gives the result of the pow function of the system: the published 0.2.1 itself writes 8.051429570996813
+ * 24, which gives the result of the pow function of the system: the published 0.2.2 itself writes 8.051429570996813
  * with one and 8.051429570996815 with the other, for the same colors. Over the JSON reports of these scenarios and of
  * the 48 themes of 365 Day & Night, only the keys of MEASURES differ, by 1.4e-13 of their value at most, and none near
  * zero. The limit is about 7 times that, with no absolute part: a measure of 0 stays 0.
@@ -387,6 +461,15 @@ export function compareJson(expected: string, actual: string): JsonComparison {
     largest = Math.max(largest, relative);
   }
   return { same: true, differing, largest };
+}
+
+/**
+ * Compares an output with the one expected: byte for byte, or, for a JSON report outside the environment of the
+ * reference (`exact` is false), with MEASURE_TOLERANCE for its measures.
+ */
+export function compareOutput(expected: string, actual: string, json: boolean, exact: boolean): JsonComparison {
+  if (expected === actual) return { same: true, differing: 0, largest: 0 };
+  return json && !exact ? compareJson(expected, actual) : { same: false, differing: 0, largest: 0, problem: 'compared byte for byte' };
 }
 
 /** Where two texts first differ: the line, with both versions of it. */

@@ -1,28 +1,71 @@
 // Golden tests: for each scenario of test/golden.ts, the command, run from its sources, gives the exit code of the
-// published vscode-theme-audit 0.2.1 and writes the same bytes on stdout and stderr. Two differences only are
-// replaced, each at one place: the version of the tool, where each format writes it, and the folder where the command
-// runs, at the start of the absolute paths of stderr. `node scripts/golden.ts` writes the references again; a change
-// of a public behavior on purpose is explained in its pull request (see CONTRIBUTING).
+// published vscode-theme-audit 0.2.2 and writes the same bytes on stdout and stderr, with the changes that are declared:
+// the rules of test/golden-rules.ts for the reports of general mode, INTENDED_CHANGES for the maintainer review, the
+// help and the messages, and nothing for the reports of strict mode. Two differences only are replaced, each where it is
+// checked: the version of the tool, at the places where each format writes it, and the folder where the command runs, at
+// the start of the absolute paths of stderr. `node scripts/golden.ts` writes the references again; a change of a public
+// behavior on purpose is explained in its pull request (see CONTRIBUTING). test/golden-control.test.ts tests the rules.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { describe, test } from 'node:test';
 import type { TestContext } from 'node:test';
 
+import { maintainerReport } from '../src/maintainer.ts';
+import { auditInputsWithDetails } from '../src/report.ts';
+import { expectedOutput, expectedReport, reportDifferences, unusedRules } from './golden-control.ts';
+import type { Expected } from './golden-control.ts';
+import { RULES } from './golden-rules.ts';
 import {
   GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, ROOT, SCENARIOS, commandCwd, compareJson,
-  firstDifference, readManifest, run, sameEnvironment, sha256, storedText, withCwdPlaceholder, withIntendedChanges,
-  withReferenceVersion,
+  compareOutput, firstDifference, generalFormat, intendedChangeProblem, jsonScenario, readManifest, run, sameEnvironment,
+  sha256, storedText, withCwdPlaceholder, withIntendedChanges, withReferenceVersion,
 } from './golden.ts';
-import type { Scenario } from './golden.ts';
+import type { IntendedChange, Run, Scenario } from './golden.ts';
 
 const manifest = readManifest();
 const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string };
 const CLI = join(ROOT, 'src', 'cli.ts');
 /** Where the references were written, the JSON reports are compared byte for byte. */
 const exact = sameEnvironment(manifest.environment);
+
+function named(name: string): Scenario {
+  const scenario = SCENARIOS.find((s) => s.name === name);
+  assert.ok(scenario, name);
+  return scenario;
+}
+
+/** What the reference gives for a scenario. */
+function reference(scenario: Scenario): Run {
+  const entry = manifest.scenarios[scenario.name];
+  assert.ok(entry, `${scenario.name} is not in ${GOLDEN}`);
+  return { exitCode: entry.exitCode, stdout: storedText(entry.stdout), stderr: storedText(entry.stderr) };
+}
+
+const GENERAL = SCENARIOS.filter((scenario) => generalFormat(scenario) !== undefined);
+
+/** What the rules make of the JSON report of the reference, for the audit of each scenario of general mode. */
+const audits = new Map<string, Expected>();
+function audit(scenario: Scenario): Expected {
+  const json = jsonScenario(scenario);
+  let expected = audits.get(json.name);
+  if (expected === undefined) {
+    expected = expectedReport(reference(json).stdout, RULES, (name) => resolve(ROOT, json.cwd, name));
+    audits.set(json.name, expected);
+  }
+  return expected;
+}
+
+/** What the sources must give for a scenario: what the reference gives, with the declared changes. */
+function expectedRun(scenario: Scenario): Run {
+  const { exitCode, ...outputs } = reference(scenario);
+  const format = generalFormat(scenario);
+  if (format === undefined) return { exitCode, ...withIntendedChanges(scenario.name, outputs) };
+  const expected = audit(scenario);
+  return { exitCode: expected.exitCode, stdout: expectedOutput(expected, format, outputs.stdout), stderr: outputs.stderr };
+}
 
 test(`the references are the outputs of ${REFERENCE.name} ${REFERENCE.version} from npm, for exactly these scenarios`, () => {
   assert.deepEqual(manifest.reference, { ...REFERENCE, dependencies: { ...REFERENCE.dependencies } });
@@ -33,14 +76,17 @@ test(`the references are the outputs of ${REFERENCE.name} ${REFERENCE.version} f
     assert.deepEqual({ args: entry.args, cwd: entry.cwd, exitCode: entry.exitCode }, { args: scenario.args, cwd: scenario.cwd, exitCode: scenario.exitCode }, scenario.name);
     for (const output of [entry.stdout, entry.stderr]) {
       assert.equal(output.file === undefined, output.bytes === 0, `${scenario.name}: every output is stored, unless it is empty`);
-      assert.ok(output.bytes <= MAX_BYTES, `${scenario.name}: ${String(output.bytes)} bytes`);
+      if (output.file !== undefined) {
+        assert.equal(output.file.endsWith('.br'), output.bytes > MAX_BYTES, `${output.file}: compressed only over ${String(MAX_BYTES)} bytes`);
+        assert.ok(statSync(join(GOLDEN, output.file)).size <= MAX_BYTES, `${output.file}: over ${String(MAX_BYTES)} bytes`);
+      }
       const text = storedText(output);
       assert.deepEqual({ bytes: Buffer.byteLength(text, 'utf8'), sha256: sha256(text) }, { bytes: output.bytes, sha256: output.sha256 }, `${output.file ?? scenario.name}: changed by hand`);
     }
   }
 });
 
-test('the version of the tool is replaced at its place only', () => {
+test('the version of the tool is replaced at its places only', async () => {
   const text = 'vscode-theme-audit 9.8.7, colors of VS Code 1.147.0\n\nOracle Dark 9.8.7\n';
   assert.equal(withReferenceVersion(text, 'text', '9.8.7'), `vscode-theme-audit ${REFERENCE.version}, colors of VS Code 1.147.0\n\nOracle Dark 9.8.7\n`);
   assert.throws(() => withReferenceVersion(`x\n${text}`, 'text', '9.8.7'), /does not give the version 9\.8\.7 once/);
@@ -51,6 +97,19 @@ test('the version of the tool is replaced at its place only', () => {
   assert.equal(withReferenceVersion('9.8.7\n', 'version', '9.8.7'), `${REFERENCE.version}\n`);
   assert.throws(() => withReferenceVersion('9.8.7 \n', 'version', '9.8.7'), /once/);
   assert.equal(withReferenceVersion('Usage 9.8.7', 'plain', '9.8.7'), 'Usage 9.8.7');
+  // A review gives it five times: the one that another version would write becomes the one of the reference
+  const scenario = named('variety-review-strict');
+  const inputs = scenario.args.filter((arg) => arg.startsWith('test/'));
+  const { report, details } = await auditInputsWithDetails(inputs, { strict: true, version: '9.8.7', cwd: ROOT, fingerprint: true });
+  const review = maintainerReport(report, details);
+  assert.equal(review.split('9.8.7').length - 1, 5);
+  assert.equal(withReferenceVersion(review, 'review', '9.8.7'), withIntendedChanges(scenario.name, reference(scenario)).stdout);
+  // One more place keeps the version, and one less is refused
+  assert.match(withReferenceVersion(`${review}9.8.7\n`, 'review', '9.8.7'), /\n9\.8\.7\n$/);
+  for (const place of ['`9.8.7`', '/blob/v9.8.7/', 'npx vscode-theme-audit@9.8.7 ']) {
+    assert.ok(review.includes(place));
+    assert.throws(() => withReferenceVersion(review.replace(place, ''), 'review', '9.8.7'), /the review output does not give the version 9\.8\.7/, place);
+  }
 });
 
 test('only the measures of a JSON report may differ, in their last digits, and only outside the reference environment', (t) => {
@@ -100,30 +159,26 @@ test('only the measures of a JSON report may differ, in their last digits, and o
 /** Fails when an output differs from what the sources must write, at the first line that differs. */
 function assertSame(t: TestContext, name: string, actual: string, expected: string, json: boolean): void {
   if (actual === expected) return;
-  let note = '';
-  if (json && !exact) {
-    const { same, differing, largest, problem } = compareJson(expected, actual);
-    if (same) {
-      t.diagnostic(`${name}: ${String(differing)} measures differ from ${REFERENCE.version} in their last digits, by ${String(largest)} of their value at most, with Node.js ${process.version} on ${process.platform}`);
-      return;
-    }
-    note = ` (${String(problem)})`;
-  } else if (json) {
-    note = ' (byte for byte: the tests run where the references were written)';
+  const { same, differing, largest, problem } = compareOutput(expected, actual, json, exact);
+  if (same) {
+    t.diagnostic(`${name}: ${String(differing)} measures differ from ${REFERENCE.version} in their last digits, by ${String(largest)} of their value at most, with Node.js ${process.version} on ${process.platform}`);
+    return;
   }
+  let note = json ? ` (${String(problem)}${exact ? ': the tests run where the references were written' : ''})` : '';
   // A truncated Markdown report keeps whole lines up to 60,000 bytes: a version of another length can move its end
   if (version.length !== REFERENCE.version.length) note += ` (the version ${version} is not as long as ${REFERENCE.version})`;
   assert.fail(`${name} differs from ${REFERENCE.version}${note} at ${firstDifference(expected, actual)}`);
 }
 
-/** Runs a scenario with these arguments, and compares its exit code and outputs with those of the reference. */
+/** Runs a scenario with these arguments, and compares its exit code and outputs with those that the sources must give. */
 async function check(t: TestContext, scenario: Scenario, args: readonly string[]): Promise<void> {
-  const entry = manifest.scenarios[scenario.name];
-  assert.ok(entry, `${scenario.name} is not in ${GOLDEN}`);
-  const expected = withIntendedChanges(scenario.name, { stdout: storedText(entry.stdout), stderr: storedText(entry.stderr) });
+  const expected = expectedRun(scenario);
   const folder = join(ROOT, scenario.cwd);
   const result = await run(CLI, args, folder);
-  assert.equal(result.exitCode, entry.exitCode, `exit code; stderr: ${result.stderr}`);
+  // In general mode, the results that differ say more than an exit code or a line
+  const found = generalFormat(scenario) === 'json' && result.stdout !== '' ? reportDifferences(audit(scenario), result.stdout) : [];
+  assert.deepEqual(found.slice(0, 10), [], `${scenario.name} differs from ${REFERENCE.version} by ${String(found.length)} results, the first 10 of them here`);
+  assert.equal(result.exitCode, expected.exitCode, `exit code; stderr: ${result.stderr}`);
   assertSame(t, `${scenario.name}: stdout`, withReferenceVersion(result.stdout, scenario.stdout, version), expected.stdout, scenario.stdout === 'json');
   assertSame(t, `${scenario.name}: stderr`, withCwdPlaceholder(result.stderr, commandCwd(folder)), expected.stderr, false);
 }
@@ -131,15 +186,47 @@ async function check(t: TestContext, scenario: Scenario, args: readonly string[]
 const shown = (args: readonly string[]) => args.map((arg) => (arg === '' || /\s/.test(arg) ? JSON.stringify(arg) : arg)).join(' ');
 const where = (scenario: Scenario) => (scenario.cwd === '.' ? '' : ` (in ${scenario.cwd})`);
 
-test('each intended change names exactly the scenarios whose references write what it replaces', () => {
-  for (const change of INTENDED_CHANGES) {
-    const writing = SCENARIOS.filter((scenario) => {
-      const entry = manifest.scenarios[scenario.name];
-      return entry !== undefined && (storedText(entry.stdout).includes(change.before) || storedText(entry.stderr).includes(change.before));
-    }).map((scenario) => scenario.name);
-    assert.deepEqual(writing, [...change.scenarios], change.why);
-    assert.notEqual(change.before, change.after);
+test(`without a rule, the control expects the outputs and the exit codes of ${REFERENCE.version} in general mode`, () => {
+  assert.equal(GENERAL.length, 19);
+  for (const scenario of GENERAL) {
+    const { exitCode, stdout } = reference(scenario);
+    const json = jsonScenario(scenario);
+    const expected = expectedReport(reference(json).stdout, [], () => assert.fail('no file is read without a rule'));
+    const format = generalFormat(scenario);
+    assert.ok(format);
+    assert.deepEqual({ exitCode: expected.exitCode, ruled: expected.ruled.size, changed: expected.changed.size }, { exitCode, ruled: 0, changed: 0 }, scenario.name);
+    assert.ok(expectedOutput(expected, format, stdout) === stdout, scenario.name);
   }
+});
+
+test('each rule changes a result of the scenarios, so that they show whether the sources apply it', () => {
+  assert.deepEqual(unusedRules(RULES, GENERAL.map(audit)).map(({ task, before }) => `${task}: ${before}`), []);
+});
+
+test('each intended change is about the maintainer review, the help or a message, and names the scenarios that write it', () => {
+  const problem = (change: IntendedChange) => intendedChangeProblem(change, reference);
+  for (const change of INTENDED_CHANGES) assert.equal(problem(change), undefined, change.why);
+
+  // Changes written for this test
+  const scenarios = ['oracle-review-strict', '365-review-strict', 'variety-review-strict'];
+  const title = { why: 'another title', before: '\n## Methodology and limitations\n', after: '\n## How it was measured\n', scenarios };
+  assert.equal(problem(title), undefined);
+  for (const name of scenarios) {
+    const { stdout } = reference(named(name));
+    const [start, end, ...others] = stdout.split(title.before);
+    assert.ok(start !== undefined && end !== undefined && others.length === 0);
+    assert.deepEqual(withIntendedChanges(name, { stdout, stderr: '' }, [title]), { stdout: `${start}${title.after}${end}`, stderr: '' });
+    // Another scenario stays as it is
+    assert.deepEqual(withIntendedChanges('help', { stdout, stderr: '' }, [title]), { stdout, stderr: '' });
+    // Found twice in an output, in both outputs, or not at all
+    for (const outputs of [{ stdout: stdout + title.before, stderr: '' }, { stdout, stderr: title.before }, { stdout: '', stderr: '' }]) {
+      assert.throws(() => withIntendedChanges(name, outputs, [title]), /does not write once what this change replaces \(another title\)/);
+    }
+  }
+  assert.match(String(problem({ ...title, after: title.before })), /changes nothing/);
+  assert.match(String(problem({ ...title, scenarios: scenarios.slice(1) })), /the references that write it are those of oracle-review-strict, 365-review-strict, variety-review-strict, not 365-review-strict, variety-review-strict/);
+  // The reports have rules in general mode, and do not change in strict mode
+  assert.match(String(problem({ ...title, scenarios: ['oracle-text', 'oracle-text-strict', ...scenarios] })), /it names reports.*: oracle-text, oracle-text-strict$/);
 });
 
 describe(`the command writes what ${REFERENCE.name} ${REFERENCE.version} wrote`, { concurrency: availableParallelism() }, () => {
@@ -150,7 +237,7 @@ describe(`the command writes what ${REFERENCE.name} ${REFERENCE.version} wrote`,
 
 // The ci profile is the default: given explicitly, in either form, it writes the same outputs, with the same exit codes
 describe(`with --profile ci, the command writes what ${REFERENCE.name} ${REFERENCE.version} wrote`, { concurrency: availableParallelism() }, () => {
-  for (const [index, scenario] of SCENARIOS.entries()) {
+  for (const [index, scenario] of SCENARIOS.filter(({ stdout }) => stdout !== 'review').entries()) {
     const args = [...scenario.args, ...(index % 2 === 0 ? ['--profile', 'ci'] : ['--profile=ci'])];
     test(`${scenario.name}: vscode-theme-audit ${shown(args)}${where(scenario)}`, (t) => check(t, scenario, args));
   }

@@ -2,7 +2,7 @@
 
 `--profile maintainer` writes the result of an audit for the people who make a theme. The audit is the same as with the other reports: the same checks, minimums and exit code. Only the report changes. [A real review](maintainer-review-example.md), of a test theme of this repository, shows each part.
 
-This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option. Before npm serves 0.2.2, run the command [from the sources](../README.md#from-the-sources) of this repository, with `node src/cli.ts` instead of `vscode-theme-audit`. A review written that way says that a development version wrote it, and its commands run from the sources.
+This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option.
 
 ```sh
 vscode-theme-audit path/to/my-extension --profile maintainer > review.md          # every theme of an extension

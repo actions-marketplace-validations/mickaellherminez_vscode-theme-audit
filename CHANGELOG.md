@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed
+- The golden tests compare the command with the published version 0.2.2, no longer with 0.2.1, on 43 scenarios instead of 37: the maintainer review in strict mode, which no scenario covered, and three more JSON reports of general mode. In the reports of general mode, a change made on purpose is now declared by a rule (`test/golden-rules.ts`, empty for now), which names the check, its colors and its minimum. The tests measure what the rules declare from the theme files. They fail on a difference without a rule, on a rule that the sources do not apply, on a rule that changes nothing, and on another wording of a text or Markdown report for the same results. The reports of strict mode stay the same byte for byte, and so do the errors, the help and the version, apart from a text declared word for word. `node scripts/golden.ts --compare` applies the same rules to other inputs, with the functions of the published 0.2.2 for the text and Markdown reports that are expected, and also compares the maintainer review in strict mode. The package, its outputs and the action do not change ([#68](https://github.com/mickaellherminez/vscode-theme-audit/issues/68)).
+
+### Fixed
+- `scripts/vscode-inspect.ts`, which records the tokens that VS Code shows in code samples, read only the lines in the window: it now reads a file to its end, one page after the other, and stops if a line is missing. It failed on a file that was still open since the theme before, where it was scrolled: it now starts from its first line. It lost its record when its temporary folder could not be deleted: the record is now written first, and the folder named. It could stop at the first theme with one extension only, since VS Code then chooses a theme itself: it now also gives VS Code an empty extension. The record of the tests, `test/data/vscode-inspect.json`, does not change ([#68](https://github.com/mickaellherminez/vscode-theme-audit/issues/68)).
+- The README and `docs/maintainer-review.md` no longer say that npm may not serve version 0.2.2 ([#68](https://github.com/mickaellherminez/vscode-theme-audit/issues/68)).
+
 ## [0.2.2] - 2026-12-02
 
 ### Added

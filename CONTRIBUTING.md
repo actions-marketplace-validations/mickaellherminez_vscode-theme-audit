@@ -71,9 +71,11 @@ In many languages, a language server classifies names (a read-only `variable`, a
 
 The tests above compare the ports with vscode-textmate and with the tests of VS Code. `scripts/vscode-inspect.ts` checks the whole chain in the editor itself: the grammars of VS Code, the semantic tokens of its TypeScript server, and the themes as VS Code loads them. It starts VS Code as `scripts/vscode-oracle.ts` does (`scripts/vscode-run.ts`: a temporary profile, deleted at the end, and extension copies without their code), opens the samples of [`test/data/inspect/`](test/data/inspect/) (TypeScript, Python, JSON with comments and Markdown), and opens the widget of **Developer: Inspect Editor Tokens and Scopes**. It then clicks the start of each word, and of each other run of characters, and checks in the status bar that the cursor is there. For each place, it records the TextMate scopes and the semantic token type and modifiers that the widget shows, the color of the widget, and the color and font style of the text on screen.
 
+A file can be longer than the window: the script starts at its first line and reads one page after the other. It compares each line with the file, and stops if one is missing or differs, so a record cannot miss tokens silently. A line must not be wider than the window. The record is written before VS Code stops: if the temporary folder cannot be deleted afterwards, the script gives its path, to delete it by hand, and the record stays.
+
 ```sh
 # macOS, with VS Code in /Applications; elsewhere, give the executable with --code. The window must stay open,
-# without clicks, until the script ends (about 3 minutes per theme).
+# without clicks, until the script ends (about 2 minutes per theme).
 npm run corpus
 mkdir -p ../vti && for id in zhuangtongfa.material-theme sdras.night-owl Catppuccin.catppuccin-vsc enkia.tokyo-night GitHub.github-vscode-theme; do
   mkdir -p ../vti/$id && unzip -qo .cache/corpus/$id-*.vsix 'extension/*' -d ../vti/$id; done
@@ -191,7 +193,7 @@ The script gives the labels in English, as the package writes them, and stops on
 
 `src/presentation.ts` holds what both reports share, so that they write the same numbers: `formatMeasure()` writes a measure with its usual decimals, or the fewest more that keep it on the side of its minimum where the unrounded value is; `checkCounts()` and `pairCounts()` count the checks and the pairs of a theme in groups that do not overlap; `pairGroups()` gathers the visions where a pair falls under the minimum; `markdownText()` escapes untrusted text. The rules are described for users in [docs/report-format.md](docs/report-format.md#counts-in-the-text-and-markdown-reports). The module is internal: `src/index.ts` does not export it, and the JSON report does not use it, except `formatMeasure()` for the strings of the variety failures. `test/presentation.test.ts` checks that the groups add up to the totals of the JSON report in both modes, that exceptions limited to one vision are counted once, and that no value around common or configured minimums is written on the wrong side. To change a wording, change it there, then the examples of the README and of `docs/`, which are real outputs.
 
-`--profile ci|maintainer` chooses who the report is for. `ci`, the default, keeps the three formats above byte for byte: the golden tests run every scenario with and without `--profile ci`. `maintainer` writes the accessibility review of `src/maintainer.ts`, in Markdown only: `src/main.ts` refuses another format, `--json` included, with exit code 2 and a message that says how to get the JSON report. Both profiles use the same audit, the same `Report` and the same exit code, and the maintainer report takes its counts and its escaping from `src/presentation.ts`. `src/maintainer.ts` is internal: `src/index.ts` does not export it, the JSON report and its schema do not change, and the GitHub Action does not use it, so its bundle does not change. [docs/maintainer-review.md](docs/maintainer-review.md) describes its parts.
+`--profile ci|maintainer` chooses who the report is for. `ci`, the default, keeps the three formats above byte for byte: the golden tests run every scenario, except those of the review, with and without `--profile ci`. `maintainer` writes the accessibility review of `src/maintainer.ts`, in Markdown only: `src/main.ts` refuses another format, `--json` included, with exit code 2 and a message that says how to get the JSON report. Both profiles use the same audit, the same `Report` and the same exit code, and the maintainer report takes its counts and its escaping from `src/presentation.ts`. `src/maintainer.ts` is internal: `src/index.ts` does not export it, the JSON report and its schema do not change, and the GitHub Action does not use it, so its bundle does not change. [docs/maintainer-review.md](docs/maintainer-review.md) describes its parts.
 
 `src/maintainer.ts` writes the document: what was reviewed, the common parts, the technical result and the commands, with the names of the files as a maintainer knows them. `src/observations.ts` writes the parts about one theme, `src/provenance.ts` says where a color and a minimum come from, and `src/paths.ts` takes the folders of the computer out of a path or a message. Each value comes from the report and its details: nothing is measured again, and nothing is found from a label. The review is never truncated. Its rules:
 
@@ -211,9 +213,10 @@ The JSON format is described by [`schema/report-v1.schema.json`](schema/report-v
 
 ## Golden tests
 
-`test/golden.test.ts` protects the public behaviors of version 0.2.1, as npm publishes it. For each of the 37 scenarios of [`test/golden.ts`](test/golden.ts), it runs the command from its sources (`node src/cli.ts`) and checks that it gives the exit code of 0.2.1 and writes the same bytes on stdout and stderr. `npm test` runs it, without the network. The scenarios cover:
+`test/golden.test.ts` protects the public behaviors of version 0.2.2, as npm publishes it. For each of the 43 scenarios of [`test/golden.ts`](test/golden.ts), it runs the command from its sources (`node src/cli.ts`) and checks that it gives the exit code of 0.2.2 and writes the same bytes on stdout and stderr, except for the [changes made on purpose](#changes-made-on-purpose), none for now. `npm test` runs it, without the network. The scenarios cover:
 
 - the text, JSON and Markdown reports, in general and strict mode, with exit codes 0, 1 and 2;
+- the maintainer review in strict mode: four themes that fail, the 48 themes of 365 Day & Night, and the variety between two themes. In general mode, the review has no scenario: `test/maintainer.test.ts` and `test/observations.test.ts` compare it with the results and with the example of the documentation;
 - an extension folder, theme files of two extensions in one command, and the variety between the themes of an extension;
 - a configuration given with `--config` or found in the extension folder: exceptions with their reasons, in one theme or one vision, the warnings of those that pass or match nothing, and thresholds, one of them lowered;
 - the measures written with more decimals when rounding would put them on the other side of their minimum (`4.318 < 4.32`, `7.367`), and a Markdown report truncated at 60,000 bytes;
@@ -225,49 +228,89 @@ The inputs written for them are in `test/data/golden/fixtures/`; the others are 
 
 ### The references
 
-`test/data/golden/0.2.1/` holds what the published package wrote, not what the sources write: one file per output that is not empty, and `manifest.json`, with the version, the integrity of the `.tgz` on npm, the dependencies and the Node.js version it ran with, and for each scenario its arguments, its folder, its exit code, and the size and SHA-256 of each output.
+`test/data/golden/0.2.2/` holds what the published package wrote, not what the sources write: one file per output that is not empty, and `manifest.json`, with the version, the integrity of the `.tgz` on npm, the dependencies and the Node.js version it ran with, and for each scenario its arguments, its folder, its exit code, and the size and SHA-256 of each output. An output over 1,000,000 bytes (`MAX_BYTES`), such as the JSON report of the 48 themes of 365 Day & Night, is compressed with Brotli, in a file whose name ends with `.br`. To read it:
 
-The comparison is byte for byte. Two differences are replaced, each at the one place where it is checked, never by a normalization of the whole output:
+```sh
+node -p "zlib.brotliDecompressSync(fs.readFileSync('test/data/golden/0.2.2/365-json.stdout.br')).toString()" | less
+```
 
-- the version of the tool: on the first line of the text report, in `tool.version` at the start of the JSON report, on the `Tool version:` line of the Markdown report, and in the output of `--version`. It must be there exactly once, or the test fails; a version anywhere else stays, and differs.
+The comparison is byte for byte. Two differences are replaced, each at the places where it is checked, never by a normalization of the whole output:
+
+- the version of the tool: on the first line of the text report, in `tool.version` at the start of the JSON report, on the `Tool version:` line of the Markdown report, in the output of `--version`, and five times in a review (the line *Audited with*, two links to the documentation of that version, two commands). It must be at each of these places, as many times as 0.2.2 writes it, or the test fails; a version anywhere else stays, and differs.
 - the folder where the command runs, at the start of the absolute paths of stderr, written `<cwd>/` in the references. Each of these scenarios gives the name of one file in that folder, so that the references are the same on Linux, macOS and Windows.
 
-One difference is measured instead, in the JSON reports only, and only outside the environment where the references were written. The measures come from `Math.pow`, whose last bit differs between the V8 of Node.js 22 and that of Node.js 24, which gives the result of the `pow` function of the system: the published 0.2.1 itself writes `8.051429570996813` with one and `8.051429570996815` with the other, for the same colors, and Node.js 24 may write other last digits on Linux or Windows than on macOS. So:
+One difference is measured instead, in the JSON reports only, and only outside the environment where the references were written. The measures come from `Math.pow`, whose last bit differs between the V8 of Node.js 22 and that of Node.js 24, which gives the result of the `pow` function of the system: the published 0.2.2 itself writes `8.051429570996815` with Node.js 22 and `8.051429570996813` with Node.js 24, for the same colors, and Node.js 24 may write other last digits on Linux or Windows than on macOS. So:
 
 - where the tests run with the V8, system and processor recorded in `manifest.json` (`environment`), the JSON reports are compared byte for byte;
 - elsewhere, the text around the numbers stays the same byte for byte: keys, labels, colors and statuses included. The numbers are the same too, except the measures of `MEASURES` in `test/golden.ts`: `value` (the contrast of a check), `deltaE2000` and `cie76` (a pair), `deltaE` and `meanDeltaE2000` (the variety). These may differ by at most 1e-12 of their value (`MEASURE_TOLERANCE`), with no absolute tolerance: a measure of 0 stays 0. Over the JSON reports of these scenarios and of the 48 themes of 365 Day & Night, only these keys differ between Node.js 22 and 24, by 1.4e-13 of their value at most, and none near zero.
 
 A minimum, a threshold of the configuration, the ΔE2000 of the rule, a count or the format are compared exactly, even when they change by less than the tolerance, and so are the statuses, even when their measure is within it: a measure that crosses its minimum changes its status. The test says which comparison it used, and prints how many measures differ and by how much. The text and Markdown reports, which round the measures, are always compared byte for byte.
 
-A truncated Markdown report stops at the last whole line under 60,000 bytes, so a version whose escaped form has another length, such as `0.3.0-rc.1`, can move its end: the test then says that the version is not as long as 0.2.1. The versions 0.2.2 to 0.2.9 have the same length, so this limit does not apply to them.
+A truncated Markdown report stops at the last whole line under 60,000 bytes, so a version whose escaped form has another length, such as `0.3.0-rc.1`, can move its end: the test then says that the version is not as long as 0.2.2. This limit does not apply to a version of the same length, such as 0.3.0.
+
+### Changes made on purpose
+
+The golden tests fail on any change of these outputs, made on purpose or not. The pull request that makes a change on purpose declares it, and the references of 0.2.2 are not written again:
+
+| Output | Where its changes are declared |
+| --- | --- |
+| Text, JSON and Markdown reports of general mode | `RULES` in [`test/golden-rules.ts`](test/golden-rules.ts): one rule for each check that changes |
+| Maintainer review, help, messages on stderr | `INTENDED_CHANGES` in `test/golden.ts`: the text of 0.2.2 and the one written instead |
+| Text, JSON and Markdown reports of strict mode, version | Nowhere: they do not change |
+
+Both lists are empty for now.
+
+A rule gives the task, why the result of 0.2.2 is not what VS Code shows, the theme types where the check changes (all by default), the label of the check in 0.2.2, and what it becomes: its label, the key of its color, the keys of the colors under it, its minimum, the same in every theme type or one for each, and whether it is for information; or `null` when it is removed. Several keys in place of one are read in order, and the first one that has a color gives it. The file has an example.
+
+`test/golden-control.ts` then computes the report that the sources must write. It takes the JSON report of 0.2.2, reads the files of each theme with a rule, and measures what the rule declares: both colors as they show, their contrast and status, with the thresholds and the exceptions of the configuration. It counts the summaries and the exit code again. The rest stays as 0.2.2 wrote it: the order of the checks, the pairs, achromatopsia, the warnings and the errors. The text and Markdown reports must be those of this report, with the wording of 0.2.2: from the JSON report of 0.2.2 as it is, `src/report.ts` and `src/markdown.ts` must still write the text and Markdown reports of 0.2.2, byte for byte. So the golden tests fail when:
+
+- a result differs without a rule, or a check is added, removed or moved. The failure of a JSON report names the theme, the check and both results;
+- the sources do not give what a rule declares;
+- a rule changes no result of the scenarios: nothing would show that the sources apply it, so it needs a scenario that it changes;
+- a text or Markdown report says something else for the same results, even in general mode only, and even when a rule applies. There is no list for such a change yet: the first pull request that makes one on purpose adds it, and declares each change by itself.
+
+The control uses the functions of the package that read a theme, find the color of a key, and compose and compare two colors. It proves that the sources do what the rules say, not that a rule is what VS Code shows: the pull request that adds the rule gives that proof. `test/golden-control.test.ts` tests the control itself, with rules written for it and with errors added on purpose: a status, a color, a minimum, a check removed or added, a pair, the order, another wording.
+
+The golden tests run without npm: when a rule applies, the functions of the sources also write the text and Markdown reports that are expected. A wording that is only about a kind of result that 0.2.2 never gives, such as a contrast for information, is then the same on both sides, and the golden tests do not see it. `--compare`, below, does: it writes the expected reports with the functions of the published 0.2.2. A pull request that adds a kind of result tests its wording too.
+
+To declare a change of general mode, change the sources and run `node --test test/golden.test.ts`, which names the first results that change without a rule; add a rule for each check that changes, and run it again. To go back, remove the rules together with the change of the sources.
+
+An intended change gives why, the exact text that 0.2.2 writes, the exact text written instead, and the scenarios whose outputs contain it. The test replaces that text once in each of these outputs, checks that no other scenario writes it, and compares the rest byte for byte. It refuses a change of the reports, which have rules or do not change.
 
 ### Writing the references again
 
 ```sh
-node scripts/golden.ts --check   # run the scenarios with 0.2.1 from npm and compare with test/data/golden/0.2.1/
-node scripts/golden.ts           # write test/data/golden/0.2.1/ again
+node scripts/golden.ts --check   # run the scenarios with 0.2.2 from npm and compare with test/data/golden/0.2.2/
+node scripts/golden.ts           # write test/data/golden/0.2.2/ again
 ```
 
-The script needs the network. It downloads the `.tgz` of `vscode-theme-audit@0.2.1`, checks its SHA-512 against `REFERENCE.integrity` in `test/golden.ts`, the integrity that npm publishes, and installs it into a temporary folder with the dependencies of `package-lock.json` at that time (jsonc-parser 3.3.1, yauzl 3.4.0, pend 1.2.0). It runs each scenario twice with the Node.js that runs the script, and stops if both runs differ, or if an exit code is not the one that the scenario expects. The outputs of 0.2.1 do not change: `--check` shows that the references are still what npm gives, comparing them as the tests do, and names the JSON reports whose measures differ in their last digits. Write them again only after adding or changing a scenario or a fixture, with Node.js 24, as `manifest.json` records, so that the diff of `test/data/golden/` shows only what changed; read it before committing it.
+The script needs the network. It downloads the `.tgz` of `vscode-theme-audit@0.2.2`, checks its SHA-512 against `REFERENCE.integrity` in `test/golden.ts`, the integrity that npm publishes, and installs it into a temporary folder with the dependencies of `package-lock.json` at that time (jsonc-parser 3.3.1, yauzl 3.4.0, pend 1.2.0). It runs each scenario twice with the Node.js that runs the script, and stops if both runs differ, or if an exit code is not the one that the scenario expects. The outputs of 0.2.2 do not change: `--check` shows that the references are still what npm gives, comparing them as the tests do, and names the JSON reports whose measures differ in their last digits. Write them again only after adding or changing a scenario or a fixture, with Node.js 24, as `manifest.json` records, so that the diff of `test/data/golden/` shows only what changed; read it before committing it. A report of general mode needs a scenario that gives the JSON report of the same audit: the control starts from it.
 
-The golden tests fail on any change of these outputs, made on purpose or not. A change made on purpose is described in `INTENDED_CHANGES` of `test/golden.ts`, in the pull request that makes it: why, the exact text that 0.2.1 writes, the exact text written instead, and the scenarios whose outputs contain it. The test replaces that text once in each of these outputs, checks that no other scenario writes it, and compares the rest byte for byte; the references of 0.2.1 are not written again. The first one: the help gives `--profile`, in 9 scenarios (`--help`, and the usage errors that print the help).
+Once npm serves the next release, it becomes the reference, in a pull request of its own:
 
-### Comparing other inputs with 0.2.1
+1. In `REFERENCE` of `test/golden.ts`, give its version, its integrity (`npm view vscode-theme-audit@<version> dist.integrity`) and the dependencies of `package-lock.json` at its tag.
+2. Run `node scripts/golden.ts`, which writes its outputs in a folder of their own, and compare it with the previous one (`git diff --no-index test/data/golden/<previous> test/data/golden/<new>`): only the declared changes and the version may differ. Then delete the previous folder.
+3. Empty `RULES` and `INTENDED_CHANGES`, since the new references have these changes.
+4. Update the version in the comments of `test/golden.ts`, `test/golden.test.ts` and `scripts/golden.ts`, in this document and in [test/data/README.md](test/data/README.md).
+
+### Comparing other inputs with 0.2.2
 
 ```sh
 node scripts/golden.ts --compare <input>... [--out <folder>]
 ```
 
-Each input, a theme file, an extension folder or a `.vsix`, is audited by 0.2.1 and by the sources, in general and strict mode and in the three formats, from the current folder and with the same Node.js: 6 runs each, compared byte for byte once the version is replaced as above. The script prints, for each input, its number and how many runs are identical, with those that differ, then the totals; it exits with 0 when every run is identical, and 1 otherwise. It names no theme, no input and no result, so that its output can be shared even when the inputs are private, such as the themes of the pilot. `--out` writes both outputs of each difference, with the exit code, into a folder that must be outside the repository.
+Each input, a theme file, an extension folder or a `.vsix`, is audited by 0.2.2 and by the sources, from the current folder and with the same Node.js: the text, JSON and Markdown reports in general and strict mode, and the maintainer review in strict mode, 7 runs each. They are compared byte for byte once the version is replaced as above, and the rules of `test/golden-rules.ts` apply to the reports of general mode, as in the golden tests. Where a rule changes a result, the functions of the published 0.2.2 write the text and Markdown reports that are expected, so that any other wording shows. When there are rules, a `.vsix` is extracted into a temporary folder, to read its themes. A rule that changes no result of these inputs is not an error here.
+
+The script prints, for each input, its number, how many runs are identical, how many have declared changes only, and those that differ. It ends with the totals, the number of results that each task of the rules changes, and the number of rules that change none. It exits with 0 when no run differs, and 1 otherwise. It names no theme, no input and no result, so that its output can be shared even when the inputs are private, such as the themes of the pilot. `--out` writes both outputs of each difference, with the exit code, into a folder that must be outside the repository, and, for a report of general mode, what differs (`*.differences.txt`): the results of a JSON report, or the first line of a text or Markdown report. These files name the themes and give their results: keep them as private as the inputs.
 
 For the corpus:
 
 ```sh
 npm run corpus
-node scripts/golden.ts --compare .cache/corpus/*.vsix   # 20 inputs, 120 runs
+node scripts/golden.ts --compare .cache/corpus/*.vsix   # 20 inputs, 140 runs
 ```
 
-To go back: the golden tests are not part of the package. `test/golden.ts`, `test/golden.test.ts`, `scripts/golden.ts` and `test/data/golden/` can be removed together, or their pull request reverted, without changing the package, its outputs or the action.
+To go back: the golden tests are not part of the package. `test/golden.ts`, `test/golden-rules.ts`, `test/golden-control.ts`, `test/golden.test.ts`, `test/golden-control.test.ts`, `scripts/golden.ts` and `test/data/golden/0.2.2/` can be removed together, without changing the package, its outputs or the action. Keep `test/data/golden/fixtures/`, which other tests use.
 
 ## The corpus
 
@@ -306,7 +349,7 @@ To go back, check out `test/corpus/` from git and run `npm run test:corpus`: the
 | `npm run test:package` | Builds, then checks the content of the package that npm would publish (`test/package/`): `dist/`, the JSON schema, README, LICENSE, CHANGELOG and THIRD-PARTY-NOTICES only, under 140 kB (580 kB unpacked) |
 | `npm run check` | Lint, types, source tests, npm build and package tests, then action reproducibility and isolated action tests; it does not rewrite the shipped action |
 | `npm run test:corpus` | The corpus test, after downloading what the cache lacks |
-| `node scripts/golden.ts --check` | Runs the scenarios of the golden tests with the published 0.2.1, and checks that `test/data/golden/0.2.1/` still gives its outputs (needs the network) |
+| `node scripts/golden.ts --check` | Runs the scenarios of the golden tests with the published 0.2.2, and checks that `test/data/golden/0.2.2/` still gives its outputs (needs the network) |
 
 The [CI workflow](.github/workflows/ci.yml) runs them on every push and pull request, on Linux, Windows and macOS, with Node.js 22 and 24: theme authors use all three, and paths (`include`, `tokenColors` as a file, extension folders) differ between them. It also runs the built command. Its corpus job runs on the same systems, and keeps the `.vsix` files in a GitHub Actions cache, downloaded again only when `extensions.json` changes. `.gitattributes` keeps line feeds in every text file, so that Windows checks out the same bytes as the other systems.
 

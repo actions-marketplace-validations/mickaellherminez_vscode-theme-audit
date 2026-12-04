@@ -1,0 +1,216 @@
+# Accessibility review: `mickaellherminez.365-daynight-vscode-theme-ext 1.0.6`
+
+This review is designed to help the maintainers of these themes explore opportunities to improve accessibility while preserving the visual identity of each theme.
+
+It highlights what already works well, measured contrast results, color distinctions that may deserve attention, and the sources of the colors involved.
+
+The findings are based on automated measurements and simulations. They are intended to support informed design decisions, not to judge the themes or certify their accessibility. They ask for no change.
+
+- **Extension:** `mickaellherminez.365-daynight-vscode-theme-ext 1.0.6`.
+- **Source:** the extension folder `variety`.
+- **Audited with:** vscode-theme-audit `0.2.2` and the colors of VS Code `1.147.0`, in strict mode, without configuration.
+
+| | Theme | Type | File | Contrast ratios below the minimum | Color pairs below the minimum |
+| ---: | --- | --- | --- | ---: | ---: |
+| 1 | [365 01-January Dark](#theme-1) | dark | `themes/365-01-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 2 | [365 07-July Dark](#theme-2) | dark | `themes/365-07-dark-theme.json` | 0 of 265 | 0 of 37 |
+
+Both columns count the measured ones only. Each theme has its own section below. The sections after them apply to every theme: [variety between the themes](#variety), [understanding the findings](#understanding), [methodology and limitations](#methodology), [technical audit result](#technical), [how to reproduce this review](#reproduce).
+
+<a id="theme-1"></a>
+
+## 1. 365 01-January Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.30:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.30:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.24:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 7.25:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.68:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.43:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `function / class` 0.0, `function / comment` 0.0, `class / comment` 0.0, `string / number` 0.5, `keyword / number` 0.8, `keyword / string` 1.3. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-2"></a>
+
+## 2. 365 07-July Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.12:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.12:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.11:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 6.20:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.59:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.72:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `string / comment` 0.3, `function / class` 0.5, `string / number` 0.6, `number / comment` 0.9, `keyword / function` 1.3, `keyword / class` 1.8. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="variety"></a>
+
+## Variety between the themes
+
+Strict mode compares the themes of each type in an extension, which must look different from one another: a rule of 365 Day & Night, with CIE76 differences. Its results belong to no single theme.
+
+**variety, dark: 2 themes compared.**
+
+| Compared | Minimum | Smallest difference | Between |
+| --- | ---: | ---: | --- |
+| `editor.background` | 8 | 13.9 | `themes/365-01-dark-theme.json` and `themes/365-07-dark-theme.json` |
+| `sideBar.background` | 7 | 11.7 | `themes/365-01-dark-theme.json` and `themes/365-07-dark-theme.json` |
+| `statusBar.background` | information | 9.1 | `themes/365-01-dark-theme.json` and `themes/365-07-dark-theme.json` |
+| `activityBarBadge.background` | 25 | 83.1 | `themes/365-01-dark-theme.json` and `themes/365-07-dark-theme.json` |
+| `syntax` | 18 | 75.1 | `themes/365-01-dark-theme.json` and `themes/365-07-dark-theme.json` |
+
+At most 3 themes of a type may share a hue family.
+
+Every comparison is at or above its minimum.
+
+<a id="understanding"></a>
+
+## Understanding the findings
+
+- **A measure** is a calculation on two colors: a WCAG 2 contrast ratio, from 1:1 to 21:1, or a color difference. It does not depend on the minimum that it is compared with.
+- **A WCAG reference** is the success criterion whose value the audit uses: 4.5:1 for text (1.4.3, level AA), 3:1 for indicators, borders, icons and lines (1.4.11, level AA), 7:1 for enhanced contrast (1.4.6, level AAA). Whether each criterion applies to each part of VS Code was not studied: a measure below one of these values does not establish non-conformance with WCAG.
+- **Project-defined thresholds** are not WCAG requirements. Applying 7:1 to the text of high contrast themes is a project choice. The minimums for selections and the CIEDE2000 difference of 7 are project rules, and for some of them, [no written reason was found](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
+- **A strict mode rule** comes from 365 Day & Night, the themes that this audit was first written for. Strict mode expects more than general mode, including things that only these themes need.
+- **A configured value** replaces a minimum of the audit in this review. It does not change the measure, and the minimum of the audit is shown next to it.
+- **Information** never counts in the technical result.
+
+<a id="methodology"></a>
+
+## Methodology and limitations
+
+- **Colors** are resolved statically, from the theme files, following how VS Code `1.147.0` (commit `8a14f0cc1b`) reads them, with its defaults and those of the extension. Another version may have other defaults. In strict mode, defaults count only for a few checks.
+- **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.
+- **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules. Real code has more scopes, and grammars differ.
+- **Terminal text** is measured as the theme sets it, in strict mode.
+- **Color vision** is simulated with models of dichromacy, the complete forms of color blindness. The models disagree with one another, and the smallest difference counts. The partial forms, which are more common, are not evaluated.
+- **Project-defined thresholds** are practical. The CIEDE2000 difference of 7 was chosen from measures on one family of themes, not from a perception study. See [where the minimums come from](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
+- **Not covered:** testing with people, actual rendering, fonts and antialiasing, user settings, other extensions, and anything that the extension changes when it runs.
+
+<a id="technical"></a>
+
+## Technical audit result
+
+The result that the same audit gives to a program, such as a CI job. It counts the results that block under the current policy: those below their applied minimum, and what strict mode expects and does not find. Exceptions of the configuration and information do not count. It is not a verdict on the quality of the themes.
+
+- **Status:** PASS, exit code 0, the same for every profile.
+- **Themes:** 2, 0 with failures, 0 that cannot be read.
+- **Failures:** 0.
+
+<a id="reproduce"></a>
+
+## How to reproduce this review
+
+```sh
+npx vscode-theme-audit@0.2.2 path/to/variety --strict --profile maintainer > review.md
+npx vscode-theme-audit@0.2.2 path/to/variety --strict --json > audit.json  # every measure, for a program
+```
+
+- The commands are written for a POSIX shell, such as bash or zsh. Quotes and redirections can differ in another one, such as PowerShell or cmd.exe. Replace `path/to` with the folder of the files.
+- `variety`: no fingerprint, because the hash of a folder depends on its content at that time. The same files are needed for the same review.
+- In the JSON report, the last digits of the measures can differ between versions of Node.js and between systems.

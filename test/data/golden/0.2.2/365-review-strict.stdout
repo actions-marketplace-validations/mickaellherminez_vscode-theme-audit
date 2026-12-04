@@ -1,0 +1,3340 @@
+# Accessibility review: `mickaellherminez.365-daynight-vscode-theme-ext 1.0.6`
+
+This review is designed to help the maintainers of these themes explore opportunities to improve accessibility while preserving the visual identity of each theme.
+
+It highlights what already works well, measured contrast results, color distinctions that may deserve attention, and the sources of the colors involved.
+
+The findings are based on automated measurements and simulations. They are intended to support informed design decisions, not to judge the themes or certify their accessibility. They ask for no change.
+
+- **Extension:** `mickaellherminez.365-daynight-vscode-theme-ext 1.0.6`.
+- **Source:** the extension folder `365`.
+- **Audited with:** vscode-theme-audit `0.2.2` and the colors of VS Code `1.147.0`, in strict mode, without configuration.
+
+| | Theme | Type | File | Contrast ratios below the minimum | Color pairs below the minimum |
+| ---: | --- | --- | --- | ---: | ---: |
+| 1 | [365 01-January Light](#theme-1) | light | `themes/365-01-light-theme.json` | 0 of 264 | 0 of 37 |
+| 2 | [365 01-January High Contrast](#theme-2) | high contrast dark | `themes/365-01-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 3 | [365 01-January High Contrast Light](#theme-3) | high contrast light | `themes/365-01-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 4 | [365 01-January Dark](#theme-4) | dark | `themes/365-01-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 5 | [365 02-February High Contrast](#theme-5) | high contrast dark | `themes/365-02-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 6 | [365 02-February High Contrast Light](#theme-6) | high contrast light | `themes/365-02-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 7 | [365 02-February Light](#theme-7) | light | `themes/365-02-light-theme.json` | 0 of 264 | 0 of 37 |
+| 8 | [365 02-February Dark](#theme-8) | dark | `themes/365-02-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 9 | [365 03-March High Contrast](#theme-9) | high contrast dark | `themes/365-03-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 10 | [365 03-March High Contrast Light](#theme-10) | high contrast light | `themes/365-03-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 11 | [365 03-March Light](#theme-11) | light | `themes/365-03-light-theme.json` | 0 of 264 | 0 of 37 |
+| 12 | [365 03-March Dark](#theme-12) | dark | `themes/365-03-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 13 | [365 04-April High Contrast](#theme-13) | high contrast dark | `themes/365-04-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 14 | [365 04-April High Contrast Light](#theme-14) | high contrast light | `themes/365-04-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 15 | [365 04-April Light](#theme-15) | light | `themes/365-04-light-theme.json` | 0 of 264 | 0 of 37 |
+| 16 | [365 04-April Dark](#theme-16) | dark | `themes/365-04-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 17 | [365 05-May High Contrast](#theme-17) | high contrast dark | `themes/365-05-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 18 | [365 05-May High Contrast Light](#theme-18) | high contrast light | `themes/365-05-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 19 | [365 05-May Light](#theme-19) | light | `themes/365-05-light-theme.json` | 0 of 264 | 0 of 37 |
+| 20 | [365 05-May Dark](#theme-20) | dark | `themes/365-05-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 21 | [365 06-June High Contrast](#theme-21) | high contrast dark | `themes/365-06-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 22 | [365 06-June High Contrast Light](#theme-22) | high contrast light | `themes/365-06-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 23 | [365 06-June Light](#theme-23) | light | `themes/365-06-light-theme.json` | 0 of 264 | 0 of 37 |
+| 24 | [365 06-June Dark](#theme-24) | dark | `themes/365-06-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 25 | [365 07-July High Contrast](#theme-25) | high contrast dark | `themes/365-07-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 26 | [365 07-July High Contrast Light](#theme-26) | high contrast light | `themes/365-07-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 27 | [365 07-July Light](#theme-27) | light | `themes/365-07-light-theme.json` | 0 of 264 | 0 of 37 |
+| 28 | [365 07-July Dark](#theme-28) | dark | `themes/365-07-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 29 | [365 08-August High Contrast](#theme-29) | high contrast dark | `themes/365-08-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 30 | [365 08-August High Contrast Light](#theme-30) | high contrast light | `themes/365-08-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 31 | [365 08-August Light](#theme-31) | light | `themes/365-08-light-theme.json` | 0 of 264 | 0 of 37 |
+| 32 | [365 08-August Dark](#theme-32) | dark | `themes/365-08-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 33 | [365 09-September Light](#theme-33) | light | `themes/365-09-light-theme.json` | 0 of 264 | 0 of 37 |
+| 34 | [365 09-September Dark](#theme-34) | dark | `themes/365-09-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 35 | [365 09-September High Contrast](#theme-35) | high contrast dark | `themes/365-09-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 36 | [365 09-September High Contrast Light](#theme-36) | high contrast light | `themes/365-09-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 37 | [365 10-October Light](#theme-37) | light | `themes/365-10-light-theme.json` | 0 of 264 | 0 of 37 |
+| 38 | [365 10-October Dark](#theme-38) | dark | `themes/365-10-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 39 | [365 10-October High Contrast](#theme-39) | high contrast dark | `themes/365-10-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 40 | [365 10-October High Contrast Light](#theme-40) | high contrast light | `themes/365-10-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 41 | [365 11-November Light](#theme-41) | light | `themes/365-11-light-theme.json` | 0 of 264 | 0 of 37 |
+| 42 | [365 11-November Dark](#theme-42) | dark | `themes/365-11-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 43 | [365 11-November High Contrast](#theme-43) | high contrast dark | `themes/365-11-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 44 | [365 11-November High Contrast Light](#theme-44) | high contrast light | `themes/365-11-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+| 45 | [365 12-December Light](#theme-45) | light | `themes/365-12-light-theme.json` | 0 of 264 | 0 of 37 |
+| 46 | [365 12-December Dark](#theme-46) | dark | `themes/365-12-dark-theme.json` | 0 of 265 | 0 of 37 |
+| 47 | [365 12-December High Contrast](#theme-47) | high contrast dark | `themes/365-12-hc-dark-theme.json` | 0 of 266 | 0 of 37 |
+| 48 | [365 12-December High Contrast Light](#theme-48) | high contrast light | `themes/365-12-hc-light-theme.json` | 0 of 270 | 0 of 37 |
+
+Both columns count the measured ones only. Each theme has its own section below. The sections after them apply to every theme: [variety between the themes](#variety), [understanding the findings](#understanding), [methodology and limitations](#methodology), [technical audit result](#technical), [how to reproduce this review](#reproduce).
+
+<a id="theme-1"></a>
+
+## 1. 365 01-January Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 11.39:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.39:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.91:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 5.22:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.53:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.17:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `function / number` 0.3, `string / comment` 0.7, `keyword / number` 1.3, `keyword / function` 1.7, `keyword / class` 2.0, `number / class` 3.4, `function / class` 3.7, `string / class` 5.3, `class / comment` 6.0. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-2"></a>
+
+## 2. 365 01-January High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.35:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.35:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.31:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 9.91:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 9.91:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.99:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `class / comment` 0.3, `function / string` 1.2, `keyword / class` 1.4, `keyword / comment` 1.7, `string / number` 2.0, `function / number` 3.2, `keyword / number` 5.9. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-3"></a>
+
+## 3. 365 01-January High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.66:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.66:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.40:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 8.54:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.54:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.72:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `number / comment` 0.3, `function / number` 0.3, `function / comment` 0.7, `keyword / class` 3.6, `class / comment` 4.0, `number / class` 4.3, `string / variable` 4.4, `function / class` 4.7, `keyword / string` 5.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-4"></a>
+
+## 4. 365 01-January Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.30:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.30:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.24:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 7.25:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.68:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.43:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `function / class` 0.0, `function / comment` 0.0, `class / comment` 0.0, `string / number` 0.5, `keyword / number` 0.8, `keyword / string` 1.3. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-5"></a>
+
+## 5. 365 02-February High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.50:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.50:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.40:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 13.82:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 13.82:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.82:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `keyword / comment` 0.0, `string / number` 0.0, `keyword / function` 1.5, `function / comment` 1.5, `string / class` 1.9, `number / class` 1.9, `string / variable` 6.5, `number / variable` 6.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-6"></a>
+
+## 6. 365 02-February High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.75:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.75:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.49:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 11.23:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 11.23:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.71:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `function / comment` 0.0, `function / number` 0.7, `number / comment` 0.7, `string / class` 1.3, `keyword / class` 2.9, `keyword / string` 4.1, `keyword / number` 6.6, `string / variable` 6.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-7"></a>
+
+## 7. 365 02-February Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.71:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.71:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.16:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 6.27:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.38:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.19:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `function / comment` 0.0, `function / class` 1.1, `class / comment` 1.1, `keyword / string` 2.0, `keyword / number` 2.4, `string / number` 4.4, `number / class` 6.1. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-8"></a>
+
+## 8. 365 02-February Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 11.62:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.62:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.88:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 7.73:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.38:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.50:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `keyword / comment` 0.0, `string / class` 0.8, `keyword / function` 0.9, `function / comment` 0.9, `number / variable` 4.1, `string / number` 4.2, `number / class` 5.0, `function / class` 6.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-9"></a>
+
+## 9. 365 03-March High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.80:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.80:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.64:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 9.75:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 9.75:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.95:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 8.8.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `function / number` 0.3, `number / class` 0.6, `function / class` 0.9, `keyword / string` 1.2, `string / comment` 2.7, `keyword / comment` 3.9. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-10"></a>
+
+## 10. 365 03-March High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.80:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.80:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.57:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 12.28:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 12.28:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.80:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `keyword / string` 0.0, `number / class` 0.0, `keyword / comment` 0.7, `string / comment` 0.7, `function / number` 1.9, `function / class` 1.9, `function / variable` 6.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-11"></a>
+
+## 11. 365 03-March Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 13.18:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 13.18:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.43:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 5.03:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.70:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.24:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `function / class` 0.0, `string / comment` 0.0, `function / number` 0.7, `number / class` 0.7, `keyword / string` 1.5, `keyword / comment` 1.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-12"></a>
+
+## 12. 365 03-March Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 11.59:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.59:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.86:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 7.68:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.33:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.47:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `string / class` 0.0, `number / comment` 0.9, `function / comment` 1.5, `function / number` 2.4, `keyword / string` 2.8, `keyword / class` 2.8, `string / variable` 5.8, `class / variable` 5.8, `keyword / function` 6.0. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-13"></a>
+
+## 13. 365 04-April High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.97:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.97:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.15:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 9.73:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 9.73:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.79:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `keyword / function` 0.0, `number / comment` 0.0, `keyword / class` 0.3, `function / class` 0.3, `string / number` 0.5, `string / comment` 0.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-14"></a>
+
+## 14. 365 04-April High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.98:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.98:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.61:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 7.75:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.75:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.81:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.9.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.9.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `function / number` 0.0, `function / comment` 0.0, `string / class` 0.0, `number / comment` 0.0, `keyword / string` 2.5, `keyword / class` 2.5, `keyword / variable` 6.96. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-15"></a>
+
+## 15. 365 04-April Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.21:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.21:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.93:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 5.18:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.01:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.16:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `function / number` 0.0, `function / comment` 0.0, `number / comment` 0.0, `string / class` 0.7, `keyword / string` 1.0, `keyword / class` 1.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-16"></a>
+
+## 16. 365 04-April Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 10.65:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 10.65:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.00:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 6.22:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 4.93:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.06:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `keyword / class` 0.0, `keyword / comment` 0.0, `function / number` 0.0, `class / comment` 0.0, `function / string` 1.2, `string / number` 1.2, `string / variable` 5.5, `function / variable` 6.8, `number / variable` 6.8. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-17"></a>
+
+## 17. 365 05-May High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.14:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.14:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.20:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 13.19:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 13.19:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.87:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `keyword / string` 0.3, `keyword / number` 0.6, `function / class` 0.7, `string / number` 0.9, `function / comment` 3.1, `class / comment` 3.8, `class / variable` 6.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-18"></a>
+
+## 18. 365 05-May High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.00:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.00:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.67:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 12.64:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 12.64:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.83:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `string / class` 0.3, `keyword / function` 1.9, `number / comment` 2.3, `keyword / variable` 3.6, `function / number` 4.8, `string / comment` 5.3, `function / variable` 5.5, `class / comment` 5.7, `keyword / number` 6.6. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-19"></a>
+
+## 19. 365 05-May Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.36:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.36:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.99:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 4.54:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.15:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.14:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `function / comment` 0.4, `function / number` 0.4, `keyword / string` 0.7, `number / comment` 0.7, `string / class` 3.7, `keyword / class` 4.3, `class / variable` 6.1. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-20"></a>
+
+## 20. 365 05-May Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 16 at or above 7<br>5 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.71:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.71:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.44:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 11.17:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.87:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.77:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (5):** `keyword / class` 0.0, `string / number` 0.0, `string / comment` 0.0, `number / comment` 0.0, `function / variable` 4.1. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-21"></a>
+
+## 21. 365 06-June High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.97:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.97:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.72:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 9.20:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 9.20:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 8.02:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `function / number` 0.0, `string / comment` 1.3, `string / class` 3.4, `keyword / function` 3.7, `keyword / number` 3.7, `keyword / comment` 4.5, `class / comment` 4.6, `keyword / string` 5.7, `class / variable` 6.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-22"></a>
+
+## 22. 365 06-June High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.78:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.78:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.04:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 8.17:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.17:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.87:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `function / string` 0.0, `number / comment` 1.0, `function / class` 1.3, `string / class` 1.3, `keyword / comment` 4.7, `keyword / number` 5.7, `keyword / function` 6.1, `keyword / string` 6.1, `class / variable` 6.3. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-23"></a>
+
+## 23. 365 06-June Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.76:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.76:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.17:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 5.88:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.42:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.23:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `string / number` 0.7, `keyword / comment` 0.7, `function / string` 1.0, `class / comment` 1.1, `function / number` 1.7, `keyword / class` 1.9. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-24"></a>
+
+## 24. 365 06-June Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 10 at or above 7<br>11 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 9.91:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 9.91:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.05:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 4.51:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 4.59:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 4.71:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (11):** `function / comment` 0.0, `string / class` 0.0, `keyword / function` 0.3, `keyword / comment` 0.3, `string / number` 2.7, `number / class` 2.7, `string / variable` 4.3, `class / variable` 4.3, `keyword / number` 4.7, `function / number` 5.0, `number / comment` 5.0. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-25"></a>
+
+## 25. 365 07-July High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.69:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.69:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.63:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 12.53:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 12.53:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.84:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.9.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.9.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `number / class` 0.0, `number / comment` 0.0, `class / comment` 0.0, `keyword / function` 1.2, `function / string` 2.1, `keyword / string` 3.3, `keyword / variable` 6.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-26"></a>
+
+## 26. 365 07-July High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.16:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.16:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.75:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 7.59:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.59:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.90:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `keyword / class` 0.0, `keyword / comment` 1.4, `class / comment` 1.4, `string / number` 2.2, `function / string` 2.8, `function / number` 5.1, `function / variable` 5.4, `number / comment` 6.6. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-27"></a>
+
+## 27. 365 07-July Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.45:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.45:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.07:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 4.53:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.22:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.13:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `keyword / class` 0.0, `keyword / comment` 0.0, `class / comment` 0.0, `function / string` 1.3, `string / number` 1.7, `function / number` 3.0, `function / variable` 6.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-28"></a>
+
+## 28. 365 07-July Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.12:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.12:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.11:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 6.20:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.59:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.72:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `string / comment` 0.3, `function / class` 0.5, `string / number` 0.6, `number / comment` 0.9, `keyword / function` 1.3, `keyword / class` 1.8. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-29"></a>
+
+## 29. 365 08-August High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.64:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.64:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.92:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 8.86:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.86:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.89:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `string / number` 0.0, `string / comment` 0.0, `number / comment` 0.0, `function / class` 0.7, `keyword / function` 2.2, `keyword / class` 2.9. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-30"></a>
+
+## 30. 365 08-August High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 18.52:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 18.52:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.53:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 7.75:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.75:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.92:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `keyword / function` 0.0, `keyword / number` 0.0, `function / number` 0.0, `string / class` 1.3, `string / comment` 2.9, `class / comment` 4.2. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-31"></a>
+
+## 31. 365 08-August Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 14 at or above 7<br>7 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.47:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.47:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.06:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 4.51:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 8.18:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.26:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (7):** `keyword / function` 0.0, `number / comment` 0.0, `keyword / string` 1.7, `function / string` 1.7, `number / class` 2.6, `class / comment` 2.6, `string / class` 6.6. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-32"></a>
+
+## 32. 365 08-August Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 10.68:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 10.68:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.01:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 6.67:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 4.92:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.05:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `keyword / string` 0.0, `keyword / class` 0.0, `function / number` 0.0, `function / comment` 0.0, `string / class` 0.0, `number / comment` 0.0, `keyword / variable` 6.99, `string / variable` 6.99, `class / variable` 6.99. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-33"></a>
+
+## 33. 365 09-September Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 11.71:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.71:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.88:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 6.25:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.73:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.17:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `number / class` 0.0, `keyword / comment` 0.4, `function / comment` 0.4, `keyword / function` 0.7, `string / number` 3.4, `string / class` 3.4, `keyword / string` 6.0, `string / comment` 6.4, `function / string` 6.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-34"></a>
+
+## 34. 365 09-September Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 11 at or above 7<br>10 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 12.28:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 12.28:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.18:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 4.66:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.66:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.41:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (10):** `string / class` 0.0, `string / comment` 0.0, `class / comment` 0.0, `keyword / number` 2.1, `keyword / function` 3.5, `function / variable` 5.5, `function / number` 5.7, `string / number` 6.9, `number / class` 6.9, `number / comment` 6.9. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-35"></a>
+
+## 35. 365 09-September High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.83:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.83:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.62:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 10.88:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 10.88:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.98:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `keyword / string` 0.0, `keyword / number` 0.6, `string / number` 0.6, `class / comment` 0.7, `function / class` 1.5, `function / comment` 2.2. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-36"></a>
+
+## 36. 365 09-September High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.73:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.73:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.45:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 10.51:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 10.51:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.74:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `keyword / function` 0.0, `keyword / comment` 0.0, `function / comment` 0.0, `string / class` 0.6, `keyword / number` 2.4, `function / number` 2.4, `number / comment` 2.4, `string / variable` 6.96. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-37"></a>
+
+## 37. 365 10-October Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 11.92:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.92:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.77:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 5.01:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.83:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.25:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 8.8.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 8.8.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `keyword / number` 0.0, `class / comment` 0.0, `function / class` 0.7, `function / comment` 0.7, `keyword / string` 1.7, `string / number` 1.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-38"></a>
+
+## 38. 365 10-October Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 16 at or above 7<br>5 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 13.01:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 13.01:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 6.58:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 6.53:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 6.01:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.73:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (5):** `keyword / class` 0.0, `string / comment` 0.3, `function / comment` 1.3, `function / string` 1.6, `number / variable` 4.1. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-39"></a>
+
+## 39. 365 10-October High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.88:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.88:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.75:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 9.41:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 9.41:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 8.02:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `keyword / class` 0.0, `function / comment` 0.3, `function / number` 0.5, `keyword / string` 0.6, `string / class` 0.6, `number / comment` 0.8. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-40"></a>
+
+## 40. 365 10-October High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.85:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.85:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.53:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 12.32:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 12.32:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.79:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `number / class` 0.3, `keyword / class` 0.3, `keyword / number` 0.7, `function / comment` 1.9, `string / variable` 1.9, `number / comment` 6.3, `class / comment` 6.6, `keyword / comment` 6.9. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-41"></a>
+
+## 41. 365 11-November Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 11.74:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.74:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.80:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 5.79:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.74:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.18:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.8.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.8.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `string / comment` 0.0, `function / class` 0.7, `function / number` 1.0, `number / class` 1.7, `keyword / string` 3.6, `keyword / comment` 3.6, `number / variable` 6.5, `keyword / class` 6.5. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-42"></a>
+
+## 42. 365 11-November Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 10 at or above 7<br>11 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 10.96:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 10.96:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.90:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 5.00:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 5.07:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.21:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (11):** `keyword / class` 0.0, `keyword / comment` 0.0, `class / comment` 0.0, `function / number` 1.5, `string / variable` 1.6, `function / string` 5.2, `string / number` 6.7, `function / variable` 6.8, `keyword / number` 6.8, `number / class` 6.8, `number / comment` 6.8. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-43"></a>
+
+## 43. 365 11-November High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 12 at or above 7<br>9 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.39:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.39:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.37:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 9.95:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 9.95:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 8.00:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (9):** `number / class` 0.0, `keyword / number` 0.3, `keyword / class` 0.3, `function / comment` 1.3, `string / comment` 3.4, `function / string` 4.7, `keyword / function` 6.5, `function / number` 6.8, `function / class` 6.8. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-44"></a>
+
+## 44. 365 11-November High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 10 at or above 7<br>11 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.25:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.25:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.70:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 7.61:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.61:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.73:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.4.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (11):** `keyword / string` 1.3, `function / comment` 1.4, `string / class` 1.6, `keyword / class` 2.9, `number / class` 3.8, `keyword / comment` 5.3, `string / number` 5.4, `number / variable` 5.7, `string / comment` 6.6, `keyword / function` 6.7, `keyword / number` 6.7. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-45"></a>
+
+## 45. 365 12-December Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 264 | 264 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 18 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 11.29:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.29:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.83:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 4.79:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.41:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 5.15:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.7.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 11.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.5.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 264 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `keyword / class` 0.0, `function / string` 0.3, `function / number` 0.7, `keyword / comment` 0.7, `class / comment` 0.7, `string / number` 1.0. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-46"></a>
+
+## 46. 365 12-December Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 265 | 265 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 15 at or above 7<br>6 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 19 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 13.81:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 13.81:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 7.00:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Cursor:** 11.57:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 6.40:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 6.11:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 12.9.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.8.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 265 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (6):** `function / number` 0.0, `function / comment` 0.0, `number / comment` 0.0, `keyword / class` 0.5, `string / class` 2.3, `keyword / string` 2.9. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-47"></a>
+
+## 47. 365 12-December High Contrast (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 266 | 266 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 10 at or above 7<br>11 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 20 | 0 | 0 | 0 |
+| Debug | 11 | 0 | 0 | 0 |
+| Interface | 99 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 16.65:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 16.65:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 9.97:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 9.20:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 9.20:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.95:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 13.4.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 18.7.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 266 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (11):** `function / comment` 0.0, `keyword / string` 1.3, `function / number` 1.4, `number / comment` 1.4, `keyword / class` 3.8, `string / number` 4.5, `string / class` 5.1, `keyword / number` 5.7, `function / string` 5.9, `string / comment` 5.9, `class / variable` 6.1. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-48"></a>
+
+## 48. 365 12-December High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 270 | 270 at or above the applied minimum<br>0 below it |
+| Color differences (strict mode) | 1 | 1 at or above the applied minimum<br>0 below it |
+| Styles (strict mode) | 8 | 8 set by the theme<br>0 not set |
+| Color pairs | 37 | 37 at or above 7 in every vision<br>0 below it in at least one |
+| Pair × vision results | 148 | 148 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 21 | 13 at or above 7<br>8 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 24 | 0 | 0 | 0 |
+| Syntax | 56 | 0 | 0 | 0 |
+| Terminal | 21 | 0 | 0 | 0 |
+| Debug | 12 | 0 | 0 | 0 |
+| Interface | 101 | 0 | 0 | 0 |
+| Git | 29 | 0 | 0 | 0 |
+| Tests | 7 | 0 | 0 | 0 |
+| Chat | 11 | 0 | 0 | 0 |
+| Notebooks | 9 | 0 | 0 | 0 |
+
+### What already works well
+
+- **Editor text:** 17.86:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Terminal text:** 17.86:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 10.13:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Cursor:** 7.71:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Focus indicator:** 7.71:1, for a minimum of 3:1 (WCAG 1.4.11).
+- **Syntax colors on the editor background:** all 28 contrast ratios reach their minimum. The lowest is 7.91:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Syntax color distinctions:** all 21 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Diagnostic indicators and gutter changes:** all 5 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Passed and failed tests:** their CIEDE2000 difference is at or above 7, in normal vision and in each simulation. The smallest is 8.0.
+- **Git graph lines:** all 10 pairs have a CIEDE2000 difference at or above 7, in normal vision and in each simulation. The smallest is 7.6.
+- **Complete areas:** every contrast ratio was measured and reaches its minimum in Editor, Syntax, Terminal, Debug, Interface, Git, Tests, Chat and Notebooks.
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+None of the 270 measured contrast ratios is below the applied minimum.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 37 | 37 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 37 | 37 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 37 | 37 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Syntax color distinctions below 7 under simulated achromatopsia (8):** `keyword / string` 0.0, `number / comment` 0.0, `function / class` 2.5, `number / class` 2.9, `class / comment` 2.9, `function / number` 5.4, `function / comment` 5.4, `function / variable` 6.96. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="variety"></a>
+
+## Variety between the themes
+
+Strict mode compares the themes of each type in an extension, which must look different from one another: a rule of 365 Day & Night, with CIE76 differences. Its results belong to no single theme.
+
+**365, light: 12 themes compared.**
+
+| Compared | Minimum | Smallest difference | Between |
+| --- | ---: | ---: | --- |
+| `editor.background` | 8 | 8.5 | `themes/365-01-light-theme.json` and `themes/365-06-light-theme.json` |
+| `sideBar.background` | 7 | 10.5 | `themes/365-01-light-theme.json` and `themes/365-06-light-theme.json` |
+| `statusBar.background` | information | 9.3 | `themes/365-02-light-theme.json` and `themes/365-09-light-theme.json` |
+| `activityBarBadge.background` | 25 | 27.0 | `themes/365-05-light-theme.json` and `themes/365-08-light-theme.json` |
+| `syntax` | 18 | 23.4 | `themes/365-03-light-theme.json` and `themes/365-06-light-theme.json` |
+
+At most 3 themes of a type may share a hue family.
+
+Every comparison is at or above its minimum.
+
+**365, dark: 12 themes compared.**
+
+| Compared | Minimum | Smallest difference | Between |
+| --- | ---: | ---: | --- |
+| `editor.background` | 8 | 9.1 | `themes/365-04-dark-theme.json` and `themes/365-07-dark-theme.json` |
+| `sideBar.background` | 7 | 7.4 | `themes/365-03-dark-theme.json` and `themes/365-11-dark-theme.json` |
+| `statusBar.background` | information | 5.4 | `themes/365-05-dark-theme.json` and `themes/365-07-dark-theme.json` |
+| `activityBarBadge.background` | 25 | 27.0 | `themes/365-02-dark-theme.json` and `themes/365-04-dark-theme.json` |
+| `syntax` | 18 | 26.3 | `themes/365-01-dark-theme.json` and `themes/365-04-dark-theme.json` |
+
+At most 3 themes of a type may share a hue family.
+
+Every comparison is at or above its minimum.
+
+**365, high contrast dark: 12 themes compared.**
+
+| Compared | Minimum | Smallest difference | Between |
+| --- | ---: | ---: | --- |
+| `editor.background` | 4 | 4.9 | `themes/365-06-hc-dark-theme.json` and `themes/365-11-hc-dark-theme.json` |
+| `sideBar.background` | 4 | 4.1 | `themes/365-04-hc-dark-theme.json` and `themes/365-06-hc-dark-theme.json` |
+| `statusBar.background` | information | 4.1 | `themes/365-04-hc-dark-theme.json` and `themes/365-06-hc-dark-theme.json` |
+| `activityBarBadge.background` | 25 | 28.3 | `themes/365-06-hc-dark-theme.json` and `themes/365-09-hc-dark-theme.json` |
+| `syntax` | 18 | 32.0 | `themes/365-01-hc-dark-theme.json` and `themes/365-04-hc-dark-theme.json` |
+
+At most 3 themes of a type may share a hue family.
+
+Every comparison is at or above its minimum.
+
+**365, high contrast light: 12 themes compared.**
+
+| Compared | Minimum | Smallest difference | Between |
+| --- | ---: | ---: | --- |
+| `editor.background` | 4 | 4.6 | `themes/365-10-hc-light-theme.json` and `themes/365-11-hc-light-theme.json` |
+| `sideBar.background` | 4 | 5.7 | `themes/365-10-hc-light-theme.json` and `themes/365-11-hc-light-theme.json` |
+| `statusBar.background` | information | 2.5 | `themes/365-07-hc-light-theme.json` and `themes/365-10-hc-light-theme.json` |
+| `activityBarBadge.background` | 25 | 28.1 | `themes/365-05-hc-light-theme.json` and `themes/365-11-hc-light-theme.json` |
+| `syntax` | 18 | 19.5 | `themes/365-01-hc-light-theme.json` and `themes/365-04-hc-light-theme.json` |
+
+At most 3 themes of a type may share a hue family.
+
+Every comparison is at or above its minimum.
+
+<a id="understanding"></a>
+
+## Understanding the findings
+
+- **A measure** is a calculation on two colors: a WCAG 2 contrast ratio, from 1:1 to 21:1, or a color difference. It does not depend on the minimum that it is compared with.
+- **A WCAG reference** is the success criterion whose value the audit uses: 4.5:1 for text (1.4.3, level AA), 3:1 for indicators, borders, icons and lines (1.4.11, level AA), 7:1 for enhanced contrast (1.4.6, level AAA). Whether each criterion applies to each part of VS Code was not studied: a measure below one of these values does not establish non-conformance with WCAG.
+- **Project-defined thresholds** are not WCAG requirements. Applying 7:1 to the text of high contrast themes is a project choice. The minimums for selections and the CIEDE2000 difference of 7 are project rules, and for some of them, [no written reason was found](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
+- **A strict mode rule** comes from 365 Day & Night, the themes that this audit was first written for. Strict mode expects more than general mode, including things that only these themes need.
+- **A configured value** replaces a minimum of the audit in this review. It does not change the measure, and the minimum of the audit is shown next to it.
+- **Information** never counts in the technical result.
+
+<a id="methodology"></a>
+
+## Methodology and limitations
+
+- **Colors** are resolved statically, from the theme files, following how VS Code `1.147.0` (commit `8a14f0cc1b`) reads them, with its defaults and those of the extension. Another version may have other defaults. In strict mode, defaults count only for a few checks.
+- **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.
+- **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules. Real code has more scopes, and grammars differ.
+- **Terminal text** is measured as the theme sets it, in strict mode.
+- **Color vision** is simulated with models of dichromacy, the complete forms of color blindness. The models disagree with one another, and the smallest difference counts. The partial forms, which are more common, are not evaluated.
+- **Project-defined thresholds** are practical. The CIEDE2000 difference of 7 was chosen from measures on one family of themes, not from a perception study. See [where the minimums come from](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
+- **Not covered:** testing with people, actual rendering, fonts and antialiasing, user settings, other extensions, and anything that the extension changes when it runs.
+
+<a id="technical"></a>
+
+## Technical audit result
+
+The result that the same audit gives to a program, such as a CI job. It counts the results that block under the current policy: those below their applied minimum, and what strict mode expects and does not find. Exceptions of the configuration and information do not count. It is not a verdict on the quality of the themes.
+
+- **Status:** PASS, exit code 0, the same for every profile.
+- **Themes:** 48, 0 with failures, 0 that cannot be read.
+- **Failures:** 0.
+
+<a id="reproduce"></a>
+
+## How to reproduce this review
+
+```sh
+npx vscode-theme-audit@0.2.2 path/to/365 --strict --profile maintainer > review.md
+npx vscode-theme-audit@0.2.2 path/to/365 --strict --json > audit.json  # every measure, for a program
+```
+
+- The commands are written for a POSIX shell, such as bash or zsh. Quotes and redirections can differ in another one, such as PowerShell or cmd.exe. Replace `path/to` with the folder of the files.
+- `365`: no fingerprint, because the hash of a folder depends on its content at that time. The same files are needed for the same review.
+- In the JSON report, the last digits of the measures can differ between versions of Node.js and between systems.

@@ -13,16 +13,18 @@
 //
 // VS Code runs as for scripts/vscode-oracle.ts (scripts/vscode-run.ts): a temporary profile, deleted at the end, and
 // the extensions loaded from copies without their code. It opens a copy of the samples folder. Each file is opened
-// with Quick Open and the widget with a key binding of the temporary profile; then each word, and each run of other
-// characters, is clicked, so that the widget shows its token. The window must stay open until the script ends.
+// with Quick Open, then read from its first line, one page of the window after the other: the widget is opened with a
+// key binding of the temporary profile, and each word, and each run of other characters, is clicked, so that the widget
+// shows its token. The lines read must be all those of the file, or the script stops. The window must stay open until
+// the script ends. The record is written before VS Code stops and its folder is deleted.
 
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { extensionThemes } from '../src/theme.ts';
-import { BASE_SETTINGS, MACOS_CODE, Session, copyExtension, launch, settingsId, sleep, until, vscodeVersion, workbenchPage, writeUserFile } from './vscode-run.ts';
+import { BASE_SETTINGS, MACOS_CODE, Session, copyExtension, launch, settingsId, sleep, stop, until, vscodeVersion, workbenchPage, writeUserFile } from './vscode-run.ts';
 
 const { values: options, positionals } = parseArgs({
   allowPositionals: true,
@@ -39,8 +41,12 @@ if (!output || !samples || folders.length === 0) {
   process.exit(2);
 }
 
-/** The key that opens the widget, bound in the temporary profile: Control+Alt+Shift+F9. */
-const INSPECT_KEY = { binding: 'ctrl+shift+alt+f9', key: 'F9', code: 'F9', keyCode: 120, modifiers: 1 | 2 | 8 };
+/** The keys bound in the temporary profile, with Control+Alt+Shift: the widget, the top of the file, the next page. */
+const KEYS = {
+  inspect: { key: 'F9', keyCode: 120, command: 'editor.action.inspectTMScopes' },
+  top: { key: 'F10', keyCode: 121, command: 'scrollEditorTop' },
+  nextPage: { key: 'F11', keyCode: 122, command: 'scrollPageDown' },
+};
 
 /**
  * Editor settings that keep other colors and decorations off the text, so that it shows the token style alone:
@@ -61,13 +67,19 @@ const EDITOR_SETTINGS = {
   'workbench.editor.enablePreview': false, 'window.newWindowDimensions': 'maximized', 'git.enabled': false,
 };
 
+/**
+ * Not in the record, since it changes nothing in the editor: by default, Quick Open lists first the files already
+ * opened that look like the name typed, even when another file has this very name.
+ */
+const QUICK_OPEN_SETTINGS = { 'search.quickOpen.includeHistory': false };
+
 const { version, commit } = vscodeVersion(options.code);
 
 mkdirSync(options.work, { recursive: true });
 const work = mkdtempSync(join(options.work, 'vti-'));
 const userData = join(work, 'user-data');
 function writeSettings(theme: string): void {
-  writeUserFile(userData, 'settings.json', { ...BASE_SETTINGS, ...EDITOR_SETTINGS, 'workbench.colorTheme': theme });
+  writeUserFile(userData, 'settings.json', { ...BASE_SETTINGS, ...EDITOR_SETTINGS, ...QUICK_OPEN_SETTINGS, 'workbench.colorTheme': theme });
 }
 
 interface Entry { id: string; version: string; settingsId: string; label: string; path: string; uiTheme: string }
@@ -95,30 +107,43 @@ const files = readdirSync(workspace).filter((name) => !name.startsWith('.')).sor
 
 // Start on a built-in theme: at startup, VS Code applies the setting before it loads the extensions
 writeSettings('Default High Contrast');
-writeUserFile(userData, 'keybindings.json', [{ key: INSPECT_KEY.binding, command: 'editor.action.inspectTMScopes', when: 'editorTextFocus' }]);
-const child = launch(options.code, work, options.port, copies, [workspace]);
+writeUserFile(userData, 'keybindings.json', Object.values(KEYS).map(({ key, command }) => ({ key: `ctrl+shift+alt+${key.toLowerCase()}`, command, when: 'editorTextFocus' })));
+// With one extension in development, VS Code selects one of its themes at startup (initializeColorTheme of
+// workbenchThemeService.ts), whatever the setting: a second one, which is empty, leaves the choice to the setting
+const empty = join(work, 'extensions', 'empty');
+mkdirSync(empty);
+writeFileSync(join(empty, 'package.json'), JSON.stringify({ name: 'empty', publisher: 'vti', version: '0.0.0', engines: { vscode: '*' } }));
+const child = launch(options.code, work, options.port, [...copies, empty], [workspace]);
 
 // The classes of .monaco-workbench name the theme (classNames of colorThemeData.ts): they change with the theme
 const READ_CLASSES = "document.querySelector('.monaco-workbench')?.className ?? ''";
 const CURSOR = "document.querySelector('[id=\"status.editor.selection\"]')?.innerText ?? ''";
+const OPEN_FILE = "document.querySelector('.editor-group-container.active .monaco-editor')?.dataset.uri ?? ''";
 
 /**
- * The text on screen, in the places to click: in each span of each line (one style), the start of each word and of
- * each other run of characters that are not spaces, since tokens start there. Each place has its line, column, text
- * and style on screen (the color as #RRGGBB, or #RRGGBBAA with transparency).
+ * The lines on screen, and their text in the places to click: in each span of each line (one style), the start of each
+ * word and of each other run of characters that are not spaces, since tokens start there. Each place has its line,
+ * column, text and style on screen (the color as #RRGGBB, or #RRGGBBAA with transparency). A line that is not entirely
+ * on screen is left out, since a click on it scrolls the text, and so is the last one, where the horizontal scrollbar
+ * can be: they are on the next page.
  */
-const READ_PLACES = `(() => {
+const READ_PAGE = `(() => {
   const editor = document.querySelector('.editor-group-container.active .monaco-editor');
-  if (!editor) return [];
+  if (!editor?.querySelector('.view-line')) return { lines: [], places: [] };
   const lineHeight = parseFloat(getComputedStyle(editor.querySelector('.view-line')).height);
+  const view = editor.querySelector('.editor-scrollable').getBoundingClientRect();
   const hex = (css) => {
     const [r, g, b, a] = css.match(/[\\d.]+/g).map(Number);
     const two = (n) => Math.round(n).toString(16).padStart(2, '0');
     return ('#' + two(r) + two(g) + two(b) + (a === undefined || a === 1 ? '' : two(a * 255))).toUpperCase();
   };
+  // VS Code adds the elements of new lines after the others, even for lines above them (viewLayer.ts)
+  const lines = [...editor.querySelectorAll('.view-lines > .view-line')]
+    .map((line) => ({ line, number: Math.round(parseFloat(line.style.top) / lineHeight) + 1, rect: line.getBoundingClientRect() }))
+    .filter(({ rect }) => rect.top > view.top - 1 && rect.bottom < view.bottom - lineHeight + 1)
+    .sort((a, b) => a.number - b.number);
   const places = [];
-  for (const line of editor.querySelectorAll('.view-lines > .view-line')) {
-    const lineNumber = Math.round(parseFloat(line.style.top) / lineHeight) + 1;
+  for (const { line, number } of lines) {
     let column = 1;
     for (const span of line.querySelectorAll(':scope > span > span')) {
       const text = span.textContent.replace(/\\u00a0/g, ' ');
@@ -133,12 +158,12 @@ const READ_PLACES = `(() => {
         range.setStart(span.firstChild, match.index);
         range.setEnd(span.firstChild, match.index + 1);
         const rect = range.getBoundingClientRect();
-        places.push({ line: lineNumber, column: column + match.index, text: match[0], x: rect.left + 1, y: rect.top + rect.height / 2, shown });
+        places.push({ line: number, column: column + match.index, text: match[0], x: rect.left + 1, y: rect.top + rect.height / 2, shown });
       }
       column += text.length;
     }
   }
-  return places;
+  return { lines: lines.map(({ number }) => number), places };
 })()`;
 
 /** Marks the content of the widget as old before the cursor moves: the widget clears it when it computes again. */
@@ -157,6 +182,7 @@ const READ_WIDGET = `(() => {
 
 interface Style { foreground: string; bold: boolean; italic: boolean; underline: boolean; strikethrough: boolean }
 interface Place { line: number; column: number; text: string; x: number; y: number; shown: Style }
+interface Page { lines: number[]; places: Place[] }
 
 /** What the package needs from the widget, and the style that VS Code gives. */
 interface Token {
@@ -191,47 +217,56 @@ function parseWidget(tables: string[][][], file: string, place: Omit<Place, 'x' 
   };
 }
 
-const readPlaces = async (session: Session) => await session.evaluate(READ_PLACES) as Place[];
+const readPage = async (session: Session) => await session.evaluate(READ_PAGE) as Page;
 const styles = (places: Place[]) => JSON.stringify(places.map(({ line, column, shown }) => [line, column, shown]));
+const press = (session: Session, { key, keyCode }: typeof KEYS.top) => session.key(key, key, keyCode, 1 | 2 | 8);
 
-/**
- * Opens a file with Quick Open; three attempts, since Quick Open can miss the first keys while the window is busy. The
- * window title then names the file, after "[Extension Development Host]" once the extensions have loaded.
- */
+/** Opens a file with Quick Open; three attempts, since Quick Open can miss the first keys while the window is busy. */
 async function openFile(session: Session, name: string): Promise<void> {
+  const isOpen = (uri: string) => decodeURIComponent(uri).endsWith(`/samples/${name}`);
   for (let attempt = 0; attempt < 3; attempt++) {
     await session.key('p', 'KeyP', 80, process.platform === 'darwin' ? 4 : 2);
     await sleep(500);
     await session.send('Input.insertText', { text: name });
     await sleep(800);
     await session.key('Enter', 'Enter', 13);
-    const title = await until(() => session.evaluate('document.title') as Promise<string>, (value) => value.includes(name + ' '), 5000);
-    if (title.includes(name + ' ')) return;
+    if (isOpen(await until(() => session.evaluate(OPEN_FILE) as Promise<string>, isOpen, 5000))) return;
     await session.key('Escape', 'Escape', 27);
     await sleep(1000);
   }
   throw new Error(`${name} did not open (window title: ${String(await session.evaluate('document.title'))})`);
 }
 
-/** Waits until the text keeps the same styles for 2 seconds: a language server colors it later than the grammar. */
-async function settle(session: Session): Promise<Place[]> {
-  let places = await readPlaces(session);
+/** Scrolls to the top of the file for its first line, one page down for another; three attempts, as for Quick Open. */
+async function scrollTo(session: Session, file: string, line: number): Promise<void> {
+  const isShown = ({ lines }: Page) => lines.includes(line);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await press(session, line === 1 ? KEYS.top : KEYS.nextPage);
+    if (isShown(await until(() => readPage(session), isShown, 5000))) return;
+  }
+  throw new Error(`${file}: line ${String(line)} is not on screen`);
+}
+
+/** Waits until a page with this line stays the same for 2 seconds: a language server colors it later than the grammar. */
+async function settle(session: Session, line: number): Promise<Page> {
+  let page = await readPage(session);
   for (let attempt = 0; attempt < 30; attempt++) {
     await sleep(2000);
-    const again = await readPlaces(session);
-    if (again.length > 0 && styles(again) === styles(places)) return again;
-    places = again;
+    const again = await readPage(session);
+    if (again.lines.includes(line) && JSON.stringify(again) === JSON.stringify(page)) return again;
+    page = again;
   }
   throw new Error('The styles of the text did not settle');
 }
 
 /** Clicks each place and reads the widget; undefined when the styles on screen changed meanwhile. */
 async function inspect(session: Session, file: string, places: Place[]): Promise<Token[] | undefined> {
-  // Start from the last place, so that the first click moves the cursor and the widget computes again
-  const last = places[places.length - 1];
-  if (!last) throw new Error(`${file}: no text on screen`);
-  await session.click(last.x, last.y);
-  await session.key(INSPECT_KEY.key, INSPECT_KEY.code, INSPECT_KEY.keyCode, INSPECT_KEY.modifiers);
+  const [first] = places;
+  if (!first) return [];
+  // Open the widget at the end of the line, so that the click on the first place moves the cursor and it computes again
+  await session.click(first.x, first.y);
+  await session.key('End', 'End', 35);
+  await press(session, KEYS.inspect);
   await until(() => session.evaluate(READ_WIDGET), (widget) => widget !== null);
   const tokens: Token[] = [];
   for (const { x, y, ...place } of places) {
@@ -249,7 +284,36 @@ async function inspect(session: Session, file: string, places: Place[]): Promise
     tokens.push(parseWidget(tables, file, place));
   }
   await session.key('Escape', 'Escape', 27);
-  return styles(await readPlaces(session)) === styles(places) ? tokens : undefined;
+  const now = (await readPage(session)).places.filter(({ line }) => line >= first.line);
+  return styles(now) === styles(places) ? tokens : undefined;
+}
+
+/**
+ * Reads a file from its first line, one page after the other: the window only shows a part of a long file, and a file
+ * that stayed open since the theme before is where it was scrolled. Each line read must be the one of the file.
+ */
+async function readFile(session: Session, file: string): Promise<Token[]> {
+  const text = readFileSync(join(workspace, file), 'utf8').split(/\r\n|\r|\n/).map((line) => line.replace(/\s+/g, ''));
+  const tokens: Token[] = [];
+  for (let next = 1; next <= text.length;) {
+    await scrollTo(session, file, next);
+    let last = next;
+    let found: Token[] | undefined;
+    for (let attempt = 0; attempt < 3 && !found; attempt++) {
+      const page = await settle(session, next);
+      const places = page.places.filter(({ line }) => line >= next);
+      last = Math.max(...page.lines);
+      for (let line = next; line <= last; line++) {
+        const shown = places.filter((place) => place.line === line).map((place) => place.text).join('');
+        if (shown !== text[line - 1]) throw new Error(`${file}: line ${String(line)} on screen is not the one of the file`);
+      }
+      found = await inspect(session, file, places);
+    }
+    if (!found) throw new Error(`The styles of ${file} kept changing`);
+    tokens.push(...found);
+    next = last + 1;
+  }
+  return tokens;
 }
 
 /** One token for each language, scopes and semantic token, unless VS Code showed them in two styles. */
@@ -286,9 +350,7 @@ try {
     const tokens: Token[] = [];
     for (const name of files) {
       await openFile(session, name);
-      let found: Token[] | undefined;
-      for (let attempt = 0; attempt < 3 && !found; attempt++) found = await inspect(session, name, await settle(session));
-      if (!found) throw new Error(`The styles of ${name} kept changing`);
+      const found = await readFile(session, name);
       tokens.push(...found);
       const semantic = found.filter((token) => token.semantic).length;
       process.stderr.write(`${entry.label}: ${name}, ${String(found.length)} places, ${String(semantic)} with a semantic token\n`);
@@ -296,6 +358,22 @@ try {
     const { id, version: extensionVersion, label, path, uiTheme } = entry;
     themes.push({ id, version: extensionVersion, label, path, uiTheme, places: tokens.length, tokens: distinct(tokens) });
   }
+  // One token per line, to read the file and its diffs
+  const lines = [
+    '{',
+    `  "vscode": ${JSON.stringify({ version, commit, platform: process.platform })},`,
+    `  "settings": ${JSON.stringify(EDITOR_SETTINGS)},`,
+    '  "themes": [',
+    themes.map(({ tokens, ...theme }) => [
+      `    ${JSON.stringify(theme).slice(0, -1)}, "tokens": [`,
+      tokens.map((token) => `      ${JSON.stringify(token)}`).join(',\n'),
+      '    ]}',
+    ].join('\n')).join(',\n'),
+    '  ]',
+    '}',
+  ];
+  writeFileSync(output, lines.join('\n') + '\n');
+  process.stderr.write(`${String(themes.length)} themes written to ${output}\n`);
   session.close();
 } catch (error) {
   // What the window showed, to understand the failure
@@ -307,24 +385,5 @@ try {
   }
   throw error;
 } finally {
-  child.kill();
-  await sleep(1000);
-  rmSync(work, { recursive: true, force: true });
+  await stop(child, work);
 }
-
-// One token per line, to read the file and its diffs
-const lines = [
-  '{',
-  `  "vscode": ${JSON.stringify({ version, commit, platform: process.platform })},`,
-  `  "settings": ${JSON.stringify(EDITOR_SETTINGS)},`,
-  '  "themes": [',
-  themes.map(({ tokens, ...theme }) => [
-    `    ${JSON.stringify(theme).slice(0, -1)}, "tokens": [`,
-    tokens.map((token) => `      ${JSON.stringify(token)}`).join(',\n'),
-    '    ]}',
-  ].join('\n')).join(',\n'),
-  '  ]',
-  '}',
-];
-writeFileSync(output, lines.join('\n') + '\n');
-process.stderr.write(`${String(themes.length)} themes written to ${output}\n`);

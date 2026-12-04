@@ -1,6 +1,7 @@
 // The details of the results (src/details.ts): what each check measures, where its minimum comes from, and where its
 // colors come from. Each kind of source has an example with the values expected; verifyDetails() then takes every step
-// again for every result of whole themes. The report itself does not change: test/golden.test.ts compares it with 0.2.1.
+// again for every result of whole themes. The report itself does not change: test/golden.test.ts compares it with the
+// one of the published version.
 
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

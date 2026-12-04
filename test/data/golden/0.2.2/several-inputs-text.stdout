@@ -1,0 +1,47 @@
+vscode-theme-audit 0.2.2, colors of VS Code 1.147.0
+
+Oracle High Contrast Dark (hc-black): test/data/oracle-extension/themes/hc-dark.json
+  FAIL     Editor: text / inactive selection: #FFFFFF on #ABAC11  2.43 < 7
+  FAIL     Terminal ANSI Blue: #6A6AF7 on #000000  5.02 < 7
+  FAIL     Terminal ANSI BrightBlue: #6D6DFF on #000000  5.28 < 7
+  FAIL     Terminal ANSI BrightMagenta: #FF00FF on #000000  6.70 < 7
+  FAIL     Terminal ANSI BrightRed: #FF0000 on #000000  5.25 < 7
+  FAIL     Terminal ANSI Magenta: #D21AD2 on #000000  4.82 < 7
+  FAIL     Terminal ANSI Red: #DB4646 on #000000  4.98 < 7
+  FAIL     Debug console: warningForeground: #008000 on #000000  4.09 < 7
+  FAIL     statusBar.debuggingForeground / statusBar.debuggingBackground: #FFFFFF on #BA592C  4.61 < 7
+  FAIL     gitDecoration.deletedResourceForeground / sideBar.background: #C74E39 on #000000  4.58 < 7
+  FAIL     gitDecoration.conflictingResourceForeground / sideBar.background: #C74E39 on #000000  4.58 < 7
+  FAIL     Git graph: scmGraph.historyItemHoverDeletionsForeground / hover: #C74E39 on #0C141F  4.03 < 7
+  FAIL     terminal.foreground / terminalStickyScrollHover.background: #FFFFFF on #E48B39  2.61 < 7
+  CONFUSED keyword / function (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / string (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / number (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / comment (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / string (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / number (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / comment (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / number (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / comment (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / comment (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED class / comment (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED class / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED comment / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  264 checks: 209 pass, 13 fail, 7 styles of WCAG 1.4.1 missing (information), 35 colors not resolved within the scope of the audit (information)
+  37 pairs to tell apart: 15 distinct in every vision, 21 confused in at least one vision, 1 not measured because a color is missing; 84 of 144 pair–vision results under ΔE2000 7
+  Achromatopsia: 21 of 21 syntax pairs under 7 (information)
+
+365 01-January High Contrast (hc-black): test/data/365/themes/365-01-hc-dark-theme.json
+  293 checks: 293 pass, 0 fail
+  37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 7 of 21 syntax pairs under 7 (information)
+
+2 themes: 1 with failures, 97 failures (13 failed checks, 84 pair–vision results under the minimum)

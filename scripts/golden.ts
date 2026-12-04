@@ -1,31 +1,38 @@
-// The references of the golden tests (test/golden.ts): the outputs of the published vscode-theme-audit 0.2.1. The
+// The references of the golden tests (test/golden.ts): the outputs of the published vscode-theme-audit 0.2.2. The
 // script downloads its .tgz from npm, checks its SHA-512 against the integrity that npm published, installs it in a
 // temporary folder with the dependencies of package-lock.json at the time, and runs it with this Node.js.
 //
-//   node scripts/golden.ts                     Run each scenario twice with 0.2.1 (both runs must give the same exit
-//                                              code and bytes), then write test/data/golden/0.2.1/ again
-//   node scripts/golden.ts --check             The same, but compare with the files of test/data/golden/0.2.1/
+//   node scripts/golden.ts                     Run each scenario twice with 0.2.2 (both runs must give the same exit
+//                                              code and bytes), then write test/data/golden/0.2.2/ again
+//   node scripts/golden.ts --check             The same, but compare with the files of test/data/golden/0.2.2/
 //                                              instead of writing them
 //   node scripts/golden.ts --compare <input>... [--out <folder>]
-//                                              Run 0.2.1 and the sources on each input (theme file, extension folder
-//                                              or .vsix), in both modes and the three formats, and print only whether
-//                                              they give the same exit code and bytes. With --out, write both outputs
-//                                              of each difference into that folder, which must be outside the
-//                                              repository. For a private corpus: the printed lines name no theme,
-//                                              no input and no result.
+//                                              Run 0.2.2 and the sources on each input (theme file, extension folder
+//                                              or .vsix): the text, JSON and Markdown reports in both modes, and the
+//                                              maintainer review in strict mode. Print only whether the sources give
+//                                              the exit code and the bytes of 0.2.2, with what test/golden-rules.ts
+//                                              declares in general mode, as 0.2.2 itself would write it. With --out,
+//                                              write both outputs of each difference into that folder, which must be
+//                                              outside the repository. For a private corpus: the printed lines name no
+//                                              theme, no input and no result.
 
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
-import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
+import { extractVsix } from '../src/vsix.ts';
+import { expectedOutput, expectedReport, reportDifferences, unusedRules } from '../test/golden-control.ts';
+import type { Expected, PathOf, Writers } from '../test/golden-control.ts';
+import { RULES } from '../test/golden-rules.ts';
 import {
-  CWD, GOLDEN, MANIFEST, MAX_BYTES, MEASURE_TOLERANCE, REFERENCE, ROOT, SCENARIOS, commandCwd, compareJson, environment, pool, readManifest, run, sha256, storedText,
-  sameEnvironment, withCwdPlaceholder, withReferenceVersion,
+  CWD, GOLDEN, MANIFEST, MAX_BYTES, MEASURE_TOLERANCE, REFERENCE, ROOT, SCENARIOS, commandCwd, compareOutput, environment, firstDifference, pool, readManifest,
+  run, storedOutput, storedText, sameEnvironment, withCwdPlaceholder, withReferenceVersion, writeOutput,
 } from '../test/golden.ts';
-import type { Manifest, Run, Scenario, Stdout, StoredOutput } from '../test/golden.ts';
+import type { Manifest, ReportFormat, Run, Scenario, Stdout, StoredOutput } from '../test/golden.ts';
 
 const USAGE = 'Usage: node scripts/golden.ts [--check | --compare <input>... [--out <folder>]]\n';
 const SOURCES = join(ROOT, 'src', 'cli.ts');
@@ -49,7 +56,7 @@ try {
   process.exit(2);
 }
 
-/** Downloads 0.2.1 from npm, checks its integrity, and installs it in a temporary folder: the path of its command. */
+/** Downloads 0.2.2 from npm, checks its integrity, and installs it in a temporary folder: the path of its command. */
 function installReference(folder: string): string {
   const spec = `${REFERENCE.name}@${REFERENCE.version}`;
   // execSync runs a shell, which finds npm on every system (npm.cmd on Windows)
@@ -69,7 +76,7 @@ function installReference(folder: string): string {
   return join(folder, 'node_modules', REFERENCE.name, 'dist', 'cli.js');
 }
 
-/** What 0.2.1 writes for a scenario, run twice: a difference between both runs throws. */
+/** What 0.2.2 writes for a scenario, run twice: a difference between both runs throws. */
 async function reference(cli: string, scenario: Scenario): Promise<Run> {
   const folder = join(ROOT, scenario.cwd);
   const [first, second] = [await run(cli, scenario.args, folder), await run(cli, scenario.args, folder)];
@@ -82,27 +89,25 @@ async function reference(cli: string, scenario: Scenario): Promise<Run> {
   return { ...first, stderr: withCwdPlaceholder(first.stderr, commandCwd(folder)) };
 }
 
-function stored(name: string, text: string): StoredOutput {
-  const bytes = Buffer.byteLength(text, 'utf8');
-  if (bytes > MAX_BYTES) throw new Error(`${name}: ${String(bytes)} bytes, over ${String(MAX_BYTES)}: choose a smaller input`);
-  return { bytes, sha256: sha256(text), ...(bytes > 0 ? { file: name } : {}) };
-}
-
-/** The manifest and the stored files of the reference outputs. */
+/** The manifest of the reference outputs, and the text of each file. */
 function references(results: readonly Run[]): { manifest: Manifest; files: Map<string, string> } {
   const files = new Map<string, string>();
   const scenarios: Manifest['scenarios'] = {};
+  const store = (name: string, text: string): StoredOutput => {
+    const output = storedOutput(name, text);
+    if (output.file !== undefined) files.set(output.file, text);
+    return output;
+  };
   SCENARIOS.forEach((scenario, index) => {
     const result = results[index];
     if (!result) throw new Error(`${scenario.name}: no result`);
-    const stdout = stored(`${scenario.name}.stdout`, result.stdout);
-    const stderr = stored(`${scenario.name}.stderr`, result.stderr);
-    if (stdout.file !== undefined) files.set(stdout.file, result.stdout);
-    if (stderr.file !== undefined) files.set(stderr.file, result.stderr);
-    scenarios[scenario.name] = { args: [...scenario.args], cwd: scenario.cwd, exitCode: result.exitCode, stdout, stderr };
+    scenarios[scenario.name] = {
+      args: [...scenario.args], cwd: scenario.cwd, exitCode: result.exitCode,
+      stdout: store(`${scenario.name}.stdout`, result.stdout), stderr: store(`${scenario.name}.stderr`, result.stderr),
+    };
   });
   const manifest: Manifest = {
-    description: `The outputs of the published ${REFERENCE.name} ${REFERENCE.version} for the scenarios of test/golden.ts, written by scripts/golden.ts: the exit code, and for stdout and stderr their size in UTF-8 bytes, their SHA-256 and the file that holds them, unless they are empty. In stderr, ${CWD} stands for the folder where the command ran.`,
+    description: `The outputs of the published ${REFERENCE.name} ${REFERENCE.version} for the scenarios of test/golden.ts, written by scripts/golden.ts: the exit code, and for stdout and stderr their size in UTF-8 bytes, their SHA-256 and the file that holds them, unless they are empty. A file whose name ends with .br holds an output over ${String(MAX_BYTES)} bytes, compressed with Brotli. In stderr, ${CWD} stands for the folder where the command ran.`,
     reference: { name: REFERENCE.name, version: REFERENCE.version, integrity: REFERENCE.integrity, dependencies: { ...REFERENCE.dependencies } },
     environment: environment(),
     scenarios,
@@ -130,9 +135,8 @@ function differences(manifest: Manifest, files: ReadonlyMap<string, string>): st
       continue;
     }
     const [before, after] = [storedText(old.stdout), generated(now.stdout)];
-    const stdout = before === after || (scenario.stdout === 'json' && !exact && compareJson(before, after).same);
     const same = JSON.stringify([old.args, old.cwd, old.exitCode]) === JSON.stringify([now.args, now.cwd, now.exitCode])
-      && storedText(old.stderr) === generated(now.stderr) && stdout;
+      && storedText(old.stderr) === generated(now.stderr) && compareOutput(before, after, scenario.stdout === 'json', exact).same;
     if (!same) found.push(scenario.name);
     else if (before !== after) console.log(`${scenario.name}: measures of the JSON report differ in their last digits`);
   }
@@ -151,63 +155,138 @@ async function writeReferences(cli: string, check: boolean): Promise<number> {
   }
   rmSync(GOLDEN, { recursive: true, force: true });
   mkdirSync(GOLDEN, { recursive: true });
-  for (const [file, text] of files) writeFileSync(join(GOLDEN, file), text);
+  for (const [file, text] of files) writeOutput(file, text);
   writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`wrote ${relative(ROOT, MANIFEST)} and ${String(files.size)} outputs`);
   return 0;
 }
 
-const VARIANTS: readonly { label: string; args: readonly string[]; stdout: Stdout }[] = [false, true].flatMap((strict) => (
-  (['text', 'json', 'markdown'] as const).map((format) => ({
-    label: `${strict ? 'strict' : 'general'} ${format}`, args: [...(strict ? ['--strict'] : []), `--format=${format}`], stdout: format,
-  }))
-));
-
-/** Whether the sources give what 0.2.1 gives, once the version of the tool is replaced at its place. */
-function sameAsReference(old: Run, now: Run, stdout: Stdout, version: string): boolean {
-  let converted: string;
-  try {
-    converted = withReferenceVersion(now.stdout, now.stdout === '' ? 'plain' : stdout, version);
-  } catch {
-    return false;
-  }
-  return old.exitCode === now.exitCode && old.stdout === converted && old.stderr === now.stderr;
+/** What --compare runs on each input. The reports of general mode go through the rules; the others do not change. */
+interface Variant {
+  label: string;
+  args: readonly string[];
+  stdout: Stdout;
+  general?: ReportFormat;
 }
 
-async function compare(cli: string, out: string | undefined): Promise<number> {
+const FORMATS = ['text', 'json', 'markdown'] as const;
+const VARIANTS: readonly Variant[] = [
+  ...FORMATS.map((format) => ({ label: `general ${format}`, args: [`--format=${format}`], stdout: format, general: format })),
+  ...FORMATS.map((format) => ({ label: `strict ${format}`, args: ['--strict', `--format=${format}`], stdout: format })),
+  { label: 'strict review', args: ['--strict', '--profile=maintainer'], stdout: 'review' },
+];
+
+/** An output of the sources, with the version of 0.2.2; undefined when the version is not where the format writes it. */
+function converted(result: Run, stdout: Stdout, version: string): string | undefined {
+  try {
+    return withReferenceVersion(result.stdout, result.stdout === '' ? 'plain' : stdout, version);
+  } catch {
+    return undefined;
+  }
+}
+
+/** The functions of 0.2.2 that write the text and Markdown reports, from the package of npm. */
+async function publishedWriters(cli: string): Promise<Writers> {
+  const published = await import(pathToFileURL(join(dirname(cli), 'index.js')).href) as { textReport: Writers['text']; markdownReport: Writers['markdown'] };
+  return { text: published.textReport, markdown: published.markdownReport };
+}
+
+/** Where the files that the reports name for an input are: those of a .vsix are extracted, when a rule needs them. */
+async function pathsOf(input: string, temp: string): Promise<PathOf> {
+  const path = resolve(input);
+  if (RULES.length === 0 || extname(path).toLowerCase() !== '.vsix' || !existsSync(path) || !statSync(path).isFile()) return (name) => resolve(name);
+  await extractVsix(path, temp);
+  const prefix = `${relative(process.cwd(), path).split(sep).join('/')}/extension/`;
+  return (name) => (name.startsWith(prefix) ? join(temp, name.slice(prefix.length)) : resolve(name));
+}
+
+/** How a run compares with what 0.2.2 wrote: the same, the same with the changes that the rules declare, or different. */
+interface Comparison {
+  variant: Variant;
+  old: Run;
+  now: Run;
+  result: 'identical' | 'declared' | 'different';
+  /** For --out: what differs, in a report of general mode. */
+  why: string[];
+}
+
+function compareRun(variant: Variant, old: Run, now: Run, expected: Expected | Error | undefined, published: Writers, version: string): Comparison {
+  const output = converted(now, variant.stdout, version);
+  const identical = old.exitCode === now.exitCode && old.stdout === output && old.stderr === now.stderr;
+  const is = (result: Comparison['result'], why: string[] = []): Comparison => ({ variant, old, now, result, why });
+  if (variant.general === undefined || expected === undefined) return is(identical ? 'identical' : 'different');
+  if (expected instanceof Error) return is('different', [expected.message]);
+  try {
+    const wanted = expectedOutput(expected, variant.general, old.stdout, { published });
+    if (expected.exitCode === now.exitCode && wanted === output && old.stderr === now.stderr) return is(identical ? 'identical' : 'declared');
+    if (output === undefined || output === wanted) return is('different');
+    return is('different', variant.general === 'json' ? reportDifferences(expected, output) : [`the ${variant.general} report is not the one expected, at ${firstDifference(wanted, output)}`]);
+  } catch (error) {
+    return is('different', [error instanceof Error ? error.message : String(error)]);
+  }
+}
+
+async function compare(cli: string, temp: string, out: string | undefined): Promise<number> {
   const version = (JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string }).version;
   if (out !== undefined) mkdirSync(out, { recursive: true });
-  console.log(`sources ${version} against ${REFERENCE.version}`);
-  let differ = 0;
+  const published = await publishedWriters(cli);
+  console.log(`sources ${version} against ${REFERENCE.version}, with ${RULES.length === 0 ? 'no declared change' : `${String(RULES.length)} rules`}`);
+  const counts = { identical: 0, declared: 0, different: 0 };
+  const reports: Expected[] = [];
   for (const [index, input] of inputs.entries()) {
     const label = `input ${String(index + 1)} of ${String(inputs.length)}`;
-    const results = await pool(VARIANTS.map((variant) => async () => {
-      const args = [input, ...variant.args];
-      const [old, now] = [await run(cli, args, process.cwd()), await run(SOURCES, args, process.cwd())];
-      return { variant, old, now, same: sameAsReference(old, now, variant.stdout, version) };
-    }), LIMIT);
-    const different = results.filter((result) => !result.same);
-    differ += different.length;
-    console.log(`${label}: ${String(results.length - different.length)} of ${String(results.length)} runs identical${different.length > 0 ? `; differs: ${different.map((r) => r.variant.label).join(', ')}` : ''}`);
+    const runs = await pool(VARIANTS.map(({ args }) => async () => ({
+      old: await run(cli, [input, ...args], process.cwd()), now: await run(SOURCES, [input, ...args], process.cwd()),
+    })), LIMIT);
+    // Every report of general mode follows from the JSON report, unless the command stopped without one
+    const json = runs[VARIANTS.findIndex((variant) => variant.general === 'json')]?.old.stdout ?? '';
+    const extracted = join(temp, 'extracted');
+    let expected: Expected | Error | undefined;
+    try {
+      if (json !== '') expected = expectedReport(json, RULES, await pathsOf(input, extracted));
+    } catch (error) {
+      expected = error instanceof Error ? error : new Error(String(error));
+    } finally {
+      rmSync(extracted, { recursive: true, force: true });
+    }
+    if (expected !== undefined && !(expected instanceof Error)) reports.push(expected);
+    const results = VARIANTS.flatMap((variant, i) => {
+      const both = runs[i];
+      return both ? [compareRun(variant, both.old, both.now, expected, published, version)] : [];
+    });
+    const of = (result: Comparison['result']) => results.filter((r) => r.result === result);
+    for (const result of ['identical', 'declared', 'different'] as const) counts[result] += of(result).length;
+    console.log([
+      `${label}: ${String(of('identical').length)} of ${String(results.length)} runs identical`,
+      ...(of('declared').length > 0 ? [`${String(of('declared').length)} with declared changes only`] : []),
+      ...(of('different').length > 0 ? [`differs: ${of('different').map((r) => r.variant.label).join(', ')}`] : []),
+    ].join('; '));
     if (out !== undefined) {
-      for (const { variant, old, now } of different) {
+      for (const { variant, old, now, why } of of('different')) {
         const base = join(out, `${String(index + 1)}-${variant.label.replace(' ', '-')}`);
         for (const [name, result] of [[REFERENCE.version, old], ['now', now]] as const) {
           writeFileSync(`${base}.${name}.stdout`, result.stdout);
           writeFileSync(`${base}.${name}.stderr`, `${result.stderr}${result.stderr === '' ? '' : '\n'}exit code ${String(result.exitCode)}\n`);
         }
+        if (why.length > 0) writeFileSync(`${base}.differences.txt`, `${why.join('\n')}\n`);
       }
     }
   }
-  const total = inputs.length * VARIANTS.length;
-  console.log(`${String(total)} runs: ${String(total - differ)} identical, ${String(differ)} different`);
-  return differ === 0 ? 0 : 1;
+  const total = counts.identical + counts.declared + counts.different;
+  console.log(`${String(total)} runs: ${String(counts.identical)} identical, ${String(counts.declared)} with declared changes only, ${String(counts.different)} different`);
+  // The results that the rules change here, by task: the inputs need not exercise every rule, as the golden tests do
+  const tasks = new Map<string, number>();
+  for (const { changed } of reports) for (const [rule, results] of changed) tasks.set(rule.task, (tasks.get(rule.task) ?? 0) + results);
+  for (const [task, results] of tasks) console.log(`${task}: ${String(results)} results`);
+  const unused = unusedRules(RULES, reports).length;
+  if (unused > 0) console.log(`${String(unused)} of ${String(RULES.length)} rules change no result of these inputs`);
+  return counts.different === 0 ? 0 : 1;
 }
 
 const temp = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-golden-'));
 try {
   const cli = installReference(temp);
-  process.exitCode = options.compare === true ? await compare(cli, options.out) : await writeReferences(cli, options.check === true);
+  process.exitCode = options.compare === true ? await compare(cli, temp, options.out) : await writeReferences(cli, options.check === true);
 } catch (error) {
   process.stderr.write(`golden: ${error instanceof Error ? error.message : String(error)}\n`);
   process.exitCode = 2;
