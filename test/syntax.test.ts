@@ -122,6 +122,11 @@ describe('the contrast of a category', () => {
     const comment = check(entry, 'Token: comment');
     assert.deepEqual([comment.colors, comment.status], [['#7F7F7F', '#FFFFFF'], 'fail']);
     assert.equal(comment.value?.toFixed(2), '4.00');
+    // Each context is composed too: its ratio, which the review gives, is that of the color shown
+    const { audit: details } = theme('Syntax Semantic');
+    const found = details.checks[entry.checks?.indexOf(comment) ?? -1];
+    assert.ok(found?.measure === 'contrast' && found.contexts);
+    assert.deepEqual(found.contexts.map(({ value }) => value), found.contexts.map(() => comment.value));
   });
 
   test('takes a semantic color, and says which rule gives it', () => {

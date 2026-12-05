@@ -130,7 +130,7 @@ function contextOrigins(theme: Theme, uiTheme: UiTheme): (context: SyntaxContext
 }
 
 /** Each syntax context once, with its color and the rule that gives it, as the JSON report gives them. */
-function syntaxField(theme: Theme, uiTheme: UiTheme): SyntaxColor[] {
+export function syntaxField(theme: Theme, uiTheme: UiTheme): SyntaxColor[] {
   const [color, origin] = [contextColors(theme, uiTheme), contextOrigins(theme, uiTheme)];
   return SYNTAX_CONTEXTS.map((context) => ({
     category: context.category, language: context.language, role: context.role, scopes: [...context.scopes],

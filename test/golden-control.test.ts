@@ -4,14 +4,18 @@
 // so that the control does not prove itself.
 
 import assert from 'node:assert/strict';
-import { resolve } from 'node:path';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, test } from 'node:test';
 
 import type { Check } from '../src/audit.ts';
 import { markdownReport } from '../src/markdown.ts';
-import { textReport } from '../src/report.ts';
+import { auditPaths, textReport } from '../src/report.ts';
 import type { Report, ThemeReport } from '../src/report.ts';
-import { drawn, expectedOutput, expectedReport, reportDifferences, unusedRules, unusedTextChanges } from './golden-control.ts';
+import { loadTheme } from '../src/theme.ts';
+import type { UiTheme } from '../src/theme.ts';
+import { drawn, expectedOutput, expectedReport, reportDifferences, syntaxField, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected, Writers } from './golden-control.ts';
 import { RULES, SYNTAX_CHANGES } from './golden-rules.ts';
 import type { Measure, Rule, TextChange } from './golden-rules.ts';
@@ -741,6 +745,24 @@ describe('the syntax contexts of general mode', async () => {
     const found = reportDifferences(expectedReport(reference, RULES.filter((rule) => !PART_5.includes(rule)), (name) => resolve(ROOT, name), SYNTAX_CHANGES), sources);
     assert.ok(found.length > 0);
     for (const line of found) assert.match(line, /^365 01-January High Contrast Light: the check "(Token: \w+|Notebook: token \w+ \/ cell)" changes without a rule: /);
+  });
+
+  test('the control and the sources give each context the same color and rule, also when two selectors of a rule tie', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-control-'));
+    try {
+      // Both selectors score the same on the scope that VS Code probes for a class: the later one wins, as in VS Code
+      const tie = join(folder, 'tie.json');
+      writeFileSync(tie, JSON.stringify({ type: 'light', semanticHighlighting: true, colors: { 'editor.background': '#ffffff', 'editor.foreground': '#333333' }, tokenColors: [{ scope: 'entity.name.type, (entity.name.type)', settings: { foreground: '#267f99' } }] }));
+      const files: [string, UiTheme][] = [[tie, 'vs'], ...['definition', 'python', 'low'].map((name): [string, UiTheme] => [resolve(ROOT, `test/data/syntax/themes/${name}.json`), 'vs-dark']), [resolve(ROOT, 'test/data/syntax/themes/semantic.json'), 'vs']];
+      for (const [file, uiTheme] of files) {
+        const [found] = auditPaths([file], { version: 'test' }).themes;
+        assert.deepEqual(found?.syntax, syntaxField(loadTheme(file), uiTheme), file);
+      }
+      const [found] = auditPaths([tie], { version: 'test' }).themes;
+      assert.deepEqual(new Set(found?.syntax?.flatMap(({ semantic, selector }) => (semantic?.startsWith('class') ? [selector] : []))), new Set(['(entity.name.type)']));
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
   });
 
   const ERRORS: [string, (written: ReturnType<typeof theme>) => void][] = [

@@ -4990,7 +4990,7 @@ function bestSelector(rule, scopes) {
   let best = { selector: "", score: -1 };
   for (const selector of selectors.flatMap((text) => String(text).split(",").map((part) => part.trim()))) {
     const score = Math.max(-1, ...scopeMatchers(selector).map((m) => m(scopes)));
-    if (score > best.score) best = { selector, score };
+    if (score >= best.score) best = { selector, score };
   }
   return best.selector;
 }

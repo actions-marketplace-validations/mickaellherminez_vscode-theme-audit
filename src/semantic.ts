@@ -213,13 +213,16 @@ function ruleMatcher(rule: TextMateRule): Matcher {
   return (scopes) => Math.max(...matchers.map((m) => m(scopes)));
 }
 
-/** The selector of a TextMate rule that gives its score on probed scopes, the first one on a tie. */
+/**
+ * The selector of a TextMate rule that gives its score on probed scopes, the last one on a tie: VS Code splits a rule
+ * into one rule per selector, and a later rule wins on the same score.
+ */
 function bestSelector(rule: TextMateRule, scopes: readonly string[]): string {
   const selectors: unknown[] = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
   let best = { selector: '', score: -1 };
   for (const selector of selectors.flatMap((text) => String(text).split(',').map((part) => part.trim()))) {
     const score = Math.max(-1, ...scopeMatchers(selector).map((m) => m(scopes)));
-    if (score > best.score) best = { selector, score };
+    if (score >= best.score) best = { selector, score };
   }
   return best.selector;
 }
