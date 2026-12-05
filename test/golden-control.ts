@@ -98,25 +98,63 @@ function selectors(scope: unknown): string[] {
 }
 
 /**
- * The rule that gives each context its color, without tracing a rule: each selector of a rule of `tokenColors`, and each
- * rule of `semanticTokenColors`, gets a color of its own, almost transparent so that no theme has it, and the color of
- * the context then names its rule. A color that VS Code does not read keeps its value, since it colors nothing.
+ * Semantic scope matchers accept parenthesized expressions. Only commas outside them separate the selectors whose
+ * colors identify their rules; TextMate itself reads commas differently, as selectors() above does.
+ */
+function semanticSelectors(scope: unknown): string[] {
+  return (Array.isArray(scope) ? scope : [scope]).flatMap((value) => {
+    const text = String(value);
+    const found: string[] = [];
+    let start = 0;
+    let depth = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === '(') depth++;
+      else if (text[i] === ')') depth = Math.max(0, depth - 1);
+      else if (text[i] === ',' && depth === 0) {
+        found.push(text.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    found.push(text.slice(start).trim());
+    return found;
+  });
+}
+
+/**
+ * The rule that gives each context its color, without tracing a rule: selectors get distinct colors that none of the
+ * original contexts uses. TextMate and semantic scope resolution read selectors and invalid colors differently, so each
+ * has its own marked theme. Whether a semantic foreground applies comes from the original theme, before marking changes
+ * its color index: an invalid TextMate color can be a semantic fallback only when that original index contains it.
  */
 function contextOrigins(theme: Theme, uiTheme: UiTheme): (context: SyntaxContext) => Pick<SyntaxColor, 'origin' | 'selector'> {
   const origins = new Map<string, Pick<SyntaxColor, 'origin' | 'selector'>>();
+  const textMate = new TokenColors(theme, uiTheme);
+  const semantic = new SemanticTokenColors(theme, uiTheme);
+  const semanticColors = new Map(SYNTAX_CONTEXTS.map((context) => [context,
+    context.semantic ? semantic.style(context.semantic.type, context.semantic.modifiers, context.language)?.foreground : undefined,
+  ]));
+  const used = new Set(SYNTAX_CONTEXTS.flatMap((context) => [textMate.style(context.scopes).foreground, semanticColors.get(context)]
+    .flatMap((color) => (color === undefined ? [] : [color.toUpperCase()]))));
+  let next = 0;
   const mark = (origin: SyntaxColor['origin'], selector: string) => {
-    const color = `#${(origins.size + 1).toString(16).padStart(6, '0').toUpperCase()}01`;
+    let color: string;
+    do {
+      if (++next > 0xFFFFFF) throw new Error('no unused color for the syntax origin control');
+      color = `#${next.toString(16).padStart(6, '0').toUpperCase()}01`;
+    } while (used.has(color));
     origins.set(color, { origin, selector });
     return color;
   };
-  const tokenColors = theme.tokenColors.flatMap((rule) => {
+  const tokenColors = (fallback: boolean) => theme.tokenColors.flatMap((rule) => {
     const { scope, settings } = rule;
-    if (!scope || !settings || normalizeColor(settings.foreground) === undefined) return [rule];
-    const all = selectors(scope);
-    // One selector alone keeps its rule, whose scope VS Code compares (token.info-token)
+    if (!scope || !settings || typeof settings.foreground !== 'string'
+      || (fallback ? settings.foreground === '' : normalizeColor(settings.foreground) === undefined)) return [rule];
+    const all = fallback ? semanticSelectors(scope) : selectors(scope);
+    // One selector alone keeps its rule, whose scope VS Code compares (token.info-token).
     if (all.length === 1 && typeof scope === 'string') return [{ ...rule, settings: { ...settings, foreground: mark('tokenColors', scope.trim()) } }];
     return all.map((selector) => ({ ...rule, scope: [selector], settings: { ...settings, foreground: mark('tokenColors', selector.trim()) } }));
   });
+  const markedTextMate = new TokenColors({ ...theme, tokenColors: tokenColors(false) }, uiTheme);
   const semanticTokenColors = theme.semanticTokenColors.map((rule) => {
     const { style, selector } = rule;
     if (typeof style === 'string') return { ...rule, style: mark('semanticTokenColors', selector) };
@@ -125,8 +163,16 @@ function contextOrigins(theme: Theme, uiTheme: UiTheme): (context: SyntaxContext
     }
     return rule;
   });
-  const color = contextColors({ ...theme, tokenColors, semanticTokenColors }, uiTheme);
-  return (context) => origins.get(color(context)) ?? { origin: 'default' };
+  const markedSemantic = new SemanticTokenColors({ ...theme, tokenColors: tokenColors(true), semanticTokenColors }, uiTheme);
+  return (context) => {
+    const token = context.semantic;
+    const color = semanticColors.get(context) !== undefined && token
+      ? markedSemantic.style(token.type, token.modifiers, context.language)?.foreground
+      : markedTextMate.style(context.scopes).foreground;
+    const origin = color === undefined ? undefined : origins.get(color.toUpperCase());
+    if (!origin && semanticColors.get(context) !== undefined) throw new Error('the syntax origin control lost a semantic foreground');
+    return origin ?? { origin: 'default' };
+  };
 }
 
 /** Each syntax context once, with its color and the rule that gives it, as the JSON report gives them. */

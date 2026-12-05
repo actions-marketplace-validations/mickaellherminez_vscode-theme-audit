@@ -750,7 +750,7 @@ describe('the syntax contexts of general mode', async () => {
   test('the control and the sources give each context the same color and rule, also when two selectors of a rule tie', () => {
     const folder = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-control-'));
     try {
-      // Both selectors score the same on the scope that VS Code probes for a class: the later one wins, as in VS Code
+      // Both selectors score the same on the scope probed for a class; the report names the later one by convention.
       const tie = join(folder, 'tie.json');
       writeFileSync(tie, JSON.stringify({ type: 'light', semanticHighlighting: true, colors: { 'editor.background': '#ffffff', 'editor.foreground': '#333333' }, tokenColors: [{ scope: 'entity.name.type, (entity.name.type)', settings: { foreground: '#267f99' } }] }));
       const files: [string, UiTheme][] = [[tie, 'vs'], ...['definition', 'python', 'low'].map((name): [string, UiTheme] => [resolve(ROOT, `test/data/syntax/themes/${name}.json`), 'vs-dark']), [resolve(ROOT, 'test/data/syntax/themes/semantic.json'), 'vs']];
@@ -762,6 +762,49 @@ describe('the syntax contexts of general mode', async () => {
       assert.deepEqual(new Set(found?.syntax?.flatMap(({ semantic, selector }) => (semantic?.startsWith('class') ? [selector] : []))), new Set(['(entity.name.type)']));
     } finally {
       rmSync(folder, { recursive: true, force: true });
+    }
+  });
+
+  test('a provenance marker cannot turn the editor text color into an unrelated rule', () => {
+    const loaded = loadTheme(resolve(ROOT, FILE));
+    const found = syntaxField({ ...loaded, semanticHighlighting: false,
+      colors: { ...loaded.colors, 'editor.foreground': '#00000101' },
+      tokenColors: [{ scope: 'unrelated', settings: { foreground: '#123456' } }], semanticTokenColors: [],
+    }, 'vs-dark');
+    assert.ok(found.length > 0);
+    for (const context of found) {
+      assert.deepEqual([context.color, context.origin, context.selector], ['#00000101', 'default', undefined]);
+    }
+  });
+
+  test('the control keeps a parenthesized semantic fallback selector whole, for a string or an array', () => {
+    const loaded = loadTheme(resolve(ROOT, FILE));
+    const selector = '(entity.name.function, support.function)';
+    for (const scope of [selector, [selector], `unrelated, ${selector}`, ['unrelated', selector]]) {
+      const found = syntaxField({ ...loaded, semanticHighlighting: true,
+        colors: { 'editor.background': '#101010', 'editor.foreground': '#EEEEEE' },
+        tokenColors: [{ scope, settings: { foreground: '#FF0000' } }], semanticTokenColors: [],
+      }, 'vs-dark').filter(({ semantic }) => semantic === 'function' || semantic?.startsWith('function.'));
+      assert.ok(found.length > 0);
+      for (const context of found) assert.deepEqual([context.color, context.origin, context.selector], ['#FF0000', 'tokenColors', selector]);
+    }
+  });
+
+  test('the control preserves whether a semantic fallback color belongs to the original color index', () => {
+    const loaded = loadTheme(resolve(ROOT, FILE));
+    // TextMate ignores this invalid color, while semantic scope resolution reads it as black. It is only kept when
+    // another rule puts black in the theme's color index; marking rules must not change either case.
+    for (const indexed of [false, true]) {
+      const found = syntaxField({ ...loaded, semanticHighlighting: true,
+        colors: { 'editor.background': '#101010', 'editor.foreground': '#EEEEEE' },
+        tokenColors: [
+          { scope: 'entity.name.type', settings: { foreground: '#GG0000' } },
+          ...(indexed ? [{ scope: 'unrelated', settings: { foreground: '#000000' } }] : []),
+        ], semanticTokenColors: [],
+      }, 'vs-dark').filter(({ semantic }) => semantic === 'class' || semantic?.startsWith('class.'));
+      assert.ok(found.length > 0);
+      const expected = indexed ? ['#000000', 'tokenColors', 'entity.name.type'] : ['#EEEEEE', 'default', undefined];
+      for (const context of found) assert.deepEqual([context.color, context.origin, context.selector], expected);
     }
   });
 

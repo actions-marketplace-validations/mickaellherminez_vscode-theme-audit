@@ -183,6 +183,22 @@ describe('the review', () => {
     assert.ok(text.includes('- **Other roles of the syntax colors below 7 (1):** `function / variable` 0.0 (TypeScript and JavaScript: function declarations and parameters have the same color, `#555555`). The color distinctions compare the main role of each category. This is information only.'));
   });
 
+  test('does not give one language the colors of another when other roles have the same difference', async () => {
+    const result = await audit([extension({ tokenColors: [
+      { scope: 'entity.name.function', settings: { foreground: '#0000ff' } },
+      { scope: 'source.ts variable', settings: { foreground: '#ff0000' } },
+      { scope: 'source.js variable', settings: { foreground: '#00ff00' } },
+      { scope: 'source.ts meta.function-call entity.name.function', settings: { foreground: '#ff0000' } },
+      { scope: 'source.js meta.function-call entity.name.function', settings: { foreground: '#00ff00' } },
+    ] })]);
+    const { audit: details } = theme('Synthetic', result);
+    const pairs = details.otherRoles?.filter(({ pair, value }) => pair.join('/') === 'function/variable' && value === 0) ?? [];
+    assert.ok(pairs.some(({ contexts, colors: pairColors }) => contexts[0].language === 'javascript' && pairColors.every((color) => color === '#00FF00')));
+    const output = review(result);
+    assert.ok(output.includes('`function / variable` 0.0 (TypeScript: function calls and variable references have the same color, `#FF0000`)'));
+    assert.ok(!output.includes('TypeScript, JavaScript and Python: function calls and variable references have the same color, `#FF0000`'));
+  });
+
   test('says how many contexts an exception covers, and which ones are below the minimum', async () => {
     const config = join(temp, `${String(written++)}.json`);
     writeFileSync(config, JSON.stringify({ ignore: [
@@ -191,7 +207,11 @@ describe('the review', () => {
     ] }));
     const output = review(await audit([FOLDER], { config }));
     assert.ok(output.includes('  - `Token: function` (2.55, minimum 4.5; it covers 15 syntax contexts, 4 of them below the minimum: function declarations in TypeScript and JavaScript (2.55:1)): Declarations stay dim.'));
-    assert.ok(output.includes('  - `keyword / function` (normal vision 0.0; it covers 5 pairs of syntax contexts, 3 of them below the minimum in these visions: Python: control keywords / function declarations; Rust: control keywords / function declarations; Go: control keywords / function declarations): One color for both.'));
+    assert.ok(output.includes('  - `keyword / function` (normal vision 0.0; it covers 15 pairs of syntax contexts, 3 of them below the minimum in these visions: Python: control keywords / function declarations; Rust: control keywords / function declarations; Go: control keywords / function declarations): One color for both.'));
+    // The same 15 pairs are compared in each vision; an exception for every vision still covers 15, not 60.
+    writeFileSync(config, JSON.stringify({ ignore: [{ pair: ['keyword', 'function'], theme: 'Syntax Low', reason: 'One color for both.' }] }));
+    const everyVision = review(await audit([FOLDER], { config }));
+    assert.match(everyVision, /`keyword \/ function` \([^\n]*; it covers 15 pairs of syntax contexts,/);
   });
 
   test('says that the measure of Python variables does not cover the arguments of a call', () => {

@@ -136,7 +136,7 @@ In general mode, the field `syntax` of a theme gives the color of each context t
 | `semantic` | string | In TypeScript and JavaScript, when the language server of VS Code gives one: the semantic token, its type then its modifiers, separated by dots (`variable.declaration.readonly`). Its color counts only when the theme sets `"semanticHighlighting": true` |
 | `color` | string | The color that VS Code gives to the context, before it is composed on a background: `#RRGGBB`, or `#RRGGBBAA` when transparent. The checks and the pairs compose it on their background |
 | `origin` | `"tokenColors"`, `"semanticTokenColors"`, `"default"` | Where the color comes from: a rule of `tokenColors`, a rule of `semanticTokenColors`, or neither, and then the text color of the editor |
-| `selector` | string | Present when a rule gives the color: its selector (`meta.definition entity.name.function`, `variable.readonly`), its scopes separated by one space. For a rule with several selectors, the one that matches best, the last one on a tie, since VS Code then lets the later one win |
+| `selector` | string | Present when a rule gives the color: its selector (`meta.definition entity.name.function`, `variable.readonly`), its scopes separated by one space. For a semantic fallback rule with several selectors, the one that matches best, the last one on a tie by the report's convention. All selectors of that rule give the same color; VS Code resolves the rule without naming a winning selector inside it |
 
 Each context appears once, in the same order in every theme. The checks and the pairs name a context by its `language` and `role`; several contexts can share them, such as a function and a method, and the check gives the color of the weakest one.
 

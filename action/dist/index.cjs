@@ -4987,8 +4987,23 @@ function ruleMatcher(rule) {
 }
 function bestSelector(rule, scopes) {
   const selectors = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+  const parts = [];
+  for (const text of selectors) {
+    const scope = String(text);
+    let start = 0;
+    let depth = 0;
+    for (let i = 0; i < scope.length; i++) {
+      if (scope[i] === "(") depth++;
+      else if (scope[i] === ")" && depth > 0) depth--;
+      else if (scope[i] === "," && depth === 0) {
+        parts.push(scope.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    parts.push(scope.slice(start).trim());
+  }
   let best = { selector: "", score: -1 };
-  for (const selector of selectors.flatMap((text) => String(text).split(",").map((part) => part.trim()))) {
+  for (const selector of parts) {
     const score = Math.max(-1, ...scopeMatchers(selector).map((m) => m(scopes)));
     if (score >= best.score) best = { selector, score };
   }

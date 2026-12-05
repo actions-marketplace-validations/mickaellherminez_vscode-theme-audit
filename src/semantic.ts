@@ -214,13 +214,28 @@ function ruleMatcher(rule: TextMateRule): Matcher {
 }
 
 /**
- * The selector of a TextMate rule that gives its score on probed scopes, the last one on a tie: VS Code splits a rule
- * into one rule per selector, and a later rule wins on the same score.
+ * Name a highest-scoring selector of a TextMate rule on probed scopes. The last one on a tie is a reporting
+ * convention: all selectors of that rule give the same color. VS Code resolves the rule, not this selector name.
  */
 function bestSelector(rule: TextMateRule, scopes: readonly string[]): string {
   const selectors: unknown[] = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+  const parts: string[] = [];
+  for (const text of selectors) {
+    const scope = String(text);
+    let start = 0;
+    let depth = 0;
+    for (let i = 0; i < scope.length; i++) {
+      if (scope[i] === '(') depth++;
+      else if (scope[i] === ')' && depth > 0) depth--;
+      else if (scope[i] === ',' && depth === 0) {
+        parts.push(scope.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    parts.push(scope.slice(start).trim());
+  }
   let best = { selector: '', score: -1 };
-  for (const selector of selectors.flatMap((text) => String(text).split(',').map((part) => part.trim()))) {
+  for (const selector of parts) {
     const score = Math.max(-1, ...scopeMatchers(selector).map((m) => m(scopes)));
     if (score >= best.score) best = { selector, score };
   }

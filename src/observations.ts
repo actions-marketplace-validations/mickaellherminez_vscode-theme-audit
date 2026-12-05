@@ -524,20 +524,22 @@ function covered(check: Check, details: CheckDetails): string {
 }
 
 function ignoredPairs({ theme, audit, minimum }: ObservedTheme): string[] {
-  const pairs = new Map<string, { pair: string; reason: string; views: string[]; compared: Set<string>; below: Set<string> }>();
+  const pairs = new Map<string, { pair: string; reason: string; views: string[]; compared: Set<string>; below: Map<string, string> }>();
   for (const [i, { pair, view, deltaE2000, status, ignored }] of (theme.distinctions ?? []).entries()) {
     if (status !== 'fail' || ignored === undefined) continue;
     const key = JSON.stringify([pair, ignored]);
-    const known = pairs.get(key) ?? { pair: code(pair.join(' / ')), reason: prose(ignored), views: [], compared: new Set(), below: new Set() };
+    const known = pairs.get(key) ?? { pair: code(pair.join(' / ')), reason: prose(ignored), views: [], compared: new Set<string>(), below: new Map<string, string>() };
     known.views.push(`${VIEW_NAMES[view].split(',')[0]?.toLowerCase() ?? ''} ${formatMeasure(deltaE2000, minimum, 1)}`);
     for (const { contexts, value } of audit.distinctions[i]?.contexts ?? []) {
-      known.compared.add(contextPair(contexts));
-      if (value < minimum) known.below.add(contextPair(contexts));
+      // Several scope stacks have the same language and role: count their identities, not their words.
+      const identity = JSON.stringify(contexts);
+      known.compared.add(identity);
+      if (value < minimum) known.below.set(identity, contextPair(contexts));
     }
     pairs.set(key, known);
   }
   return [...pairs.values()].map(({ pair, reason, views, compared, below }) => `  - ${pair} (${views.join(', ')}${compared.size === 0 ? ''
-    : `; it covers ${count(compared.size, 'pair')} of syntax contexts, ${String(below.size)} of them below the minimum in these visions${below.size === 0 ? '' : `: ${[...below].join('; ')}`}`}): ${reason}`);
+    : `; it covers ${count(compared.size, 'pair')} of syntax contexts, ${String(below.size)} of them below the minimum in these visions${below.size === 0 ? '' : `: ${[...new Set(below.values())].join('; ')}`}`}): ${reason}`);
 }
 
 /** The other roles of two categories below the minimum, for information: the lowest of each pair, in its languages. */
@@ -548,7 +550,8 @@ function otherRoles(roles: readonly OtherRole[], minimum: number): string[] {
     const words = ({ contexts }: OtherRole) => `${contextWord(contexts[0])} and ${contextWord(contexts[1])}`;
     const lowest = found.reduce((low, next) => (next.value < low.value ? next : low));
     const value = formatMeasure(lowest.value, minimum, 1);
-    const languages = new Set(found.filter((role) => formatMeasure(role.value, minimum, 1) === value && words(role) === words(lowest)).map(({ contexts }) => LANGUAGES[contexts[0].language]));
+    const languages = new Set(found.filter((role) => role.value === lowest.value && words(role) === words(lowest)
+      && role.colors.every((color, i) => color === lowest.colors[i])).map(({ contexts }) => LANGUAGES[contexts[0].language]));
     const [a, b] = lowest.colors;
     return `${code(pair)} ${value} (${list([...languages])}: ${words(lowest)}${a === b ? ` have the same color, ${code(a)}` : `, ${code(a)} and ${code(b)}`})`;
   });
