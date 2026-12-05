@@ -157,3 +157,84 @@ In Python and Rust, a constant in capital letters has a scope of its own, `const
 | **line** | python | `A` | `source.python comment.line.number-sign.python` |  |
 | **line** | rust | `A` | `source.rust comment.line.double-slash.rust` |  |
 | **line** | go | `A` | `source.go comment.line.double-slash.go` |  |
+
+## How well they stand for other code
+
+Five other samples check the table ([`test/data/inspect/check/`](../test/data/inspect/check/)). They were written after it was frozen, and no context comes from them. [`contexts-check.txt`](../test/data/contexts-check.txt) says what each of their 1,094 words is, with the rules above. It was written by hand before VS Code showed these samples. 744 words have a category and a role, and the 350 others are left out:
+
+- 56: imports and names of modules and packages
+- 48: the rest of a string or of a comment, counted by its first word
+- 47: properties, fields and names of arguments
+- 42: types built into the language
+- 34: documentation comments
+- 25: modifiers
+- 21: words that are operators
+- 17: `this` and `self`
+- 17: variants of an enum
+- 12: constants of the language
+- 9: type parameters and lifetimes
+- 8: object creations
+- 6: macros and decorators
+- 6: prefixes, escapes and formats of a string
+- 1: regular expressions
+- 1: the blank name `_`
+
+There are two results, which do not say the same thing.
+
+**1. With the exact scopes and semantic token, the package finds the color that VS Code shows, everywhere.** VS Code showed the samples of the table and the check samples with five themes: 4,346 and 11,109 places, with 2,015 and 3,928 distinct tokens. There is no difference, in the color or in the font style.
+
+**2. 95.7% of the comparisons give the color of a context.** Each of the 744 words is compared in each of the 178 themes of the [corpus](../CONTRIBUTING.md#the-corpus): does it have the color of a context with the same category, role and language? The colors are those that the package finds, with the semantic tokens when the theme enables them. 126,738 of 132,432 comparisons say yes. This share is the one of these samples, not of all code. 404 words have exactly the stack of a context, so they cannot differ.
+
+| Category and role | Words | With the exact stack of a context | Comparisons | Same color | Share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| keyword control | 101 | 58 | 17,978 | 17,870 | 99.3% |
+| keyword declaration | 70 | 52 | 12,460 | 12,292 | 98.6% |
+| function declaration | 31 | 21 | 5,518 | 5,174 | 93.7% |
+| function call | 99 | 48 | 17,622 | 17,192 | 97.5% |
+| class declaration | 14 | 9 | 2,492 | 2,373 | 95.2% |
+| class reference | 51 | 18 | 9,078 | 7,864 | 86.6% |
+| variable reference | 175 | 73 | 31,150 | 28,045 | 90.0% |
+| variable declaration | 111 | 81 | 19,758 | 19,623 | 99.3% |
+| string literal | 41 | 16 | 7,298 | 7,286 | 99.8% |
+| number literal | 41 | 20 | 7,298 | 7,239 | 99.1% |
+| comment line | 10 | 8 | 1,780 | 1,780 | 100.0% |
+| **All** | 744 | 404 | 132,432 | 126,738 | 95.7% |
+
+| Language | Words | With the exact stack of a context | Comparisons | Same color | Share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| typescript | 136 | 12 | 24,208 | 22,924 | 94.6% |
+| javascript | 150 | 30 | 26,700 | 26,002 | 97.3% |
+| python | 137 | 97 | 24,386 | 21,709 | 89.0% |
+| rust | 162 | 120 | 28,836 | 28,372 | 98.3% |
+| go | 159 | 145 | 28,302 | 27,731 | 97.9% |
+
+### The exceptions
+
+The 5,694 other comparisons, with their reason. The number after the words is how many themes of the 178 give them another color. [`contexts-check.json`](../test/data/contexts-check.json) has the scopes of each one. The table was not changed to remove any of them.
+
+| Comparisons | Reason | Words, and themes |
+| ---: | --- | --- |
+| 1,595 | A variable given to a call, in an index or in an f-string. An ordinary variable of Python has no scope of its own, so it has those of the code around it, and many themes color the arguments of a call | python `rows`, `reverse`, `path`, `word`, `paths`, `error`: 105; python `line`, `url`, `found`: 105; python `word`, `count`: 105; python `paths`: 109; python `index`: 109; python `row`: 109; python `rows`: 4; python `limit`: 4 |
+| 618 | An object of the library, which has scopes or a semantic modifier of its own | javascript `Math`: 74; javascript `JSON`: 95; javascript `localStorage`: 70; typescript `console`: 70 |
+| 603 | A constant in capital letters, where it is used. It has a scope of its own, which the table only has where a constant is declared | rust `MAX_DEPTH`: 139; rust `SEPARATOR`: 139; python `MIN_LENGTH`: 127; python `STOP_WORDS`: 123; javascript `KEY`: 25; typescript `MAX_ATTEMPTS`: 25 |
+| 487 | An interface, an enum or an alias of a type: the scope, the semantic token or both are not those of a class or a struct. A few themes also color the code around it, such as `meta.type.parameters` | typescript `Job`: 33; typescript `Console`: 42; typescript `Promise`: 42; typescript `State`: 40; typescript `Job`: 37; typescript `State`: 36; typescript `Handler`: 32; typescript `Handler`: 28; rust `Value`: 14 |
+| 348 | A function of the language, which has a scope of its own | python `sorted`, `print`, `open`, `len`: 53; go `make`, `len`, `panic`: 6 |
+| 344 | A variable that receives a function: for the grammar, it is an ordinary variable | go `double`: 172; rust `double`: 172 |
+| 287 | A class or an enum before a dot: its scope is the one of a variable, `variable.other.object`. The table has types and base classes | typescript `State`: 70; javascript `Number`: 60; javascript `Settings`: 45; typescript `Queue`: 42 |
+| 258 | A parameter that receives a function: for the language server, it is a function | typescript `resolve`: 129 |
+| 216 | An exception of the library, which has a scope of its own | python `ValueError`: 108; python `OSError`: 108 |
+| 168 | A class of the code after `except`: it has no scope of its own, like a variable | python `EmptyFile`: 168 |
+| 160 | A conversion to a type: it has the scopes of a function call | go `Duration`: 160 |
+| 144 | `struct` and `interface`, which have a scope of their own. The table has `type`, which comes before | go `interface`: 78; go `struct`: 66 |
+| 118 | A special variable of Python, which has a scope of its own | python `__name__`: 118 |
+| 84 | The keywords of errors, whose scope is `keyword.control.trycatch` | typescript `try`, `catch`, `finally`: 12; javascript `try`, `catch`: 12; javascript `throw`: 12; typescript `throw`: 12 |
+| 59 | The `0x` of a hexadecimal number, which has another scope than its digits | go `0x10`: 59 |
+| 50 | A function whose type the language server does not know, so it gives no semantic token: the contexts have one | typescript `split`, `entries`: 10; javascript `call`: 10; javascript `report`: 10; typescript `readFile`: 10 |
+| 47 | A class or a function of the library, which has a semantic modifier of its own | javascript `fetch`: 16; typescript `setTimeout`: 16; typescript `TypeError`: 15 |
+| 36 | A variable before a dot: the scope is `variable.other.object` | javascript `settings`: 4; javascript `listener`: 4; javascript `listeners`: 4; javascript `error`: 4; javascript `storage`: 4; javascript `response`: 4; javascript `defaults`: 4 |
+| 24 | The keywords of a `switch`, whose scope is `keyword.control.switch` | javascript `case`, `default`: 4; typescript `case`, `default`: 4; javascript `switch`: 4; typescript `switch`: 4 |
+| 12 | `lambda`, which has a scope of its own | python `lambda`: 12 |
+| 12 | A declaration inside a class or a function: these themes color the code around it | javascript `const`: 4; typescript `const`: 4 |
+| 12 | A string between backquotes, which has a scope of its own | go `index`: 6; javascript `cannot`: 2; typescript `job`: 2; typescript `stopped`: 2 |
+| 6 | The variable of `catch`, which has no `meta.definition.variable` | javascript `error`: 3; typescript `error`: 3 |
+| 6 | A parameter in brackets: these themes color the code around it | javascript `name`: 3 |

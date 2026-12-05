@@ -115,7 +115,21 @@ node scripts/contexts.ts
 
 `test/contexts.test.ts` checks that the record has every word of the samples, that both files are what the script writes, that each context is at its places in the record whatever the theme, and that the seven categories have their roles in the five languages. `test/corpus/inspect.test.ts` gives every scope and semantic token of the record to the package, and checks that it finds the color and the font style of VS Code. On December 5, 2026, with VS Code 1.147.0 on macOS: 4,346 places, 2,015 distinct tokens, 0 difference.
 
-To change the table, change the samples or `CONTEXT_PLACES`, record again if a sample changed, run `node scripts/contexts.ts`, and read the diff of both files. To go back, check out `src/contexts.ts`, `docs/syntax-contexts.md`, `test/contexts.ts`, `test/data/inspect/contexts/` and `test/data/vscode-contexts.json` from git, together.
+**The check samples.** The table only says what VS Code gives to the code of its own samples. Five other samples, in `test/data/inspect/check/`, say how well it stands for other code:
+
+- They were written after the commit that froze the table, so that no context is chosen to suit them.
+- `test/data/contexts-check.txt` says what each of their words is: a category and a role, or why it is left out. It was written by hand, with the rules of `docs/syntax-contexts.md`, before VS Code showed the samples. A test refuses a word without a label.
+- `test/data/vscode-contexts-check.json` is what VS Code showed on them, with the same command as above, for `test/data/vscode-contexts-check.json test/data/inspect/check`. On December 5, 2026: 11,109 places, 3,928 distinct tokens, 0 difference.
+- `test/data/contexts-check.json` compares each word that has a category with the contexts of the same category, role and language, in the 178 themes of the corpus: 95.7% of the comparisons give the same color. It also has each exception. `REASONS`, in `test/contexts.ts`, says why each one exists, and a test refuses an exception without a reason. `test/corpus/contexts.test.ts` computes the whole file again.
+
+```sh
+npm run corpus
+node scripts/contexts.ts --check   # also writes test/data/contexts-check.json again
+```
+
+95.7% is a measure, not a target. Do not change the table to remove an exception of these samples: they would no longer check it. If the table must change for another reason after they were seen, write new samples after the change, with other code, and replace these.
+
+To change the table, change its samples or `CONTEXT_PLACES`, record again if a sample changed, run `node scripts/contexts.ts --check`, and read the diff of the files that it writes. To go back, check out `src/contexts.ts`, `docs/syntax-contexts.md`, `test/contexts.ts`, `test/data/inspect/`, and the files `vscode-contexts*.json` and `contexts-check.*` of `test/data/` from git, together.
 
 ## Default colors
 

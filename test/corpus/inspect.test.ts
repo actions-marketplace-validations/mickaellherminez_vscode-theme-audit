@@ -2,7 +2,8 @@
 // for each token of the samples of test/data/inspect/, the TextMate scopes and the semantic token that the widget
 // "Developer: Inspect Editor Tokens and Scopes" showed, with the style of the text on screen. Given these scopes and
 // semantic tokens, the package must find the same color and font style. scripts/vscode-inspect.ts records the file.
-// test/data/vscode-contexts.json is the same for the samples of the syntax contexts, with each place read.
+// test/data/vscode-contexts.json and test/data/vscode-contexts-check.json are the same for the samples of the syntax
+// contexts and for those that check them, with each place read.
 // `npm run test:corpus` runs this test, after the download of the corpus.
 
 import assert from 'node:assert/strict';
@@ -15,11 +16,11 @@ import { fileURLToPath } from 'node:url';
 import { SemanticTokenColors, withSemantic } from '../../src/semantic.ts';
 import { loadTheme } from '../../src/theme.ts';
 import { TokenColors } from '../../src/tokens.ts';
-import { CONTEXT_RECORD, readRecording } from '../contexts.ts';
+import { CHECK_RECORD, CONTEXT_RECORD, readRecording } from '../contexts.ts';
 import type { RecordedStyle, RecordedTheme } from '../contexts.ts';
 import { extractVsix, readList, vsixPath } from './corpus.ts';
 
-const RECORDS = [fileURLToPath(new URL('../data/vscode-inspect.json', import.meta.url)), CONTEXT_RECORD];
+const RECORDS = [fileURLToPath(new URL('../data/vscode-inspect.json', import.meta.url)), CONTEXT_RECORD, CHECK_RECORD];
 const { extensions } = readList();
 
 const temp = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-inspect-'));

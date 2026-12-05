@@ -9,12 +9,13 @@ import { describe, test } from 'node:test';
 import { DISTINCT_TOKENS } from '../src/audit.ts';
 import { MAIN_ROLES, SYNTAX_CONTEXTS } from '../src/contexts.ts';
 import {
-  CHECK_SAMPLES, CONTEXT_PLACES, CONTEXT_RECORD, CONTEXT_SAMPLES, DOCUMENT, LANGUAGES, LEFT_OUT, ROLES, TABLE,
-  checkLabels, contextsDocument, readRecording, semanticTheme, tableSource, tokenAt,
+  CHECK_RECORD, CHECK_RESULT, CHECK_SAMPLES, CONTEXT_PLACES, CONTEXT_RECORD, CONTEXT_SAMPLES, DOCUMENT, LANGUAGES, LEFT_OUT, REASONS, ROLES,
+  TABLE, checkLabels, contextsDocument, readRecording, readResult, reasonOf, resultSource, semanticTheme, tableSource, tokenAt, tokenOf,
 } from './contexts.ts';
 import type { Recording } from './contexts.ts';
 
 const record = readRecording(CONTEXT_RECORD);
+const checkRecord = readRecording(CHECK_RECORD);
 const stack = (scopes: readonly string[], semantic?: { type: string; modifiers: readonly string[] }) =>
   [...scopes, ...(semantic ? ['|', semantic.type, ...semantic.modifiers] : [])].join(' ');
 
@@ -43,7 +44,7 @@ describe('the syntax contexts', () => {
 
   test('src/contexts.ts and docs/syntax-contexts.md are what scripts/contexts.ts writes from the record', () => {
     assert.equal(readFileSync(TABLE, 'utf8').replaceAll('\r\n', '\n'), tableSource(record));
-    assert.equal(readFileSync(DOCUMENT, 'utf8').replaceAll('\r\n', '\n'), contextsDocument(record));
+    assert.equal(readFileSync(DOCUMENT, 'utf8').replaceAll('\r\n', '\n'), contextsDocument(record, readResult(), checkRecord));
   });
 
   test('each stack and semantic token of the table is at its places in the record, whatever the theme', () => {
@@ -88,6 +89,38 @@ describe('the samples that check the syntax contexts', () => {
     assert.deepEqual([...new Set(labels.map(({ file }) => file))].sort(), readdirSync(CHECK_SAMPLES).filter((name) => !name.startsWith('.')).sort());
     const roles = Object.entries(ROLES).flatMap(([category, names]) => names.map((role) => `${category}.${role}`));
     assert.deepEqual([...new Set(labels.map(({ label }) => label))].sort(), [...roles, ...Object.keys(LEFT_OUT)].sort());
+  });
+
+  test('the record has every word, in the same five themes as the record of the table', () => {
+    assert.deepEqual(checkRecord.vscode, record.vscode);
+    assert.deepEqual(checkRecord.themes.map(({ id, version, label }) => [id, version, label]), record.themes.map(({ id, version, label }) => [id, version, label]));
+    checkPlaces(checkRecord, CHECK_SAMPLES);
+  });
+
+  test('each word with a category has the same stack in every theme', () => {
+    for (const word of labels.filter(({ label }) => !(label in LEFT_OUT))) {
+      const { scopes, semantic } = tokenOf(semanticTheme(checkRecord), word);
+      for (const theme of checkRecord.themes) {
+        const token = tokenOf(theme, word);
+        assert.deepEqual(token.scopes, scopes, `${theme.label}: ${word.file}:${String(word.line)} ${word.word}`);
+        if (token.semantic) assert.deepEqual(token.semantic, semantic, `${theme.label}: ${word.file}:${String(word.line)} ${word.word}`);
+      }
+    }
+  });
+
+  // test/corpus/contexts.test.ts computes these numbers again, with the themes of the corpus
+  test('the result counts each word, and gives each exception with its reason', () => {
+    const result = readResult();
+    assert.equal(readFileSync(CHECK_RESULT, 'utf8').replaceAll('\r\n', '\n'), resultSource(result));
+    assert.equal(result.words, labels.filter(({ label }) => !(label in LEFT_OUT)).length);
+    assert.equal(result.compared, result.words * result.themes);
+    assert.equal(result.compared - result.same, result.exceptions.reduce((sum, { words, themes }) => sum + words.length * themes, 0));
+    for (const groups of [result.categories, result.languages]) {
+      for (const name of ['words', 'sameStack', 'compared', 'same'] as const) {
+        assert.equal(Object.values(groups).reduce((sum, group) => sum + group[name], 0), result[name]);
+      }
+    }
+    assert.deepEqual(new Set(result.exceptions.map(reasonOf)), new Set(REASONS.map(([, , text]) => text)));
   });
 
   test('each language has words of each category and role', () => {

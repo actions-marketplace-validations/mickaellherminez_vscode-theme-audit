@@ -1,0 +1,197 @@
+{
+  "themes": 178,
+  "words": 744,
+  "sameStack": 404,
+  "compared": 132432,
+  "same": 126738,
+  "categories": {
+    "comment line": {
+      "words": 10,
+      "sameStack": 8,
+      "compared": 1780,
+      "same": 1780
+    },
+    "keyword declaration": {
+      "words": 70,
+      "sameStack": 52,
+      "compared": 12460,
+      "same": 12292
+    },
+    "class declaration": {
+      "words": 14,
+      "sameStack": 9,
+      "compared": 2492,
+      "same": 2373
+    },
+    "variable declaration": {
+      "words": 111,
+      "sameStack": 81,
+      "compared": 19758,
+      "same": 19623
+    },
+    "class reference": {
+      "words": 51,
+      "sameStack": 18,
+      "compared": 9078,
+      "same": 7864
+    },
+    "number literal": {
+      "words": 41,
+      "sameStack": 20,
+      "compared": 7298,
+      "same": 7239
+    },
+    "function declaration": {
+      "words": 31,
+      "sameStack": 21,
+      "compared": 5518,
+      "same": 5174
+    },
+    "function call": {
+      "words": 99,
+      "sameStack": 48,
+      "compared": 17622,
+      "same": 17192
+    },
+    "variable reference": {
+      "words": 175,
+      "sameStack": 73,
+      "compared": 31150,
+      "same": 28045
+    },
+    "keyword control": {
+      "words": 101,
+      "sameStack": 58,
+      "compared": 17978,
+      "same": 17870
+    },
+    "string literal": {
+      "words": 41,
+      "sameStack": 16,
+      "compared": 7298,
+      "same": 7286
+    }
+  },
+  "languages": {
+    "typescript": {
+      "words": 136,
+      "sameStack": 12,
+      "compared": 24208,
+      "same": 22924
+    },
+    "javascript": {
+      "words": 150,
+      "sameStack": 30,
+      "compared": 26700,
+      "same": 26002
+    },
+    "python": {
+      "words": 137,
+      "sameStack": 97,
+      "compared": 24386,
+      "same": 21709
+    },
+    "rust": {
+      "words": 162,
+      "sameStack": 120,
+      "compared": 28836,
+      "same": 28372
+    },
+    "go": {
+      "words": 159,
+      "sameStack": 145,
+      "compared": 28302,
+      "same": 27731
+    }
+  },
+  "exceptions": [
+    {"category":"variable","role":"reference","language":"python","words":["rows","reverse","path","path","word","paths","error"],"stack":"source.python meta.function-call.python meta.function-call.arguments.python","themes":105},
+    {"category":"function","role":"call","language":"python","words":["sorted","print","open","len","len","print"],"stack":"source.python meta.function-call.python support.function.builtin.python","themes":53},
+    {"category":"variable","role":"reference","language":"python","words":["line","url","found"],"stack":"source.python meta.member.access.python meta.function-call.python meta.function-call.arguments.python","themes":105},
+    {"category":"variable","role":"reference","language":"python","words":["word","count"],"stack":"source.python meta.function-call.python meta.function-call.arguments.python meta.fstring.python","themes":105},
+    {"category":"function","role":"declaration","language":"go","words":["double"],"stack":"source.go variable.other.assignment.go","themes":172},
+    {"category":"function","role":"declaration","language":"rust","words":["double"],"stack":"source.rust variable.other.rust","themes":172},
+    {"category":"class","role":"reference","language":"python","words":["EmptyFile"],"stack":"source.python","themes":168},
+    {"category":"class","role":"reference","language":"go","words":["Duration"],"stack":"source.go entity.name.function.support.go","themes":160},
+    {"category":"variable","role":"reference","language":"javascript","words":["Math","Math"],"stack":"source.js meta.var.expr.js meta.function-call.js variable.other.object.js | variable.defaultLibrary","themes":74},
+    {"category":"variable","role":"reference","language":"rust","words":["MAX_DEPTH"],"stack":"source.rust constant.other.caps.rust","themes":139},
+    {"category":"variable","role":"reference","language":"rust","words":["SEPARATOR"],"stack":"source.rust meta.function.call.rust constant.other.caps.rust","themes":139},
+    {"category":"variable","role":"declaration","language":"typescript","words":["resolve"],"stack":"source.ts meta.var.expr.ts new.expr.ts meta.arrow.ts meta.parameters.ts variable.parameter.ts | function.declaration","themes":129},
+    {"category":"variable","role":"reference","language":"typescript","words":["resolve"],"stack":"source.ts meta.var.expr.ts new.expr.ts variable.other.readwrite.ts | function","themes":129},
+    {"category":"variable","role":"reference","language":"python","words":["MIN_LENGTH"],"stack":"source.python meta.function.python meta.function.parameters.python constant.other.caps.python","themes":127},
+    {"category":"variable","role":"reference","language":"python","words":["STOP_WORDS"],"stack":"source.python constant.other.caps.python","themes":123},
+    {"category":"variable","role":"reference","language":"python","words":["__name__"],"stack":"source.python support.variable.magic.python","themes":118},
+    {"category":"variable","role":"reference","language":"python","words":["paths"],"stack":"source.python meta.function-call.python meta.function-call.arguments.python meta.function-call.python meta.function-call.arguments.python meta.function-call.python meta.function-call.arguments.python meta.item-access.python meta.indexed-name.python","themes":109},
+    {"category":"variable","role":"reference","language":"python","words":["index"],"stack":"source.python meta.function-call.python meta.function-call.arguments.python meta.function-call.python meta.function-call.arguments.python meta.function-call.python meta.function-call.arguments.python meta.item-access.python meta.item-access.arguments.python","themes":109},
+    {"category":"variable","role":"reference","language":"python","words":["row"],"stack":"source.python meta.function-call.python meta.function-call.arguments.python meta.item-access.python meta.indexed-name.python","themes":109},
+    {"category":"class","role":"reference","language":"python","words":["ValueError"],"stack":"source.python meta.class.python meta.class.inheritance.python support.type.exception.python","themes":108},
+    {"category":"class","role":"reference","language":"python","words":["OSError"],"stack":"source.python support.type.exception.python","themes":108},
+    {"category":"variable","role":"reference","language":"javascript","words":["JSON"],"stack":"source.js meta.function.js meta.block.js meta.block.js meta.objectliteral.js meta.object.member.js meta.function-call.js variable.other.constant.object.js | variable.defaultLibrary","themes":95},
+    {"category":"variable","role":"reference","language":"javascript","words":["JSON"],"stack":"source.js meta.function.js meta.block.js meta.var.expr.js meta.function-call.js variable.other.constant.object.js | variable.defaultLibrary","themes":95},
+    {"category":"keyword","role":"declaration","language":"go","words":["interface"],"stack":"source.go keyword.interface.go","themes":78},
+    {"category":"variable","role":"reference","language":"javascript","words":["localStorage"],"stack":"source.js meta.function.js meta.parameters.js variable.other.readwrite.js | variable.defaultLibrary","themes":70},
+    {"category":"variable","role":"reference","language":"typescript","words":["console"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.function-call.ts variable.other.object.ts | variable.defaultLibrary","themes":70},
+    {"category":"class","role":"reference","language":"typescript","words":["State"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts variable.other.object.ts | enum","themes":70},
+    {"category":"variable","role":"reference","language":"typescript","words":["console"],"stack":"source.ts meta.function.ts meta.block.ts meta.function-call.ts variable.other.object.ts | variable.defaultLibrary","themes":70},
+    {"category":"class","role":"reference","language":"typescript","words":["State"],"stack":"source.ts meta.function.ts meta.block.ts variable.other.object.ts | enum","themes":70},
+    {"category":"variable","role":"reference","language":"typescript","words":["console"],"stack":"source.ts variable.other.object.ts | variable.defaultLibrary","themes":70},
+    {"category":"keyword","role":"declaration","language":"go","words":["struct"],"stack":"source.go keyword.struct.go","themes":66},
+    {"category":"class","role":"reference","language":"typescript","words":["Job","Job"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts | interface","themes":33},
+    {"category":"class","role":"reference","language":"javascript","words":["Number"],"stack":"source.js meta.var.expr.js meta.function-call.js variable.other.object.js | class.defaultLibrary","themes":60},
+    {"category":"number","role":"literal","language":"go","words":["0x10"],"stack":"source.go keyword.other.unit.hexadecimal.go","themes":59},
+    {"category":"class","role":"reference","language":"javascript","words":["Settings"],"stack":"source.js meta.var.expr.js meta.function-call.js variable.other.object.js | class","themes":45},
+    {"category":"class","role":"reference","language":"typescript","words":["Console"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts | interface.defaultLibrary","themes":42},
+    {"category":"class","role":"reference","language":"typescript","words":["Promise"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.return.type.ts entity.name.type.ts | interface.defaultLibrary","themes":42},
+    {"category":"class","role":"reference","language":"typescript","words":["Queue"],"stack":"source.ts meta.function.ts meta.block.ts meta.var.expr.ts meta.function-call.ts variable.other.object.ts | class","themes":42},
+    {"category":"class","role":"reference","language":"typescript","words":["Promise"],"stack":"source.ts meta.function.ts meta.return.type.ts entity.name.type.ts | interface.defaultLibrary","themes":42},
+    {"category":"class","role":"reference","language":"typescript","words":["Promise"],"stack":"source.ts meta.type.declaration.ts meta.type.function.return.ts entity.name.type.ts | interface.defaultLibrary","themes":42},
+    {"category":"class","role":"declaration","language":"typescript","words":["State"],"stack":"source.ts meta.enum.declaration.ts entity.name.type.enum.ts | enum.declaration","themes":40},
+    {"category":"class","role":"declaration","language":"typescript","words":["Job"],"stack":"source.ts meta.interface.ts entity.name.type.interface.ts | interface.declaration","themes":37},
+    {"category":"keyword","role":"control","language":"typescript","words":["try","catch","finally"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts keyword.control.trycatch.ts","themes":12},
+    {"category":"class","role":"reference","language":"typescript","words":["State"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.return.type.ts meta.type.parameters.ts entity.name.type.ts | enum","themes":36},
+    {"category":"class","role":"reference","language":"typescript","words":["Job"],"stack":"source.ts meta.class.ts meta.field.declaration.ts meta.type.annotation.ts entity.name.type.ts | interface","themes":33},
+    {"category":"class","role":"reference","language":"typescript","words":["Job"],"stack":"source.ts meta.type.declaration.ts meta.type.function.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts | interface","themes":33},
+    {"category":"class","role":"reference","language":"typescript","words":["Handler"],"stack":"source.ts meta.var.expr.ts new.expr.ts meta.type.parameters.ts entity.name.type.ts | type","themes":32},
+    {"category":"function","role":"call","language":"go","words":["make","len","len","panic","make"],"stack":"source.go entity.name.function.support.builtin.go","themes":6},
+    {"category":"class","role":"declaration","language":"typescript","words":["Handler"],"stack":"source.ts meta.type.declaration.ts entity.name.type.alias.ts | type.declaration","themes":28},
+    {"category":"variable","role":"reference","language":"javascript","words":["KEY"],"stack":"source.js meta.function.js meta.block.js meta.block.js string.template.js meta.template.expression.js meta.embedded.line.js variable.other.constant.js | variable.readonly","themes":25},
+    {"category":"variable","role":"reference","language":"javascript","words":["KEY"],"stack":"source.js meta.function.js meta.block.js meta.var.expr.js variable.other.constant.js | variable.readonly","themes":25},
+    {"category":"variable","role":"reference","language":"typescript","words":["MAX_ATTEMPTS"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts variable.other.constant.ts | variable.readonly","themes":25},
+    {"category":"keyword","role":"control","language":"javascript","words":["try","catch"],"stack":"source.js meta.function.js meta.block.js keyword.control.trycatch.js","themes":12},
+    {"category":"function","role":"call","language":"typescript","words":["split","entries"],"stack":"source.ts meta.function.ts meta.block.ts meta.function-call.ts entity.name.function.ts","themes":10},
+    {"category":"function","role":"call","language":"javascript","words":["fetch"],"stack":"source.js meta.function.js meta.block.js meta.var.expr.js meta.function-call.js entity.name.function.js | function.defaultLibrary","themes":16},
+    {"category":"function","role":"call","language":"typescript","words":["setTimeout"],"stack":"source.ts meta.var.expr.ts new.expr.ts meta.function-call.ts entity.name.function.ts | function.defaultLibrary","themes":16},
+    {"category":"class","role":"reference","language":"typescript","words":["TypeError"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts entity.name.type.ts | class.defaultLibrary","themes":15},
+    {"category":"class","role":"declaration","language":"rust","words":["Value"],"stack":"source.rust entity.name.type.enum.rust","themes":14},
+    {"category":"keyword","role":"control","language":"javascript","words":["throw"],"stack":"source.js meta.function.js meta.block.js meta.block.js keyword.control.trycatch.js","themes":12},
+    {"category":"keyword","role":"declaration","language":"python","words":["lambda"],"stack":"source.python meta.function-call.python meta.function-call.arguments.python meta.lambda-function.python storage.type.function.lambda.python","themes":12},
+    {"category":"keyword","role":"control","language":"typescript","words":["throw"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts keyword.control.trycatch.ts","themes":12},
+    {"category":"function","role":"call","language":"javascript","words":["call"],"stack":"source.js meta.class.js meta.method.declaration.js meta.block.js meta.function-call.js entity.name.function.js","themes":10},
+    {"category":"function","role":"call","language":"javascript","words":["report"],"stack":"source.js meta.function.js meta.block.js meta.block.js meta.function-call.js entity.name.function.js","themes":10},
+    {"category":"function","role":"call","language":"typescript","words":["readFile"],"stack":"source.ts meta.function.ts meta.block.ts meta.var.expr.ts meta.function-call.ts entity.name.function.ts","themes":10},
+    {"category":"variable","role":"reference","language":"javascript","words":["settings","settings"],"stack":"source.js meta.block.js meta.function-call.js variable.other.object.js | variable.readonly","themes":4},
+    {"category":"keyword","role":"control","language":"javascript","words":["case","default"],"stack":"source.js switch-statement.expr.js switch-block.expr.js case-clause.expr.js keyword.control.switch.js","themes":4},
+    {"category":"keyword","role":"control","language":"typescript","words":["case","default"],"stack":"source.ts meta.function.ts meta.block.ts meta.block.ts switch-statement.expr.ts switch-block.expr.ts case-clause.expr.ts keyword.control.switch.ts","themes":4},
+    {"category":"string","role":"literal","language":"go","words":["index"],"stack":"source.go string.quoted.raw.go","themes":6},
+    {"category":"variable","role":"reference","language":"javascript","words":["name","name"],"stack":"source.js meta.class.js meta.method.declaration.js meta.block.js meta.array.literal.js variable.other.readwrite.js | parameter","themes":3},
+    {"category":"variable","role":"reference","language":"javascript","words":["listener"],"stack":"source.js meta.class.js meta.method.declaration.js meta.block.js meta.function-call.js variable.other.object.js | variable.readonly.local","themes":4},
+    {"category":"keyword","role":"declaration","language":"javascript","words":["const"],"stack":"source.js meta.class.js meta.method.declaration.js meta.block.js meta.var.expr.js storage.type.js","themes":4},
+    {"category":"variable","role":"reference","language":"javascript","words":["listeners"],"stack":"source.js meta.function-call.js variable.other.object.js | variable","themes":4},
+    {"category":"variable","role":"reference","language":"javascript","words":["settings"],"stack":"source.js meta.function-call.js variable.other.object.js | variable.readonly","themes":4},
+    {"category":"variable","role":"reference","language":"javascript","words":["error"],"stack":"source.js meta.function.js meta.block.js meta.block.js variable.other.object.js | variable.local","themes":4},
+    {"category":"variable","role":"reference","language":"javascript","words":["storage"],"stack":"source.js meta.function.js meta.block.js meta.var.expr.js meta.function-call.js variable.other.object.js | parameter","themes":4},
+    {"category":"variable","role":"reference","language":"javascript","words":["response"],"stack":"source.js meta.function.js meta.block.js variable.other.object.js | variable.readonly.local","themes":4},
+    {"category":"variable","role":"reference","language":"javascript","words":["defaults"],"stack":"source.js switch-statement.expr.js switch-block.expr.js variable.other.object.js | variable.readonly","themes":4},
+    {"category":"keyword","role":"control","language":"javascript","words":["switch"],"stack":"source.js switch-statement.expr.js switch-expression.expr.js keyword.control.switch.js","themes":4},
+    {"category":"variable","role":"reference","language":"python","words":["rows"],"stack":"source.python meta.item-access.python meta.indexed-name.python","themes":4},
+    {"category":"variable","role":"reference","language":"python","words":["limit"],"stack":"source.python meta.item-access.python meta.item-access.arguments.python","themes":4},
+    {"category":"keyword","role":"declaration","language":"typescript","words":["const"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts meta.var.expr.ts storage.type.ts","themes":4},
+    {"category":"keyword","role":"declaration","language":"typescript","words":["const"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.var.expr.ts storage.type.ts","themes":4},
+    {"category":"keyword","role":"control","language":"typescript","words":["switch"],"stack":"source.ts meta.function.ts meta.block.ts meta.block.ts switch-statement.expr.ts switch-expression.expr.ts keyword.control.switch.ts","themes":4},
+    {"category":"variable","role":"declaration","language":"javascript","words":["error"],"stack":"source.js meta.function.js meta.block.js variable.other.readwrite.js | variable.declaration.local","themes":3},
+    {"category":"variable","role":"declaration","language":"typescript","words":["error"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts variable.other.readwrite.ts | variable.declaration.local","themes":3},
+    {"category":"string","role":"literal","language":"javascript","words":["cannot"],"stack":"source.js meta.function.js meta.block.js meta.block.js string.template.js","themes":2},
+    {"category":"string","role":"literal","language":"typescript","words":["job"],"stack":"source.ts meta.class.ts meta.method.declaration.ts meta.block.ts meta.block.ts meta.block.ts string.template.ts","themes":2},
+    {"category":"string","role":"literal","language":"typescript","words":["stopped"],"stack":"source.ts meta.function.ts meta.block.ts string.template.ts","themes":2}
+  ]
+}
