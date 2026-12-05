@@ -27,11 +27,11 @@ With several themes, a table gives them with a number, and each theme has the fi
 | At a glance | How many results of each kind: contrast ratios, styles, color pairs, results of a pair in a vision, and, in strict mode, color differences and required keys. Each kind says how many are at or above the minimum, below it, below it and ignored, below it for information, or not measured. Their totals never mix |
 | What already works well | Main measures that reach their minimum (text, cursor, focus...), and groups where each result was measured and reaches it. A group with one result below its minimum or not measured is not there, even when the configuration ignores it |
 | Contrast opportunities | Each contrast ratio below its minimum, with the two colors measured and their sources, in three groups: theme-defined colors, theme colors combined with defaults, and default-provided colors. When a key also colors something that its name does not say, the row says it: `debugConsole.infoForeground` is the color of the standard output of a debugged program too. A suggested next step for each group. Then the keys and rules that several of them use: changing one may affect all of them |
-| Color distinction observations | The pairs below the minimum CIEDE2000 difference, with each of their results: normal vision, and protanopia, deuteranopia and tritanopia, simulated. The pairs that share one rule, or that no rule colors, are together |
-| Additional observations | Styles, colors that were not resolved or that the theme does not set, the contrast of the texts that VS Code dims, when it is below the minimum, for information ([which ones](checks.md#text-that-vs-code-dims)), what the configuration ignores with its reasons, syntax color distinctions under simulated achromatopsia, and the color differences of strict mode |
+| Color distinction observations | The pairs below the minimum CIEDE2000 difference, with each of their results: normal vision, and protanopia, deuteranopia and tritanopia, simulated. The pairs that share one rule, or that no rule colors, are together. In general mode, each syntax pair names the two contexts compared ([below](#the-syntax-in-general-mode)) |
+| Additional observations | Styles, colors that were not resolved or that the theme does not set, the contrast of the texts that VS Code dims, when it is below the minimum, for information ([which ones](checks.md#text-that-vs-code-dims)), what the configuration ignores with its reasons, syntax color distinctions under simulated achromatopsia, in general mode the other roles of the syntax colors below the minimum, and the color differences of strict mode |
 | Variety between the themes | Strict mode only: the comparison of the themes of one type |
 | Understanding the findings | What a measure, a WCAG reference, a project-defined threshold, a strict mode rule and a configured value are, and what each minimum and source of the review means |
-| Methodology and limitations | How the colors are resolved and compared, which display of VS Code is measured (in general mode, the Modern UI with its default tab style and the AI features), what VS Code does to the colors, such as the correction of the text of the terminal, and what the audit does not cover |
+| Methodology and limitations | How the colors are resolved and compared, which display of VS Code is measured (in general mode, the Modern UI with its default tab style and the AI features), what VS Code does to the colors, such as the correction of the text of the terminal, and what the audit does not cover. In general mode: the languages and roles of the syntax colors, the semantic colors, and the grammars that the extension injects |
 | Technical audit result | The status, the exit code and the results that block under the current policy, as in a CI, without the exceptions and the information. Then the warnings |
 | How to reproduce this review | The commands for the same review, and what each SHA-256 covers |
 
@@ -52,6 +52,22 @@ The three groups follow every color that has a part in the measure, the one unde
 - **Theme colors combined with defaults:** everything else. A default that reads a key of the theme is there, even when it may have kept another key, and so are a transparent default over a color of the theme, a scope that no rule colors, and a color that the terminal adjusts.
 
 A source says only what the audit knows. A default can read several keys and keep one of them: it gives the keys, not which one counted. Two colors that are the same do not have one cause for that reason: the review says that results go together only when their sources prove it. Checks share a line only when they are the same measure before rounding, with the same minimum and the same sources.
+
+## The syntax in general mode
+
+General mode measures keywords, functions, strings, numbers, classes, comments and variables in several contexts of five languages ([the checks](checks.md#syntax)). The review names them:
+
+- **A contrast** gives its weakest context, then the other contexts below the minimum and those that reach it, each with its ratio:
+
+  > `Token: variable`<br>Syntax: **2.36:1**, minimum 4.5:1<br>WCAG 1.4.3<br>Lowest: **Python, constants**<br>Also below the minimum: constants in Rust (2.36:1); parameters in TypeScript, JavaScript, Python and Go (2.55:1)<br>At or above the minimum: variable references and variable declarations in TypeScript, JavaScript, Python, Rust and Go; constants in TypeScript, JavaScript and Go (16.40:1)
+
+  A declaration of a variable is written “constants” or “parameters” when it is one. Checks share a line only when these contexts are the same too.
+- **A pair** of syntax categories gives the two contexts compared: once when every vision compares the same ones, otherwise in each cell. When no rule colors the two contexts compared, but a rule colors other contexts of these categories, the review names the contexts compared rather than saying that no rule colors the categories. It says “no rule colors them in any of the contexts measured” only when that is true.
+- **An exception** for a check or a pair of the syntax says how many contexts, or pairs of contexts, it covers, and which ones are below the minimum: “`Token: function` (2.55, minimum 4.5; it covers 15 syntax contexts, 4 of them below the minimum: function declarations in TypeScript and JavaScript (2.55:1)): …”.
+- **The other roles** (declaration keywords, function calls, type references, declarations of variables, constants and parameters) are in “Additional observations” when two of them, or one of them and a main role, are below the minimum in some vision with colors that the pairs of the main roles do not compare already. Information only.
+- **The method** says which languages and roles were measured, that the semantic colors are those of TypeScript and JavaScript only, that Python variables passed as arguments of a call are not covered, and, for an extension that injects a grammar (`injectTo`) into a measured language, that the audit does not apply it. A theme file audited alone has no `package.json`: the review then says nothing about injected grammars.
+
+Strict mode keeps one scope for each category, and the review of version 0.2.2 for the syntax.
 
 ## Sharing it
 

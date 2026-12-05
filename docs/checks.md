@@ -121,7 +121,7 @@ In high contrast themes, a few defaults of VS Code are meant for another text, a
 | `Testing: <key> / side bar` | `testing.iconPassed`, `testing.iconFailed`, `testing.iconErrored`, `testing.iconQueued`, `testing.iconSkipped`, `testing.iconUnset` | `sideBar.background` | 3 |
 | `Testing: testing.runAction / editor` | `testing.runAction`, the icon that runs a test | `editorGutter.background` | 3 |
 | `Notebook: text / cell` | `editor.foreground` | `notebook.cellEditorBackground` (the editor background when VS Code has none) | main text |
-| `Notebook: token <category> / cell` | the color of each syntax category below that must stay distinct | `notebook.cellEditorBackground` | 4.5 |
+| `Notebook: token <category> / cell` | the color of each syntax category below that must stay distinct; in general mode, its weakest context | `notebook.cellEditorBackground` (the editor background when VS Code has none) | 4.5 |
 | `Notebook: border of the focused cell` | `notebook.focusedCellBorder` | `notebook.editorBackground` | 3 |
 | `Merge: text / <key>` | `editor.foreground` | `mergeEditor.change.background`, `mergeEditor.change.word.background`, `mergeEditor.changeBase.background`, `mergeEditor.changeBase.word.background`, `mergeEditor.conflictingLines.background` | 4.5 |
 | `Merge: unhandled conflict`, `Merge: handled conflict` | `mergeEditor.conflict.unhandledFocused.border`, `mergeEditor.conflict.handledFocused.border` | `editor.background` | 3 |
@@ -162,17 +162,48 @@ A configuration that changes `enhancedText` changes the minimum of these two res
 
 ## Syntax
 
-Each syntax category is the color that the TextMate rules of the theme give to a representative scope, as VS Code resolves it (a rule for `keyword` also colors `keyword.operator`). A category that no rule colors takes the editor text color; in strict mode it is `missing`, except `variable`.
+**General mode measures seven categories in the contexts that VS Code gives to common code.** Keywords, functions, strings, numbers, classes, comments and variables are each measured in several contexts: 90 in all, in TypeScript, JavaScript, Python, Rust and Go. Each context has the stack of scopes that VS Code 1.147.0 gives to a word of real code, read in its scope inspector, and, in TypeScript and JavaScript, the semantic token of its language server. [The syntax contexts](syntax-contexts.md) lists them, with what each role is.
+
+| Category | Contexts measured |
+| --- | --- |
+| keyword | control and declaration keywords |
+| function | declarations and calls of functions and methods |
+| class | declarations of classes and other types, and references to a type |
+| variable | references to a variable; declarations of variables, constants and parameters |
+| string, number | literals |
+| comment | line comments |
+
+- **The color of a context** is the one that VS Code shows for its whole stack: the rules of `tokenColors`, as VS Code resolves them (a rule `meta.definition entity.name.function` colors a declaration, not a call; a rule `source.python entity.name.function` colors Python only), then, when the theme sets `"semanticHighlighting": true`, its rules of `semanticTokenColors` for the semantic token. A context that no rule colors takes the editor text color.
+- **A contrast check of a category is that of its weakest context**, the first one in the order of the table when two are equal. The report names it (`context` in the JSON report), and the maintainer review gives the other contexts below the minimum and those that reach it. This holds for `Token: <category>`, `Token: <category> selected` outside high contrast and `Notebook: token <category> / cell`. In high contrast, the selected text has `editor.selectionForeground`, which does not change.
+- **Two categories are compared within one language, on their main role**: control keywords, function and class declarations, variable references, literals and line comments. The smallest difference among the pairs of these contexts counts; the report names the two contexts (`contexts` in the JSON report). Two contexts with the same stack and the same semantic token are one place of the code, and are not compared with each other. See [Colors that must stay distinct](#colors-that-must-stay-distinct).
+- **The other roles** (declaration keywords, function calls, type references, declarations of variables, constants and parameters) are compared too, for information only: the maintainer review lists the pairs below 7 whose colors the main roles do not compare already. They change no status and no exit code.
+- **The JSON report** gives each context once, with its color and the rule that gives it (`syntax` in the JSON report, see [the report format](report-format.md)).
+
+**Limits.**
+
+- Real code has more scopes than these contexts, and other grammars give other ones. A rule for a scope that no context has is not measured.
+- Python variables passed as arguments of a call have other scopes, which the measure of Python variables does not cover.
+- The semantic colors are measured for TypeScript and JavaScript only, with the tokens of the language server of VS Code. Extensions for other languages, such as Python, Rust or Go, can add semantic tokens, and so semantic colors, which are not measured.
+- An extension that injects a grammar (`injectTo` in its `package.json`) into a measured language can change these scopes. The audit does not apply it; the maintainer review says so. A theme file audited alone has no `package.json`, and nothing is said then.
+- Constants in capital letters have scopes of their own in Python, Rust and Go (`constant.other.caps`, `variable.other.constant.go`). They count among the declarations of variables; when one of them is the weakest context, the review says that it is a constant.
+
+**The other categories keep one representative scope**, in both modes, as VS Code resolves it (a rule for `keyword` also colors `keyword.operator`):
 
 | Category | Scope | Category | Scope |
 | --- | --- | --- | --- |
-| comment | `comment` | punctuation | `punctuation` |
-| keyword | `keyword` | tag | `entity.name.tag` |
-| function | `entity.name.function` | attribute | `entity.other.attribute-name` |
-| string | `string` | regex | `string.regexp` |
-| number | `constant.numeric` | JSON key | `support.type.property-name.json` |
-| class | `entity.name.class` | invalid | `invalid` |
-| variable | `variable` | operator | `keyword.operator` |
+| operator | `keyword.operator` | regex | `string.regexp` |
+| punctuation | `punctuation` | JSON key | `support.type.property-name.json` |
+| tag | `entity.name.tag` | invalid | `invalid` |
+| attribute | `entity.other.attribute-name` | | |
+
+**Strict mode** measures each of the seven categories with one scope too, as version 0.2.2 does, and without the semantic colors. A category that no rule colors is then `missing`, except `variable`:
+
+| Category | Scope | Category | Scope |
+| --- | --- | --- | --- |
+| comment | `comment` | number | `constant.numeric` |
+| keyword | `keyword` | class | `entity.name.class` |
+| function | `entity.name.function` | variable | `variable` |
+| string | `string` | | |
 
 | Label | Text | Background | Minimum |
 | --- | --- | --- | --- |
@@ -204,7 +235,7 @@ These pairs are compared in each vision (`distinctions` in the JSON report). A p
 
 | Group | Colors | Pairs |
 | --- | --- | --- |
-| Syntax | keyword, function, string, number, class, comment, variable (see [Syntax](#syntax)) | every pair of the seven |
+| Syntax | keyword, function, string, number, class, comment, variable (see [Syntax](#syntax)); in general mode, their contexts of the main role in each language | every pair of the seven |
 | Alerts | `editorError.foreground`, `editorWarning.foreground`, `editorInfo.foreground` | error / warning, error / info |
 | Changes | `editorGutter.addedBackground`, `editorGutter.modifiedBackground`, `editorGutter.deletedBackground` | added / deleted, added / modified, modified / deleted |
 | Tests | `testing.iconPassed`, `testing.iconFailed` | test passed / test failed |
@@ -239,7 +270,7 @@ The visions (`view`), and the models of each one: the smallest difference among 
 
 The implementations are checked against the published matrices of Machado et al. and against [DaltonLens-Python](https://github.com/DaltonLens/DaltonLens-Python) for Brettel and Viénot (see [test/data/README.md](../test/data/README.md)).
 
-**Achromatopsia** (`achromatopsia` in the JSON report): the seven syntax colors seen without color (the luminance only), every pair with its ΔE2000. Information only: without color, syntax colors often differ only in lightness.
+**Achromatopsia** (`achromatopsia` in the JSON report): the seven syntax colors seen without color (the luminance only), every pair with its ΔE2000. In general mode, the same contexts as in the other visions are compared. Information only: without color, syntax colors often differ only in lightness.
 
 ## Differences between the two modes
 
@@ -260,6 +291,7 @@ The tables above describe general mode, the default, which follows what VS Code 
 | The five Git colors on the selection of a list | `list.inactiveSelectionBackground` | `list.activeSelectionBackground` |
 | A selection, or the background of an item of a list, on a transparent side bar, panel or terminal | That part is first composed on `editor.background` | The transparency of that part is ignored |
 | `Terminal ANSI …`, `Symbol: …` | The keys that the theme sets and those that VS Code knows | The keys that the theme sets |
+| `Token: …`, `Notebook: token …` and the syntax pairs, for keyword, function, string, number, class, comment and variable | The contexts of [The syntax contexts](syntax-contexts.md), with the semantic colors when the theme enables them: the weakest context of each category, and the pairs of the main roles in each language | One scope for each category, without the semantic colors |
 | `Token: …`, for a category that no rule colors | The text color of the editor | Missing, except `variable`, which has the text color of the editor |
 | `Semantic: …` | When the theme enables the semantic colors | Always |
 | `Style (WCAG 1.4.1): …` | Information | A failure |

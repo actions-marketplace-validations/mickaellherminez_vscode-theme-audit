@@ -161,9 +161,14 @@ To fix a failure, change the color named in the line: a check named `foreground 
       { "label": "Line numbers", "value": 4.317608886674965, "minimum": 4.5, "status": "fail", "colors": ["#858585", "#1B2230"] }
     ],
     "distinctions": [
-      { "view": "deutan", "pair": ["keyword", "function"], "deltaE2000": 0, "model": "Machado 2009", "cie76": 0, "colors": ["#D8DEE9", "#D8DEE9"], "status": "fail" }
+      { "view": "deutan", "pair": ["keyword", "function"], "deltaE2000": 0, "model": "Machado 2009", "cie76": 0, "colors": ["#D8DEE9", "#D8DEE9"],
+        "contexts": [{ "language": "typescript", "role": "control" }, { "language": "typescript", "role": "declaration" }], "status": "fail" }
     ],
-    "achromatopsia": [{ "pair": ["keyword", "function"], "deltaE2000": 0, "cie76": 0, "colors": ["#D8DEE9", "#D8DEE9"] }]
+    "achromatopsia": [{ "pair": ["keyword", "function"], "deltaE2000": 0, "cie76": 0, "colors": ["#D8DEE9", "#D8DEE9"],
+      "contexts": [{ "language": "typescript", "role": "control" }, { "language": "typescript", "role": "declaration" }] }],
+    "syntax": [                                  // general mode: the color of each syntax context, and its rule
+      { "category": "keyword", "language": "typescript", "role": "control", "scopes": ["source.ts", "keyword.control.conditional.ts"], "color": "#D8DEE9", "origin": "default" }
+    ]
   }],
   "variety": [],                                 // strict mode: the themes of one type compared with each other
   "summary": { "themes": 1, "themesWithFailures": 1, "failures": 99, "unreadable": 0 }
@@ -298,6 +303,8 @@ The checks of the audit of 365 Day & Night. In [strict mode](#strict-mode), they
 
 The colors measured are those that VS Code 1.147.0 shows: the theme, then the defaults of VS Code for the colors that the theme leaves out (see [Colors that a theme leaves out](#colors-that-a-theme-leaves-out)). The interface is the one that VS Code shows by default: its Modern UI, with its default tab style and the AI features. The classic layout (`"workbench.experimental.modernUI": false`) shows other keys in the tabs, the panel and section titles, the Activity Bar, the debug console and the Command Center, and these are not measured (see [how a check is measured](docs/checks.md#how-a-check-is-measured)). In the terminal, the color measured is the one VS Code shows after its minimum contrast of 4.5:1, also for a selected text: VS Code makes this correction, not the theme. The semantic colors are checked when the theme enables semantic highlighting, since VS Code shows them only then. A transparent color is composed on what is under it, also for the colors that must stay distinct, which are measured on the background where VS Code draws them (the editor, its gutter, the side bar or the panel).
 
+The syntax colors of keywords, functions, strings, numbers, classes, comments and variables are measured in the contexts that VS Code 1.147.0 gives to common code in TypeScript, JavaScript, Python, Rust and Go, such as a function where it is declared and where it is called, with the semantic colors when the theme enables them ([the syntax contexts](docs/syntax-contexts.md)). Each contrast is that of the weakest context of its category, and two categories are compared within one language. The JSON report gives the color of each context and the rule that gives it (`syntax`).
+
 Each check, its keys, its minimum and its references are listed in [docs/checks.md](docs/checks.md). The references:
 
 - **Contrast:** [WCAG 2.2](https://www.w3.org/TR/WCAG22/), success criteria [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum), [1.4.6 Contrast (Enhanced)](https://www.w3.org/TR/WCAG22/#contrast-enhanced), [1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast) and [1.4.1 Use of Color](https://www.w3.org/TR/WCAG22/#use-of-color), with the relative luminance and contrast ratio of WCAG.
@@ -312,7 +319,7 @@ There will be no score, ranking or badge before a pilot with theme authors.
 
 - every color that a check uses must be set by the theme: a missing one is a failure, and the defaults of VS Code do not count;
 - the main text (editor, terminal, side bar, notebook cells) needs 7:1, and the terminal is measured with the colors of the theme, without the minimum contrast of VS Code;
-- several checks keep the color, the background or the minimum of the audit of 365 Day & Night, where general mode follows what VS Code shows: the find matches, the gutter, the debug console, the parts that the Modern UI shows with other colors (tabs, panel and section titles, Activity Bar, Command Center), the Git colors on the selection of a list, and the selections on a transparent part of the window ([each difference](docs/checks.md#differences-between-the-two-modes));
+- several checks keep the color, the background or the minimum of the audit of 365 Day & Night, where general mode follows what VS Code shows: the find matches, the gutter, the debug console, the parts that the Modern UI shows with other colors (tabs, panel and section titles, Activity Bar, Command Center), the Git colors on the selection of a list, the selections on a transparent part of the window, and one scope for each syntax category, without its contexts ([each difference](docs/checks.md#differences-between-the-two-modes));
 - the styles of WCAG 1.4.1 are failures;
 - some recent keys and semantic rules must be set, and the status bar button of 365 Day & Night must be readable;
 - the themes of one type in an extension must look different from each other (variety).
@@ -380,6 +387,7 @@ Before version 1.0.0, the API can change in any release, as [Semantic Versioning
 - **JSON themes only.** TextMate theme files (`.tmTheme`), an older format, are not read yet. Product icon and file icon themes are not color themes and are not read.
 - **Open VSX, not the Visual Studio Marketplace.** Extensions are downloaded from Open VSX only (see [Usage](#usage)). A `.vsix` must take less than 200 MB once extracted, in 10,000 files at most: a limit against archives made to fill the disk; theme extensions take a few megabytes.
 - **Default settings of VS Code.** The terminal is measured with its default minimum contrast (`terminal.integrated.minimumContrastRatio`: 4.5), its selected text too. A user who lowers this setting sees colors closer to those of the theme, which strict mode measures.
+- **Common code of five languages.** The syntax is measured in 90 contexts of TypeScript, JavaScript, Python, Rust and Go. Real code has more scopes, other grammars give other ones, and a grammar that an extension injects (`injectTo`) is not applied: the maintainer review says when an extension injects one into a measured language. Python variables passed as arguments of a call are not covered. The semantic colors are those of the language server of VS Code for TypeScript and JavaScript.
 - **The text found, without a color of its own.** VS Code keeps the syntax colors on a find match when the theme gives it no text color (`editor.findMatchForeground`, `editor.findMatchHighlightForeground`). The audit measures the text color of the editor there, not each syntax color.
 - **Settings of the user are not read.** The audit measures the theme as published, without `workbench.colorCustomizations`, `editor.tokenColorCustomizations` or `editor.semanticTokenColorCustomizations`. The semantic token types and scopes added by extensions other than the built-in JavaScript and TypeScript ones are not read either.
 - **Defaults of one version of VS Code.** The defaults change from one version to the next, a few keys at a time. The version used is written in the report (`vscode`) and in the package (`VSCODE_SOURCE`).
