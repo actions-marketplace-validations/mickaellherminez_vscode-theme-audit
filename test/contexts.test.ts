@@ -1,4 +1,4 @@
-// What VS Code showed for the samples of the syntax contexts (test/data/vscode-contexts.json).
+// The table of the syntax contexts (src/contexts.ts) comes from what VS Code showed (test/data/vscode-contexts.json).
 // test/corpus/inspect.test.ts compares the colors of this record with those that the package finds.
 
 import assert from 'node:assert/strict';
@@ -6,10 +6,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 
-import { CONTEXT_RECORD, CONTEXT_SAMPLES, readRecording } from './contexts.ts';
+import { DISTINCT_TOKENS } from '../src/audit.ts';
+import { MAIN_ROLES, SYNTAX_CONTEXTS } from '../src/contexts.ts';
+import { CONTEXT_PLACES, CONTEXT_RECORD, CONTEXT_SAMPLES, DOCUMENT, LANGUAGES, ROLES, TABLE, contextsDocument, readRecording, semanticTheme, tableSource, tokenAt } from './contexts.ts';
 import type { Recording } from './contexts.ts';
 
 const record = readRecording(CONTEXT_RECORD);
+const stack = (scopes: readonly string[], semantic?: { type: string; modifiers: readonly string[] }) =>
+  [...scopes, ...(semantic ? ['|', semantic.type, ...semantic.modifiers] : [])].join(' ');
 
 /** Each place read, in each theme, is in the sample, and no word of the sample is missing. */
 function checkPlaces({ themes }: Recording, samples: string): void {
@@ -32,5 +36,44 @@ describe('the syntax contexts', () => {
     assert.equal(record.vscode.version, '1.147.0');
     assert.equal(record.themes.length, 5);
     checkPlaces(record, CONTEXT_SAMPLES);
+  });
+
+  test('src/contexts.ts and docs/syntax-contexts.md are what scripts/contexts.ts writes from the record', () => {
+    assert.equal(readFileSync(TABLE, 'utf8').replaceAll('\r\n', '\n'), tableSource(record));
+    assert.equal(readFileSync(DOCUMENT, 'utf8').replaceAll('\r\n', '\n'), contextsDocument(record));
+  });
+
+  test('each stack and semantic token of the table is at its places in the record, whatever the theme', () => {
+    const wanted = new Set<string>();
+    for (const [file, places] of Object.entries(CONTEXT_PLACES)) {
+      for (const [category, role, line, word] of places) {
+        const { language, scopes, semantic } = tokenAt(semanticTheme(record), file, line, word);
+        wanted.add(`${category} ${role} ${language} ${stack(scopes, semantic)}`);
+        for (const theme of record.themes) {
+          const token = tokenAt(theme, file, line, word);
+          assert.deepEqual(token.scopes, scopes, `${theme.label}: ${file}:${String(line)} ${word}`);
+          if (token.semantic) assert.deepEqual(token.semantic, semantic, `${theme.label}: ${file}:${String(line)} ${word}`);
+        }
+      }
+    }
+    const found = SYNTAX_CONTEXTS.map(({ category, role, language, scopes, semantic }) => `${category} ${role} ${language} ${stack(scopes, semantic)}`);
+    assert.deepEqual(found.toSorted(), [...wanted].sort());
+    assert.equal(new Set(found).size, found.length);
+  });
+
+  test('each category to tell apart has its roles in the five languages, and nothing else', () => {
+    assert.deepEqual(Object.keys(ROLES).sort(), [...DISTINCT_TOKENS].sort());
+    const expected = Object.entries(ROLES).flatMap(([category, roles]) => roles.flatMap((role) => LANGUAGES.map((language) => `${category} ${role} ${language}`)));
+    assert.deepEqual([...new Set(SYNTAX_CONTEXTS.map(({ category, role, language }) => `${category} ${role} ${language}`))].sort(), expected.toSorted());
+    assert.deepEqual(MAIN_ROLES, { keyword: 'control', function: 'declaration', class: 'declaration', variable: 'reference', string: 'literal', number: 'literal', comment: 'line' });
+  });
+
+  test('imports, documentation comments, object creations and the sign of a comment are not in the table', () => {
+    for (const { scopes } of SYNTAX_CONTEXTS) assert.doesNotMatch(scopes.join(' '), /import|documentation|docstring|\bnew\b|punctuation/);
+  });
+
+  test('a creation in Python has the stack of a call, so no theme can tell them apart', () => {
+    const creation = tokenAt(semanticTheme(record), 'contexts.py', 38, 'Circle');
+    assert.ok(SYNTAX_CONTEXTS.some(({ category, role, scopes }) => category === 'function' && role === 'call' && stack(scopes) === stack(creation.scopes)));
   });
 });

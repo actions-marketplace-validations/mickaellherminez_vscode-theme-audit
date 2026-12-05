@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 In general mode, several checks now measure what VS Code 1.147.0 shows, where 0.2.2 measured another color, another background or another minimum. **A CI that passes with 0.2.2 can fail after the update: read the first four entries below.** To keep the previous measures, stay on `vscode-theme-audit@0.2.2`, or on the commit `69c2ba6f2e64810d1f6e56903bd53a5d7204b9cd` of the action. No result of strict mode (`--strict`) changes: it keeps the classic layout.
 
+### Added
+- [docs/syntax-contexts.md](https://github.com/mickaellherminez/vscode-theme-audit/blob/main/docs/syntax-contexts.md) lists the TextMate scopes and the semantic tokens that VS Code 1.147.0 gives to common code in TypeScript, JavaScript, Python, Rust and Go: 90 contexts, for the seven syntax categories that must stay distinct, by role (a declaration, a call...). Each one was read in VS Code. The audit does not use them yet, and no result changes. The package has them in one more file, `dist/contexts.js`, which its API does not export ([#68](https://github.com/mickaellherminez/vscode-theme-audit/issues/68), [#74](https://github.com/mickaellherminez/vscode-theme-audit/issues/74)).
+
 ### Changed
 - **Checks that can fail where they passed, in general mode.** Above all:
   - `Command center: text`. VS Code draws this text at 60% on the title bar, whatever the theme, and it is now measured as it shows. The minimum stays 4.5:1, and 7:1 in high contrast. In a light high contrast theme, the result is always information, since no dark text reaches 7:1 at 60%. To make it pass elsewhere, change `commandCenter.foreground`, whose default is `titleBar.activeForeground`, and `titleBar.activeBackground` when no text can pass on it: at 60% on `#007ACC`, neither white nor black reaches 4.5:1.
