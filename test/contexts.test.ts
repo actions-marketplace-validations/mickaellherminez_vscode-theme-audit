@@ -8,7 +8,10 @@ import { describe, test } from 'node:test';
 
 import { DISTINCT_TOKENS } from '../src/audit.ts';
 import { MAIN_ROLES, SYNTAX_CONTEXTS } from '../src/contexts.ts';
-import { CONTEXT_PLACES, CONTEXT_RECORD, CONTEXT_SAMPLES, DOCUMENT, LANGUAGES, ROLES, TABLE, contextsDocument, readRecording, semanticTheme, tableSource, tokenAt } from './contexts.ts';
+import {
+  CHECK_SAMPLES, CONTEXT_PLACES, CONTEXT_RECORD, CONTEXT_SAMPLES, DOCUMENT, LANGUAGES, LEFT_OUT, ROLES, TABLE,
+  checkLabels, contextsDocument, readRecording, semanticTheme, tableSource, tokenAt,
+} from './contexts.ts';
 import type { Recording } from './contexts.ts';
 
 const record = readRecording(CONTEXT_RECORD);
@@ -75,5 +78,22 @@ describe('the syntax contexts', () => {
   test('a creation in Python has the stack of a call, so no theme can tell them apart', () => {
     const creation = tokenAt(semanticTheme(record), 'contexts.py', 38, 'Circle');
     assert.ok(SYNTAX_CONTEXTS.some(({ category, role, scopes }) => category === 'function' && role === 'call' && stack(scopes) === stack(creation.scopes)));
+  });
+});
+
+describe('the samples that check the syntax contexts', () => {
+  const labels = checkLabels();
+
+  test('each word has the name of a category and of its role, or a known reason to be left out', () => {
+    assert.deepEqual([...new Set(labels.map(({ file }) => file))].sort(), readdirSync(CHECK_SAMPLES).filter((name) => !name.startsWith('.')).sort());
+    const roles = Object.entries(ROLES).flatMap(([category, names]) => names.map((role) => `${category}.${role}`));
+    assert.deepEqual([...new Set(labels.map(({ label }) => label))].sort(), [...roles, ...Object.keys(LEFT_OUT)].sort());
+  });
+
+  test('each language has words of each category and role', () => {
+    for (const { category, role, language } of SYNTAX_CONTEXTS) {
+      const extension = { typescript: 'ts', javascript: 'js', python: 'py', rust: 'rs', go: 'go' }[language];
+      assert.ok(labels.some(({ file, label }) => file === `check.${extension}` && label === `${category}.${role}`), `${language}: ${category} ${role}`);
+    }
   });
 });

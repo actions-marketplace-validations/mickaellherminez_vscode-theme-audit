@@ -2,6 +2,7 @@
 // written from what VS Code showed there (test/data/vscode-contexts.json). Used by scripts/contexts.ts and by the tests.
 
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { UiTheme } from '../src/theme.ts';
@@ -38,6 +39,8 @@ export const TABLE = path('../src/contexts.ts');
 export const DOCUMENT = path('../docs/syntax-contexts.md');
 export const CONTEXT_RECORD = path('data/vscode-contexts.json');
 export const CONTEXT_SAMPLES = path('data/inspect/contexts');
+export const CHECK_SAMPLES = path('data/inspect/check');
+export const CHECK_LABELS = path('data/contexts-check.txt');
 
 export const readRecording = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as Recording;
 
@@ -112,6 +115,53 @@ export const ROLES: Readonly<Record<string, readonly string[]>> = {
   variable: ['reference', 'declaration'], string: ['literal'], number: ['literal'], comment: ['line'],
 };
 export const LANGUAGES = ['typescript', 'javascript', 'python', 'rust', 'go'];
+
+/** Why a word of the check samples has no category, as docs/syntax-contexts.md says. */
+export const LEFT_OUT: Readonly<Record<string, string>> = {
+  import: 'imports and names of modules and packages',
+  documentation: 'documentation comments',
+  creation: 'object creations',
+  same: 'the rest of a string or of a comment, counted by its first word',
+  property: 'properties, fields and names of arguments',
+  operator: 'words that are operators',
+  modifier: 'modifiers',
+  'built-in-type': 'types built into the language',
+  'built-in-constant': 'constants of the language',
+  self: '`this` and `self`',
+  'type-parameter': 'type parameters and lifetimes',
+  variant: 'variants of an enum',
+  macro: 'macros and decorators',
+  regex: 'regular expressions',
+  sign: 'prefixes, escapes and formats of a string',
+  blank: 'the blank name `_`',
+};
+
+/** A word of a sample, with its label. A number is one word. */
+export interface Labelled { file: string; line: number; column: number; word: string; label: string }
+
+/** The words of a sample: their line, their column (from 1) and their text. */
+export function wordsOf(file: string, source: string): Omit<Labelled, 'label'>[] {
+  return source.split(/\r?\n/).flatMap((text, i) =>
+    Array.from(text.matchAll(/\d\w*(?:\.\d\w*)?|\w+/g), (match) => ({ file, line: i + 1, column: match.index + 1, word: match[0] })));
+}
+
+/** The words of the check samples with their labels, which must name every word, in order. */
+export function checkLabels(): Labelled[] {
+  const result: Labelled[] = [];
+  for (const block of readFileSync(CHECK_LABELS, 'utf8').split(/\r?\n\r?\n/).slice(1)) {
+    const [file = '', ...lines] = block.trim().split(/\r?\n/);
+    const words = wordsOf(file, readFileSync(join(CHECK_SAMPLES, file), 'utf8'));
+    const labels = lines.flatMap((line) => {
+      const [number, ...items] = line.split(' ');
+      return items.map((item) => ({ line: Number(number), word: item.slice(0, item.indexOf(':')), label: item.slice(item.indexOf(':') + 1) }));
+    });
+    const [written, expected] = [labels, words].map((list) => list.map(({ line, word }) => `${String(line)} ${word}`));
+    const wrong = expected?.findIndex((item, i) => item !== written?.[i]) ?? -1;
+    if (wrong >= 0 || labels.length !== words.length) throw new Error(`${file}: the labels do not name each word: ${String(expected?.[wrong])}, ${String(written?.[wrong])}`);
+    words.forEach((word, i) => result.push({ ...word, label: labels[i]?.label ?? '' }));
+  }
+  return result;
+}
 
 /** The token that VS Code showed at a place: the only one with this text on this line. */
 export function tokenAt(theme: RecordedTheme, file: string, line: number, text: string): RecordedToken {
