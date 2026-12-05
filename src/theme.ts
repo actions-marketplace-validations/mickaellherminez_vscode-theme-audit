@@ -308,6 +308,15 @@ export function extensionIdentity(folder: string): ExtensionIdentity | undefined
   return Object.keys(identity).length > 0 ? identity : undefined;
 }
 
+/** The scopes among `roots` into which an extension injects grammars (`contributes.grammars[].injectTo`), each once. */
+export function injectedGrammars(folder: string, roots: readonly string[]): string[] {
+  const manifest = readJsonc(resolve(folder, 'package.json'));
+  const contributes = isObject(manifest) && isObject(manifest.contributes) ? manifest.contributes : {};
+  const grammars: unknown[] = Array.isArray(contributes.grammars) ? contributes.grammars : [];
+  const targets = grammars.flatMap((grammar): unknown[] => (isObject(grammar) && Array.isArray(grammar.injectTo) ? grammar.injectTo : []));
+  return roots.filter((root) => targets.includes(root));
+}
+
 /** A color theme contributed by an extension (`contributes.themes` of its package.json). */
 export interface ThemeContribution {
   label: string;

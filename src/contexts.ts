@@ -1,6 +1,6 @@
 // The syntax contexts: what VS Code 1.147.0 (commit 8a14f0cc1b) gives to common code, by category, role and language.
 // Written by scripts/contexts.ts from a record of the editor (test/data/vscode-contexts.json): do not edit it by hand.
-// The audit does not use this table yet. docs/syntax-contexts.md describes it.
+// In general mode, the audit measures the syntax with it (docs/checks.md#syntax). docs/syntax-contexts.md describes it.
 
 /** The main role of each category. */
 export const MAIN_ROLES = { keyword: 'control', function: 'declaration', class: 'declaration', variable: 'reference', string: 'literal', number: 'literal', comment: 'line' } as const;

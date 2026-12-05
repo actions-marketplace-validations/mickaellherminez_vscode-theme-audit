@@ -13,8 +13,10 @@ import type { Report } from '../src/report.ts';
 import { ACHROMATOPSIA, VIEWS } from '../src/simulation.ts';
 import type { TextMateRule, Theme } from '../src/theme.ts';
 
+/** A theme whose rules color every syntax context of their category. A Python variable has no scope of its own. */
 function theme(colors: Record<string, string>, tokens: Record<string, string> = {}): Theme {
-  const tokenColors: TextMateRule[] = Object.entries(tokens).map(([scope, foreground]) => ({ scope, settings: { foreground } }));
+  const scopes: Record<string, string> = { variable: 'variable, source.python' };
+  const tokenColors: TextMateRule[] = Object.entries(tokens).map(([scope, foreground]) => ({ scope: scopes[scope] ?? scope, settings: { foreground } }));
   return { files: [], colors, tokenColors, semanticHighlighting: false, warnings: [], semanticTokenColors: [] };
 }
 
@@ -93,14 +95,14 @@ describe('a transparent color is composed on the editor before it is simulated a
   test('a status can change in both directions, and only through the composition', () => {
     // Without composition, the alpha would be ignored: these values show what the audit measured before
     const [comment, keyword] = ['#68919CB3', '#009999'];
-    const confusedBefore = auditTheme(theme(LIGHT, { comment, 'entity.name.class': keyword }), 'vs');
+    const confusedBefore = auditTheme(theme(LIGHT, { comment, 'entity.name.type': keyword }), 'vs');
     const result = pairIn(confusedBefore, 'class', 'comment', 'deutan');
     assert.ok(expected('deutan', keyword, comment) < MIN_DELTA_E_2000, 'raw colors are confused');
     assert.equal(result.deltaE2000, expected('deutan', keyword, over(comment, LIGHT['editor.background'])));
     assert.equal(result.status, 'pass');
 
     const [faded, accent] = ['#8A8A8AB3', '#00B8A9'];
-    const distinctBefore = auditTheme(theme(LIGHT, { comment: faded, 'entity.name.class': accent }), 'vs');
+    const distinctBefore = auditTheme(theme(LIGHT, { comment: faded, 'entity.name.type': accent }), 'vs');
     const protan = pairIn(distinctBefore, 'class', 'comment', 'protan');
     assert.ok(expected('protan', accent, faded) >= MIN_DELTA_E_2000, 'raw colors are distinct');
     assert.equal(protan.status, 'fail');

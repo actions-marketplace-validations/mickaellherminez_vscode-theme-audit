@@ -2532,6 +2532,13 @@ function extensionIdentity(folder) {
   }
   return Object.keys(identity).length > 0 ? identity : void 0;
 }
+function injectedGrammars(folder, roots) {
+  const manifest = readJsonc((0, import_node_path.resolve)(folder, "package.json"));
+  const contributes = isObject(manifest) && isObject(manifest.contributes) ? manifest.contributes : {};
+  const grammars = Array.isArray(contributes.grammars) ? contributes.grammars : [];
+  const targets = grammars.flatMap((grammar) => isObject(grammar) && Array.isArray(grammar.injectTo) ? grammar.injectTo : []);
+  return roots.filter((root) => targets.includes(root));
+}
 function extensionThemes(folder) {
   const manifestFile = (0, import_node_path.resolve)(folder, "package.json");
   const manifest = readJsonc(manifestFile);
@@ -3929,6 +3936,195 @@ function extensionColors(folder) {
   return { colors, warnings };
 }
 
+// src/contexts.ts
+var MAIN_ROLES = { keyword: "control", function: "declaration", class: "declaration", variable: "reference", string: "literal", number: "literal", comment: "line" };
+var ROWS = [
+  ["keyword", "control", "typescript", "source.ts keyword.control.conditional.ts"],
+  // if
+  ["keyword", "control", "typescript", "source.ts meta.block.ts keyword.control.loop.ts"],
+  // for
+  ["keyword", "control", "typescript", "source.ts meta.function.ts meta.block.ts keyword.control.flow.ts"],
+  // return
+  ["keyword", "control", "javascript", "source.js keyword.control.conditional.js"],
+  // if
+  ["keyword", "control", "javascript", "source.js meta.block.js keyword.control.loop.js"],
+  // for
+  ["keyword", "control", "javascript", "source.js meta.function.js meta.block.js keyword.control.flow.js"],
+  // return
+  ["keyword", "control", "python", "source.python keyword.control.flow.python"],
+  // if, for, return
+  ["keyword", "control", "rust", "source.rust keyword.control.rust"],
+  // if, for, return
+  ["keyword", "control", "go", "source.go keyword.control.go"],
+  // if, for, return
+  ["keyword", "declaration", "typescript", "source.ts meta.var.expr.ts storage.type.ts"],
+  // const, let
+  ["keyword", "declaration", "typescript", "source.ts meta.function.ts storage.type.function.ts"],
+  // function
+  ["keyword", "declaration", "typescript", "source.ts meta.class.ts storage.type.class.ts"],
+  // class
+  ["keyword", "declaration", "javascript", "source.js meta.var.expr.js storage.type.js"],
+  // const, let
+  ["keyword", "declaration", "javascript", "source.js meta.function.js storage.type.function.js"],
+  // function
+  ["keyword", "declaration", "javascript", "source.js meta.class.js storage.type.class.js"],
+  // class
+  ["keyword", "declaration", "python", "source.python meta.function.python storage.type.function.python"],
+  // def
+  ["keyword", "declaration", "python", "source.python meta.class.python storage.type.class.python"],
+  // class
+  ["keyword", "declaration", "rust", "source.rust keyword.other.rust storage.type.rust"],
+  // let
+  ["keyword", "declaration", "rust", "source.rust storage.type.rust"],
+  // const
+  ["keyword", "declaration", "rust", "source.rust meta.function.definition.rust keyword.other.fn.rust"],
+  // fn
+  ["keyword", "declaration", "rust", "source.rust keyword.declaration.struct.rust storage.type.rust"],
+  // struct
+  ["keyword", "declaration", "go", "source.go keyword.var.go"],
+  // var
+  ["keyword", "declaration", "go", "source.go keyword.const.go"],
+  // const
+  ["keyword", "declaration", "go", "source.go keyword.function.go"],
+  // func
+  ["keyword", "declaration", "go", "source.go keyword.type.go"],
+  // type
+  ["function", "declaration", "typescript", "source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts", "function.declaration"],
+  // scale
+  ["function", "declaration", "typescript", "source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts", "method.declaration"],
+  // area
+  ["function", "declaration", "javascript", "source.js meta.function.js meta.definition.function.js entity.name.function.js", "function.declaration"],
+  // scale
+  ["function", "declaration", "javascript", "source.js meta.class.js meta.method.declaration.js meta.definition.method.js entity.name.function.js", "method.declaration"],
+  // area
+  ["function", "declaration", "python", "source.python meta.function.python entity.name.function.python"],
+  // scale, area
+  ["function", "declaration", "rust", "source.rust meta.function.definition.rust entity.name.function.rust"],
+  // scale, area
+  ["function", "declaration", "go", "source.go entity.name.function.go"],
+  // scale, Area
+  ["function", "call", "typescript", "source.ts meta.block.ts meta.function-call.ts entity.name.function.ts", "function"],
+  // scale
+  ["function", "call", "typescript", "source.ts meta.function-call.ts entity.name.function.ts", "method"],
+  // area
+  ["function", "call", "javascript", "source.js meta.block.js meta.function-call.js entity.name.function.js", "function"],
+  // scale
+  ["function", "call", "javascript", "source.js meta.function-call.js entity.name.function.js", "method"],
+  // area
+  ["function", "call", "python", "source.python meta.function-call.python meta.function-call.generic.python"],
+  // scale
+  ["function", "call", "python", "source.python meta.member.access.python meta.function-call.python meta.function-call.generic.python"],
+  // area
+  ["function", "call", "rust", "source.rust meta.function.call.rust entity.name.function.rust"],
+  // scale, area
+  ["function", "call", "go", "source.go entity.name.function.support.go"],
+  // scale, Area
+  ["class", "declaration", "typescript", "source.ts meta.class.ts entity.name.type.class.ts", "class.declaration"],
+  // Circle
+  ["class", "declaration", "javascript", "source.js meta.class.js entity.name.type.class.js", "class.declaration"],
+  // Circle
+  ["class", "declaration", "python", "source.python meta.class.python entity.name.type.class.python"],
+  // Circle
+  ["class", "declaration", "rust", "source.rust entity.name.type.struct.rust"],
+  // Circle
+  ["class", "declaration", "go", "source.go entity.name.type.go"],
+  // Circle
+  ["class", "reference", "typescript", "source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts", "class"],
+  // Circle
+  ["class", "reference", "typescript", "source.ts meta.class.ts entity.other.inherited-class.ts", "class"],
+  // Shape
+  ["class", "reference", "javascript", "source.js meta.class.js entity.other.inherited-class.js", "class"],
+  // Shape
+  ["class", "reference", "python", "source.python meta.class.python meta.class.inheritance.python entity.other.inherited-class.python"],
+  // Shape
+  ["class", "reference", "rust", "source.rust meta.function.definition.rust entity.name.type.rust"],
+  // Circle
+  ["class", "reference", "go", "source.go entity.name.type.go"],
+  // Circle
+  ["variable", "reference", "typescript", "source.ts meta.block.ts variable.other.readwrite.ts", "variable"],
+  // total
+  ["variable", "reference", "typescript", "source.ts meta.block.ts variable.other.readwrite.ts", "variable.readonly"],
+  // limit
+  ["variable", "reference", "typescript", "source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts", "parameter"],
+  // value
+  ["variable", "reference", "javascript", "source.js meta.block.js variable.other.readwrite.js", "variable"],
+  // total
+  ["variable", "reference", "javascript", "source.js meta.block.js variable.other.readwrite.js", "variable.readonly"],
+  // limit
+  ["variable", "reference", "javascript", "source.js meta.function.js meta.block.js variable.other.readwrite.js", "parameter"],
+  // value
+  ["variable", "reference", "python", "source.python"],
+  // total, value
+  ["variable", "reference", "rust", "source.rust variable.other.rust"],
+  // total, value
+  ["variable", "reference", "go", "source.go variable.other.go"],
+  // total, value
+  ["variable", "declaration", "typescript", "source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts", "variable.declaration"],
+  // total
+  ["variable", "declaration", "typescript", "source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts", "variable.declaration.readonly"],
+  // limit
+  ["variable", "declaration", "typescript", "source.ts meta.function.ts meta.parameters.ts variable.parameter.ts", "parameter.declaration"],
+  // value
+  ["variable", "declaration", "javascript", "source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js", "variable.declaration"],
+  // total
+  ["variable", "declaration", "javascript", "source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.constant.js", "variable.declaration.readonly"],
+  // limit
+  ["variable", "declaration", "javascript", "source.js meta.function.js meta.parameters.js variable.parameter.js", "parameter.declaration"],
+  // value
+  ["variable", "declaration", "python", "source.python"],
+  // total
+  ["variable", "declaration", "python", "source.python constant.other.caps.python"],
+  // LIMIT
+  ["variable", "declaration", "python", "source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python"],
+  // value
+  ["variable", "declaration", "rust", "source.rust variable.other.rust"],
+  // total
+  ["variable", "declaration", "rust", "source.rust constant.other.caps.rust"],
+  // LIMIT
+  ["variable", "declaration", "rust", "source.rust meta.function.definition.rust variable.other.rust"],
+  // value
+  ["variable", "declaration", "go", "source.go variable.other.assignment.go"],
+  // total
+  ["variable", "declaration", "go", "source.go variable.other.constant.go"],
+  // limit
+  ["variable", "declaration", "go", "source.go variable.parameter.go"],
+  // value
+  ["string", "literal", "typescript", "source.ts meta.block.ts string.quoted.single.ts"],
+  // small
+  ["string", "literal", "javascript", "source.js meta.block.js string.quoted.single.js"],
+  // small
+  ["string", "literal", "python", "source.python string.quoted.single.python"],
+  // large
+  ["string", "literal", "rust", "source.rust string.quoted.double.rust"],
+  // b
+  ["string", "literal", "go", "source.go string.quoted.double.go"],
+  // small
+  ["number", "literal", "typescript", "source.ts meta.var.expr.ts constant.numeric.decimal.ts"],
+  // 42
+  ["number", "literal", "javascript", "source.js meta.var.expr.js constant.numeric.decimal.js"],
+  // 42
+  ["number", "literal", "python", "source.python constant.numeric.dec.python"],
+  // 42
+  ["number", "literal", "rust", "source.rust constant.numeric.decimal.rust"],
+  // 42
+  ["number", "literal", "go", "source.go constant.numeric.decimal.go"],
+  // 42
+  ["comment", "line", "typescript", "source.ts comment.line.double-slash.ts"],
+  // A
+  ["comment", "line", "javascript", "source.js comment.line.double-slash.js"],
+  // A
+  ["comment", "line", "python", "source.python comment.line.number-sign.python"],
+  // A
+  ["comment", "line", "rust", "source.rust comment.line.double-slash.rust"],
+  // A
+  ["comment", "line", "go", "source.go comment.line.double-slash.go"]
+  // A
+];
+var SYNTAX_CONTEXTS = ROWS.map(([category, role, language, scopes, semantic]) => {
+  const [type, ...modifiers] = semantic?.split(".") ?? [];
+  return { category, role, language, scopes: scopes.split(" "), ...type === void 0 ? {} : { semantic: { type, modifiers } } };
+});
+
 // src/details.ts
 function either(first, second, by = "audit") {
   return first.color === void 0 ? { color: second.color, source: { kind: "fallback", missing: first, used: second, by } } : first;
@@ -4555,6 +4751,11 @@ function normalizeColor(value) {
   if (!/^[0-9A-F]+$/.test(digits)) return void 0;
   return "#" + (digits.length <= 4 ? digits.replace(/./g, "$&$&") : digits);
 }
+function workbenchColor(value) {
+  const { rgb, alpha } = parse(value);
+  const a = Math.round(alpha * 255);
+  return a === 255 ? toHex(rgb) : toHex(rgb) + a.toString(16).padStart(2, "0").toUpperCase();
+}
 function hasScope(rule) {
   return Boolean(rule.scope) && Boolean(rule.settings);
 }
@@ -4563,15 +4764,13 @@ function ruleFinder(theme, sources) {
   return (rule) => {
     const index = rule === null ? void 0 : indexes[rule.index - 1];
     if (rule === null || index === void 0) return void 0;
-    const name = theme.tokenColors[index]?.name;
-    const file = sources?.tokenColors[index];
-    return {
-      index,
-      selector: [...(rule.parentScopes ?? []).toReversed(), rule.scope].join(" "),
-      ...typeof name === "string" && name !== "" ? { name } : {},
-      ...file === void 0 ? {} : { file }
-    };
+    return tokenRule(theme, index, [...(rule.parentScopes ?? []).toReversed(), rule.scope].join(" "), sources);
   };
+}
+function tokenRule(theme, index, selector, sources) {
+  const name = theme.tokenColors[index]?.name;
+  const file = sources?.tokenColors[index];
+  return { index, selector, ...typeof name === "string" && name !== "" ? { name } : {}, ...file === void 0 ? {} : { file } };
 }
 function textMateRules(theme, type) {
   const colors = new WorkbenchColors(theme, type);
@@ -4596,6 +4795,320 @@ function textMateRules(theme, type) {
   if (!theme.tokenColors.some((rule) => rule.scope === "token.info-token" && rule.settings)) DEFAULT_TOKEN_RULES[type].forEach(add);
   return rules;
 }
+
+// src/semantic.ts
+function parseClassifier(text, defaultLanguage) {
+  let end = text.length;
+  let language = defaultLanguage;
+  const modifiers = [];
+  for (let i = end - 1; i >= 0; i--) {
+    const ch = text[i];
+    if (ch === ":" || ch === ".") {
+      const segment = text.slice(i + 1, end);
+      end = i;
+      if (ch === ":") language = segment;
+      else modifiers.push(segment);
+    }
+  }
+  return { type: text.slice(0, end), modifiers, language };
+}
+var scopesOf = (...scopes) => scopes.map((scope) => scope.split(" "));
+function languageDefaults(language, ext, defaultLibrary = ext) {
+  const scopes = {
+    "property": `variable.other.property.${ext}`,
+    "property.readonly": `variable.other.constant.property.${ext}`,
+    "variable": `variable.other.readwrite.${ext}`,
+    "variable.readonly": `variable.other.constant.object.${ext}`,
+    "function": `entity.name.function.${ext}`,
+    "namespace": `entity.name.type.module.${ext}`,
+    "variable.defaultLibrary": `support.variable.${defaultLibrary}`,
+    "function.defaultLibrary": `support.function.${defaultLibrary}`
+  };
+  return Object.entries(scopes).map(([selector, scope]) => ({ selector, language, scopes: scopesOf(scope) }));
+}
+var VSCODE_REGISTRY = {
+  superTypes: { member: "method" },
+  defaults: [
+    ...Object.entries({
+      "comment": ["comment"],
+      "string": ["string"],
+      "keyword": ["keyword.control"],
+      "number": ["constant.numeric"],
+      "regexp": ["constant.regexp"],
+      "operator": ["keyword.operator"],
+      "namespace": ["entity.name.namespace"],
+      "type": ["entity.name.type", "support.type"],
+      "struct": ["entity.name.type.struct"],
+      "class": ["entity.name.type.class", "support.class"],
+      "interface": ["entity.name.type.interface"],
+      "enum": ["entity.name.type.enum"],
+      "typeParameter": ["entity.name.type.parameter"],
+      "function": ["entity.name.function", "support.function"],
+      "member": [],
+      "method": ["entity.name.function.member", "support.function"],
+      "macro": ["entity.name.function.preprocessor"],
+      "variable": ["variable.other.readwrite", "entity.name.variable"],
+      "parameter": ["variable.parameter"],
+      "property": ["variable.other.property"],
+      "enumMember": ["variable.other.enummember"],
+      "event": ["variable.other.event"],
+      "decorator": ["entity.name.decorator", "entity.name.function"],
+      "label": [],
+      "variable.readonly": ["variable.other.constant"],
+      "property.readonly": ["variable.other.constant.property"],
+      "type.defaultLibrary": ["support.type"],
+      "class.defaultLibrary": ["support.class"],
+      "interface.defaultLibrary": ["support.class"],
+      "variable.defaultLibrary": ["support.variable", "support.other.variable"],
+      "variable.defaultLibrary.readonly": ["support.constant"],
+      "property.defaultLibrary": ["support.variable.property"],
+      "property.defaultLibrary.readonly": ["support.constant.property"],
+      "function.defaultLibrary": ["support.function"],
+      "member.defaultLibrary": ["support.function"]
+    }).map(([selector, scopes]) => ({ selector, scopes: scopesOf(...scopes) })),
+    ...languageDefaults("javascript", "js"),
+    ...languageDefaults("javascriptreact", "jsx", "js"),
+    ...languageDefaults("typescript", "ts"),
+    ...languageDefaults("typescriptreact", "tsx")
+  ]
+};
+var TokenSelector = class {
+  selector;
+  superTypes;
+  constructor(text, language, registry = VSCODE_REGISTRY) {
+    this.selector = parseClassifier(text, language);
+    this.superTypes = registry.superTypes;
+  }
+  /** The score of the selector for a token, higher when more specific, or -1 when it does not match. */
+  match(type, modifiers, language) {
+    const { selector } = this;
+    if (!selector.type) return -1;
+    let score = 0;
+    if (selector.language !== void 0) {
+      if (selector.language !== language) return -1;
+      score += 10;
+    }
+    if (selector.type !== "*") {
+      const hierarchy = [type];
+      for (let t = this.superTypes[type]; t !== void 0 && !hierarchy.includes(t); t = this.superTypes[t]) hierarchy.push(t);
+      const level = hierarchy.indexOf(selector.type);
+      if (level === -1) return -1;
+      score += 100 - level;
+    }
+    if (!selector.modifiers.every((modifier) => modifiers.includes(modifier))) return -1;
+    return score + selector.modifiers.length * 100;
+  }
+};
+function nameMatcher(identifiers, scopes) {
+  if (scopes.length < identifiers.length) return -1;
+  let score;
+  const every = identifiers.every((identifier) => {
+    for (let i = scopes.length - 1; i >= 0; i--) {
+      const scope = scopes[i] ?? "";
+      if (scope && (scope === identifier || scope.startsWith(identifier) && scope[identifier.length] === ".")) {
+        score = (i + 1) * 65536 + identifier.length;
+        return true;
+      }
+    }
+    return false;
+  });
+  return every && score !== void 0 ? score : -1;
+}
+function scopeMatchers(selector) {
+  const tokens = selector.match(/[LR]:|[\w.:][\w.:-]*|[,|\-()]/g) ?? [];
+  let position2 = 0;
+  const current = () => tokens[position2];
+  const next = () => {
+    position2++;
+  };
+  const isIdentifier = (value) => value !== void 0 && /[\w.:]/.test(value);
+  const results = [];
+  function parseOperand() {
+    if (current() === "-") {
+      next();
+      const negated = parseOperand();
+      return negated && ((scopes) => negated(scopes) < 0 ? 0 : -1);
+    }
+    if (current() === "(") {
+      next();
+      const inner = parseInnerExpression();
+      if (current() === ")") next();
+      return inner;
+    }
+    const identifiers = [];
+    for (let token = current(); isIdentifier(token); token = current()) {
+      identifiers.push(token);
+      next();
+    }
+    if (identifiers.length > 0) {
+      return (scopes) => nameMatcher(identifiers, scopes);
+    }
+    return void 0;
+  }
+  function parseConjunction() {
+    const matchers = [];
+    for (let matcher = parseOperand(); matcher; matcher = parseOperand()) matchers.push(matcher);
+    if (matchers.length === 0) return void 0;
+    return (scopes) => {
+      let min = matchers[0]?.(scopes) ?? -1;
+      for (let i = 1; min >= 0 && i < matchers.length; i++) min = Math.min(min, matchers[i]?.(scopes) ?? -1);
+      return min;
+    };
+  }
+  function parseInnerExpression() {
+    const matchers = [];
+    let matcher = parseConjunction();
+    while (matcher) {
+      matchers.push(matcher);
+      if (current() !== "|" && current() !== ",") break;
+      do
+        next();
+      while (current() === "|" || current() === ",");
+      matcher = parseConjunction();
+    }
+    if (matchers.length === 0) return void 0;
+    return (scopes) => Math.max(...matchers.map((m) => m(scopes)));
+  }
+  for (let token = current(); token !== void 0; token = current()) {
+    if (token.length === 2 && token[1] === ":") next();
+    const matcher = parseConjunction();
+    if (matcher) results.push(matcher);
+    if (current() !== ",") break;
+    next();
+  }
+  return results;
+}
+function ruleMatcher(rule) {
+  if (!rule.scope || !rule.settings) return () => -1;
+  const selectors = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+  const matchers = selectors.flatMap((selector) => scopeMatchers(String(selector)));
+  if (matchers.length === 0) return () => -1;
+  return (scopes) => Math.max(...matchers.map((m) => m(scopes)));
+}
+function bestSelector(rule, scopes) {
+  const selectors = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+  let best = { selector: "", score: -1 };
+  for (const selector of selectors.flatMap((text) => String(text).split(",").map((part) => part.trim()))) {
+    const score = Math.max(-1, ...scopeMatchers(selector).map((m) => m(scopes)));
+    if (score > best.score) best = { selector, score };
+  }
+  return best.selector;
+}
+var FLAGS = ["bold", "italic", "underline", "strikethrough"];
+function fromSettings(foreground, fontStyle, flags = {}) {
+  const style = {};
+  if (foreground !== void 0) style.foreground = workbenchColor(readColor(foreground, "", "", []));
+  if (fontStyle !== void 0) {
+    const found = String(fontStyle).match(/italic|bold|underline|strikethrough/g) ?? [];
+    for (const flag of FLAGS) style[flag] = found.includes(flag);
+  } else {
+    for (const flag of FLAGS) if (flags[flag] !== void 0) style[flag] = Boolean(flags[flag]);
+  }
+  return style;
+}
+var SemanticTokenColors = class {
+  /** Whether VS Code shows semantic colors with this theme (`semanticHighlighting`, the default setting). */
+  enabled;
+  rules = [];
+  defaults;
+  textMate;
+  /** The colors VS Code can give a token; a probed color outside of them is lost (getTokenColorIndex). */
+  colorIndex;
+  constructor(theme, uiTheme, registry = VSCODE_REGISTRY) {
+    this.enabled = theme.semanticHighlighting;
+    for (const { selector, style } of theme.semanticTokenColors) {
+      let parsed;
+      if (typeof style === "string") parsed = fromSettings(style, void 0);
+      else if (isSemanticStyleObject(style)) {
+        const foreground = typeof style.foreground === "string" ? style.foreground : void 0;
+        parsed = fromSettings(foreground, style.fontStyle, style);
+      }
+      if (parsed) this.rules.push({ selector: new TokenSelector(selector, void 0, registry), text: selector, style: parsed });
+    }
+    this.defaults = registry.defaults.map(({ selector, language, scopes }) => ({ selector: new TokenSelector(selector, language, registry), scopes }));
+    this.textMate = theme.tokenColors.map((rule) => ({ rule, match: ruleMatcher(rule) }));
+    this.colorIndex = /* @__PURE__ */ new Set();
+    for (const { settings } of textMateRules(theme, THEME_TYPES[uiTheme])) {
+      for (const color of [settings?.foreground, settings?.background]) if (typeof color === "string") this.colorIndex.add(color);
+    }
+    for (const { style } of this.rules) if (style.foreground) this.colorIndex.add(style.foreground);
+  }
+  /**
+   * The style of the first probed scope path that a TextMate rule of the theme matches, the best score winning for
+   * the color and for the font style separately (resolveScopes of colorThemeData.ts).
+   */
+  resolveScopes(probes) {
+    return this.resolve(probes)?.style;
+  }
+  resolve(probes) {
+    for (const scopes of probes) {
+      let foreground;
+      let fontStyle;
+      let foregroundScore = -1;
+      let fontStyleScore = -1;
+      let origin;
+      for (const [index, { rule, match }] of this.textMate.entries()) {
+        const score = match(scopes);
+        if (score < 0) continue;
+        const settings = rule.settings ?? {};
+        if (score >= foregroundScore && settings.foreground && typeof settings.foreground === "string") {
+          foreground = settings.foreground;
+          foregroundScore = score;
+          origin = { kind: "token", rule: index, selector: bestSelector(rule, scopes), scopes };
+        }
+        if (score >= fontStyleScore && typeof settings.fontStyle === "string") {
+          fontStyle = settings.fontStyle;
+          fontStyleScore = score;
+        }
+      }
+      if (foreground !== void 0 || fontStyle !== void 0) return { style: fromSettings(foreground, fontStyle), ...origin ? { origin } : {} };
+    }
+    return void 0;
+  }
+  /**
+   * The style that VS Code gives a semantic token (getTokenStyle of colorThemeData.ts), or undefined when semantic
+   * highlighting is off or nothing applies: the token then keeps its TextMate style.
+   */
+  style(type, modifiers = [], language = "") {
+    return this.traced(type, modifiers, language)?.style;
+  }
+  /** style(), with the rule that gives its color, if it has one. */
+  traced(type, modifiers = [], language = "") {
+    if (!this.enabled) return void 0;
+    const result = {};
+    let origin;
+    const score = { foreground: -1, bold: -1, italic: -1, underline: -1, strikethrough: -1 };
+    const apply2 = (matchScore, style, from) => {
+      if (style.foreground && score.foreground <= matchScore) {
+        score.foreground = matchScore;
+        result.foreground = style.foreground;
+        origin = from;
+      }
+      for (const flag of FLAGS) {
+        if (style[flag] !== void 0 && score[flag] <= matchScore) {
+          score[flag] = matchScore;
+          result[flag] = style[flag];
+        }
+      }
+    };
+    for (const rule of this.rules) {
+      const matchScore = rule.selector.match(type, modifiers, language);
+      if (matchScore >= 0) apply2(matchScore, rule.style, { kind: "semantic", selector: rule.text });
+    }
+    for (const key of Object.keys(score)) if (score[key] !== -1) score[key] = Number.MAX_VALUE;
+    for (const rule of this.defaults) {
+      const matchScore = rule.selector.match(type, modifiers, language);
+      if (matchScore < 0) continue;
+      const resolved = this.resolve(rule.scopes);
+      if (resolved) apply2(matchScore, resolved.style, resolved.origin);
+    }
+    const foreground = result.foreground === void 0 ? void 0 : normalizeColor(result.foreground);
+    if (foreground === void 0 || !this.colorIndex.has(foreground)) delete result.foreground;
+    else result.foreground = foreground;
+    if (Object.keys(result).length === 0) return void 0;
+    return { style: result, ...result.foreground !== void 0 && origin ? { foreground: origin } : {} };
+  }
+};
 
 // src/audit.ts
 var MIN_DELTA_E_2000 = 7;
@@ -4830,26 +5343,59 @@ function syntaxColors(theme, uiTheme, strict, sources) {
   const find = ruleFinder(theme, sources);
   const editor = new Colors(theme, uiTheme, strict, VSCODE_COLORS, sources);
   const tokens = /* @__PURE__ */ new Map();
+  const textColor = (scope) => either({ color: void 0, source: { kind: "token", scope } }, editor.shown("editor.foreground"), "vscode").source;
   for (const [label, scope] of Object.entries(TOKEN_PROBES)) {
     const { foreground, setBy } = traceStyle(textMate, [scope]);
     const rule = find(setBy.foreground);
     const uncolored = { color: void 0, source: { kind: "token", scope } };
     if (strict && (setBy.foreground === null || setBy.foreground.scope === "")) tokens.set(label, uncolored);
     else if (rule) tokens.set(label, { color: foreground, source: { kind: "token", scope, rule } });
-    else tokens.set(label, { color: foreground, source: either(uncolored, editor.shown("editor.foreground"), "vscode").source });
+    else tokens.set(label, { color: foreground, source: textColor(scope) });
   }
   const variable = tokens.get("variable");
   if (strict && variable && variable.color === void 0) {
     tokens.delete("variable");
     tokens.set("variable", either(variable, editor.get("editor.foreground")));
   }
+  const contexts = [];
+  const semantic = strict ? void 0 : new SemanticTokenColors(theme, uiTheme);
+  const rules = semanticColors(theme);
+  for (const context of semantic ? SYNTAX_CONTEXTS : []) {
+    const scope = context.scopes.join(" ");
+    const { foreground, setBy } = traceStyle(textMate, context.scopes);
+    const rule = find(setBy.foreground);
+    let color = { color: foreground, source: rule ? { kind: "token", scope, rule } : textColor(scope) };
+    const traced = context.semantic && semantic?.traced(context.semantic.type, context.semantic.modifiers, context.language);
+    const origin = traced ? traced.foreground : void 0;
+    if (traced && traced.style.foreground !== void 0 && origin) {
+      color = {
+        color: traced.style.foreground,
+        source: origin.kind === "token" ? { kind: "token", scope: origin.scopes.join(" "), rule: tokenRule(theme, origin.rule, origin.selector, sources) } : rules.get(origin.selector)?.source ?? { kind: "semantic", selector: origin.selector }
+      };
+    }
+    contexts.push({ context, color });
+  }
   return {
     tokens,
     style: (scope) => {
       const { fontStyle, setBy } = traceStyle(textMate, [scope]);
       return { fontStyle, rule: find(setBy.fontStyle) };
-    }
+    },
+    contexts
   };
+}
+var contextName = ({ language, role }) => ({ language, role });
+var sameCode = (a, b) => a.scopes.join(" ") === b.scopes.join(" ") && JSON.stringify(a.semantic) === JSON.stringify(b.semantic);
+function syntaxField(contexts) {
+  return contexts.map(({ context: { category, language, role, scopes, semantic }, color: { color, source } }) => ({
+    category,
+    language,
+    role,
+    scopes: [...scopes],
+    ...semantic ? { semantic: [semantic.type, ...semantic.modifiers].join(".") } : {},
+    color: color.toUpperCase(),
+    ...source.kind === "semantic" ? { origin: "semanticTokenColors", selector: source.selector } : source.kind === "token" && source.rule ? { origin: "tokenColors", selector: source.rule.selector } : { origin: "default" }
+  }));
 }
 function semanticColors(theme) {
   const found = /* @__PURE__ */ new Map();
@@ -4874,20 +5420,23 @@ function auditWithDetails(theme, uiTheme, options2 = {}, sources) {
   const registry = options2.registry ?? VSCODE_COLORS;
   const syntax = syntaxColors(theme, uiTheme, strict, sources);
   const colors = new Colors(theme, uiTheme, strict, registry, sources);
-  const distinct = distinctColors(colors, syntax.tokens);
+  const distinct = distinctColors(colors, syntax.tokens, syntax.contexts);
+  const syntaxPairs = strict ? (models) => closest(distinct.syntax, combinations([...distinct.syntax.keys()]), models) : (models) => contextPairs(distinct.syntax, syntax.contexts, models);
   const [checkResults, checkDetails] = separate(checks(theme, uiTheme, colors, registry, syntax));
-  const [distinctionResults, distinctionDetails] = separate(distinctions(distinct.syntax, distinct.alerts));
-  const [achromatopsia, achromatopsiaDetails] = separate(closest(distinct.syntax, combinations([...distinct.syntax.keys()]), { "": ACHROMATOPSIA }));
+  const [distinctionResults, distinctionDetails] = separate(distinctions(syntaxPairs, distinct.alerts));
+  const [achromatopsia, achromatopsiaDetails] = separate(syntaxPairs({ "": ACHROMATOPSIA }));
   return {
     audit: {
       checks: checkResults,
       distinctions: distinctionResults,
-      achromatopsia: achromatopsia.map(({ pair, deltaE2000: deltaE20002, cie76, colors: measured }) => ({ pair, deltaE2000: deltaE20002, cie76, colors: measured }))
+      achromatopsia: achromatopsia.map(({ pair, deltaE2000: deltaE20002, cie76, colors: measured, contexts }) => ({ pair, deltaE2000: deltaE20002, cie76, colors: measured, ...contexts ? { contexts } : {} })),
+      ...strict ? {} : { syntax: syntaxField(syntax.contexts) }
     },
     details: {
       checks: checkDetails,
       distinctions: distinctionDetails,
-      achromatopsia: achromatopsiaDetails.map((details) => ({ ...details, minimum: differenceMinimum(MIN_DELTA_E_2000, true) }))
+      achromatopsia: achromatopsiaDetails.map((details) => ({ ...details, minimum: differenceMinimum(MIN_DELTA_E_2000, true) })),
+      ...strict ? {} : { otherRoles: otherRoles(distinct.syntax, syntax.contexts) }
     }
   };
 }
@@ -4929,6 +5478,21 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   const onBg = (color) => compose(color, bg);
   const behind = (color) => strict ? color : onBg(color);
   const token = (label) => tokens.get(label) ?? { color: void 0, source: { kind: "token", scope: TOKEN_PROBES[label] ?? label } };
+  const syntaxCheck = (label, category, back, rule) => {
+    const own = syntax.contexts.filter(({ context }) => context.category === category);
+    if (own.length === 0 || back.color === void 0) {
+      chk(label, token(category), back, rule);
+      return;
+    }
+    const under = opaque(back, bg);
+    const measured = own.map(({ context, color }) => ({ context, color, value: contrast(opaque(color, under).color, under.color) }));
+    const lowest = measured.reduce((low, next) => next.value < low.value ? next : low);
+    chk(label, lowest.color, back, rule);
+    const row = rows.at(-1);
+    if (row?.details.measure !== "contrast") return;
+    row.result.context = contextName(lowest.context);
+    row.details.contexts = measured.map(({ context, value }) => ({ context, value }));
+  };
   const { text: aa, nonText } = MINIMUMS;
   const text = hc ? MINIMUMS.textHighContrast : aa;
   const main = hc ? MINIMUMS.textHighContrast : strict ? MINIMUMS.textStrict : aa;
@@ -5129,7 +5693,7 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   area = "notebook";
   const cell = r("notebook.cellEditorBackground");
   chk("Notebook: text / cell", g("editor.foreground"), cell, main);
-  for (const label of DISTINCT_TOKENS) chk(`Notebook: token ${label} / cell`, token(label), cell, text);
+  for (const label of DISTINCT_TOKENS) syntaxCheck(`Notebook: token ${label} / cell`, label, cell, text);
   chk("Notebook: border of the focused cell", r("notebook.focusedCellBorder"), r("notebook.editorBackground"), nonText);
   area = "git";
   for (const key of [
@@ -5173,10 +5737,10 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   area = "syntax";
   const selected = hc ? MINIMUMS.textHighContrast : MINIMUMS.syntaxSelected;
   for (const label of Object.keys(TOKEN_PROBES)) {
-    const color = token(label);
-    chk(`Token: ${label}`, color, bg, text);
-    if (sel.color !== void 0 && color.color !== void 0) {
-      chk(`Token: ${label} selected`, hc ? g("editor.selectionForeground") : color, sel, selected);
+    syntaxCheck(`Token: ${label}`, label, bg, text);
+    if (sel.color !== void 0 && token(label).color !== void 0) {
+      if (hc) chk(`Token: ${label} selected`, g("editor.selectionForeground"), sel, selected);
+      else syntaxCheck(`Token: ${label} selected`, label, sel, selected);
     }
   }
   const semantic = semanticColors(theme);
@@ -5293,10 +5857,10 @@ function shownOn(color, background, editor) {
   if (color.color === void 0 || parse(color.color).alpha >= 1) return color;
   return compose(color, background.color === void 0 || parse(background.color).alpha >= 1 ? background : compose(background, editor));
 }
-function distinctColors(colors, tokens) {
+function distinctColors(colors, tokens, contexts) {
   const editor = colors.shown("editor.background");
   const shown = (color, places) => ({ ...places, colors: places.backgrounds.map((key) => shownOn(color, colors.shown(key), editor)) });
-  const syntax = new Map(DISTINCT_TOKENS.flatMap((name) => {
+  const syntax = contexts.length > 0 ? new Map(contexts.map(({ color }, i) => [String(i), shown(color, SYNTAX_PLACES)])) : new Map(DISTINCT_TOKENS.flatMap((name) => {
     const color = tokens.get(name);
     return color?.color === void 0 ? [] : [[name, shown(color, SYNTAX_PLACES)]];
   }));
@@ -5329,10 +5893,50 @@ function closest(colors, pairs, models) {
   }
   return found.sort((x, y) => x.result.deltaE2000 - y.result.deltaE2000);
 }
-function distinctions(syntax, alerts) {
+function samePlace(contexts, [a, b], role) {
+  const of = (category) => contexts.flatMap(({ context }, i) => context.category === category && role(context) ? [i] : []);
+  return of(a).flatMap((i) => of(b).flatMap((j) => {
+    const [x, y] = [contexts[i]?.context, contexts[j]?.context];
+    return x && y && x.language === y.language && !sameCode(x, y) ? [[String(i), String(j)]] : [];
+  }));
+}
+var isMain = (context) => context.role === MAIN_ROLES[context.category];
+function contextAt(contexts, key) {
+  const found = contexts[Number(key)];
+  if (!found) throw new Error(`no syntax context ${key}`);
+  return found.context;
+}
+function contextPairs(shown, contexts, models) {
+  const found = [];
+  const of = (key) => contextAt(contexts, key);
+  for (const pair of combinations(DISTINCT_TOKENS)) {
+    const measured = closest(shown, samePlace(contexts, pair, isMain), models);
+    const [best] = measured;
+    if (!best) continue;
+    found.push({
+      result: { ...best.result, pair: [...pair], contexts: [contextName(of(best.result.pair[0])), contextName(of(best.result.pair[1]))] },
+      details: { ...best.details, contexts: measured.map(({ result }) => ({ contexts: [of(result.pair[0]), of(result.pair[1])], value: result.deltaE2000, colors: result.colors })) }
+    });
+  }
+  return found.sort((x, y) => x.result.deltaE2000 - y.result.deltaE2000);
+}
+function otherRoles(shown, contexts) {
+  const models = Object.fromEntries(Object.entries(VIEWS).flatMap(([view, simulations]) => Object.entries(simulations).map(([model, simulation]) => [`${view} ${model}`, simulation])));
+  const colorsOf = (pair) => pair.map((key) => shown.get(key)?.colors[0]?.color).join(" ");
+  const found = [];
+  for (const pair of combinations(DISTINCT_TOKENS)) {
+    const compared = new Set(samePlace(contexts, pair, isMain).map(colorsOf));
+    const others = samePlace(contexts, pair, () => true).filter((keys) => !keys.every((key) => isMain(contextAt(contexts, key))) && !compared.has(colorsOf(keys)));
+    for (const { result } of closest(shown, others, models)) {
+      found.push({ pair: [...pair], contexts: [contextAt(contexts, result.pair[0]), contextAt(contexts, result.pair[1])], value: result.deltaE2000, colors: result.colors });
+    }
+  }
+  return found;
+}
+function distinctions(syntaxPairs, alerts) {
   const found = [];
   for (const [view, models] of Object.entries(VIEWS)) {
-    for (const { result, details } of [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)]) {
+    for (const { result, details } of [...syntaxPairs(models), ...closest(alerts, ALERT_PAIRS, models)]) {
       found.push({ result: { view, ...result, status: result.deltaE2000 >= MIN_DELTA_E_2000 ? "pass" : "fail" }, details });
     }
   }
@@ -5771,7 +6375,16 @@ function folderTargets(folder, show, warnings) {
   warnings.push(...[...manifestWarnings, ...colorWarnings].map((w) => warningText(w, show)));
   const registry = { ...VSCODE_COLORS, ...colors };
   const extension = extensionIdentity(folder);
-  return themes.map((theme) => ({ label: theme.label, file: theme.path, uiTheme: theme.uiTheme, registry, warnings: [], ...extension ? { extension } : {} }));
+  const injected = injectedGrammars(folder, [...new Set(SYNTAX_CONTEXTS.map(({ scopes }) => scopes[0] ?? ""))]);
+  return themes.map((theme) => ({
+    label: theme.label,
+    file: theme.path,
+    uiTheme: theme.uiTheme,
+    registry,
+    warnings: [],
+    ...extension ? { extension } : {},
+    ...injected.length > 0 ? { injected } : {}
+  }));
 }
 function fileTarget(file, show, warnings) {
   for (let folder = (0, import_node_path5.dirname)(file); ; folder = (0, import_node_path5.dirname)(folder)) {
@@ -5891,7 +6504,7 @@ function auditEntries(entries, options2, cwd) {
     for (const target of targets) {
       const entry = { label: target.label, file: show(target.file), uiTheme: target.uiTheme, warnings: [...target.warnings] };
       themes.push(entry);
-      const known = { input: details.inputs.length - 1, ...target.extension ? { extension: target.extension } : {}, files: [] };
+      const known = { input: details.inputs.length - 1, ...target.extension ? { extension: target.extension } : {}, files: [], ...target.injected && !strict ? { injected: target.injected } : {} };
       details.themes.push(known);
       let theme;
       let sources;

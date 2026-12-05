@@ -411,16 +411,19 @@ test('two categories have one source when one rule colors both, or none, and not
   });
   const part = entry.part('Color distinction observations');
   assert.match(part, /\n- \*\*keyword and function\*\* have the same color, `#CBA6F7`: they share the rule `keyword` of `tokenColors`, “Words”\. Their difference is 0 in normal vision and in each simulation, for this pair: `keyword \/ function`\.\n/);
-  assert.match(part, /\n- \*\*class, comment and variable\*\* have the same color, `#CDD6F4`: no rule of `tokenColors` colors them, so VS Code uses the text color, `editor\.foreground` \(set by the theme\)\. .*, for these 3 pairs: /);
+  // No rule colors any context of these categories (test/syntax.test.ts has one that colors some of them)
+  assert.match(part, /\n- \*\*class, comment and variable\*\* have the same color, `#CDD6F4`: no rule colors them in any of the contexts measured, so VS Code uses the text color, `editor\.foreground` \(set by the theme\)\. .*, for these 3 pairs: /);
   const row = rows(part, 5).find(([pair]) => names(pair)[0] === 'string / number');
-  assert.equal(row?.[0], '`string / number`<br>`#A6E3A1` rule `string` of `tokenColors`<br>`#A6E3A1` rule `constant.numeric` of `tokenColors`');
+  // The contexts that give the difference, the same in every vision: the first ones, on a tie
+  assert.equal(row?.[0], '`string / number`<br>`#A6E3A1` rule `string` of `tokenColors`<br>`#A6E3A1` rule `constant.numeric` of `tokenColors`<br>TypeScript: string literals / number literals');
   // An exception for one vision keeps the pair in the table, with its other results
   const config = join(temp, 'one-vision.json');
   writeFileSync(config, JSON.stringify({ ignore: [{ pair: ['keyword', 'function'], view: 'normal', reason: 'Known.' }] }));
   const partial = await observe({ tokenColors: [{ scope: 'keyword, entity.name.function', settings: { foreground: '#CBA6F7' } }] }, { config });
   const cells = rows(partial.part('Color distinction observations'), 5).find(([pair]) => names(pair)[0] === 'keyword / function');
   assert.deepEqual(cells?.slice(1, 3), ['**0.0** (ignored)', '**0.0**<br>Machado 2009']);
-  assert.match(partial.part('Additional observations'), /\n {2}- `keyword \/ function` \(normal vision 0\.0\): Known\.(?:\n|$)/);
+  // In general mode, it covers the pairs of contexts of each language
+  assert.match(partial.part('Additional observations'), /\n {2}- `keyword \/ function` \(normal vision 0\.0; it covers 5 pairs of syntax contexts, 5 of them below the minimum in these visions: TypeScript: control keywords \/ function declarations; .*; Go: control keywords \/ function declarations\): Known\.(?:\n|$)/);
 });
 
 test('a test result shows the colors of each vision when the place measured changes', async () => {
@@ -464,7 +467,7 @@ test('styles, missing colors, exceptions and color differences are apart, each r
   assert.match(general, /\n- \*\*Styles not set by the theme \(7\):\*\* `Style \(WCAG 1\.4\.1\): comment in italic`, .* It requires none of these styles: /);
   assert.match(general, /\n- \*\*Colors not resolved within the scope of the audit \(8\):\*\* /);
   assert.match(general, /\n- \*\*Syntax color distinctions below 7 under simulated achromatopsia \(21\):\*\* `keyword \/ function` 0\.0, /);
-  assert.match(general, /\n- \*\*Ignored by the configuration \(2\),\*\* with the reason that it gives:\n {2}- `Line numbers` \(4\.32, minimum 4\.5\): A failing check, ignored in one theme\.\n {2}- `keyword \/ function` \(normal vision 0\.0\): A failing pair, /);
+  assert.match(general, /\n- \*\*Ignored by the configuration \(2\),\*\* with the reason that it gives:\n {2}- `Line numbers` \(4\.32, minimum 4\.5\): A failing check, ignored in one theme\.\n {2}- `keyword \/ function` \(normal vision 0\.0; it covers 5 pairs of syntax contexts, 5 of them below the minimum in these visions: .*\): A failing pair, /);
   const colors = { '365DayNight.statusBarButton': '#CDD6F0', 'statusBar.foreground': '#CDD6F4', 'statusBar.background': '#11111B' };
   const strict = await observe({ colors }, { strict: true });
   assert.match(strict.part('Additional observations'), /\n- \*\*A color difference that strict mode expects:\*\* `Status bar button distinct from the status bar text` has a CIE76 difference of \d+\.\d, for a minimum of 15 \(strict mode rule\), between `#CDD6F0` .* It is not a contrast ratio\.\n/);

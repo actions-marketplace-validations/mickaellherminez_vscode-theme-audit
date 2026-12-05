@@ -18,7 +18,7 @@ import { maintainerReport } from '../src/maintainer.ts';
 import { auditInputsWithDetails } from '../src/report.ts';
 import { expectedOutput, expectedReport, reportDifferences, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected } from './golden-control.ts';
-import { RULES, TEXT_CHANGES } from './golden-rules.ts';
+import { RULES, SYNTAX_CHANGES, TEXT_CHANGES } from './golden-rules.ts';
 import {
   GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareJson,
   compareOutput, firstDifference, generalFormat, intendedChangeProblem, jsonScenario, readManifest, run, sameEnvironment,
@@ -53,7 +53,7 @@ function audit(scenario: Scenario): Expected {
   const json = jsonScenario(scenario);
   let expected = audits.get(json.name);
   if (expected === undefined) {
-    expected = expectedReport(reference(json).stdout, RULES, (name) => resolve(ROOT, json.cwd, name));
+    expected = expectedReport(reference(json).stdout, RULES, (name) => resolve(ROOT, json.cwd, name), SYNTAX_CHANGES);
     audits.set(json.name, expected);
   }
   return expected;
@@ -202,6 +202,7 @@ test(`without a rule, the control expects the outputs and the exit codes of ${RE
 
 test('each rule changes a result of the scenarios, so that they show whether the sources apply it', () => {
   assert.deepEqual(unusedRules(RULES, GENERAL.map(audit)).map(({ task, before }) => `${task}: ${before}`), []);
+  assert.deepEqual(unusedRules(SYNTAX_CHANGES, GENERAL.map(audit)).map(({ task, changes }) => `${task}: ${changes}`), []);
 });
 
 test('each text change is about a result of the scenarios, in the text and Markdown reports', () => {

@@ -213,6 +213,23 @@ function ruleMatcher(rule: TextMateRule): Matcher {
   return (scopes) => Math.max(...matchers.map((m) => m(scopes)));
 }
 
+/** The selector of a TextMate rule that gives its score on probed scopes, the first one on a tie. */
+function bestSelector(rule: TextMateRule, scopes: readonly string[]): string {
+  const selectors: unknown[] = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+  let best = { selector: '', score: -1 };
+  for (const selector of selectors.flatMap((text) => String(text).split(',').map((part) => part.trim()))) {
+    const score = Math.max(-1, ...scopeMatchers(selector).map((m) => m(scopes)));
+    if (score > best.score) best = { selector, score };
+  }
+  return best.selector;
+}
+
+/**
+ * Where VS Code takes the color of a semantic token: a rule of `semanticTokenColors` (its selector as written), or the
+ * rule of `tokenColors` (its index and the selector that matches) for a scope that VS Code probes for the token type.
+ */
+export type SemanticOrigin = { kind: 'semantic'; selector: string } | { kind: 'token'; rule: number; selector: string; scopes: readonly string[] };
+
 /** What a semantic rule or a probed scope sets. Each property left undefined keeps the TextMate style. */
 export interface SemanticStyle {
   foreground?: string;
@@ -247,7 +264,7 @@ function fromSettings(foreground: string | undefined, fontStyle: unknown, flags:
 export class SemanticTokenColors {
   /** Whether VS Code shows semantic colors with this theme (`semanticHighlighting`, the default setting). */
   readonly enabled: boolean;
-  private readonly rules: { selector: TokenSelector; style: SemanticStyle }[] = [];
+  private readonly rules: { selector: TokenSelector; text: string; style: SemanticStyle }[] = [];
   private readonly defaults: { selector: TokenSelector; scopes: readonly (readonly string[])[] }[];
   private readonly textMate: { rule: TextMateRule; match: Matcher }[];
   /** The colors VS Code can give a token; a probed color outside of them is lost (getTokenColorIndex). */
@@ -262,7 +279,7 @@ export class SemanticTokenColors {
         const foreground = typeof style.foreground === 'string' ? style.foreground : undefined;
         parsed = fromSettings(foreground, style.fontStyle, style);
       }
-      if (parsed) this.rules.push({ selector: new TokenSelector(selector, undefined, registry), style: parsed });
+      if (parsed) this.rules.push({ selector: new TokenSelector(selector, undefined, registry), text: selector, style: parsed });
     }
     this.defaults = registry.defaults.map(({ selector, language, scopes }) => ({ selector: new TokenSelector(selector, language, registry), scopes }));
     this.textMate = theme.tokenColors.map((rule) => ({ rule, match: ruleMatcher(rule) }));
@@ -279,12 +296,17 @@ export class SemanticTokenColors {
    * the color and for the font style separately (resolveScopes of colorThemeData.ts).
    */
   resolveScopes(probes: readonly (readonly string[])[]): SemanticStyle | undefined {
+    return this.resolve(probes)?.style;
+  }
+
+  private resolve(probes: readonly (readonly string[])[]): { style: SemanticStyle; origin?: SemanticOrigin } | undefined {
     for (const scopes of probes) {
       let foreground: string | undefined;
       let fontStyle: string | undefined;
       let foregroundScore = -1;
       let fontStyleScore = -1;
-      for (const { rule, match } of this.textMate) {
+      let origin: SemanticOrigin | undefined;
+      for (const [index, { rule, match }] of this.textMate.entries()) {
         const score = match(scopes);
         if (score < 0) continue;
         const settings = rule.settings ?? {};
@@ -292,13 +314,14 @@ export class SemanticTokenColors {
         if (score >= foregroundScore && settings.foreground && typeof settings.foreground === 'string') {
           foreground = settings.foreground;
           foregroundScore = score;
+          origin = { kind: 'token', rule: index, selector: bestSelector(rule, scopes), scopes };
         }
         if (score >= fontStyleScore && typeof settings.fontStyle === 'string') {
           fontStyle = settings.fontStyle;
           fontStyleScore = score;
         }
       }
-      if (foreground !== undefined || fontStyle !== undefined) return fromSettings(foreground, fontStyle);
+      if (foreground !== undefined || fontStyle !== undefined) return { style: fromSettings(foreground, fontStyle), ...(origin ? { origin } : {}) };
     }
     return undefined;
   }
@@ -308,13 +331,20 @@ export class SemanticTokenColors {
    * highlighting is off or nothing applies: the token then keeps its TextMate style.
    */
   style(type: string, modifiers: readonly string[] = [], language = ''): SemanticStyle | undefined {
+    return this.traced(type, modifiers, language)?.style;
+  }
+
+  /** style(), with the rule that gives its color, if it has one. */
+  traced(type: string, modifiers: readonly string[] = [], language = ''): { style: SemanticStyle; foreground?: SemanticOrigin } | undefined {
     if (!this.enabled) return undefined;
     const result: SemanticStyle = {};
+    let origin: SemanticOrigin | undefined;
     const score: Record<StyleKey, number> = { foreground: -1, bold: -1, italic: -1, underline: -1, strikethrough: -1 };
-    const apply = (matchScore: number, style: SemanticStyle) => {
+    const apply = (matchScore: number, style: SemanticStyle, from: SemanticOrigin | undefined) => {
       if (style.foreground && score.foreground <= matchScore) {
         score.foreground = matchScore;
         result.foreground = style.foreground;
+        origin = from;
       }
       for (const flag of FLAGS) {
         if (style[flag] !== undefined && score[flag] <= matchScore) {
@@ -325,21 +355,22 @@ export class SemanticTokenColors {
     };
     for (const rule of this.rules) {
       const matchScore = rule.selector.match(type, modifiers, language);
-      if (matchScore >= 0) apply(matchScore, rule.style);
+      if (matchScore >= 0) apply(matchScore, rule.style, { kind: 'semantic', selector: rule.text });
     }
     // What the theme sets is final; the defaults only fill the rest
     for (const key of Object.keys(score) as StyleKey[]) if (score[key] !== -1) score[key] = Number.MAX_VALUE;
     for (const rule of this.defaults) {
       const matchScore = rule.selector.match(type, modifiers, language);
       if (matchScore < 0) continue;
-      const style = this.resolveScopes(rule.scopes);
-      if (style) apply(matchScore, style);
+      const resolved = this.resolve(rule.scopes);
+      if (resolved) apply(matchScore, resolved.style, resolved.origin);
     }
     // A color missing from the color index of the theme gets id 0, which VS Code reads as "no color"
     const foreground = result.foreground === undefined ? undefined : normalizeColor(result.foreground);
     if (foreground === undefined || !this.colorIndex.has(foreground)) delete result.foreground;
     else result.foreground = foreground;
-    return Object.keys(result).length > 0 ? result : undefined;
+    if (Object.keys(result).length === 0) return undefined;
+    return { style: result, ...(result.foreground !== undefined && origin ? { foreground: origin } : {}) };
   }
 }
 

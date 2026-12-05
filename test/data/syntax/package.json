@@ -1,0 +1,19 @@
+{
+  "name": "syntax-fixture",
+  "displayName": "Syntax fixture",
+  "description": "Synthetic themes for the syntax contexts of the audit (test/syntax.test.ts).",
+  "publisher": "vscode-theme-audit",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.90.0" },
+  "contributes": {
+    "themes": [
+      { "label": "Syntax Definition", "uiTheme": "vs-dark", "path": "./themes/definition.json" },
+      { "label": "Syntax Python", "uiTheme": "vs-dark", "path": "./themes/python.json" },
+      { "label": "Syntax Low", "uiTheme": "vs-dark", "path": "./themes/low.json" },
+      { "label": "Syntax Semantic", "uiTheme": "vs", "path": "./themes/semantic.json" }
+    ],
+    "grammars": [
+      { "scopeName": "injection.syntax-fixture", "path": "./syntaxes/injection.json", "injectTo": ["source.ts", "text.html.markdown", "source.python"] }
+    ]
+  }
+}

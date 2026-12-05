@@ -71,15 +71,15 @@ export function ruleFinder(theme: Theme, sources?: ThemeSources): (rule: ParsedR
   return (rule) => {
     const index = rule === null ? undefined : indexes[rule.index - 1];
     if (rule === null || index === undefined) return undefined;
-    const name = theme.tokenColors[index]?.name;
-    const file = sources?.tokenColors[index];
-    return {
-      index,
-      selector: [...(rule.parentScopes ?? []).toReversed(), rule.scope].join(' '),
-      ...(typeof name === 'string' && name !== '' ? { name } : {}),
-      ...(file === undefined ? {} : { file }),
-    };
+    return tokenRule(theme, index, [...(rule.parentScopes ?? []).toReversed(), rule.scope].join(' '), sources);
   };
+}
+
+/** The rule of `tokenColors` at this index, with the selector that matches. */
+export function tokenRule(theme: Theme, index: number, selector: string, sources?: ThemeSources): TokenRule {
+  const name = theme.tokenColors[index]?.name;
+  const file = sources?.tokenColors[index];
+  return { index, selector, ...(typeof name === 'string' && name !== '' ? { name } : {}), ...(file === undefined ? {} : { file }) };
 }
 
 /** The TextMate rules that VS Code gives to vscode-textmate for a theme. */

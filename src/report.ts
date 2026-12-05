@@ -17,7 +17,8 @@ import { withoutFolders } from './paths.ts';
 import { downloadOpenVsx, isOpenVsxInput, openVsxLabel, parseOpenVsxInput } from './open-vsx.ts';
 import { achromatopsiaSummary, checkCounts, checkSummary, failureParts, formatMeasure, pairCounts, pairGroups, pairSummary, wouldFail } from './presentation.ts';
 import type { Fetcher } from './open-vsx.ts';
-import { ThemeError, extensionIdentity, extensionThemes, loadThemeSources, readJsonc } from './theme.ts';
+import { SYNTAX_CONTEXTS } from './contexts.ts';
+import { ThemeError, extensionIdentity, extensionThemes, injectedGrammars, loadThemeSources, readJsonc } from './theme.ts';
 import type { Theme, ThemeWarning, UiTheme } from './theme.ts';
 import { VSCODE_COLORS, VSCODE_SOURCE } from './vscode-colors.ts';
 import { extractVsix } from './vsix.ts';
@@ -64,6 +65,8 @@ export interface ThemeReport {
   checks?: Check[];
   distinctions?: Distinction[];
   achromatopsia?: ThemeAudit['achromatopsia'];
+  /** In general mode: each syntax context once, with its color. */
+  syntax?: ThemeAudit['syntax'];
 }
 
 export interface VarietyReport extends Variety {
@@ -95,6 +98,8 @@ interface Target {
   warnings: string[];
   /** The extension that declares the theme, if any. */
   extension?: ExtensionIdentity;
+  /** The measured languages into which that extension injects grammars. */
+  injected?: string[];
 }
 
 const TYPES: Readonly<Record<string, UiTheme>> = {
@@ -130,7 +135,10 @@ function folderTargets(folder: string, show: Display, warnings: string[]): Targe
   warnings.push(...[...manifestWarnings, ...colorWarnings].map((w) => warningText(w, show)));
   const registry = { ...VSCODE_COLORS, ...colors };
   const extension = extensionIdentity(folder);
-  return themes.map((theme) => ({ label: theme.label, file: theme.path, uiTheme: theme.uiTheme, registry, warnings: [], ...(extension ? { extension } : {}) }));
+  const injected = injectedGrammars(folder, [...new Set(SYNTAX_CONTEXTS.map(({ scopes }) => scopes[0] ?? ''))]);
+  return themes.map((theme) => ({
+    label: theme.label, file: theme.path, uiTheme: theme.uiTheme, registry, warnings: [], ...(extension ? { extension } : {}), ...(injected.length > 0 ? { injected } : {}),
+  }));
 }
 
 /**
@@ -313,7 +321,7 @@ function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd:
     for (const target of targets) {
       const entry: ThemeReport = { label: target.label, file: show(target.file), uiTheme: target.uiTheme, warnings: [...target.warnings] };
       themes.push(entry);
-      const known: ThemeDetails = { input: details.inputs.length - 1, ...(target.extension ? { extension: target.extension } : {}), files: [] };
+      const known: ThemeDetails = { input: details.inputs.length - 1, ...(target.extension ? { extension: target.extension } : {}), files: [], ...(target.injected && !strict ? { injected: target.injected } : {}) };
       details.themes.push(known);
       let theme;
       let sources;

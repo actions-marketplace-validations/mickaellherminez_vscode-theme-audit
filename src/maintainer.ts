@@ -186,14 +186,20 @@ function* understanding(report: Report, observed: readonly ObservedTheme[]): Gen
   yield* legend(observed);
 }
 
-function* methodology(report: Report): Generator<string> {
+function* methodology(report: Report, details: ReportDetails): Generator<string> {
   yield `- **Colors** are resolved statically, from the theme files, following how VS Code ${code(report.vscode.version)} (commit ${code(report.vscode.commit.slice(0, 10))}) reads them, with its defaults and those of the extension. Another version may have other defaults.${report.strict ? ' In strict mode, defaults count only for a few checks.' : ''}`;
   // Strict mode measures the classic layout
   if (!report.strict) {
     yield `- **The interface** is measured as VS Code ${code(report.vscode.version)} shows it by default: with its Modern UI (\`workbench.experimental.modernUI\`), its default tab style and its AI features. The classic layout uses other keys for the tabs, the panel and section titles, the Activity Bar, the unstyled text of the debug console and the background of the Command Center. The Command Center also changes without the AI features. This review does not measure these other displays.`;
   }
   yield '- **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.';
-  yield `- **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules${report.strict ? '' : ' when the theme enables them'}. Real code has more scopes, and grammars differ.`;
+  if (report.strict) yield '- **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules. Real code has more scopes, and grammars differ.';
+  else {
+    yield `- **Syntax colors** of keywords, functions, classes, variables, strings, numbers and comments are measured in TypeScript, JavaScript, Python, Rust and Go, with the scopes that VS Code ${code(report.vscode.version)} gives to common code: control and declaration keywords, function declarations and calls, class declarations and type references, declarations of variables, constants and parameters, variable references, string and number literals, and line comments. Each contrast is that of the weakest of these contexts. Two categories are compared within one language, on their main role: control keywords, function and class declarations, variable references, literals and line comments. Python variables passed as arguments of a call have other scopes, which the measure of Python variables does not cover. Operators, punctuation, tags, attributes, regular expressions, JSON keys and invalid code have one representative scope each. Real code has more scopes, and other grammars give other ones.`;
+    yield '- **Semantic colors** are measured for TypeScript and JavaScript only, merged over TextMate as VS Code does when the theme enables them. Extensions for other languages, such as Python, Rust or Go, can add semantic colors, which this review does not measure. Before the language server answers, or when the user turns them off, VS Code shows the TextMate colors. Each rule of `semanticTokenColors` is also measured on its own.';
+    const injected = [...new Set(details.themes.flatMap((theme) => theme.injected ?? []))];
+    if (injected.length > 0) yield `- **Injected grammars:** the extension injects grammars into ${list(injected.map(code))}. The audit does not apply them: code in these languages can have other scopes, and other colors, than those measured.`;
+  }
   if (!report.strict) yield '- **Find matches** have the text color that the theme gives them: `editor.findMatchForeground` for the current one, and `editor.findMatchHighlightForeground` for the others. Without it, VS Code keeps the syntax colors there, and only the text color of the editor is measured, not each syntax color.';
   yield `- **Terminal text** is measured ${report.strict ? 'as the theme sets it, in strict mode' : `after the minimum contrast of VS Code (${String(TERMINAL_MINIMUM_CONTRAST)} by default), also when it is selected. VS Code makes this correction, not the theme: the color of the theme can have less contrast than the one measured`}.`;
   yield '- **Color vision** is simulated with models of dichromacy, the complete forms of color blindness. The models disagree with one another, and the smallest difference counts. The partial forms, which are more common, are not evaluated.';
@@ -278,7 +284,7 @@ function* lines(report: Report, details: ReportDetails): Generator<string> {
   const sections: [string, string, Iterable<string>][] = [
     ...(report.variety.length > 0 ? [['variety', 'Variety between the themes', varietyPart(report.variety, paths)] as [string, string, Iterable<string>]] : []),
     ['understanding', 'Understanding the findings', understanding(report, observed.filter((theme) => theme !== undefined))],
-    ['methodology', 'Methodology and limitations', methodology(report)],
+    ['methodology', 'Methodology and limitations', methodology(report, details)],
     ['technical', 'Technical audit result', technical(report, details, paths)],
     ['reproduce', 'How to reproduce this review', reproduce(report, details, paths)],
   ];
