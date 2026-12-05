@@ -48,6 +48,8 @@ VS Code draws the text of the Command Center, and the tabs that are not active i
 
 `#94979A` `commandCenter.foreground` (set by the theme), `#F0F3F6` drawn by VS Code at 60% over `#0A0C10` (`titleBar.activeBackground`)
 
+A default can pass a theme color through unchanged; its source still counts as a default. The groups follow these sources independently of the measured ratio.
+
 The three groups follow every color that has a part in the measure, the one under a transparent color included:
 
 - **Theme-defined colors:** nothing but keys and rules of the theme, or of the files that it includes.

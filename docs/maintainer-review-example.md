@@ -61,7 +61,7 @@ These results reach the minimums applied by the audit. They do not mean that the
 
 ### Theme colors combined with defaults (12)
 
-Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
+Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one. A default can pass a theme color through unchanged.
 
 | Check and measure | Text or element, then what is behind it |
 | --- | --- |

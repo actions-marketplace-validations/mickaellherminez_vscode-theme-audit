@@ -153,6 +153,15 @@ test('Where to start is absent with no failed contrast, including information be
   }
 });
 
+test('the mixed group explains unchanged default forwarding in general mode only', async () => {
+  for (const strict of [false, true]) {
+    const entry = await observe({ colors: { 'editor.background': '#101010', 'editor.foreground': '#101011' } }, { strict });
+    const part = entry.part('Contrast opportunities');
+    assert.ok(part.includes('Both the theme and defaults contribute to these measures.'));
+    assert.equal(part.includes('A default can pass a theme color through unchanged.'), !strict);
+  }
+});
+
 test('each contrast ratio below its minimum is given once, with its own measure, minimum and colors', async () => {
   for (const [file, options] of CASES) {
     const entry = await audit(file, options);

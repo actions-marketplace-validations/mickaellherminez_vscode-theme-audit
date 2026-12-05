@@ -310,7 +310,7 @@ function ways({ key, scope }: Levers): string {
   return [...(key ? ['A value in the `colors` of the theme would be used instead of a default.'] : []), ...(scope ? ['A rule of `tokenColors` would give such a scope its own color.'] : [])].join(' ');
 }
 
-const SITUATIONS: readonly { title: string; matches: (top: string, under: string) => boolean; text: string; step: (sources: Levers) => string }[] = [
+const SITUATIONS: readonly { title: string; matches: (top: string, under: string) => boolean; text: string; generalNote?: string; step: (sources: Levers) => string }[] = [
   {
     title: 'Theme-defined colors',
     matches: (top, under) => top === 'theme' && under === 'theme',
@@ -321,6 +321,7 @@ const SITUATIONS: readonly { title: string; matches: (top: string, under: string
     title: 'Theme colors combined with defaults',
     matches: (top, under) => top !== 'default' || under !== 'default',
     text: 'Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.',
+    generalNote: 'A default can pass a theme color through unchanged.',
     step: (sources) => `check ${[...(sources.key || !sources.scope ? ['whether each default suits the theme color that it is shown with'] : []), ...(sources.scope ? ['whether the text color suits the scopes that no rule colors'] : [])].join(', and ')}. ${ways(sources)}`.trim(),
   },
   {
@@ -342,14 +343,14 @@ export function* contrastOpportunities(observed: ObservedTheme, heading: (title:
   }
   yield `${String(below.length)} of the ${count(measured, 'measured contrast ratio')} ${below.length === 1 ? 'is' : 'are'} below the applied minimum. They are grouped by where their two colors come from.`;
   const left = new Set(below);
-  for (const { title, matches, text: situation, step } of SITUATIONS) {
+  for (const { title, matches, text: situation, generalNote, step } of SITUATIONS) {
     const group = [...left].filter(({ details: { colors } }) => matches(owner(colors[0]), owner(colors[1])));
     if (group.length === 0) continue;
     for (const entry of group) left.delete(entry);
     yield '';
     yield heading(`${title} (${String(group.length)})`);
     yield '';
-    yield situation;
+    yield `${situation}${!observed.strict && generalNote !== undefined ? ` ${generalNote}` : ''}`;
     yield '';
     // Two columns only: the names of the keys are long, and a wider table does not fit a page
     yield '| Check and measure | Text or element, then what is behind it |';
