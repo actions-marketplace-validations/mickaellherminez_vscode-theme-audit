@@ -69,7 +69,7 @@ export function withoutReviewAdditions(review: string, additions: readonly Revie
       require(color && background, 'a contrast row has no two composed colors');
       if (color !== background) continue;
       same += names.length;
-      const clear = /, transparent \(`#[\dA-F]{3}0`\)|, transparent \(`#[\dA-F]{6}00`\)/.test(top);
+      const clear = /, transparent \(`#[\dA-F]{3}0`\)|, transparent \(`#[\dA-F]{6}00`\)/i.test(top);
       const group = groups[textMinimum(left, names) ? 0 : 1];
       require(group, 'unknown kind');
       group.set(color, [...(group.get(color) ?? []), ...names.map((name) => `${name}${clear ? ' (fully transparent color)' : ''}`)]);

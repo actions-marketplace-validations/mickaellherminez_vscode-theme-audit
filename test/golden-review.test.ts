@@ -66,6 +66,12 @@ test('only the declared section and anchor are removed after their contents matc
   assert.equal(withoutReviewAdditions(after.replace('`Token: class selected`, `Semantic: type selected`, `Terminal ANSI BrightBlack`', '`Terminal ANSI BrightBlack`, `Semantic: type selected`, `Token: class selected`')), before);
 });
 
+test('transparent source colors are recognized in short and long hex, in either case', () => {
+  for (const color of ['#abc0', '#ABC0', '#123abc00', '#123ABC00', '#123aBc00']) {
+    assert.equal(withoutReviewAdditions(after.replace('#FFF0', color)), before.replace('#FFF0', color), color);
+  }
+});
+
 test('the review control rejects errors in the new section and keeps unrelated differences visible', () => {
   const mutations: readonly [string, string][] = [
     ['count', after.replace('5 of the 6 contrast ratios below', '4 of the 6 contrast ratios below')],
