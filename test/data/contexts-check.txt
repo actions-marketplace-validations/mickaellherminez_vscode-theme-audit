@@ -1,0 +1,261 @@
+# What each word of the check samples is (test/data/inspect/check/), written by hand after the table of the syntax
+# contexts was frozen (src/contexts.ts), and before any record of these samples. The rules are those of
+# docs/syntax-contexts.md. Each line gives the number of a line of the sample, then each of its words with its label.
+# A label is a category and a role, or one of the reasons of LEFT_OUT (test/contexts.ts) to leave the word out.
+
+check.ts
+1 Retries:comment.line jobs:same until:same they:same work:same
+2 import:import readFile:import from:import node:import fs:import promises:import
+4 export:modifier interface:keyword.declaration Job:class.declaration
+5 readonly:modifier id:property string:built-in-type
+6 attempts:property number:built-in-type
+9 type:keyword.declaration Handler:class.declaration job:variable.declaration Job:class.reference Promise:class.reference boolean:built-in-type
+11 enum:keyword.declaration State:class.declaration Waiting:variant Done:variant
+13 const:keyword.declaration MAX_ATTEMPTS:variable.declaration 3:number.literal
+14 const:keyword.declaration handlers:variable.declaration new:operator Map:creation string:built-in-type Handler:class.reference
+16 Waits:documentation before:documentation the:documentation next:documentation try:documentation
+17 const:keyword.declaration pause:function.declaration ms:variable.declaration number:built-in-type new:operator Promise:creation resolve:variable.declaration setTimeout:function.call resolve:variable.reference ms:variable.reference
+19 export:modifier class:keyword.declaration Queue:class.declaration
+20 private:modifier jobs:property Job:class.reference
+21 static:modifier empty:function.declaration Queue:class.reference return:keyword.control new:operator Queue:creation
+23 add:function.declaration job:variable.declaration Job:class.reference others:variable.declaration Job:class.reference number:built-in-type
+24 this:self jobs:property push:function.call job:variable.reference others:variable.reference newest:comment.line last:same
+25 return:keyword.control this:self jobs:property length:property
+28 async:modifier run:function.declaration logger:variable.declaration Console:class.reference Promise:class.reference State:class.reference
+29 while:keyword.control this:self jobs:property length:property 0:number.literal
+30 const:keyword.declaration next:variable.declaration this:self jobs:property shift:function.call
+31 if:keyword.control next:variable.reference break:keyword.control
+32 try:keyword.control
+33 const:keyword.declaration done:variable.declaration await:keyword.control handlers:variable.reference get:function.call next:variable.reference id:property next:variable.reference
+34 if:keyword.control done:variable.reference next:variable.reference attempts:property MAX_ATTEMPTS:variable.reference this:self jobs:property push:function.call next:variable.reference
+35 else:keyword.control logger:variable.reference info:function.call job:string.literal next:variable.reference id:property is:same done:same
+36 catch:keyword.control error:variable.declaration
+37 if:keyword.control error:variable.reference instanceof:operator TypeError:class.reference throw:keyword.control error:variable.reference
+38 console:variable.reference warn:function.call failed:string.literal error:variable.reference
+39 finally:keyword.control
+40 await:keyword.control pause:function.call 0.5:number.literal 1e3:number.literal
+43 return:keyword.control State:class.reference Done:variant
+47 async:modifier function:keyword.declaration main:function.declaration path:variable.declaration string:built-in-type Promise:class.reference void:built-in-type
+48 const:keyword.declaration text:variable.declaration await:keyword.control readFile:function.call path:variable.reference utf8:string.literal
+49 const:keyword.declaration queue:variable.declaration Queue:class.reference empty:function.call
+50 for:keyword.control const:keyword.declaration index:variable.declaration name:variable.declaration of:operator text:variable.reference split:function.call n:sign entries:function.call
+51 switch:keyword.control name:variable.reference
+52 case:keyword.control none:string.literal continue:keyword.control
+53 default:keyword.control queue:variable.reference add:function.call id:property name:variable.reference attempts:property index:variable.reference 2:number.literal
+56 let:keyword.declaration state:variable.declaration await:keyword.control queue:variable.reference run:function.call
+57 console:variable.reference log:function.call state:variable.reference State:class.reference Done:variant finished:string.literal stopped:string.literal
+60 main:function.call jobs:string.literal txt:same catch:function.call console:variable.reference error:property
+
+check.js
+1 Small:comment.line store:same for:same the:same settings:same of:same a:same page:same
+2 import:import report:import from:import log:import js:import
+4 const:keyword.declaration KEY:variable.declaration settings:string.literal
+5 const:keyword.declaration defaults:variable.declaration theme:property dark:string.literal size:property 14:number.literal beta:property false:built-in-constant
+6 let:keyword.declaration listeners:variable.declaration
+8 Reads:documentation the:documentation settings:documentation that:documentation were:documentation saved:documentation
+9 export:modifier function:keyword.declaration load:function.declaration storage:variable.declaration localStorage:variable.reference
+10 const:keyword.declaration saved:variable.declaration storage:variable.reference getItem:function.call KEY:variable.reference
+11 if:keyword.control saved:variable.reference null:built-in-constant return:keyword.control defaults:variable.reference
+12 try:keyword.control
+13 return:keyword.control defaults:variable.reference JSON:variable.reference parse:function.call saved:variable.reference
+14 catch:keyword.control error:variable.declaration
+15 report:function.call cannot:string.literal read:same KEY:variable.reference error:variable.reference message:property
+16 throw:keyword.control new:operator Error:creation bad:string.literal settings:same
+20 class:keyword.declaration Emitter:class.declaration
+21 static:modifier total:property 0:number.literal
+22 emit:function.declaration name:variable.declaration values:variable.declaration
+23 for:keyword.control const:keyword.declaration listener:variable.declaration of:operator listeners:variable.reference listener:variable.reference call:function.call null:built-in-constant name:variable.reference values:variable.reference
+27 class:keyword.declaration Settings:class.declaration extends:modifier Emitter:class.reference
+28 values:property load:function.call
+29 read:function.declaration name:variable.declaration return:keyword.control this:self values:property name:variable.reference
+31 write:function.declaration name:variable.declaration value:variable.declaration
+32 if:keyword.control name:variable.reference in:operator defaults:variable.reference typeof:operator value:variable.reference undefined:string.literal return:keyword.control false:built-in-constant
+33 this:self values:property name:variable.reference value:variable.reference
+34 this:self emit:function.call name:variable.reference value:variable.reference tells:comment.line the:same page:same
+35 return:keyword.control true:built-in-constant
+38 static:modifier create:function.declaration return:keyword.control new:operator Settings:creation
+41 const:keyword.declaration clamp:function.declaration value:variable.declaration low:variable.declaration high:variable.declaration Math:variable.reference min:function.call Math:variable.reference max:function.call value:variable.reference low:variable.reference high:variable.reference
+43 async:modifier function:keyword.declaration save:function.declaration settings:variable.declaration
+44 const:keyword.declaration body:variable.declaration JSON:variable.reference stringify:function.call settings:variable.reference
+45 const:keyword.declaration response:variable.declaration await:keyword.control fetch:function.call api:string.literal settings:same method:property PUT:string.literal body:property body:variable.reference
+46 while:keyword.control response:variable.reference ok:property break:keyword.control
+49 const:keyword.declaration settings:variable.declaration Settings:class.reference create:function.call
+50 listeners:variable.reference push:function.call name:variable.declaration if:keyword.control name:variable.reference beta:string.literal save:function.call settings:variable.reference
+51 do:keyword.control
+52 settings:variable.reference write:function.call size:string.literal clamp:function.call settings:variable.reference read:function.call size:string.literal 0x10:number.literal 8:number.literal 72:number.literal
+53 while:keyword.control settings:variable.reference read:function.call size:string.literal 0b11:number.literal
+54 var:keyword.declaration count:variable.declaration Number:class.reference parseInt:function.call 12px:string.literal 10:number.literal
+55 switch:keyword.control count:variable.reference
+56 case:keyword.control 12:number.literal delete:operator defaults:variable.reference beta:property break:keyword.control
+57 default:keyword.control count:variable.reference 1.5:number.literal
+
+check.py
+1 Counts:comment.line the:same words:same of:same text:same files:same
+2 import:import re:import
+3 import:import sys:import
+4 from:import collections:import import:import Counter:import
+5 from:import dataclasses:import import:import dataclass:import
+7 STOP_WORDS:variable.declaration the:string.literal a:string.literal of:string.literal
+8 MIN_LENGTH:variable.declaration 3:number.literal
+9 pattern:variable.declaration re:import compile:function.call r:sign w:regex
+12 dataclass:macro
+13 class:keyword.declaration Report:class.declaration
+14 The:documentation words:documentation of:documentation a:documentation file:documentation
+15 path:property str:built-in-type
+16 total:property int:built-in-type 0:number.literal
+18 def:keyword.declaration show:function.declaration self:self rows:variable.declaration limit:variable.declaration 10:number.literal reverse:variable.declaration False:built-in-constant
+19 rows:variable.declaration sorted:function.call rows:variable.reference key:property lambda:keyword.declaration row:variable.declaration row:variable.reference 1:number.literal reverse:property reverse:variable.reference
+20 for:keyword.control word:variable.declaration count:variable.declaration in:operator rows:variable.reference limit:variable.reference
+21 print:function.call f:sign word:variable.reference has:string.literal count:variable.reference
+24 class:keyword.declaration EmptyFile:class.declaration ValueError:class.reference
+25 Raised:documentation for:documentation a:documentation file:documentation without:documentation text:documentation
+28 def:keyword.declaration read:function.declaration path:variable.declaration str:built-in-type list:built-in-type str:built-in-type
+29 with:keyword.control open:function.call path:variable.reference encoding:property utf:string.literal 8:same as:operator source:variable.declaration
+30 text:variable.declaration source:variable.reference read:function.call
+31 if:keyword.control not:operator text:variable.reference
+32 raise:keyword.control EmptyFile:creation path:variable.reference
+33 return:keyword.control text:variable.reference split:function.call n:sign
+36 def:keyword.declaration words:function.declaration lines:variable.declaration minimum:variable.declaration MIN_LENGTH:variable.reference
+37 for:keyword.control line:variable.declaration in:operator lines:variable.reference
+38 for:keyword.control match:variable.declaration in:operator pattern:variable.reference finditer:function.call line:variable.reference
+39 word:variable.declaration match:variable.reference group:function.call lower:function.call
+40 if:keyword.control len:function.call word:variable.reference minimum:variable.reference or:operator word:variable.reference in:operator STOP_WORDS:variable.reference
+41 continue:keyword.control
+42 elif:keyword.control word:variable.reference end:string.literal
+43 break:keyword.control
+44 yield:keyword.control word:variable.reference
+47 async:modifier def:keyword.declaration fetch:function.declaration session:variable.declaration url:variable.declaration
+48 return:keyword.control await:keyword.control session:variable.reference get:function.call url:variable.reference
+51 def:keyword.declaration main:function.declaration paths:variable.declaration
+52 totals:variable.declaration Counter:creation
+53 index:variable.declaration 0:number.literal
+54 while:keyword.control index:variable.reference len:function.call paths:variable.reference
+55 try:keyword.control
+56 found:variable.declaration list:built-in-type words:function.call read:function.call paths:variable.reference index:variable.reference
+57 except:keyword.control OSError:class.reference EmptyFile:class.reference as:operator error:variable.declaration
+58 print:function.call skipped:string.literal error:variable.reference the:comment.line next:same file:same may:same work:same
+59 else:keyword.control
+60 totals:variable.reference update:function.call found:variable.reference
+61 finally:keyword.control
+62 index:variable.reference 1:number.literal
+63 share:variable.declaration 100:number.literal 0.5:number.literal
+64 return:keyword.control totals:variable.reference share:variable.reference
+67 if:keyword.control __name__:variable.reference __main__:string.literal
+68 main:function.call sys:import argv:property 1:number.literal
+
+check.rs
+1 Parses:comment.line a:same small:same configuration:same file:same
+2 use:import std:import collections:import HashMap:import
+3 use:import std:import fs:import
+5 const:keyword.declaration MAX_DEPTH:variable.declaration usize:built-in-type 8:number.literal
+6 const:keyword.declaration SEPARATOR:variable.declaration str:built-in-type equals:string.literal
+8 One:documentation value:documentation of:documentation the:documentation file:documentation
+9 derive:macro Debug:macro Clone:macro
+10 pub:modifier enum:keyword.declaration Value:class.declaration
+11 Text:variant String:class.reference
+12 Number:variant f64:built-in-type
+15 trait:keyword.declaration Describe:class.declaration
+16 fn:keyword.declaration describe:function.declaration self:self String:class.reference
+19 pub:modifier struct:keyword.declaration Config:class.declaration a:type-parameter
+20 name:property a:type-parameter str:built-in-type
+21 values:property HashMap:class.reference String:class.reference Value:class.reference
+24 impl:modifier a:type-parameter Config:class.reference a:type-parameter
+25 pub:modifier fn:keyword.declaration new:function.declaration title:variable.declaration a:type-parameter str:built-in-type Self:self
+26 Self:self name:property title:variable.reference values:property HashMap:class.reference new:function.call
+29 fn:keyword.declaration insert:function.declaration mut:modifier self:self line:variable.declaration str:built-in-type depth:variable.declaration usize:built-in-type Result:class.reference String:class.reference
+30 if:keyword.control depth:variable.reference MAX_DEPTH:variable.reference
+31 return:keyword.control Err:variant String:class.reference from:function.call too:string.literal deep:same
+33 let:keyword.declaration key:variable.declaration raw:variable.declaration line:variable.reference split_once:function.call SEPARATOR:variable.reference ok_or:function.call no:string.literal separator:same
+34 let:keyword.declaration value:variable.declaration match:keyword.control raw:variable.reference trim:function.call parse:function.call f64:built-in-type
+35 Ok:variant number:variable.declaration Value:class.reference Number:variant number:variable.reference
+36 Err:variant _:blank Value:class.reference Text:variant raw:variable.reference to_string:function.call
+38 self:self values:property insert:function.call key:variable.reference to_string:function.call value:variable.reference the:comment.line last:same one:same wins:same
+39 Ok:variant
+43 impl:modifier Describe:class.reference for:modifier Config:class.reference _:type-parameter
+44 fn:keyword.declaration describe:function.declaration self:self String:class.reference
+45 format:macro has:string.literal values:same self:self name:property self:self values:property len:function.call
+49 fn:keyword.declaration largest:function.declaration T:type-parameter PartialOrd:class.reference Copy:class.reference items:variable.declaration T:type-parameter Option:class.reference T:type-parameter
+50 let:keyword.declaration mut:modifier best:variable.declaration items:variable.reference first:function.call
+51 for:keyword.control item:variable.declaration in:operator items:variable.reference iter:function.call skip:function.call 1:number.literal
+52 while:keyword.control item:variable.reference best:variable.reference
+53 best:variable.reference item:variable.reference
+54 break:keyword.control
+57 Some:variant best:variable.reference
+60 fn:keyword.declaration run:function.declaration path:variable.declaration str:built-in-type Result:class.reference usize:built-in-type String:class.reference
+61 let:keyword.declaration text:variable.declaration fs:import read_to_string:function.call path:variable.reference map_err:function.call error:variable.declaration error:variable.reference to_string:function.call
+62 let:keyword.declaration mut:modifier config:variable.declaration Config:class.reference new:function.call main:string.literal
+63 let:keyword.declaration mut:modifier count:variable.declaration 0:number.literal
+64 loop:keyword.control
+65 let:keyword.declaration Some:variant line:variable.declaration text:variable.reference lines:function.call nth:function.call count:variable.reference else:keyword.control break:keyword.control
+66 config:variable.reference insert:function.call line:variable.reference 0x02:number.literal
+67 count:variable.reference 1:number.literal
+69 let:keyword.declaration half:variable.declaration 0.5_f64:number.literal count:variable.reference as:operator f64:built-in-type
+70 let:keyword.declaration double:function.declaration n:variable.declaration f64:built-in-type n:variable.reference 2.0:number.literal
+71 println:macro half:string.literal double:function.call half:variable.reference
+72 if:keyword.control let:keyword.declaration Some:variant value:variable.declaration config:variable.reference values:property get:function.call port:string.literal
+73 drop:function.call value:variable.reference clone:function.call
+74 else:keyword.control if:keyword.control largest:function.call 1:number.literal 2:number.literal is_none:function.call
+75 return:keyword.control Err:variant config:variable.reference describe:function.call
+77 Ok:variant count:variable.reference
+
+check.go
+1 Serves:comment.line the:same pages:same of:same a:same folder:same
+2 package:import main:import
+4 import:import
+5 errors:import
+6 fmt:import
+7 os:import
+8 strings:import
+9 time:import
+12 const:keyword.declaration
+13 maxPages:variable.declaration 50:number.literal
+14 prefix:variable.declaration page:string.literal
+17 var:keyword.declaration errMissing:variable.declaration errors:import New:function.call missing:string.literal page:same
+19 Store:documentation finds:documentation a:documentation page:documentation by:documentation its:documentation name:documentation
+20 type:keyword.declaration Store:class.declaration interface:keyword.declaration
+21 Find:function.declaration name:variable.declaration string:built-in-type Page:class.reference error:built-in-type
+24 type:keyword.declaration Page:class.declaration struct:keyword.declaration
+25 Title:property string:built-in-type
+26 Size:property int64:built-in-type
+29 type:keyword.declaration Folder:class.declaration map:built-in-type string:built-in-type Page:class.reference
+31 func:keyword.declaration f:variable.declaration Folder:class.reference Find:function.declaration name:variable.declaration string:built-in-type Page:class.reference error:built-in-type
+32 page:variable.declaration ok:variable.declaration f:variable.reference name:variable.reference
+33 if:keyword.control ok:variable.reference
+34 return:keyword.control nil:built-in-constant errMissing:variable.reference
+36 return:keyword.control page:variable.reference nil:built-in-constant
+39 func:keyword.declaration p:variable.declaration Page:class.reference Rename:function.declaration title:variable.declaration string:built-in-type parts:variable.declaration string:built-in-type
+40 p:variable.reference Title:property strings:import TrimSpace:function.call title:variable.reference strings:import Join:function.call parts:variable.reference and:string.literal
+43 func:keyword.declaration load:function.declaration names:variable.declaration string:built-in-type folder:variable.declaration Folder:class.reference err:variable.declaration error:built-in-type
+44 folder:variable.reference make:function.call Folder:class.reference len:function.call names:variable.reference
+45 for:keyword.control index:variable.declaration name:variable.declaration range:keyword.control names:variable.reference
+46 if:keyword.control index:variable.reference maxPages:variable.reference strings:import HasPrefix:function.call name:variable.reference prefix:variable.reference
+47 continue:keyword.control
+49 folder:variable.reference name:variable.reference Page:creation Title:property name:variable.reference Size:property 0x10:number.literal
+51 defer:keyword.control fmt:import Println:function.call loaded:string.literal len:function.call folder:variable.reference at:comment.line the:same end:same
+52 return:keyword.control folder:variable.reference nil:built-in-constant
+55 func:keyword.declaration watch:function.declaration store:variable.declaration Store:class.reference done:variable.declaration chan:modifier bool:built-in-type
+56 wait:variable.declaration 1.5:number.literal
+57 for:keyword.control i:variable.declaration 0:number.literal i:variable.reference 3:number.literal i:variable.reference
+58 page:variable.declaration err:variable.declaration store:variable.reference Find:function.call first:string.literal
+59 switch:keyword.control
+60 case:keyword.control errors:import Is:function.call err:variable.reference errMissing:variable.reference
+61 fmt:import Fprintf:function.call os:import Stderr:variable.reference try:string.literal d:sign n:sign i:variable.reference
+62 case:keyword.control page:variable.reference nil:built-in-constant
+63 page:variable.reference Rename:function.call index:string.literal
+64 break:keyword.control
+65 default:keyword.control
+66 panic:function.call err:variable.reference
+69 time:import Sleep:function.call time:import Duration:class.reference wait:variable.reference time:import Second:variable.reference
+70 done:variable.reference true:built-in-constant
+73 func:keyword.declaration main:function.declaration
+74 done:variable.declaration make:function.call chan:modifier bool:built-in-type
+75 folder:variable.declaration err:variable.declaration load:function.call os:import Args:variable.reference 1:number.literal
+76 if:keyword.control err:variable.reference nil:built-in-constant
+77 go:keyword.control watch:function.call folder:variable.reference done:variable.reference
+78 else:keyword.control
+79 return:keyword.control
+81 select:keyword.control
+82 case:keyword.control done:variable.reference
+83 case:keyword.control time:import After:function.call 5:number.literal time:import Second:variable.reference
+85 double:function.declaration func:keyword.declaration n:variable.declaration int:built-in-type int:built-in-type return:keyword.control n:variable.reference 2:number.literal
+86 fmt:import Println:function.call double:function.call 21:number.literal

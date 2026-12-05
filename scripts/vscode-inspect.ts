@@ -6,17 +6,19 @@
 //   node scripts/vscode-inspect.ts [options] <output.json> <samples folder> <extension folder>...
 //
 //   --theme <label> Only record this theme (repeatable; default: every theme of the extensions)
+//   --places        Also write every place read, with its token. Without it, the record has each distinct token once.
 //   --code <path>   The VS Code executable (default on macOS: /Applications/Visual Studio Code.app/Contents/MacOS/Code)
 //   --work <folder> Where to make the temporary profile (default: the temporary folder of the system). The path of
 //                   the IPC socket of VS Code, in this folder, must stay under 104 characters.
 //   --port <port>   The local port for remote debugging (default 9338)
 //
 // VS Code runs as for scripts/vscode-oracle.ts (scripts/vscode-run.ts): a temporary profile, deleted at the end, and
-// the extensions loaded from copies without their code. It opens a copy of the samples folder. Each file is opened
-// with Quick Open, then read from its first line, one page of the window after the other: the widget is opened with a
-// key binding of the temporary profile, and each word, and each run of other characters, is clicked, so that the widget
-// shows its token. The lines read must be all those of the file, or the script stops. The window must stay open until
-// the script ends. The record is written before VS Code stops and its folder is deleted.
+// the extensions loaded from copies without their code. It opens a copy of the files of the samples folder, without its
+// subfolders. Each file is opened with Quick Open, then read from its first line, one page of the window after the
+// other: the widget is opened with a key binding of the temporary profile, and each word, and each run of other
+// characters, is clicked, so that the widget shows its token. The lines read must be all those of the file, or the
+// script stops. The window must stay open until the script ends. The record is written before VS Code stops and its
+// folder is deleted.
 
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -30,6 +32,7 @@ const { values: options, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     theme: { type: 'string', multiple: true },
+    places: { type: 'boolean', default: false },
     code: { type: 'string', default: MACOS_CODE },
     work: { type: 'string', default: tmpdir() },
     port: { type: 'string', default: '9338' },
@@ -37,7 +40,7 @@ const { values: options, positionals } = parseArgs({
 });
 const [output, samples, ...folders] = positionals;
 if (!output || !samples || folders.length === 0) {
-  process.stderr.write('Usage: node scripts/vscode-inspect.ts [--theme <label>]... [--code <path>] [--work <folder>] [--port <port>] <output.json> <samples folder> <extension folder>...\n');
+  process.stderr.write('Usage: node scripts/vscode-inspect.ts [--theme <label>]... [--places] [--code <path>] [--work <folder>] [--port <port>] <output.json> <samples folder> <extension folder>...\n');
   process.exit(2);
 }
 
@@ -102,8 +105,9 @@ for (const label of options.theme ?? []) {
 }
 
 const workspace = join(work, 'samples');
-cpSync(samples, workspace, { recursive: true });
-const files = readdirSync(workspace).filter((name) => !name.startsWith('.')).sort();
+mkdirSync(workspace);
+const files = readdirSync(samples, { withFileTypes: true }).filter((entry) => entry.isFile() && !entry.name.startsWith('.')).map(({ name }) => name).sort();
+for (const name of files) cpSync(join(samples, name), join(workspace, name));
 
 // Start on a built-in theme: at startup, VS Code applies the setting before it loads the extensions
 writeSettings('Default High Contrast');
@@ -316,15 +320,21 @@ async function readFile(session: Session, file: string): Promise<Token[]> {
   return tokens;
 }
 
-/** One token for each language, scopes and semantic token, unless VS Code showed them in two styles. */
-function distinct(tokens: Token[]): Token[] {
-  const seen = new Set<string>();
-  return tokens.filter((token) => {
+/**
+ * One token for each language, scopes and semantic token, unless VS Code showed them in two styles. With them, every
+ * place of each file: its line, column and text, and the position of its token in the list.
+ */
+function distinct(all: Token[]): { tokens: Token[]; files: Record<string, [number, number, string, number][]> } {
+  const seen = new Map<string, number>();
+  const tokens: Token[] = [];
+  const files: Record<string, [number, number, string, number][]> = {};
+  for (const token of all) {
     const key = JSON.stringify([token.language, token.scopes, token.semantic, token.foreground, token.shown]);
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+    const index = seen.get(key) ?? tokens.push(token) - 1;
+    seen.set(key, index);
+    (files[token.file] ??= []).push([token.line, token.column, token.text, index]);
+  }
+  return { tokens, files };
 }
 
 const themes = [];
@@ -356,7 +366,7 @@ try {
       process.stderr.write(`${entry.label}: ${name}, ${String(found.length)} places, ${String(semantic)} with a semantic token\n`);
     }
     const { id, version: extensionVersion, label, path, uiTheme } = entry;
-    themes.push({ id, version: extensionVersion, label, path, uiTheme, places: tokens.length, tokens: distinct(tokens) });
+    themes.push({ id, version: extensionVersion, label, path, uiTheme, places: tokens.length, ...distinct(tokens) });
   }
   // One token per line, to read the file and its diffs
   const lines = [
@@ -364,10 +374,10 @@ try {
     `  "vscode": ${JSON.stringify({ version, commit, platform: process.platform })},`,
     `  "settings": ${JSON.stringify(EDITOR_SETTINGS)},`,
     '  "themes": [',
-    themes.map(({ tokens, ...theme }) => [
+    themes.map(({ tokens, files: read, ...theme }) => [
       `    ${JSON.stringify(theme).slice(0, -1)}, "tokens": [`,
       tokens.map((token) => `      ${JSON.stringify(token)}`).join(',\n'),
-      '    ]}',
+      ...(options.places ? ['    ], "files": {', Object.entries(read).map(([name, places]) => `      ${JSON.stringify(name)}: ${JSON.stringify(places)}`).join(',\n'), '    }}'] : ['    ]}']),
     ].join('\n')).join(',\n'),
     '  ]',
     '}',

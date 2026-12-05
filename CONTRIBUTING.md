@@ -94,6 +94,43 @@ The script turns off what VS Code draws over the token colors, so that the text 
 - only the TypeScript server gives semantic tokens here: Python, JSON and Markdown have none without other extensions;
 - the record comes from the version of VS Code that ran the script, which must be the pinned release (the test checks it). To record again after a change of the pinned release, run the script, read the diff of `test/data/vscode-inspect.json`, and run `npm run test:corpus`. To go back, check out the previous file from git.
 
+### Syntax contexts
+
+`src/contexts.ts` is the table of the syntax contexts: for each category of code, each role (a declaration, a call...) and each of five languages, the TextMate scopes and the semantic token that VS Code gives. [docs/syntax-contexts.md](docs/syntax-contexts.md) shows it and says what each role is. The audit does not use it yet, and `src/index.ts` does not export it ([#68](https://github.com/mickaellherminez/vscode-theme-audit/issues/68)).
+
+No stack of scopes is written by hand:
+
+1. `test/data/inspect/contexts/` has one sample of common code for each language.
+2. `test/data/vscode-contexts.json` is what VS Code 1.147.0 showed on these samples, with the five themes above. `scripts/vscode-inspect.ts` writes it with the option `--places`, which adds every place read to the distinct tokens. The script only opens the files of the samples folder itself, so this folder does not change the record of `test/data/inspect/`.
+3. `CONTEXT_PLACES`, in `test/contexts.ts`, names the words of the samples to keep, by category and role.
+4. `scripts/contexts.ts` copies the scopes and the semantic tokens of these words from the record to `src/contexts.ts` and `docs/syntax-contexts.md`. Do not edit these two files by hand.
+
+```sh
+# With the extensions of ../vti, extracted as above. About 2 minutes per theme, with the window open and without clicks.
+node scripts/vscode-inspect.ts --places --work ../vti/tmp \
+  --theme 'One Dark Pro' --theme 'Night Owl' --theme 'Catppuccin Latte' --theme 'Tokyo Night Light' --theme 'GitHub Dark High Contrast' \
+  test/data/vscode-contexts.json test/data/inspect/contexts ../vti/*/extension
+node scripts/contexts.ts
+```
+
+`test/contexts.test.ts` checks that the record has every word of the samples, that both files are what the script writes, that each context is at its places in the record whatever the theme, and that the seven categories have their roles in the five languages. `test/corpus/inspect.test.ts` gives every scope and semantic token of the record to the package, and checks that it finds the color and the font style of VS Code. On December 5, 2026, with VS Code 1.147.0 on macOS: 4,346 places, 2,015 distinct tokens, 0 difference.
+
+**The check samples.** The table only says what VS Code gives to the code of its own samples. Five other samples, in `test/data/inspect/check/`, say how well it stands for other code:
+
+- They were written after the commit that froze the table, so that no context is chosen to suit them.
+- `test/data/contexts-check.txt` says what each of their words is: a category and a role, or why it is left out. It was written by hand, with the rules of `docs/syntax-contexts.md`, before VS Code showed the samples. A test refuses a word without a label.
+- `test/data/vscode-contexts-check.json` is what VS Code showed on them, with the same command as above, for `test/data/vscode-contexts-check.json test/data/inspect/check`. On December 5, 2026: 11,109 places, 3,928 distinct tokens, 0 difference.
+- `test/data/contexts-check.json` compares each word that has a category with the contexts of the same category, role and language, in the 178 themes of the corpus: 95.7% of the comparisons give the same color. It also has each exception. `REASONS`, in `test/contexts.ts`, says why each one exists, and a test refuses an exception without a reason. `test/corpus/contexts.test.ts` computes the whole file again.
+
+```sh
+npm run corpus
+node scripts/contexts.ts --check   # also writes test/data/contexts-check.json again
+```
+
+95.7% is a measure, not a target. Do not change the table to remove an exception of these samples: they would no longer check it. If the table must change for another reason after they were seen, write new samples after the change, with other code, and replace these.
+
+To change the table, change its samples or `CONTEXT_PLACES`, record again if a sample changed, run `node scripts/contexts.ts --check`, and read the diff of the files that it writes. To go back, check out `src/contexts.ts`, `docs/syntax-contexts.md`, `test/contexts.ts`, `test/data/inspect/`, and the files `vscode-contexts*.json` and `contexts-check.*` of `test/data/` from git, together.
+
 ## Default colors
 
 A theme almost never sets all the workbench colors. For a key it leaves out, VS Code shows the default that the key was registered with (`registerColor` in its sources): one value per theme type (light, dark, high contrast dark, high contrast light), which is a color, the id of another color, a transform of other colors (`transparent`, `darken`, `oneOf`...), or nothing. `src/colors.ts` ports how VS Code resolves them: `Color` of `color.ts`, `resolveColorValue` and `executeTransform` of `colorUtils.ts`, `getColor` and `defines` of `colorThemeData.ts`, and the `contributes.colors` of an extension (`colorExtensionPoint.ts`).
@@ -361,14 +398,14 @@ To go back, check out `test/corpus/` from git and run `npm run test:corpus`: the
 | `npm run build:action` | Bundles the GitHub Action and its licenses into `action/dist/`, tracked in Git and excluded from the npm package |
 | `npm run check:action` | Builds the action in memory and compares it with the shipped files without changing them |
 | `npm run test:action` | Runs the shipped action from an isolated folder without `node_modules` or the repository sources; also checks VSIX extraction and licenses |
-| `npm run test:package` | Builds, then checks the content of the package that npm would publish (`test/package/`): `dist/`, the JSON schema, README, LICENSE, CHANGELOG and THIRD-PARTY-NOTICES only, under 140 kB (580 kB unpacked) |
+| `npm run test:package` | Builds, then checks the content of the package that npm would publish (`test/package/`): `dist/`, the JSON schema, README, LICENSE, CHANGELOG and THIRD-PARTY-NOTICES only, under 150 kB (600 kB unpacked) |
 | `npm run check` | Lint, types, source tests, npm build and package tests, then action reproducibility and isolated action tests; it does not rewrite the shipped action |
 | `npm run test:corpus` | The corpus test, after downloading what the cache lacks |
 | `node scripts/golden.ts --check` | Runs the scenarios of the golden tests with the published 0.2.2, and checks that `test/data/golden/0.2.2/` still gives its outputs (needs the network) |
 
 The [CI workflow](.github/workflows/ci.yml) runs them on every push and pull request, on Linux, Windows and macOS, with Node.js 22 and 24: theme authors use all three, and paths (`include`, `tokenColors` as a file, extension folders) differ between them. It also runs the built command. Its corpus job runs on the same systems, and keeps the `.vsix` files in a GitHub Actions cache, downloaded again only when `extensions.json` changes. `.gitattributes` keeps line feeds in every text file, so that Windows checks out the same bytes as the other systems.
 
-The size limit of the package is in `test/package/package.test.ts` (`MAX_SIZE`, `MAX_UNPACKED_SIZE`): 140 kB, raised from 120 kB for the maintainer review of 0.2.2. When the package grows on purpose, raise it in the same pull request and say why; `npm pack --dry-run` gives the sizes. A file added to the package (`files` in `package.json`) is added to the list of that test.
+The size limit of the package is in `test/package/package.test.ts` (`MAX_SIZE`, `MAX_UNPACKED_SIZE`): 150 kB, raised from 140 kB for the table of the [syntax contexts](#syntax-contexts). Version 0.2.2 raised it from 120 kB for the maintainer review. When the package grows on purpose, raise it in the same pull request and say why; `npm pack --dry-run` gives the sizes. A file added to the package (`files` in `package.json`) is added to the list of that test.
 
 The [CodeQL workflow](.github/workflows/codeql.yml) looks for security problems in the TypeScript code and in the workflows, on every pull request to `main`, on `main` and every Monday. Its results are in the Security tab.
 
@@ -447,6 +484,7 @@ npm never allows a version number to be used again, even after it is removed. To
 | [docs/checks.md](docs/checks.md) | Theme authors | Every check, its keys, its minimum and its references |
 | [docs/report-format.md](docs/report-format.md) | CI and scripts | The JSON report, field by field |
 | [docs/github-action.md](docs/github-action.md) | Theme authors and maintainers | Action inputs, outputs, demonstration, fixed versions, Marketplace publication and removal |
+| [docs/syntax-contexts.md](docs/syntax-contexts.md) | Theme authors and contributors | What VS Code gives to the syntax of five languages, by category and role. Written by `scripts/contexts.ts` |
 | [docs/pilot.md](docs/pilot.md) | Pilot participants and maintainers | Private reports, shared questions, aggregate findings, completion and withdrawal |
 | [CHANGELOG.md](CHANGELOG.md) | Everyone | The changes of each release |
 | This file | Contributors | How the package follows VS Code, and how it is tested |
