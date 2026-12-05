@@ -122,6 +122,10 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('modern-ui-text-strict', [`${FIXTURES}/modern-ui`, '--strict'], 'text', 1),
   scenario('modern-ui-json', [`${FIXTURES}/modern-ui`, '--json'], 'json', 1),
   scenario('modern-ui-markdown', [`${FIXTURES}/modern-ui`, '--format=markdown'], 'markdown', 1),
+  // Four themes whose rules color some syntax contexts only: declarations in some languages, constants, parameters, a
+  // transparent comment and semantic colors. In general mode, the control computes each context again
+  scenario('syntax-json', ['test/data/syntax', '--json'], 'json', 1),
+  scenario('syntax-json-strict', ['test/data/syntax', '--json', '--strict'], 'json', 1),
   // An extension with its own .vscode-theme-audit.json, a theme that can be read and one that cannot: exit code 2,
   // with the report
   scenario('unreadable-theme-text', [`${FIXTURES}/extension`], 'text', 2),

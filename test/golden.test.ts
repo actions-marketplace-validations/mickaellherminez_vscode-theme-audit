@@ -188,7 +188,7 @@ const shown = (args: readonly string[]) => args.map((arg) => (arg === '' || /\s/
 const where = (scenario: Scenario) => (scenario.cwd === '.' ? '' : ` (in ${scenario.cwd})`);
 
 test(`without a rule, the control expects the outputs and the exit codes of ${REFERENCE.version} in general mode`, () => {
-  assert.equal(GENERAL.length, 28);
+  assert.equal(GENERAL.length, 29);
   for (const scenario of GENERAL) {
     const { exitCode, stdout } = reference(scenario);
     const json = jsonScenario(scenario);
