@@ -20,11 +20,12 @@ A measure below a minimum does not establish non-conformance with WCAG: whether 
 
 ## Its parts
 
-With several themes, a table gives them with a number, and each theme has the first five parts. The others are common.
+With several themes, a table gives them with a number. Each theme has the parts from “At a glance” through “Additional observations”; “Where to start” appears only when a contrast ratio is below its applied minimum. The others are common.
 
 | Part | What it gives |
 | --- | --- |
 | At a glance | How many results of each kind: contrast ratios, styles, color pairs, results of a pair in a vision, and, in strict mode, color differences and required keys. Each kind says how many are at or above the minimum, below it, below it and ignored, below it for information, or not measured. Their totals never mix |
+| Where to start | The failed contrast ratios whose two composed colors are identical: text first, then borders, icons and indicators, grouped by color. Fully transparent colors are marked. If none has identical colors, one sentence says so. A link leads to “Before changing a color” when that subsection exists |
 | What already works well | Main measures that reach their minimum (text, cursor, focus...), and groups where each result was measured and reaches it. A group with one result below its minimum or not measured is not there, even when the configuration ignores it |
 | Contrast opportunities | Each contrast ratio below its minimum, with the two colors measured and their sources, in three groups: theme-defined colors, theme colors combined with defaults, and default-provided colors. When a key also colors something that its name does not say, the row says it: `debugConsole.infoForeground` is the color of the standard output of a debugged program too. A suggested next step for each group. Then the keys and rules that several of them use: changing one may affect all of them |
 | Color distinction observations | The pairs below the minimum CIEDE2000 difference, with each of their results: normal vision, and protanopia, deuteranopia and tritanopia, simulated. The pairs that share one rule, or that no rule colors, are together. In general mode, each syntax pair names the two contexts compared ([below](#the-syntax-in-general-mode)) |
@@ -34,6 +35,8 @@ With several themes, a table gives them with a number, and each theme has the fi
 | Methodology and limitations | How the colors are resolved and compared, which display of VS Code is measured (in general mode, the Modern UI with its default tab style and the AI features), what VS Code does to the colors, such as the correction of the text of the terminal, and what the audit does not cover. In general mode: the languages and roles of the syntax colors, the semantic colors, and the grammars that the extension injects |
 | Technical audit result | The status, the exit code and the results that block under the current policy, as in a CI, without the exceptions and the information. Then the warnings |
 | How to reproduce this review | The commands for the same review, and what each SHA-256 covers |
+
+“Where to start” is an addition of 0.3.0, in both general and strict mode. It is a reading aid: every listed result stays in “Contrast opportunities” with its measure, applied minimum and sources. Results ignored by the configuration, information and missing colors are excluded. A fully transparent border can be intentional; the list asks for no change.
 
 ## How to read a source
 

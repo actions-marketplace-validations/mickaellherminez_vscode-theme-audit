@@ -116,7 +116,7 @@ function part(markdown: string, heading: string): string {
   return lines.slice(start + 1, end < 0 ? undefined : end).join('\n');
 }
 
-const SECTIONS = ['At a glance', 'What already works well', 'Contrast opportunities', 'Color distinction observations', 'Additional observations'];
+const SECTIONS = ['At a glance', 'Where to start', 'What already works well', 'Contrast opportunities', 'Color distinction observations', 'Additional observations'];
 const COMMON = ['Understanding the findings', 'Methodology and limitations', 'Technical audit result', 'How to reproduce this review'];
 
 test('one theme has one level of parts, in the order of reading, with the technical result near the end', async () => {
@@ -158,6 +158,19 @@ test('several themes have a table with their own numbers and links, then each it
   assert.match(rows[4] ?? '', /^\| 5 \| \[Oracle Dark\]\(#theme-5\) \| dark \| `dark\.json` \| 15 of 246 \| 21 of 37 \|$/);
   const strict = await run([ORACLE, '--strict', ...MAINTAINER]);
   assert.ok(strict.out.includes('| dark | `themes/dark.json` | 3 of 15 | 0 of 0 |'), 'nothing measured is not zero below');
+});
+
+test('Where to start links to a unique Before changing a color anchor in its own theme', async () => {
+  const { out } = await run([DARK, DARK, 'test/data/365/themes/365-01-hc-light-theme.json', ...MAINTAINER]);
+  assert.equal(out.split('\n### Where to start\n').length - 1, 2);
+  const anchors = [...out.matchAll(/<a id="([^"]*before-changing)"><\/a>/g)].map((match) => match[1]);
+  assert.deepEqual(anchors, ['theme-1-before-changing', 'theme-2-before-changing']);
+  for (const i of [1, 2]) {
+    const theme = part(out, `## ${String(i)}. Oracle Dark (dark)`);
+    assert.ok(theme.includes(`[before changing a color](#theme-${String(i)}-before-changing)`));
+    assert.ok(theme.includes(`<a id="theme-${String(i)}-before-changing"></a>\n\n#### Before changing a color`));
+  }
+  assert.doesNotMatch(part(out, '## 3. 365 01-January High Contrast Light (high contrast light)'), /Where to start|before-changing/);
 });
 
 test('the identification gives the extension, the configuration and what was audited, without the folders of the computer', async () => {

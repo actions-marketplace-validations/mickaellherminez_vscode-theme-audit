@@ -5,7 +5,9 @@
 
 import { DISTINCT_PAIRS, distinctionArea } from './audit.ts';
 import type { Check, Distinction } from './audit.ts';
+import { parse } from './color.ts';
 import type { SyntaxContext } from './contexts.ts';
+import { MINIMUMS } from './details.ts';
 import type { Area, AuditDetails, CheckDetails, ContextValue, DistinctionDetails, Minimum, OtherRole, TracedColor } from './details.ts';
 import { formatMeasure, pairCounts, wouldFail } from './presentation.ts';
 import { asked, code, count, describe, keyOrigin, levers, list, meanings, minimums, owner, prose, reference, root, shown } from './provenance.ts';
@@ -196,6 +198,47 @@ export function* atAGlance(observed: ObservedTheme): Generator<string> {
   }
 }
 
+// ----- Where to start
+
+/** Classify the text by its rule, including text with a project minimum of 3:1. */
+const TEXT_MINIMUMS: ReadonlySet<Minimum> = new Set([
+  MINIMUMS.text, MINIMUMS.textHighContrast, MINIMUMS.textStrict, MINIMUMS.consoleSelectedText,
+  MINIMUMS.ansiBlack, MINIMUMS.syntaxSelected, MINIMUMS.gitIgnored, MINIMUMS.gitSelected,
+]);
+
+function fullyTransparent({ color, source }: TracedColor): boolean {
+  if (color !== undefined && parse(color).alpha === 0) return true;
+  switch (source.kind) {
+    case 'composed':
+    case 'dimmed':
+    case 'terminal': return fullyTransparent(source.color);
+    case 'fallback': return fullyTransparent(source.used);
+    default: return false;
+  }
+}
+
+/** A reading aid for identical composed colors, without removing their results from the complete tables. */
+export function whereToStart(observed: ObservedTheme, sharedLink?: string): string[] {
+  const below = measuredAs(observedChecks(observed), 'contrast').filter(isBelow);
+  if (below.length === 0) return [];
+  const same = below.filter(({ check: { colors } }) => colors !== undefined && colors[0] === colors[1]);
+  const lines: string[] = [];
+  if (same.length === 0) lines.push(`None of the ${count(below.length, 'contrast ratio')} below the applied minimum has two identical colors.`);
+  else {
+    lines.push(`${String(same.length)} of the ${count(below.length, 'contrast ratio')} below the applied minimum ${same.length === 1 ? 'has' : 'have'} two identical colors: the text or the element cannot be seen against what the audit puts behind it.`, '');
+    for (const [name, text] of [['Text', true], ['Borders, icons and indicators', false]] as const) {
+      const colors = new Map<string, string[]>();
+      for (const { check, details } of same.filter(({ details }) => TEXT_MINIMUMS.has(details.minimum) === text)) {
+        const color = check.colors?.[0] ?? '';
+        colors.set(color, [...(colors.get(color) ?? []), `${code(check.label)}${fullyTransparent(details.colors[0]) ? ' (fully transparent color)' : ''}`]);
+      }
+      if (colors.size > 0) lines.push(`- **${name}:** ${[...colors].map(([color, labels]) => `${labels.join(', ')}, shown in ${code(color)}`).join('; ')}.`);
+    }
+  }
+  if (sharedLink !== undefined) lines.push('', `For the keys and rules that several results share, see [before changing a color](${sharedLink}).`);
+  return lines;
+}
+
 // ----- What already works well
 
 /** Measures that everyone looks at, by the keys that they ask for: given only when they reach their minimum. */
@@ -288,7 +331,7 @@ const SITUATIONS: readonly { title: string; matches: (top: string, under: string
   },
 ];
 
-export function* contrastOpportunities(observed: ObservedTheme, heading: (title: string) => string): Generator<string> {
+export function* contrastOpportunities(observed: ObservedTheme, heading: (title: string) => string, anchor?: string): Generator<string> {
   const { files } = observed;
   const contrasts = measuredAs(observedChecks(observed), 'contrast');
   const below = contrasts.filter(isBelow);
@@ -328,7 +371,7 @@ export function* contrastOpportunities(observed: ObservedTheme, heading: (title:
     yield '';
     yield `**Suggested next step:** ${step(levers(group.flatMap(({ details }) => details.colors)))}`;
   }
-  yield* sharedSources(below, files, heading);
+  yield* sharedSources(below, files, heading, anchor);
 }
 
 /** What the minimums and the sources given by the contrast opportunities of these themes mean, once for all of them. */
@@ -353,7 +396,7 @@ export function belowOfMeasured(observed: ObservedTheme): { ratios: string; pair
 }
 
 /** The keys and rules that several measures certainly start from, then the same colors that no source links. */
-function* sharedSources(below: readonly Measured[], files: readonly string[], heading: (title: string) => string): Generator<string> {
+function* sharedSources(below: readonly Measured[], files: readonly string[], heading: (title: string) => string, anchor?: string): Generator<string> {
   const uses = new Map<string, { source: Root; top: number; under: number; through: number }>();
   for (const { details } of below) {
     details.colors.forEach((color, i) => {
@@ -378,6 +421,7 @@ function* sharedSources(below: readonly Measured[], files: readonly string[], he
   const unlinked = [...combinations].filter(([, { sources }]) => sources.size > 1);
   if (shared.length === 0 && unlinked.length === 0) return;
   yield '';
+  if (anchor !== undefined) yield* [`<a id="${anchor}"></a>`, ''];
   yield heading('Before changing a color');
   if (shared.length > 0) {
     yield '';

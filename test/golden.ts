@@ -7,8 +7,9 @@
 // A change made on purpose is declared, and nothing else may change: in the reports of general mode, the results that the
 // rules of test/golden-rules.ts name (test/golden-control.ts computes the report expected), and the texts of its
 // TEXT_CHANGES, about a kind of result that the reference never gives; in the maintainer review, the help and the
-// messages, the texts of INTENDED_CHANGES, and for the inputs that are not scenarios the notes of REVIEW_NOTES; in the
-// reports of strict mode, nothing.
+// messages, the texts of INTENDED_CHANGES, and for the inputs that are not scenarios the notes of REVIEW_NOTES.
+// test/golden-review.ts declares and verifies complete review additions, for every input. In the CI reports of strict
+// mode, nothing changes.
 //
 // Two differences are replaced, each where it is checked: the version of the tool, at the places where each format
 // writes it, and the folder where the command runs, at the start of the absolute paths of stderr. A third one is

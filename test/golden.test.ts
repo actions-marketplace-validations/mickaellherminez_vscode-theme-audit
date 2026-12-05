@@ -19,6 +19,7 @@ import { auditInputsWithDetails } from '../src/report.ts';
 import { expectedOutput, expectedReport, reportDifferences, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected } from './golden-control.ts';
 import { RULES, SYNTAX_CHANGES, TEXT_CHANGES } from './golden-rules.ts';
+import { withoutReviewAdditions } from './golden-review.ts';
 import {
   GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareJson,
   compareOutput, firstDifference, generalFormat, intendedChangeProblem, jsonScenario, readManifest, run, sameEnvironment,
@@ -104,7 +105,7 @@ test('the version of the tool is replaced at its places only', async () => {
   const { report, details } = await auditInputsWithDetails(inputs, { strict: true, version: '9.8.7', cwd: ROOT, fingerprint: true });
   const review = maintainerReport(report, details);
   assert.equal(review.split('9.8.7').length - 1, 5);
-  assert.equal(withReferenceVersion(review, 'review', '9.8.7'), withIntendedChanges(scenario.name, reference(scenario)).stdout);
+  assert.equal(withReferenceVersion(withoutReviewAdditions(review), 'review', '9.8.7'), withIntendedChanges(scenario.name, reference(scenario)).stdout);
   // One more place keeps the version, and one less is refused
   assert.match(withReferenceVersion(`${review}9.8.7\n`, 'review', '9.8.7'), /\n9\.8\.7\n$/);
   for (const place of ['`9.8.7`', '/blob/v9.8.7/', 'npx vscode-theme-audit@9.8.7 ']) {
@@ -180,7 +181,8 @@ async function check(t: TestContext, scenario: Scenario, args: readonly string[]
   const found = generalFormat(scenario) === 'json' && result.stdout !== '' ? reportDifferences(audit(scenario), result.stdout) : [];
   assert.deepEqual(found.slice(0, 10), [], `${scenario.name} differs from ${REFERENCE.version} by ${String(found.length)} results, the first 10 of them here`);
   assert.equal(result.exitCode, expected.exitCode, `exit code; stderr: ${result.stderr}`);
-  assertSame(t, `${scenario.name}: stdout`, withReferenceVersion(result.stdout, scenario.stdout, version), expected.stdout, scenario.stdout === 'json');
+  const stdout = scenario.stdout === 'review' ? withoutReviewAdditions(result.stdout) : result.stdout;
+  assertSame(t, `${scenario.name}: stdout`, withReferenceVersion(stdout, scenario.stdout, version), expected.stdout, scenario.stdout === 'json');
   assertSame(t, `${scenario.name}: stderr`, withCwdPlaceholder(result.stderr, commandCwd(folder)), expected.stderr, false);
 }
 

@@ -69,6 +69,90 @@ const CASES: [string, Partial<AuditPathOptions>][] = [
   [`${FIXTURES}/extension/themes/dark.json`, {}], [`${FIXTURES}/variety/themes/365-01-dark-theme.json`, {}], [`${FIXTURES}/variety/themes/365-01-dark-theme.json`, { strict: true }],
 ];
 
+test('Where to start lists identical composed colors, text first, grouped by color, with transparent elements marked', async () => {
+  for (const strict of [false, true]) {
+    const entry = await observe({ colors: {
+      'editor.background': '#101010', 'editor.foreground': '#101010',
+      'badge.foreground': '#202020', 'badge.background': '#202020',
+      'focusBorder': '#0000', 'notebook.focusedCellBorder': '#FFFFFF00', 'editorCursor.foreground': '#101010',
+    } }, { strict });
+    const start = entry.part('Where to start');
+    const failing = kind(entry, 'contrast').filter(below);
+    const same = failing.filter((check) => check.colors?.[0] === check.colors?.[1]);
+    assert.ok(same.length > 3);
+    assert.ok(start.includes(`${String(same.length)} of the ${String(failing.length)} contrast ratios below the applied minimum have two identical colors:`));
+    const lines = start.split('\n').filter((line) => line.startsWith('- **'));
+    assert.equal(lines.length, 2);
+    assert.match(lines[0] ?? '', /^- \*\*Text:\*\* .*`Editor: text \/ background`/);
+    assert.ok(lines[0]?.includes('`badge.foreground / badge.background`, shown in `#202020`'));
+    assert.match(lines[1] ?? '', /^- \*\*Borders, icons and indicators:\*\* /);
+    for (const label of ['Focus indicator', 'Notebook: border of the focused cell']) assert.ok(lines[1]?.includes(`\`${label}\` (fully transparent color)`), label);
+    assert.ok(lines[1]?.includes('`Cursor`'));
+    for (const line of lines) assert.equal(line.split('shown in `#101010`').length - 1, 1, 'one group per color within each kind');
+    assert.deepEqual(names(lines.join('\n')).filter((name) => !name.startsWith('#')).sort(), same.map((check) => check.label).sort());
+    assert.ok(entry.text.indexOf('## At a glance') < entry.text.indexOf('## Where to start'));
+    assert.ok(entry.text.indexOf('## Where to start') < entry.text.indexOf('## What already works well'));
+    assert.ok(start.includes('[before changing a color](#before-changing)'));
+    assert.equal(entry.text.split('<a id="before-changing"></a>').length - 1, 1);
+    assert.match(entry.part('Contrast opportunities'), /<a id="before-changing"><\/a>\n\n### Before changing a color/);
+  }
+});
+
+test('Where to start says when no failed contrast has identical colors, with the applied minimum count', async () => {
+  const entry = await observe({ colors: { 'editor.background': '#101010', 'editor.foreground': '#101011' } }, { strict: true });
+  const failing = kind(entry, 'contrast').filter(below);
+  assert.ok(failing.length > 0);
+  assert.ok(failing.every((check) => check.colors?.[0] !== check.colors?.[1]));
+  assert.equal(failing.find((check) => check.label === 'Editor: text / background')?.value?.toFixed(2), '1.00', 'a rounded ratio of 1.00 does not prove identical colors');
+  assert.equal(entry.part('Where to start').trim(), `None of the ${String(failing.length)} contrast ratios below the applied minimum has two identical colors.\n\nFor the keys and rules that several results share, see [before changing a color](#before-changing).`);
+});
+
+test('Where to start keeps text with a project minimum of 3:1 in the text list', async () => {
+  const entry = await observe({ colors: {
+    'editor.background': '#101010', 'editor.selectionBackground': '#101010',
+    'terminal.background': '#101010', 'terminal.ansiBrightBlack': '#101010',
+    'sideBar.background': '#101010', 'gitDecoration.ignoredResourceForeground': '#101010',
+  }, tokenColors: [{ scope: 'keyword', settings: { foreground: '#101010' } }] }, { strict: true });
+  const text = entry.part('Where to start').split('\n').find((line) => line.startsWith('- **Text:**')) ?? '';
+  for (const label of ['Terminal ANSI BrightBlack', 'Token: keyword selected', 'gitDecoration.ignoredResourceForeground / sideBar.background']) {
+    const check = kind(entry, 'contrast').find((check) => check.label === label);
+    assert.ok(check?.minimum === 3 && check.colors?.[0] === check.colors?.[1], label);
+    assert.ok(text.includes(`\`${label}\``), label);
+  }
+});
+
+test('Where to start does not call an opaque or partly transparent identical color fully transparent', async () => {
+  for (const foreground of ['#101010', '#10101001']) {
+    const entry = await observe({ colors: { 'editor.background': '#101010', 'editor.foreground': foreground } }, { strict: true });
+    assert.ok(entry.part('Where to start').includes('`Editor: text / background`'));
+    assert.doesNotMatch(entry.part('Where to start'), /fully transparent color/);
+  }
+});
+
+test('Where to start omits the link without shared sources, and ignores excluded failures', async () => {
+  const content = { colors: { 'editor.background': '#101010', 'editor.foreground': '#101010' } };
+  const entry = await observe(content, { strict: true });
+  const labels = kind(entry, 'contrast').filter(below).map((check) => check.label);
+  const config = join(temp, 'start-exceptions.json');
+  writeFileSync(config, JSON.stringify({ ignore: labels.filter((label) => label !== 'Editor: text / background').map((check) => ({ check, reason: 'Synthetic single-result scenario' })) }));
+  const single = await observe(content, { strict: true, config });
+  assert.equal(single.part('Where to start').trim(), '1 of the 1 contrast ratio below the applied minimum has two identical colors: the text or the element cannot be seen against what the audit puts behind it.\n\n- **Text:** `Editor: text / background`, shown in `#101010`.');
+  assert.doesNotMatch(single.text, /Before changing a color|before-changing/);
+  writeFileSync(config, JSON.stringify({ ignore: labels.map((check) => ({ check, reason: 'Synthetic ignored-result scenario' })) }));
+  const ignored = await observe(content, { strict: true, config });
+  assert.ok((ignored.theme.summary?.failed ?? 0) > 0, 'strict presence failures remain');
+  assert.doesNotMatch(ignored.text, /Where to start|before-changing/);
+});
+
+test('Where to start is absent with no failed contrast, including information below its reference', async () => {
+  for (const strict of [false, true]) {
+    const entry = await audit('test/data/365/themes/365-01-hc-light-theme.json', { strict });
+    assert.equal(kind(entry, 'contrast').filter(below).length, 0);
+    if (!strict) assert.ok(kind(entry, 'contrast').some(isDimmed));
+    assert.doesNotMatch(entry.text, /Where to start|before-changing/);
+  }
+});
+
 test('each contrast ratio below its minimum is given once, with its own measure, minimum and colors', async () => {
   for (const [file, options] of CASES) {
     const entry = await audit(file, options);

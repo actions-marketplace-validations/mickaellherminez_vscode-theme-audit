@@ -13,10 +13,11 @@ interface PackResult { size: number; unpackedSize: number; files: { path: string
  * The largest package accepted, compressed and unpacked, in bytes. Raised from 140,000 and 580,000 for the table of
  * the syntax contexts (src/contexts.ts), when the package was 205 bytes under the first limit; then from 150,000 for
  * the syntax contexts in the audit, which made it 150,133 bytes (596,485 unpacked). The later clarification of context
- * words in the maintainer review needs 601,000 unpacked; the compressed limit stays at 155,000.
+ * words in the maintainer review needs 601,000 unpacked. Where to start needs 605,000 unpacked (604,015 measured);
+ * the compressed limit stays at 155,000.
  */
 const MAX_SIZE = 155_000;
-const MAX_UNPACKED_SIZE = 601_000;
+const MAX_UNPACKED_SIZE = 605_000;
 
 const ROOT = new URL('../../', import.meta.url);
 // execSync runs a shell, which finds npm on every system (npm.cmd on Windows)
