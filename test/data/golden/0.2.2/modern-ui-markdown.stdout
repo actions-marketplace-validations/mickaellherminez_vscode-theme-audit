@@ -1,0 +1,322 @@
+# vscode-theme-audit
+
+**Result: FAIL. 4 themes: 4 with failures, 352 failures, 0 unreadable.**
+
+Failures: 179 failed checks, 173 pair–vision results under the minimum.
+
+Tool version: 0&#46;2&#46;2. Colors of VS Code 1&#46;147&#46;0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5).
+Mode: general.
+
+## Themes
+
+| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Modern UI Dark | vs&#45;dark | 43 | 6 | 24 | 0 | 0 |
+| Modern UI Light | vs | 51 | 8 | 26 | 0 | 0 |
+| Modern UI High Contrast Dark | hc&#45;black | 31 | 15 | 60 | 0 | 0 |
+| Modern UI High Contrast Light | hc&#45;light | 54 | 17 | 63 | 0 | 0 |
+
+## Modern UI Dark (vs&#45;dark)
+
+File: test&#47;data&#47;golden&#47;fixtures&#47;modern&#45;ui&#47;themes&#47;dark&#46;json
+
+- 263 checks: 207 pass, 43 fail, 6 styles of WCAG 1.4.1 missing (information), 7 colors not resolved within the scope of the audit (information).
+- 37 pairs to tell apart: 31 distinct in every vision, 6 confused in at least one vision; 24 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 11 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+### Checks
+
+| Result | Check | Colors | Measured | Minimum | Reason |
+| --- | --- | --- | --- | --- | --- |
+| FAIL | Line numbers | &#35;858585 on &#35;1F2430 | 4.21 | 4&#46;5 | — |
+| FAIL | Debug console&#58; infoForeground selected | &#35;59A4F9 on &#35;384163 | 3.85 | 4&#46;5 | — |
+| FAIL | Debug console&#58; warningForeground selected | &#35;CCA700 on &#35;384163 | 4.32 | 4&#46;5 | — |
+| FAIL | Debug console&#58; errorForeground selected | &#35;F48771 on &#35;384163 | 4.06 | 4&#46;5 | — |
+| FAIL | list&#46;highlightForeground &#47; sideBar&#46;background | &#35;2AAAFF on &#35;4A556B | 2.96 | 4&#46;5 | — |
+| FAIL | activityBar&#46;inactiveForeground &#47; activityBar&#46;background | &#35;7C879C on &#35;8C97AD | 1.23 | 4&#46;5 | — |
+| FAIL | statusBar&#46;debuggingForeground &#47; statusBar&#46;debuggingBackground | &#35;FFFFFF on &#35;CC6633 | 3.81 | 4&#46;5 | — |
+| FAIL | tab&#46;unfocusedActiveForeground &#47; tab&#46;unfocusedActiveBackground | &#35;6B7484 on &#35;2A3040 | 2.79 | 4&#46;5 | — |
+| FAIL | input&#46;placeholderForeground &#47; input&#46;background | &#35;72767E on &#35;3C3C3C | 2.42 | 4&#46;5 | — |
+| FAIL | descriptionForeground &#47; sideBar&#46;background | &#35;8B95A7 on &#35;4A556B | 2.48 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;modifiedResourceForeground &#47; sideBar&#46;background | &#35;E2C08D on &#35;4A556B | 4.34 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;addedResourceForeground &#47; sideBar&#46;background | &#35;81B88B on &#35;4A556B | 3.27 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; sideBar&#46;background | &#35;C74E39 on &#35;4A556B | 1.63 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;untrackedResourceForeground &#47; sideBar&#46;background | &#35;73C991 on &#35;4A556B | 3.74 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;conflictingResourceForeground &#47; sideBar&#46;background | &#35;E4676B on &#35;4A556B | 2.30 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;ignoredResourceForeground &#47; sideBar&#46;background | &#35;8C8C8C on &#35;4A556B | 2.23 | 3 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; list&#46;activeSelectionBackground | &#35;C74E39 on &#35;04395E | 2.61 | 3 | — |
+| FAIL | list&#46;errorForeground &#47; sideBar&#46;background | &#35;F88070 on &#35;4A556B | 2.97 | 4&#46;5 | — |
+| FAIL | list&#46;warningForeground &#47; sideBar&#46;background | &#35;CCA700 on &#35;4A556B | 3.24 | 4&#46;5 | — |
+| FAIL | Chat&#58; chat&#46;editedFileForeground &#47; side bar | &#35;E2C08D on &#35;4A556B | 4.34 | 4&#46;5 | — |
+| FAIL | Chat&#58; chat&#46;linesAddedForeground &#47; side bar | &#35;54B054 on &#35;4A556B | 2.75 | 4&#46;5 | — |
+| FAIL | Chat&#58; chat&#46;linesRemovedForeground &#47; side bar | &#35;FC6A6A on &#35;4A556B | 2.64 | 4&#46;5 | — |
+| FAIL | Inline chat&#58; placeholder | &#35;72767E on &#35;3C3C3C | 2.42 | 4&#46;5 | — |
+| FAIL | Testing&#58; testing&#46;iconFailed &#47; side bar | &#35;F88070 on &#35;4A556B | 2.97 | 3 | — |
+| FAIL | Testing&#58; testing&#46;iconErrored &#47; side bar | &#35;F88070 on &#35;4A556B | 2.97 | 3 | — |
+| FAIL | Testing&#58; testing&#46;iconSkipped &#47; side bar | &#35;848484 on &#35;4A556B | 2.00 | 3 | — |
+| FAIL | Testing&#58; testing&#46;iconUnset &#47; side bar | &#35;848484 on &#35;4A556B | 2.00 | 3 | — |
+| FAIL | Notebook&#58; token keyword &#47; cell | &#35;C792EA on &#35;4A556B | 3.11 | 4&#46;5 | — |
+| FAIL | Notebook&#58; token comment &#47; cell | &#35;8792A8 on &#35;4A556B | 2.39 | 4&#46;5 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;constructorForeground &#47; side bar | &#35;B180D7 on &#35;4A556B | 2.48 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;functionForeground &#47; side bar | &#35;B180D7 on &#35;4A556B | 2.48 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;methodForeground &#47; side bar | &#35;B180D7 on &#35;4A556B | 2.48 | 3 | — |
+| FAIL | Git graph&#58; line 2 | &#35;DC267F on &#35;4A556B | 1.65 | 3 | — |
+| FAIL | Git graph&#58; line 3 | &#35;994F00 on &#35;4A556B | 1.24 | 3 | — |
+| FAIL | Git graph&#58; line 4 | &#35;40B0A6 on &#35;4A556B | 2.85 | 3 | — |
+| FAIL | Git graph&#58; line 5 | &#35;B66DFF on &#35;4A556B | 2.36 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemRefColor | &#35;59A4F9 on &#35;4A556B | 2.89 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemRemoteRefColor | &#35;B180D7 on &#35;4A556B | 2.48 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemBaseRefColor | &#35;EA5C00 on &#35;4A556B | 2.15 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemHoverDeletionsForeground &#47; hover | &#35;C74E39 on &#35;252526 | 3.34 | 4&#46;5 | — |
+| FAIL | Command center&#58; text &#40;inactive window&#41; | &#35;5A6478 on &#35;333B4D | 1.88 | 4&#46;5 | — |
+| FAIL | Agent sessions&#58; placeholder | &#35;72767E on &#35;3C3C3C | 2.42 | 4&#46;5 | — |
+| FAIL | Token&#58; comment selected | &#35;8792A8 on &#35;264F78 | 2.71 | 3 | — |
+
+### Color distinctions
+
+CIEDE2000 minimum: 7. Each pair lists the visions where it falls below the minimum.
+
+| Result | Pair | Colors | Visions: ΔE2000 (model) | Reason |
+| --- | --- | --- | --- | --- |
+| CONFUSED | function &#47; number | &#35;DCE2EC &#47; &#35;DCE2EC | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; class | &#35;DCE2EC &#47; &#35;DCE2EC | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; variable | &#35;DCE2EC &#47; &#35;DCE2EC | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; class | &#35;DCE2EC &#47; &#35;DCE2EC | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; variable | &#35;DCE2EC &#47; &#35;DCE2EC | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | class &#47; variable | &#35;DCE2EC &#47; &#35;DCE2EC | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+
+## Modern UI Light (vs)
+
+File: test&#47;data&#47;golden&#47;fixtures&#47;modern&#45;ui&#47;themes&#47;light&#46;json
+
+- 262 checks: 201 pass, 51 fail, 6 styles of WCAG 1.4.1 missing (information), 4 colors not resolved within the scope of the audit (information).
+- 37 pairs to tell apart: 29 distinct in every vision, 8 confused in at least one vision; 26 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+### Checks
+
+| Result | Check | Colors | Measured | Minimum | Reason |
+| --- | --- | --- | --- | --- | --- |
+| FAIL | Editor&#58; inactive selection visible | &#35;D3E6F8 on &#35;FAF7F0 | 1.19 | 1&#46;25 | — |
+| FAIL | Indicator editorWarning&#46;foreground | &#35;BF8803 on &#35;FAF7F0 | 2.91 | 3 | — |
+| FAIL | Bracket pair 2 | &#35;319331 on &#35;FAF7F0 | 3.67 | 4&#46;5 | — |
+| FAIL | Debug console&#58; infoForeground selected | &#35;0063D3 on &#35;D6C49D | 3.29 | 4&#46;5 | — |
+| FAIL | Debug console&#58; warningForeground | &#35;BF8803 on &#35;FAF7F0 | 2.91 | 4&#46;5 | — |
+| FAIL | Debug console&#58; warningForeground selected | &#35;BF8803 on &#35;D6C49D | 1.82 | 4&#46;5 | — |
+| FAIL | Debug console&#58; errorForeground selected | &#35;A1260D on &#35;D6C49D | 4.37 | 4&#46;5 | — |
+| FAIL | sideBar&#46;foreground &#47; sideBar&#46;background | &#35;7A7059 on &#35;E9E3D4 | 3.82 | 4&#46;5 | — |
+| FAIL | list&#46;inactiveSelectionForeground &#47; list&#46;inactiveSelectionBackground | &#35;8A5A2B on &#35;E6DCC6 | 4.31 | 4&#46;5 | — |
+| FAIL | list&#46;highlightForeground &#47; sideBar&#46;background | &#35;0066BF on &#35;E9E3D4 | 4.49 | 4&#46;5 | — |
+| FAIL | activityBar&#46;foreground &#47; activityBar&#46;background | &#35;B3A67F on &#35;EFE8DA | 1.98 | 4&#46;5 | — |
+| FAIL | activityBar&#46;inactiveForeground &#47; activityBar&#46;background | &#35;8F8468 on &#35;EFE8DA | 3.04 | 4&#46;5 | — |
+| FAIL | statusBar&#46;debuggingForeground &#47; statusBar&#46;debuggingBackground | &#35;FFFFFF on &#35;CC6633 | 3.81 | 4&#46;5 | — |
+| FAIL | statusBarItem&#46;prominentForeground &#47; statusBarItem&#46;prominentBackground | &#35;FFFFFF on &#35;7D7B78 | 4.22 | 4&#46;5 | — |
+| FAIL | statusBarItem&#46;prominentForeground &#47; statusBarItem&#46;prominentHoverBackground | &#35;FFFFFF on &#35;DCD9D3 | 1.41 | 4&#46;5 | — |
+| FAIL | titleBar&#46;inactiveForeground &#47; titleBar&#46;inactiveBackground | &#35;7B7569 on &#35;ECE5D6 | 3.65 | 4&#46;5 | — |
+| FAIL | tab&#46;inactiveForeground &#47; tab&#46;inactiveBackground | &#35;868071 on &#35;F4EFE3 | 3.43 | 4&#46;5 | — |
+| FAIL | tab&#46;unfocusedActiveForeground &#47; tab&#46;unfocusedActiveBackground | &#35;9A927F on &#35;FFFFFF | 3.09 | 4&#46;5 | — |
+| FAIL | panelTitle&#46;activeForeground &#47; panel&#46;background | &#35;A09884 on &#35;FAF7F0 | 2.68 | 4&#46;5 | — |
+| FAIL | input&#46;placeholderForeground &#47; input&#46;background | &#35;A4A7AB on &#35;FFFFFF | 2.42 | 4&#46;5 | — |
+| FAIL | peekViewResult&#46;selectionForeground &#47; peekViewResult&#46;selectionBackground | &#35;6C6C6C on &#35;D2E4F3 | 4.03 | 4&#46;5 | — |
+| FAIL | descriptionForeground &#47; sideBar&#46;background | &#35;717171 on &#35;E9E3D4 | 3.81 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;addedResourceForeground &#47; sideBar&#46;background | &#35;587C0C on &#35;E9E3D4 | 3.81 | 4&#46;5 | — |
+| FAIL | gitDecoration&#46;ignoredResourceForeground &#47; sideBar&#46;background | &#35;8E8E90 on &#35;E9E3D4 | 2.55 | 3 | — |
+| FAIL | gitDecoration&#46;modifiedResourceForeground &#47; list&#46;activeSelectionBackground | &#35;895503 on &#35;0060C0 | 1.02 | 3 | — |
+| FAIL | gitDecoration&#46;addedResourceForeground &#47; list&#46;activeSelectionBackground | &#35;587C0C on &#35;0060C0 | 1.25 | 3 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; list&#46;activeSelectionBackground | &#35;AD0707 on &#35;0060C0 | 1.22 | 3 | — |
+| FAIL | gitDecoration&#46;untrackedResourceForeground &#47; list&#46;activeSelectionBackground | &#35;007100 on &#35;0060C0 | 1.02 | 3 | — |
+| FAIL | gitDecoration&#46;conflictingResourceForeground &#47; list&#46;activeSelectionBackground | &#35;AD0707 on &#35;0060C0 | 1.22 | 3 | — |
+| FAIL | Chat&#58; chat&#46;linesAddedForeground &#47; side bar | &#35;107C10 on &#35;E9E3D4 | 4.19 | 4&#46;5 | — |
+| FAIL | Inline chat&#58; placeholder | &#35;A4A7AB on &#35;FFFFFF | 2.42 | 4&#46;5 | — |
+| FAIL | Testing&#58; testing&#46;iconPassed &#47; side bar | &#35;73C991 on &#35;E9E3D4 | 1.56 | 3 | — |
+| FAIL | Testing&#58; testing&#46;iconSkipped &#47; side bar | &#35;848484 on &#35;E9E3D4 | 2.92 | 3 | — |
+| FAIL | Testing&#58; testing&#46;iconUnset &#47; side bar | &#35;848484 on &#35;E9E3D4 | 2.92 | 3 | — |
+| FAIL | Testing&#58; testing&#46;runAction &#47; editor | &#35;73C991 on &#35;FAF7F0 | 1.87 | 3 | — |
+| FAIL | Notebook&#58; token comment &#47; cell | &#35;6E6E5E on &#35;E9E3D4 | 4.05 | 4&#46;5 | — |
+| FAIL | Merge&#58; unhandled conflict | &#35;FFA600 on &#35;FAF7F0 | 1.83 | 3 | — |
+| FAIL | Merge&#58; handled conflict | &#35;CCCCCA on &#35;FAF7F0 | 1.50 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;classForeground &#47; side bar | &#35;D67E00 on &#35;E9E3D4 | 2.40 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;classForeground &#47; suggestions | &#35;D67E00 on &#35;F3F3F3 | 2.77 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;enumeratorForeground &#47; side bar | &#35;D67E00 on &#35;E9E3D4 | 2.40 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;enumeratorForeground &#47; suggestions | &#35;D67E00 on &#35;F3F3F3 | 2.77 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;eventForeground &#47; side bar | &#35;D67E00 on &#35;E9E3D4 | 2.40 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;eventForeground &#47; suggestions | &#35;D67E00 on &#35;F3F3F3 | 2.77 | 3 | — |
+| FAIL | Git graph&#58; line 1 | &#35;FFB000 on &#35;E9E3D4 | 1.43 | 3 | — |
+| FAIL | Git graph&#58; line 4 | &#35;40B0A6 on &#35;E9E3D4 | 2.06 | 3 | — |
+| FAIL | Git graph&#58; line 5 | &#35;B66DFF on &#35;E9E3D4 | 2.48 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemBaseRefColor | &#35;EA5C00 on &#35;E9E3D4 | 2.72 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemHoverAdditionsForeground &#47; hover | &#35;587C0C on &#35;F3F3F3 | 4.40 | 4&#46;5 | — |
+| FAIL | Command center&#58; text &#40;inactive window&#41; | &#35;A89F8A on &#35;ECE5D6 | 2.10 | 4&#46;5 | — |
+| FAIL | Agent sessions&#58; placeholder | &#35;A4A7AB on &#35;FFFFFF | 2.42 | 4&#46;5 | — |
+
+### Color distinctions
+
+CIEDE2000 minimum: 7. Each pair lists the visions where it falls below the minimum.
+
+| Result | Pair | Colors | Visions: ΔE2000 (model) | Reason |
+| --- | --- | --- | --- | --- |
+| CONFUSED | function &#47; number | &#35;2F2C26 &#47; &#35;2F2C26 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; class | &#35;2F2C26 &#47; &#35;2F2C26 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; variable | &#35;2F2C26 &#47; &#35;2F2C26 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; class | &#35;2F2C26 &#47; &#35;2F2C26 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; variable | &#35;2F2C26 &#47; &#35;2F2C26 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | class &#47; variable | &#35;2F2C26 &#47; &#35;2F2C26 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; comment | &#35;3C6E47 &#47; &#35;6E6E5E | deutan&#58; 5&#46;9 &#40;Brettel 1997&#41; | — |
+| CONFUSED | added &#47; modified | &#35;48985D &#47; &#35;2090D3 | tritan&#58; 6&#46;9 &#40;Brettel 1997&#41; | — |
+
+## Modern UI High Contrast Dark (hc&#45;black)
+
+File: test&#47;data&#47;golden&#47;fixtures&#47;modern&#45;ui&#47;themes&#47;hc&#45;dark&#46;json
+
+- 264 checks: 199 pass, 31 fail, 6 styles of WCAG 1.4.1 missing (information), 28 colors not resolved within the scope of the audit (information).
+- 37 pairs to tell apart: 21 distinct in every vision, 15 confused in at least one vision, 1 not measured because a color is missing; 60 of 144 pair–vision results under ΔE2000 7.
+- Achromatopsia: 15 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+### Checks
+
+| Result | Check | Colors | Measured | Minimum | Reason |
+| --- | --- | --- | --- | --- | --- |
+| FAIL | Editor&#58; text &#47; inactive selection | &#35;FFFFFF on &#35;ABAC11 | 2.43 | 7 | — |
+| FAIL | Terminal ANSI Blue | &#35;7979F8 on &#35;12161C | 5.10 | 7 | — |
+| FAIL | Terminal ANSI BrightBlue | &#35;6D6DFF on &#35;12161C | 4.56 | 7 | — |
+| FAIL | Terminal ANSI BrightMagenta | &#35;FF00FF on &#35;12161C | 5.79 | 7 | — |
+| FAIL | Terminal ANSI BrightRed | &#35;FF0000 on &#35;12161C | 4.54 | 7 | — |
+| FAIL | Terminal ANSI Magenta | &#35;D731D7 on &#35;12161C | 4.59 | 7 | — |
+| FAIL | Terminal ANSI Red | &#35;DF5959 on &#35;12161C | 4.93 | 7 | — |
+| FAIL | Debug console&#58; infoForeground selected | &#35;FFA500 on &#35;2A5DB0 | 3.23 | 4&#46;5 | — |
+| FAIL | Debug console&#58; warningForeground | &#35;008000 on &#35;12161C | 3.53 | 7 | — |
+| FAIL | Debug console&#58; warningForeground selected | &#35;008000 on &#35;2A5DB0 | 1.24 | 4&#46;5 | — |
+| FAIL | Debug console&#58; errorForeground selected | &#35;F48771 on &#35;2A5DB0 | 2.60 | 4&#46;5 | — |
+| FAIL | Debug console&#58; sourceForeground selected | &#35;FFA500 on &#35;2A5DB0 | 3.23 | 4&#46;5 | — |
+| FAIL | list&#46;highlightForeground &#47; sideBar&#46;background | &#35;F38518 on &#35;26303D | 5.20 | 7 | — |
+| FAIL | activityBar&#46;inactiveForeground &#47; activityBar&#46;background | &#35;4A5F7C on &#35;000000 | 3.22 | 7 | — |
+| FAIL | statusBar&#46;debuggingForeground &#47; statusBar&#46;debuggingBackground | &#35;FFFFFF on &#35;BA592C | 4.61 | 7 | — |
+| FAIL | tab&#46;unfocusedActiveForeground &#47; tab&#46;unfocusedActiveBackground | &#35;8A8A8A on &#35;000000 | 6.08 | 7 | — |
+| FAIL | panelTitle&#46;activeForeground &#47; panel&#46;background | &#35;7C7C7C on &#35;12161C | 4.35 | 7 | — |
+| FAIL | input&#46;placeholderForeground &#47; input&#46;background | &#35;B37400 on &#35;000000 | 5.41 | 7 | — |
+| FAIL | breadcrumb&#46;foreground &#47; breadcrumb&#46;background | &#35;CC8400 on &#35;000000 | 6.87 | 7 | — |
+| FAIL | descriptionForeground &#47; sideBar&#46;background | &#35;BE8212 on &#35;26303D | 4.06 | 7 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; sideBar&#46;background | &#35;C74E39 on &#35;26303D | 2.91 | 7 | — |
+| FAIL | gitDecoration&#46;untrackedResourceForeground &#47; sideBar&#46;background | &#35;73C991 on &#35;26303D | 6.67 | 7 | — |
+| FAIL | gitDecoration&#46;conflictingResourceForeground &#47; sideBar&#46;background | &#35;C74E39 on &#35;26303D | 2.91 | 7 | — |
+| FAIL | Chat&#58; chat&#46;linesAddedForeground &#47; side bar | &#35;54B054 on &#35;26303D | 4.91 | 7 | — |
+| FAIL | Chat&#58; chat&#46;linesRemovedForeground &#47; side bar | &#35;F48771 on &#35;26303D | 5.44 | 7 | — |
+| FAIL | Inline chat&#58; placeholder | &#35;B37400 on &#35;000000 | 5.41 | 7 | — |
+| FAIL | Git graph&#58; line 2 | &#35;DC267F on &#35;26303D | 2.94 | 3 | — |
+| FAIL | Git graph&#58; line 3 | &#35;994F00 on &#35;26303D | 2.21 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemHoverDeletionsForeground &#47; hover | &#35;C74E39 on &#35;0C141F | 4.03 | 7 | — |
+| FAIL | Agent sessions&#58; placeholder | &#35;B37400 on &#35;000000 | 5.41 | 7 | — |
+| FAIL | terminal&#46;foreground &#47; terminalStickyScrollHover&#46;background | &#35;FFFFFF on &#35;E48B39 | 2.61 | 7 | — |
+
+### Color distinctions
+
+CIEDE2000 minimum: 7. Each pair lists the visions where it falls below the minimum.
+
+| Result | Pair | Colors | Visions: ΔE2000 (model) | Reason |
+| --- | --- | --- | --- | --- |
+| CONFUSED | keyword &#47; function | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; string | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; number | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; string | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; number | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; number | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | class &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+
+## Modern UI High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;golden&#47;fixtures&#47;modern&#45;ui&#47;themes&#47;hc&#45;light&#46;json
+
+- 268 checks: 186 pass, 54 fail, 6 styles of WCAG 1.4.1 missing (information), 22 colors not resolved within the scope of the audit (information).
+- 37 pairs to tell apart: 19 distinct in every vision, 17 confused in at least one vision, 1 not measured because a color is missing; 63 of 144 pair–vision results under ΔE2000 7.
+- Achromatopsia: 15 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+### Checks
+
+| Result | Check | Colors | Measured | Minimum | Reason |
+| --- | --- | --- | --- | --- | --- |
+| FAIL | Active line number | &#35;006BBD on &#35;FFFFFF | 5.47 | 7 | — |
+| FAIL | Bracket pair 2 | &#35;319331 on &#35;FFFFFF | 3.93 | 7 | — |
+| FAIL | Terminal ANSI BrightCyan | &#35;037A98 on &#35;FFFFFF | 4.95 | 7 | — |
+| FAIL | Terminal ANSI BrightGreen | &#35;008800 on &#35;FFFFFF | 4.64 | 7 | — |
+| FAIL | Terminal ANSI BrightMagenta | &#35;BC05BC on &#35;FFFFFF | 5.40 | 7 | — |
+| FAIL | Terminal ANSI BrightRed | &#35;CD3131 on &#35;FFFFFF | 5.15 | 7 | — |
+| FAIL | Terminal ANSI BrightWhite | &#35;6B6B6B on &#35;FFFFFF | 5.33 | 7 | — |
+| FAIL | Terminal ANSI BrightYellow | &#35;757900 on &#35;FFFFFF | 4.68 | 7 | — |
+| FAIL | Terminal ANSI Cyan | &#35;037A98 on &#35;FFFFFF | 4.95 | 7 | — |
+| FAIL | Terminal ANSI Green | &#35;136C13 on &#35;FFFFFF | 6.60 | 7 | — |
+| FAIL | Terminal ANSI Magenta | &#35;BC05BC on &#35;FFFFFF | 5.40 | 7 | — |
+| FAIL | Terminal ANSI Red | &#35;CD3131 on &#35;FFFFFF | 5.15 | 7 | — |
+| FAIL | Terminal ANSI Yellow | &#35;777A00 on &#35;FFFFFF | 4.60 | 7 | — |
+| FAIL | Debug console&#58; selection visible | &#35;9CC0F0 on &#35;FFFFFF | 1.87 | 2 | — |
+| FAIL | Debug console&#58; warningForeground | &#35;895503 on &#35;FFFFFF | 6.24 | 7 | — |
+| FAIL | Debug console&#58; warningForeground selected | &#35;895503 on &#35;9CC0F0 | 3.33 | 4&#46;5 | — |
+| FAIL | Debug console&#58; errorForeground | &#35;B5200D on &#35;FFFFFF | 6.61 | 7 | — |
+| FAIL | Debug console&#58; errorForeground selected | &#35;B5200D on &#35;9CC0F0 | 3.53 | 4&#46;5 | — |
+| FAIL | list&#46;highlightForeground &#47; sideBar&#46;background | &#35;006BBD on &#35;D0D8E4 | 3.81 | 7 | — |
+| FAIL | statusBar&#46;debuggingForeground &#47; statusBar&#46;debuggingBackground | &#35;FFFFFF on &#35;B5200D | 6.61 | 7 | — |
+| FAIL | statusBarItem&#46;prominentForeground &#47; statusBarItem&#46;prominentBackground | &#35;000000 on &#35;7F7F7F | 5.24 | 7 | — |
+| FAIL | tab&#46;unfocusedActiveForeground &#47; tab&#46;unfocusedActiveBackground | &#35;767676 on &#35;FFFFFF | 4.54 | 7 | — |
+| FAIL | panelTitle&#46;activeForeground &#47; panel&#46;background | &#35;8A8A8A on &#35;FFFFFF | 3.45 | 7 | — |
+| FAIL | panelTitle&#46;inactiveForeground &#47; panel&#46;background | &#35;5A5A5A on &#35;FFFFFF | 6.90 | 7 | — |
+| FAIL | input&#46;placeholderForeground &#47; input&#46;background | &#35;4C4CFF on &#35;FFFFFF | 5.55 | 7 | — |
+| FAIL | editorSuggestWidget&#46;highlightForeground &#47; editorSuggestWidget&#46;background | &#35;006BBD on &#35;FFFFFF | 5.47 | 7 | — |
+| FAIL | breadcrumb&#46;foreground &#47; breadcrumb&#46;background | &#35;3333FF on &#35;FFFFFF | 6.87 | 7 | — |
+| FAIL | textPreformat&#46;foreground &#47; textCodeBlock&#46;background | &#35;FFFFFF on &#35;F2F2F2 | 1.12 | 7 | — |
+| FAIL | descriptionForeground &#47; sideBar&#46;background | &#35;3E40F7 on &#35;D0D8E4 | 4.46 | 7 | — |
+| FAIL | gitDecoration&#46;modifiedResourceForeground &#47; sideBar&#46;background | &#35;895503 on &#35;D0D8E4 | 4.35 | 7 | — |
+| FAIL | gitDecoration&#46;addedResourceForeground &#47; sideBar&#46;background | &#35;374E06 on &#35;D0D8E4 | 6.49 | 7 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; sideBar&#46;background | &#35;AD0707 on &#35;D0D8E4 | 5.20 | 7 | — |
+| FAIL | gitDecoration&#46;untrackedResourceForeground &#47; sideBar&#46;background | &#35;007100 on &#35;D0D8E4 | 4.35 | 7 | — |
+| FAIL | gitDecoration&#46;conflictingResourceForeground &#47; sideBar&#46;background | &#35;AD0707 on &#35;D0D8E4 | 5.20 | 7 | — |
+| FAIL | gitDecoration&#46;ignoredResourceForeground &#47; sideBar&#46;background | &#35;8E8E90 on &#35;D0D8E4 | 2.28 | 3 | — |
+| FAIL | Chat&#58; chat&#46;editedFileForeground &#47; side bar | &#35;895503 on &#35;D0D8E4 | 4.35 | 7 | — |
+| FAIL | Chat&#58; chat&#46;linesAddedForeground &#47; side bar | &#35;107C10 on &#35;D0D8E4 | 3.74 | 7 | — |
+| FAIL | Chat&#58; chat&#46;linesRemovedForeground &#47; side bar | &#35;B5200D on &#35;D0D8E4 | 4.60 | 7 | — |
+| FAIL | Inline chat&#58; placeholder | &#35;4C4CFF on &#35;FFFFFF | 5.55 | 7 | — |
+| FAIL | Testing&#58; testing&#46;iconSkipped &#47; side bar | &#35;848484 on &#35;D0D8E4 | 2.60 | 3 | — |
+| FAIL | Testing&#58; testing&#46;iconUnset &#47; side bar | &#35;848484 on &#35;D0D8E4 | 2.60 | 3 | — |
+| FAIL | Merge&#58; unhandled conflict | &#35;FFA600 on &#35;FFFFFF | 1.96 | 3 | — |
+| FAIL | Merge&#58; handled conflict | &#35;CDCDCD on &#35;FFFFFF | 1.59 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;classForeground &#47; side bar | &#35;D67E00 on &#35;D0D8E4 | 2.14 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;enumeratorForeground &#47; side bar | &#35;D67E00 on &#35;D0D8E4 | 2.14 | 3 | — |
+| FAIL | Symbol&#58; symbolIcon&#46;eventForeground &#47; side bar | &#35;D67E00 on &#35;D0D8E4 | 2.14 | 3 | — |
+| FAIL | Git graph&#58; line 1 | &#35;FFB000 on &#35;D0D8E4 | 1.28 | 3 | — |
+| FAIL | Git graph&#58; line 4 | &#35;40B0A6 on &#35;D0D8E4 | 1.83 | 3 | — |
+| FAIL | Git graph&#58; line 5 | &#35;B66DFF on &#35;D0D8E4 | 2.21 | 3 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemBaseRefColor | &#35;EA5C00 on &#35;D0D8E4 | 2.43 | 3 | — |
+| FAIL | Agent sessions&#58; placeholder | &#35;4C4CFF on &#35;FFFFFF | 5.55 | 7 | — |
+| FAIL | terminal&#46;foreground &#47; terminalStickyScrollHover&#46;background | &#35;292929 on &#35;0F4A85 | 1.62 | 7 | — |
+| FAIL | debugView&#46;exceptionLabelForeground &#47; debugView&#46;exceptionLabelBackground | &#35;0000FF on &#35;A31515 | 1.09 | 7 | — |
+| FAIL | statusBarItem&#46;warningForeground &#47; statusBarItem&#46;warningBackground | &#35;FFFFFF on &#35;895503 | 6.24 | 7 | — |
+
+### Color distinctions
+
+CIEDE2000 minimum: 7. Each pair lists the visions where it falls below the minimum.
+
+| Result | Pair | Colors | Visions: ΔE2000 (model) | Reason |
+| --- | --- | --- | --- | --- |
+| CONFUSED | keyword &#47; function | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; string | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; number | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; class | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; variable | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; string | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; number | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; class | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; variable | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; number | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; class | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; variable | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; class | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; variable | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | class &#47; variable | &#35;000000 &#47; &#35;000000 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | error &#47; warning | &#35;B5200D &#47; &#35;895503 | protan&#58; 6&#46;6 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;8 &#40;Viénot 1999&#41; | — |
+| CONFUSED | added &#47; modified | &#35;48985D &#47; &#35;2090D3 | tritan&#58; 6&#46;9 &#40;Brettel 1997&#41; | — |

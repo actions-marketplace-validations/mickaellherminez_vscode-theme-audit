@@ -154,8 +154,8 @@ test('several themes have a table with their own numbers and links, then each it
   for (const id of ['understanding', 'methodology', 'technical', 'reproduce']) assert.ok(out.includes(`](#${id})`) && out.split(`<a id="${id}"></a>`).length === 2, id);
   // Two themes with one name keep their own files and numbers
   const rows = out.split('\n').filter((line) => /^\| \d \|/.test(line));
-  assert.match(rows[1] ?? '', /^\| 2 \| \[Oracle Dark\]\(#theme-2\) \| dark \| `themes\/dark\.json` \| 15 of 248 \| 21 of 37 \|$/);
-  assert.match(rows[4] ?? '', /^\| 5 \| \[Oracle Dark\]\(#theme-5\) \| dark \| `dark\.json` \| 15 of 248 \| 21 of 37 \|$/);
+  assert.match(rows[1] ?? '', /^\| 2 \| \[Oracle Dark\]\(#theme-2\) \| dark \| `themes\/dark\.json` \| 15 of 246 \| 21 of 37 \|$/);
+  assert.match(rows[4] ?? '', /^\| 5 \| \[Oracle Dark\]\(#theme-5\) \| dark \| `dark\.json` \| 15 of 246 \| 21 of 37 \|$/);
   const strict = await run([ORACLE, '--strict', ...MAINTAINER]);
   assert.ok(strict.out.includes('| dark | `themes/dark.json` | 3 of 15 | 0 of 0 |'), 'nothing measured is not zero below');
 });
@@ -317,6 +317,13 @@ test('the method says what VS Code does to the text of the terminal and to the t
   const [general, strict] = [await method(), await method('--strict')];
   const about = (lines: string[], subject: string) => lines.filter((line) => line.startsWith(`- **${subject}**`));
   assert.deepEqual(about(general, 'Terminal text'), ['- **Terminal text** is measured after the minimum contrast of VS Code (4.5 by default), also when it is selected. VS Code makes this correction, not the theme: the color of the theme can have less contrast than the one measured.']);
+  // What VS Code shows by default is measured, and the review names the other displays. Strict mode measures the classic one
+  const [display = '', ...others] = about(general, 'The interface');
+  assert.ok(others.length === 0 && display.startsWith('- **The interface** is measured as VS Code `1.147.0` shows it by default: with its Modern UI (`workbench.experimental.modernUI`), its default tab style and its AI features. '), display);
+  for (const part of ['the tabs, the panel and section titles, the Activity Bar, the unstyled text of the debug console and the background of the Command Center.', 'The Command Center also changes without the AI features.', 'This review does not measure these other displays.']) {
+    assert.ok(display.includes(part), part);
+  }
+  assert.deepEqual(about(strict, 'The interface'), []);
   assert.deepEqual(about(general, 'Find matches'), ['- **Find matches** have the text color that the theme gives them: `editor.findMatchForeground` for the current one, and `editor.findMatchHighlightForeground` for the others. Without it, VS Code keeps the syntax colors there, and only the text color of the editor is measured, not each syntax color.']);
   // Strict mode measures neither: its method does not change
   assert.deepEqual(about(strict, 'Terminal text'), ['- **Terminal text** is measured as the theme sets it, in strict mode.']);

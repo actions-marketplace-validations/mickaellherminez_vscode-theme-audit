@@ -6,7 +6,7 @@ import { createReadStream, existsSync, mkdtempSync, rmSync, statSync, writeFileS
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
-import { DISTINCT_PAIRS, MIN_DELTA_E_2000, auditVariety, auditWithDetails, isFailure, varietyFailures } from './audit.ts';
+import { DISTINCT_PAIRS, MIN_DELTA_E_2000, RENAMED_CHECKS, auditVariety, auditWithDetails, isFailure, varietyFailures } from './audit.ts';
 import type { Check, Distinction, ThemeAudit, Variety } from './audit.ts';
 import { extensionColors } from './colors.ts';
 import { DEFAULT_THRESHOLDS, applyConfig, exceptionName, findConfig, loadConfig, loweredThresholds } from './config.ts';
@@ -349,7 +349,8 @@ function auditEntries(entries: readonly Entry[], options: AuditPathOptions, cwd:
   // Exceptions that no longer keep a failure out: a stale exception would hide the next regression
   for (const { config, show, use } of configs.values()) {
     for (const exception of config.ignore) {
-      if (!use.used.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} matches nothing: fix its name or remove it`);
+      const renamed = strict || !('check' in exception) ? undefined : RENAMED_CHECKS.get(exception.check);
+      if (!use.used.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} matches nothing: ${renamed ? `${renamed.map((label) => `"${label}"`).join(' or ')} replaces it in general mode, with other colors: ` : ''}fix its name or remove it`);
       else if (!use.needed.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} passes: the exception can be removed`);
     }
   }

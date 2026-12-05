@@ -55,6 +55,10 @@ export function describe({ source }: TracedColor, files: readonly string[]): str
       return `${describe(source.color, files)}, transparent (${code(source.color.color ?? '')}) over ${code(source.on.color ?? 'no color')}${under === undefined ? '' : ` (${code(under)})`}`;
     }
     case 'terminal': return `${describe(source.color, files)}, adjusted by the terminal from ${code(source.color.color ?? '')}`;
+    case 'dimmed': {
+      const under = asked(source.on);
+      return `${describe(source.color, files)}, ${code(source.color.color?.toUpperCase() ?? 'no color')} drawn by VS Code at ${String(source.percent)}% over ${code(source.on.color ?? 'no color')}${under === undefined ? '' : ` (${code(under)})`}`;
+    }
   }
 }
 
@@ -66,6 +70,7 @@ export function asked({ source }: TracedColor): string | undefined {
     case 'key': return source.key;
     case 'fallback': return asked(source.missing);
     case 'composed':
+    case 'dimmed':
     case 'terminal': return asked(source.color);
     default: return undefined;
   }
@@ -92,6 +97,7 @@ export function root(color: TracedColor): Root {
     case 'semantic': return { id: `semantic ${source.selector}`, name: `rule ${code(source.selector)} of \`semanticTokenColors\`` };
     case 'fallback': return root(source.used);
     case 'composed':
+    case 'dimmed':
     case 'terminal': return root(source.color);
   }
 }
@@ -100,7 +106,8 @@ export function root(color: TracedColor): Root {
  * Who gives the color measured. `theme`: the theme only, in keys or rules. `default`: defaults of VS Code or of the
  * extension only, which read no color of the theme. `mixed`: both have a part in it, or may have one: a default that
  * reads a color of the theme, among others; a key or a rule that the theme leaves out, whose color comes from another
- * one; a transparent color over another one; a color of the theme that the terminal adjusts.
+ * one; a transparent color over another one, or one that VS Code draws partly transparent; a color of the theme that the
+ * terminal adjusts.
  */
 export function owner({ source }: TracedColor): 'theme' | 'mixed' | 'default' {
   const both = (a: TracedColor, b: TracedColor) => (owner(a) === owner(b) ? owner(a) : 'mixed');
@@ -109,7 +116,8 @@ export function owner({ source }: TracedColor): 'theme' | 'mixed' | 'default' {
     case 'token':
     case 'semantic': return 'theme';
     case 'fallback': return owner(source.used) === 'default' ? 'default' : 'mixed';
-    case 'composed': return both(source.color, source.on);
+    case 'composed':
+    case 'dimmed': return both(source.color, source.on);
     case 'terminal': return both(source.color, source.on) === 'default' ? 'default' : 'mixed';
   }
 }
@@ -142,6 +150,7 @@ export function levers(colors: readonly TracedColor[]): Levers {
         visit(source.used);
         break;
       case 'composed':
+      case 'dimmed':
       case 'terminal':
         visit(source.color);
         break;
@@ -165,6 +174,7 @@ export function meanings(colors: readonly TracedColor[]): string[] {
         visit(source.used);
         break;
       case 'composed':
+      case 'dimmed':
       case 'terminal':
         kinds.add(source.kind);
         visit(source.color);
@@ -182,6 +192,7 @@ export function meanings(colors: readonly TracedColor[]): string[] {
     ['semantic', '**Rule of `semanticTokenColors`:** used when semantic highlighting is on.'],
     ['no rule', '**No rule:** the scope has the text color. A rule of `tokenColors` would give it a color of its own.'],
     ['composed', '**Transparent:** the color measured also depends on the color under it.'],
+    ['dimmed', '**Drawn by VS Code at a percentage:** VS Code itself makes this text partly transparent, whatever the theme. The color measured also depends on the color under it, and it has less contrast than the one of the theme.'],
     ['terminal', '**Adjusted by the terminal:** VS Code changes terminal text to reach a contrast of 4.5 by default, a setting that a user can change.'],
   ];
   return all.filter(([kind]) => kinds.has(kind)).map(([, meaning]) => `- ${meaning}`);

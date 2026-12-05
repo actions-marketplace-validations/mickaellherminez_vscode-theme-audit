@@ -30,7 +30,7 @@ The report of a test theme of this repository, with each list cut to one entry:
       "file": "test/data/oracle-extension/themes/dark.json",
       "uiTheme": "vs-dark",
       "warnings": [],
-      "summary": { "checks": 263, "failed": 15, "missing": 8, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
+      "summary": { "checks": 261, "failed": 15, "missing": 8, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
       "checks": [
         { "label": "Line numbers", "value": 4.317608886674965, "minimum": 4.5, "status": "fail", "colors": ["#858585", "#1B2230"] }
       ],
@@ -79,7 +79,7 @@ The report of a test theme of this repository, with each list cut to one entry:
 | `summary.checks` | integer | Number of checks |
 | `summary.failed` | integer | Checks that fail (in strict mode, missing colors included), without those that the configuration ignores |
 | `summary.missing` | integer | Outside strict mode: colors not resolved within the scope of the audit, for information. Neither the theme, nor the defaults of VS Code, nor the colors of the extension give one; a view may still choose a color in its own code |
-| `summary.information` | integer | Checks for information that do not pass: the styles of WCAG 1.4.1, outside strict mode |
+| `summary.information` | integer | Checks for information that do not pass, outside strict mode: the styles of WCAG 1.4.1, and the [texts that VS Code dims](checks.md#text-that-vs-code-dims) below their minimum |
 | `summary.pairs` | integer | Entries of `distinctions`: each pair of colors that must stay distinct, once in each of the 4 visions |
 | `summary.confused` | integer | Entries of `distinctions` that fail: a pair confused in 2 visions counts 2. Ignored pairs are not counted |
 | `summary.ignored` | integer | Checks and entries of `distinctions` that fail, but that the configuration ignores |
@@ -95,9 +95,9 @@ The report of a test theme of this repository, with each list cut to one entry:
 | `value` | number or `null` | The contrast ratio (1 to 21), or a color difference; `null` for a style or a missing color |
 | `minimum` | number or string | The minimum value, or the style expected: `"italic"`, `"bold"`, `"underline"`, `"strikethrough"` |
 | `status` | `"pass"`, `"fail"`, `"missing"` | `missing`: a color the check needs is not there, a failure only in strict mode |
-| `information` | `true` | Present only on checks measured for information, which are never failures |
+| `information` | `true` | Present only on checks measured for information, which are never failures: a style, whose `minimum` is a string, or the contrast of a text that VS Code dims, whose `minimum` is a number and which has a `value` and `colors` like the others |
 | `ignored` | string | Present only on checks that the configuration ignores: its reason. They are never failures |
-| `colors` | [string, string] | Present when both colors exist: the text and the background as shown, opaque, after a transparent color is composed on what is under it |
+| `colors` | [string, string] | Present when both colors exist: the text and the background as shown, opaque, after a transparent color is composed on what is under it, and after VS Code dims the text when it does |
 
 A check is a failure when it has neither `information: true` nor `ignored`, and its `status` is `"fail"` (or `"missing"` in strict mode). This is `isFailure(check, strict)` in the API. The `minimum` of a check is the threshold of the configuration, when it changes the default one.
 
@@ -158,10 +158,11 @@ The text and Markdown reports count the checks and the pairs of each theme in gr
 | pass | `status` is `"pass"`, including a style that is there and a check whose exception is no longer needed | |
 | fail | a failure (`isFailure`); in strict mode, a missing color too, also counted as a color that the theme does not set | `summary.failed` |
 | ignored by the configuration | would fail, and has `ignored` | `summary.ignored`, with the ignored pair–vision results |
-| styles of WCAG 1.4.1 missing (information) | `information` and `status` `"fail"` | `summary.information` |
+| styles of WCAG 1.4.1 missing (information) | `information`, `status` `"fail"` and a string as `minimum` | `summary.information`, with the next group |
+| texts that VS Code dims below the minimum (information) | `information`, `status` `"fail"` and a number as `minimum` | `summary.information`, with the previous group |
 | colors not resolved within the scope of the audit (information) | outside strict mode, `status` `"missing"` | `summary.missing` |
 
-The groups add up to `summary.checks`.
+The groups add up to `summary.checks`. A group without any check is not written, except the first two.
 
 The 37 pairs of colors to tell apart (the 21 pairs of the 7 syntax colors, 2 of alerts, 3 of changes, 1 of tests and 10 of Git graph lines, see [docs/checks.md](checks.md#colors-that-must-stay-distinct)) are counted once each:
 

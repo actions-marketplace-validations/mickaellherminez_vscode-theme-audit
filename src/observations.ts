@@ -44,22 +44,24 @@ const observedChecks = ({ theme, audit }: ObservedTheme): Observed[] => (theme.c
   return details ? [{ check, details }] : [];
 });
 const measuredAs = (observed: readonly Observed[], measure: 'contrast' | 'difference') => observed.filter((entry): entry is Measured => entry.details.measure === measure);
-const isBelow = ({ check }: Observed) => check.status === 'fail' && check.value !== null && check.ignored === undefined;
+/** A ratio for information is apart, ignored or not: VS Code dims this text (`MINIMUMS.textDimmed`). */
+const isForInformation = ({ check }: Observed) => check.status === 'fail' && check.value !== null && check.information === true;
+const isBelow = (entry: Observed) => entry.check.status === 'fail' && entry.check.value !== null && entry.check.ignored === undefined && !isForInformation(entry);
 const isIgnored = ({ check }: Observed, strict: boolean) => check.ignored !== undefined && wouldFail(check, strict);
 
 /**
  * The checks of a ratio or of a difference. Measured or not depends on their value only, whatever their status and the
- * exceptions: `measured` is `reached`, `below` and `ignored`, and the others were not measured, ignored or not. An
- * exception for a check that reaches its minimum changes nothing.
+ * exceptions: `measured` is `reached`, `below`, `ignored` and `information`, and the others were not measured, ignored or
+ * not. An exception for a check that reaches its minimum, or that is given for information, changes nothing.
  */
 function measureCounts(checks: readonly Observed[], strict: boolean) {
-  const counts = { total: checks.length, measured: 0, reached: 0, below: 0, ignored: 0, notMeasured: 0, ignoredNotMeasured: 0 };
+  const counts = { total: checks.length, measured: 0, reached: 0, below: 0, ignored: 0, information: 0, notMeasured: 0, ignoredNotMeasured: 0 };
   for (const entry of checks) {
     const ignored = isIgnored(entry, strict);
     if (entry.check.value === null) counts[ignored ? 'ignoredNotMeasured' : 'notMeasured']++;
     else {
       counts.measured++;
-      counts[entry.check.status === 'pass' ? 'reached' : ignored ? 'ignored' : 'below']++;
+      counts[entry.check.status === 'pass' ? 'reached' : isForInformation(entry) ? 'information' : ignored ? 'ignored' : 'below']++;
     }
   }
   return counts;
@@ -75,8 +77,9 @@ export function* atAGlance(observed: ObservedTheme): Generator<string> {
   const row = (name: string, total: number, parts: [number, string][]) => `| ${name} | ${String(total)} | ${parts.filter(([n], i) => n > 0 || i < 2).map(([n, what]) => `${String(n)} ${what}`).join('<br>')} |`;
   yield '| Kind of result | Total | Of which |';
   yield '| --- | ---: | --- |';
-  const measures = ({ reached, below, ignored, notMeasured, ignoredNotMeasured }: ReturnType<typeof measureCounts>): [number, string][] => [
-    [reached, 'at or above the applied minimum'], [below, 'below it'], [ignored, 'below it, ignored by the configuration'], [notMeasured, noColor],
+  const measures = ({ reached, below, ignored, information, notMeasured, ignoredNotMeasured }: ReturnType<typeof measureCounts>): [number, string][] => [
+    [reached, 'at or above the applied minimum'], [below, 'below it'], [ignored, 'below it, ignored by the configuration'],
+    [information, 'below it, for information: VS Code dims this text'], [notMeasured, noColor],
     [ignoredNotMeasured, 'not measured, and ignored by the configuration'],
   ];
   const contrast = measureCounts(measuredAs(checks, 'contrast'), strict);
@@ -98,11 +101,12 @@ export function* atAGlance(observed: ObservedTheme): Generator<string> {
   yield '';
   yield 'Contrast ratios by area:';
   yield '';
-  yield '| Area | At or above | Below | Below, ignored | Not measured |';
-  yield '| --- | ---: | ---: | ---: | ---: |';
+  const dimmed = contrast.information > 0;
+  yield `| Area | At or above | Below | Below, ignored |${dimmed ? ' Below, for information |' : ''} Not measured |`;
+  yield `| --- | ---: | ---: | ---: |${dimmed ? ' ---: |' : ''} ---: |`;
   for (const [area, name] of Object.entries(AREAS)) {
-    const { total, measured, reached, below, ignored } = measureCounts(measuredAs(checks, 'contrast').filter(({ details }) => details.area === area), strict);
-    if (total > 0) yield `| ${name} | ${String(reached)} | ${String(below)} | ${String(ignored)} | ${String(total - measured)} |`;
+    const { total, measured, reached, below, ignored, information } = measureCounts(measuredAs(checks, 'contrast').filter(({ details }) => details.area === area), strict);
+    if (total > 0) yield `| ${name} | ${String(reached)} | ${String(below)} | ${String(ignored)} |${dimmed ? ` ${String(information)} |` : ''} ${String(total - measured)} |`;
   }
 }
 
@@ -423,6 +427,9 @@ export function* additionalObservations(observed: ObservedTheme): Generator<stri
     const missing = checks.filter(({ check, details }) => check.status === 'missing' && details.measure !== 'style');
     lines.push(...item('Colors not resolved within the scope of the audit', missing.map(({ check }) => code(check.label)), 'Neither the theme, nor VS Code defaults, nor the extension provide them, but a view may choose a color in its own code. This is information only.'));
   }
+  const dimmed = measuredAs(checks, 'contrast').filter(isForInformation)
+    .map(({ check, details }) => `${code(check.label)} ${formatMeasure(check.value ?? 0, Number(check.minimum), 2)}:1, minimum ${String(check.minimum)}:1 (${shown(details.colors[0], files)})`);
+  lines.push(...item('Texts that VS Code dims below the minimum', dimmed, 'VS Code draws these texts partly transparent: at 50%, no color reaches 7:1, and at 60%, no dark text does. This is information only.', '; '));
   const without = (theme.achromatopsia ?? []).filter((pair) => pair.deltaE2000 < minimum);
   lines.push(...item(`Syntax color distinctions below ${String(minimum)} under simulated achromatopsia`, without.map((pair) => `${code(pair.pair.join(' / '))} ${formatMeasure(pair.deltaE2000, minimum, 1)}`), 'Only lightness is compared, which approximates vision without color. This is information only.'));
   const exceptions = [

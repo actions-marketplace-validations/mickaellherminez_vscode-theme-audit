@@ -12,7 +12,7 @@ import { DISTINCT_PAIRS, isFailure, varietyFailures } from '../src/audit.ts';
 import type { Check, Distinction, Variety } from '../src/audit.ts';
 import { CONFIG_FILE } from '../src/config.ts';
 import { markdownReport } from '../src/markdown.ts';
-import { checkCounts, failureParts, formatMeasure, pairCounts, pairGroups } from '../src/presentation.ts';
+import { checkCounts, checkSummary, failureParts, formatMeasure, pairCounts, pairGroups } from '../src/presentation.ts';
 import { auditPaths, textReport } from '../src/report.ts';
 import type { Report } from '../src/report.ts';
 
@@ -75,16 +75,30 @@ describe('the checks of a theme fall in exclusive groups', () => {
     check('fail'),
     check('fail', { ignored: 'on purpose' }),
     check('fail', { information: true, minimum: 'bold' }),
+    check('fail', { information: true, minimum: 7, value: 3.95 }),
+    check('fail', { information: true, minimum: 7, value: 5.74, ignored: 'not needed' }),
+    check('pass', { information: true, minimum: 7, value: 7.2 }),
     check('missing'),
     check('missing', { ignored: 'not shown' }),
   ];
 
   test('in general mode, a missing color is information', () => {
-    assert.deepEqual(checkCounts(checks, false), { total: 8, passed: 3, failed: 1, notSet: 0, ignored: 1, information: 1, notShown: 2 });
+    assert.deepEqual(checkCounts(checks, false), { total: 11, passed: 4, failed: 1, notSet: 0, ignored: 1, information: 3, dimmed: 2, notShown: 2 });
   });
 
   test('in strict mode, a missing color is a failure, or ignored', () => {
-    assert.deepEqual(checkCounts(checks, true), { total: 8, passed: 3, failed: 2, notSet: 1, ignored: 2, information: 1, notShown: 0 });
+    assert.deepEqual(checkCounts(checks, true), { total: 11, passed: 4, failed: 2, notSet: 1, ignored: 2, information: 3, dimmed: 2, notShown: 0 });
+  });
+
+  test('the styles and the texts that VS Code dims are counted apart, and only when there are some', () => {
+    const summary = (styles: number, dimmed: number) => checkSummary(checkCounts([
+      check('pass'), ...Array.from({ length: styles }, () => check('fail', { information: true, minimum: 'bold' })),
+      ...Array.from({ length: dimmed }, () => check('fail', { information: true, minimum: 7, value: 5 })),
+    ], false));
+    assert.equal(summary(0, 0), '1 check: 1 pass, 0 fail');
+    assert.equal(summary(1, 0), '2 checks: 1 pass, 0 fail, 1 style of WCAG 1.4.1 missing (information)');
+    assert.equal(summary(0, 1), '2 checks: 1 pass, 0 fail, 1 text that VS Code dims below the minimum (information)');
+    assert.equal(summary(7, 2), '10 checks: 1 pass, 0 fail, 7 styles of WCAG 1.4.1 missing (information), 2 texts that VS Code dims below the minimum (information)');
   });
 
   test('that add up to every check, and match the JSON report, in both modes', () => {
@@ -106,6 +120,7 @@ describe('the checks of a theme fall in exclusive groups', () => {
         assert.equal(counts.failed, summary.failed);
         assert.equal(counts.failed, all.filter((c) => isFailure(c, strict)).length);
         assert.equal(counts.information, summary.information);
+        assert.equal(counts.dimmed, strict ? 0 : { 'vs': 0, 'vs-dark': 0, 'hc-black': 1, 'hc-light': 2 }[theme.uiTheme]);
         assert.equal(counts.notShown, summary.missing);
         assert.equal(counts.ignored + pairs.ignoredResults, summary.ignored);
         assert.equal(pairs.results, summary.pairs);

@@ -225,6 +225,56 @@
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
+    "information-text": {
+      "args": [
+        "test/data/365/themes/365-01-hc-light-theme.json"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 414,
+        "sha256": "2b8cc5c3375b8df644f3d2ee47a802ef865311a39bf7533d6d6d2a5408b5de48",
+        "file": "information-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "information-json": {
+      "args": [
+        "test/data/365/themes/365-01-hc-light-theme.json",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 132391,
+        "sha256": "60408c6291fe60166f97952208aef1a0d52cd16f1310f99ba0d56b1240e3dbe6",
+        "file": "information-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "information-markdown": {
+      "args": [
+        "test/data/365/themes/365-01-hc-light-theme.json",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 874,
+        "sha256": "3f1127885bb986f97603bba723d743a90d6f183b7c49c5434dbdf160d5ad55cf",
+        "file": "information-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
     "several-inputs-text": {
       "args": [
         "test/data/oracle-extension/themes/hc-dark.json",
@@ -353,6 +403,65 @@
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
+    "renamed-text": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/renamed.json",
+        "test/data/golden/fixtures/modern-ui/themes/dark.json",
+        "test/data/golden/fixtures/modern-ui/themes/hc-dark.json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 12900,
+        "sha256": "b5b034af1d0927f2128dd80087d0cd447ca81b4e539872521fde4e8a306eb8dc",
+        "file": "renamed-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "renamed-text-strict": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/renamed.json",
+        "test/data/golden/fixtures/modern-ui/themes/dark.json",
+        "test/data/golden/fixtures/modern-ui/themes/hc-dark.json",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 24379,
+        "sha256": "95eacd37fc05df7de1723a7797b12169eb189d048abd8017e748c32eb938da69",
+        "file": "renamed-text-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "renamed-json": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/renamed.json",
+        "test/data/golden/fixtures/modern-ui/themes/dark.json",
+        "test/data/golden/fixtures/modern-ui/themes/hc-dark.json",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 243487,
+        "sha256": "9a56336355d78b6bd3823e2cc813f0d110d34b0c6306c48b9b023692a1afc631",
+        "file": "renamed-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
     "precision-text": {
       "args": [
         "--config=test/data/golden/fixtures/precision.json",
@@ -453,6 +562,73 @@
         "bytes": 207377,
         "sha256": "c41caa5a6b512ce55a830b280b07278b290795e4f226554505ec1ab84fc607b2",
         "file": "surfaces-json-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-text": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 24191,
+        "sha256": "16e22706b9bb393fd3f423d05896c9fff0a57776098236e0414f5bc165e78994",
+        "file": "modern-ui-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-text-strict": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 45769,
+        "sha256": "d7dd4a8d563371b5e54deb1b1c7598d28f8b4948424188fe0bca956b838579cc",
+        "file": "modern-ui-text-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-json": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 481195,
+        "sha256": "4b0058cee511407b7df805d0fe6fd4c0bd6fd59c429b2ce8923b28a1bd7cd3d1",
+        "file": "modern-ui-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-markdown": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 34519,
+        "sha256": "cb406ed37e97e4aabd0bcf9a5ea2ef8e8abbe74350cbfa69052928c63565185a",
+        "file": "modern-ui-markdown.stdout"
       },
       "stderr": {
         "bytes": 0,

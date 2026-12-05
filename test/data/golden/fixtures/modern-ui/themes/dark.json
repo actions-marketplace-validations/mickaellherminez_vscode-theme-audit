@@ -1,0 +1,52 @@
+{
+  // Opaque backgrounds. Each part of the window has the colors that the Modern UI of VS Code reads, and other ones for the
+  // keys of the classic layout: a color measured with the wrong key shows.
+  "name": "Modern UI Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1F2430",
+    "editor.foreground": "#DCE2EC",
+    "foreground": "#A7B0C0",
+    // The editor tabs: the active one is on the editor background, the others on the strip
+    "modernEditorTab.activeForeground": "#7E8797",
+    "tab.activeForeground": "#FFFFFF",
+    "tab.activeBackground": "#4E5D7C",
+    "editorGroupHeader.connectedTabsBackground": "#3A4357",
+    "tab.inactiveForeground": "#8C96A8",
+    "tab.inactiveBackground": "#12151C",
+    "tab.unfocusedActiveForeground": "#6B7484",
+    "tab.unfocusedActiveBackground": "#2A3040",
+    // The titles of the panel: the inactive ones are on the strip too
+    "panel.background": "#161A23",
+    "modernTab.activeForeground": "#6F7A8E",
+    "panelTitle.activeForeground": "#F0F2F6",
+    "panelTitle.inactiveForeground": "#97A0B3",
+    // The Activity Bar: the active icon is on its own background, which the theme gives
+    "modernActivityBar.background": "#2C3548",
+    "modernActivityBarItem.activeForeground": "#9FB4E0",
+    "activityBar.activeBackground": "#5A6B92",
+    "modernActivityBarItem.activeBackground": "#0F1218",
+    "activityBar.background": "#8C97AD",
+    "activityBar.foreground": "#1B2029",
+    "activityBar.inactiveForeground": "#7C879C",
+    // The section titles of the side bar are on the side bar itself
+    "sideBar.background": "#4A556B",
+    "sideBarSectionHeader.background": "#101218",
+    "sideBarSectionHeader.foreground": "#9AA3B5",
+    // The text of the debug console without a color of its own
+    "surface.foreground": "#7183A3",
+    "selection.background": "#6C7BC466",
+    // The Command Center: its text has the contrast of a text, and no longer has it at 60%
+    "titleBar.activeBackground": "#2B3242",
+    "titleBar.activeForeground": "#E8ECF4",
+    "commandCenter.foreground": "#B9C2D3",
+    "commandCenter.background": "#0B0D12",
+    "commandCenter.inactiveForeground": "#5A6478",
+    "titleBar.inactiveBackground": "#333B4D"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#8792A8", "fontStyle": "italic" } },
+    { "scope": "keyword", "settings": { "foreground": "#C792EA" } },
+    { "scope": "string", "settings": { "foreground": "#A5D6A7" } }
+  ]
+}

@@ -33,7 +33,7 @@ test('Markdown reports real failed checks, grouped color pairs and information',
   assert.ok(markdown.includes('| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |'));
   assert.ok(markdown.includes('| Oracle Dark | vs&#45;dark | 15 | 21 | 84 | 0 | 0 |'));
   // Every check in exactly one group, and every pair to tell apart once
-  assert.ok(markdown.includes('\n- 263 checks: 233 pass, 15 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors not resolved within the scope of the audit (information).\n'));
+  assert.ok(markdown.includes('\n- 261 checks: 231 pass, 15 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors not resolved within the scope of the audit (information).\n'));
   assert.ok(markdown.includes('\n- 37 pairs to tell apart: 16 distinct in every vision, 21 confused in at least one vision; 84 of 148 pair–vision results under ΔE2000 7.\n'));
   assert.ok(markdown.includes('\n- Achromatopsia: 21 of 21 syntax pairs under 7 (information). Information does not count as a failure.\n'));
   assert.doesNotMatch(markdown, /\| MISSING \|/);

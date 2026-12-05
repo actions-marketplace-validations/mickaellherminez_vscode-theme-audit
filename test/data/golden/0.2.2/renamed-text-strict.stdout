@@ -1,0 +1,431 @@
+vscode-theme-audit 0.2.2, colors of VS Code 1.147.0, strict mode (rules of 365 Day & Night)
+warning: test/data/golden/fixtures/renamed.json: the check "panelTitle.inactiveForeground / panel.background" passes: the exception can be removed
+warning: test/data/golden/fixtures/renamed.json: the check "sideBarSectionHeader.foreground / sideBarSectionHeader.background" passes: the exception can be removed
+warning: test/data/golden/fixtures/renamed.json: the check "Command center: text" of the theme "Modern UI Dark" passes: the exception can be removed
+warning: test/data/golden/fixtures/renamed.json: the check "tab.inactiveForeground / tab.inactiveBackground" of the theme "Modern UI High Contrast Dark" matches nothing: fix its name or remove it
+
+Modern UI Dark (vs-dark): test/data/golden/fixtures/modern-ui/themes/dark.json
+  configuration: test/data/golden/fixtures/renamed.json
+  MISSING  Editor: selection visible on the background
+  MISSING  Editor: selected text
+  MISSING  Editor: inactive selection visible
+  MISSING  Editor: text / inactive selection
+  MISSING  Editor: selection distinct from the current line
+  MISSING  Find: text / current match
+  MISSING  Find: border of the current match
+  MISSING  Find: text / other matches
+  MISSING  Occurrences: border
+  MISSING  Line numbers
+  MISSING  Active line number
+  MISSING  Cursor
+  MISSING  Indicator editorError.foreground
+  MISSING  Indicator editorWarning.foreground
+  MISSING  Indicator editorInfo.foreground
+  MISSING  Indicator editorGutter.addedBackground
+  MISSING  Indicator editorGutter.modifiedBackground
+  MISSING  Indicator editorGutter.deletedBackground
+  MISSING  Bracket pair 1
+  MISSING  Bracket pair 2
+  MISSING  Bracket pair 3
+  MISSING  Focus indicator
+  MISSING  Terminal: text / background
+  MISSING  Terminal: selection visible
+  MISSING  Terminal: selected text
+  MISSING  Terminal: inactive selection visible
+  MISSING  Debug console: foreground
+  MISSING  Debug console: foreground selected
+  MISSING  Debug console: infoForeground
+  MISSING  Debug console: infoForeground selected
+  MISSING  Debug console: warningForeground
+  MISSING  Debug console: warningForeground selected
+  MISSING  Debug console: errorForeground
+  MISSING  Debug console: errorForeground selected
+  MISSING  Debug console: sourceForeground
+  MISSING  Debug console: sourceForeground selected
+  MISSING  sideBar.foreground / sideBar.background
+  MISSING  list.activeSelectionForeground / list.activeSelectionBackground
+  MISSING  list.inactiveSelectionForeground / list.inactiveSelectionBackground
+  MISSING  list.hoverForeground / list.hoverBackground
+  MISSING  list.highlightForeground / sideBar.background
+  IGNORED  activityBar.inactiveForeground / activityBar.background: #7C879C on #8C97AD  1.23 < 4.5  (ignored: A former label in general mode.)
+  MISSING  activityBarBadge.foreground / activityBarBadge.background
+  MISSING  badge.foreground / badge.background
+  MISSING  statusBar.foreground / statusBar.background
+  MISSING  statusBar.debuggingForeground / statusBar.debuggingBackground
+  MISSING  statusBarItem.remoteForeground / statusBarItem.remoteBackground
+  MISSING  statusBarItem.prominentForeground / statusBarItem.prominentBackground
+  MISSING  statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground
+  MISSING  titleBar.inactiveForeground / titleBar.inactiveBackground
+  IGNORED  tab.unfocusedActiveForeground / tab.unfocusedActiveBackground: #6B7484 on #2A3040  2.79 < 4.5  (ignored: A check that general mode no longer has.)
+  MISSING  button.foreground / button.background
+  MISSING  button.foreground / button.hoverBackground
+  MISSING  button.secondaryForeground / button.secondaryBackground
+  MISSING  button.secondaryForeground / button.secondaryHoverBackground
+  MISSING  input.foreground / input.background
+  MISSING  input.placeholderForeground / input.background
+  MISSING  dropdown.foreground / dropdown.background
+  MISSING  editorWidget.foreground / editorWidget.background
+  MISSING  editorSuggestWidget.foreground / editorSuggestWidget.background
+  MISSING  editorSuggestWidget.selectedForeground / editorSuggestWidget.selectedBackground
+  MISSING  editorSuggestWidget.highlightForeground / editorSuggestWidget.background
+  MISSING  editorHoverWidget.foreground / editorHoverWidget.background
+  MISSING  notifications.foreground / notifications.background
+  MISSING  quickInput.foreground / quickInput.background
+  MISSING  quickInputList.focusForeground / quickInputList.focusBackground
+  MISSING  menu.foreground / menu.background
+  MISSING  menu.selectionForeground / menu.selectionBackground
+  MISSING  peekViewResult.selectionForeground / peekViewResult.selectionBackground
+  MISSING  peekViewTitleLabel.foreground / peekViewTitle.background
+  MISSING  breadcrumb.foreground / breadcrumb.background
+  MISSING  textLink.foreground / editor.background
+  MISSING  textPreformat.foreground / textCodeBlock.background
+  MISSING  inputValidation.errorForeground / inputValidation.errorBackground
+  MISSING  descriptionForeground / sideBar.background
+  MISSING  gitDecoration.modifiedResourceForeground / sideBar.background
+  MISSING  gitDecoration.addedResourceForeground / sideBar.background
+  MISSING  gitDecoration.deletedResourceForeground / sideBar.background
+  MISSING  gitDecoration.untrackedResourceForeground / sideBar.background
+  MISSING  gitDecoration.conflictingResourceForeground / sideBar.background
+  MISSING  gitDecoration.ignoredResourceForeground / sideBar.background
+  IGNORED  gitDecoration.modifiedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.addedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.deletedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.untrackedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.conflictingResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  MISSING  list.errorForeground / sideBar.background
+  MISSING  list.warningForeground / sideBar.background
+  MISSING  settings.headerForeground / editor.background
+  MISSING  keybindingLabel.foreground / keybindingLabel.background
+  MISSING  Status bar button / status bar
+  MISSING  Required key: chat.slashCommandBackground
+  MISSING  Required key: chat.slashCommandForeground
+  MISSING  Required key: chat.avatarBackground
+  MISSING  Required key: chat.editedFileForeground
+  MISSING  Required key: chat.linesAddedForeground
+  MISSING  Required key: chat.linesRemovedForeground
+  MISSING  Required key: chat.checkpointSeparator
+  MISSING  Required key: testing.iconPassed
+  MISSING  Required key: testing.iconFailed
+  MISSING  Required key: testing.iconErrored
+  MISSING  Required key: testing.iconQueued
+  MISSING  Required key: testing.iconSkipped
+  MISSING  Required key: testing.iconUnset
+  MISSING  Required key: testing.runAction
+  MISSING  Required key: scmGraph.foreground1
+  MISSING  Required key: scmGraph.foreground2
+  MISSING  Required key: scmGraph.foreground3
+  MISSING  Required key: scmGraph.foreground4
+  MISSING  Required key: scmGraph.foreground5
+  MISSING  Required key: scmGraph.historyItemRefColor
+  MISSING  Required key: scmGraph.historyItemRemoteRefColor
+  MISSING  Required key: scmGraph.historyItemBaseRefColor
+  MISSING  Required key: scmGraph.historyItemHoverAdditionsForeground
+  MISSING  Required key: scmGraph.historyItemHoverDeletionsForeground
+  MISSING  Required key: mergeEditor.change.background
+  MISSING  Required key: mergeEditor.change.word.background
+  MISSING  Required key: mergeEditor.changeBase.background
+  MISSING  Required key: mergeEditor.changeBase.word.background
+  MISSING  Required key: mergeEditor.conflictingLines.background
+  MISSING  Required key: mergeEditor.conflict.unhandledFocused.border
+  MISSING  Required key: mergeEditor.conflict.handledFocused.border
+  MISSING  Required key: multiDiffEditor.headerBackground
+  MISSING  Required key: symbolIcon.classForeground
+  MISSING  Required key: symbolIcon.constructorForeground
+  MISSING  Required key: symbolIcon.enumeratorForeground
+  MISSING  Required key: symbolIcon.enumeratorMemberForeground
+  MISSING  Required key: symbolIcon.eventForeground
+  MISSING  Required key: symbolIcon.fieldForeground
+  MISSING  Required key: symbolIcon.functionForeground
+  MISSING  Required key: symbolIcon.interfaceForeground
+  MISSING  Required key: symbolIcon.methodForeground
+  MISSING  Required key: symbolIcon.variableForeground
+  MISSING  Chat: slash command / its background
+  MISSING  Chat: avatar
+  MISSING  Chat: chat.editedFileForeground / side bar
+  MISSING  Chat: chat.linesAddedForeground / side bar
+  MISSING  Chat: chat.linesRemovedForeground / side bar
+  FAIL     Inline chat: placeholder: #72767E on #3C3C3C  2.42 < 4.5
+  MISSING  Testing: testing.iconPassed / side bar
+  MISSING  Testing: testing.iconFailed / side bar
+  MISSING  Testing: testing.iconErrored / side bar
+  MISSING  Testing: testing.iconQueued / side bar
+  MISSING  Testing: testing.iconSkipped / side bar
+  MISSING  Testing: testing.iconUnset / side bar
+  MISSING  Testing: testing.runAction / editor
+  FAIL     Notebook: text / cell: #DCE2EC on #4A556B  5.76 < 7
+  FAIL     Notebook: token keyword / cell: #C792EA on #4A556B  3.11 < 4.5
+  MISSING  Notebook: token function / cell
+  MISSING  Notebook: token number / cell
+  MISSING  Notebook: token class / cell
+  FAIL     Notebook: token comment / cell: #8792A8 on #4A556B  2.39 < 4.5
+  MISSING  Merge: text / mergeEditor.change.background
+  MISSING  Merge: text / mergeEditor.change.word.background
+  MISSING  Merge: text / mergeEditor.changeBase.background
+  MISSING  Merge: text / mergeEditor.changeBase.word.background
+  MISSING  Merge: text / mergeEditor.conflictingLines.background
+  MISSING  Merge: unhandled conflict
+  MISSING  Merge: handled conflict
+  MISSING  Multi-diff: text / header
+  MISSING  Git graph: line 1
+  MISSING  Git graph: line 2
+  MISSING  Git graph: line 3
+  MISSING  Git graph: line 4
+  MISSING  Git graph: line 5
+  MISSING  Git graph: scmGraph.historyItemRefColor
+  MISSING  Git graph: scmGraph.historyItemRemoteRefColor
+  MISSING  Git graph: scmGraph.historyItemBaseRefColor
+  MISSING  Git graph: scmGraph.historyItemHoverAdditionsForeground / hover
+  MISSING  Git graph: scmGraph.historyItemHoverDeletionsForeground / hover
+  IGNORED  Command center: text (inactive window): #5A6478 on #333B4D  1.88 < 4.5  (ignored: A check that general mode no longer has.)
+  MISSING  Agent sessions: panel text
+  FAIL     Agent sessions: placeholder: #72767E on #3C3C3C  2.42 < 4.5
+  MISSING  Token: function
+  MISSING  Token: number
+  MISSING  Token: class
+  MISSING  Token: punctuation
+  MISSING  Token: tag
+  MISSING  Token: attribute
+  MISSING  Token: JSON key
+  MISSING  Token: invalid
+  MISSING  Semantic: variable.readonly
+  MISSING  Semantic: parameter
+  MISSING  Semantic: function
+  MISSING  Semantic: method
+  MISSING  Semantic: class
+  MISSING  Semantic: enum
+  MISSING  Semantic: interface
+  MISSING  Semantic: namespace
+  MISSING  Semantic: typeParameter
+  MISSING  Semantic: enumMember
+  MISSING  Semantic: property
+  MISSING  Semantic: variable.defaultLibrary
+  MISSING  Semantic: keyword
+  MISSING  Semantic: comment.documentation
+  FAIL     Style (WCAG 1.4.1): invalid code underlined: expected underline
+  FAIL     Style (WCAG 1.4.1): deprecated code struck through: expected strikethrough
+  FAIL     Style (WCAG 1.4.1): link underlined: expected underline
+  FAIL     Style (WCAG 1.4.1): Markdown heading in bold: expected bold
+  FAIL     Style (WCAG 1.4.1): Markdown bold in bold: expected bold
+  FAIL     Style (WCAG 1.4.1): Markdown italic in italic: expected italic
+  FAIL     Style (WCAG 1.4.1): deprecated semantic token struck through: expected strikethrough
+  226 checks: 24 pass, 194 fail (182 colors that the theme does not set), 8 ignored by the configuration
+  37 pairs to tell apart: 6 distinct in every vision, 0 confused in at least one vision, 31 not measured because a color is missing; 0 of 24 pair–vision results under ΔE2000 7
+  Achromatopsia: 2 of 6 syntax pairs under 7 (information)
+
+Modern UI High Contrast Dark (hc-black): test/data/golden/fixtures/modern-ui/themes/hc-dark.json
+  configuration: test/data/golden/fixtures/renamed.json
+  MISSING  Editor: selection visible on the background
+  MISSING  Editor: selected text
+  MISSING  Editor: inactive selection visible
+  MISSING  Editor: text / inactive selection
+  MISSING  Editor: selection distinct from the current line
+  MISSING  Find: text / current match
+  MISSING  Find: border of the current match
+  MISSING  Find: text / other matches
+  MISSING  Occurrences: border
+  MISSING  Line numbers
+  MISSING  Active line number
+  MISSING  Cursor
+  MISSING  Indicator editorError.foreground
+  MISSING  Indicator editorWarning.foreground
+  MISSING  Indicator editorInfo.foreground
+  MISSING  Indicator editorGutter.addedBackground
+  MISSING  Indicator editorGutter.modifiedBackground
+  MISSING  Indicator editorGutter.deletedBackground
+  MISSING  Bracket pair 1
+  MISSING  Bracket pair 2
+  MISSING  Bracket pair 3
+  MISSING  Focus indicator
+  MISSING  Terminal: text / background
+  MISSING  Terminal: selection visible
+  MISSING  Terminal: selected text
+  MISSING  Terminal: inactive selection visible
+  MISSING  Debug console: foreground
+  MISSING  Debug console: foreground selected
+  MISSING  Debug console: infoForeground
+  MISSING  Debug console: infoForeground selected
+  MISSING  Debug console: warningForeground
+  MISSING  Debug console: warningForeground selected
+  MISSING  Debug console: errorForeground
+  MISSING  Debug console: errorForeground selected
+  MISSING  Debug console: sourceForeground
+  MISSING  Debug console: sourceForeground selected
+  MISSING  sideBar.foreground / sideBar.background
+  MISSING  list.activeSelectionForeground / list.activeSelectionBackground
+  MISSING  list.inactiveSelectionForeground / list.inactiveSelectionBackground
+  MISSING  list.hoverForeground / list.hoverBackground
+  MISSING  list.highlightForeground / sideBar.background
+  IGNORED  activityBar.foreground / activityBar.background  (ignored: A former label in general mode.)
+  IGNORED  activityBar.inactiveForeground / activityBar.background  (ignored: A former label in general mode.)
+  MISSING  activityBarBadge.foreground / activityBarBadge.background
+  MISSING  badge.foreground / badge.background
+  MISSING  statusBar.foreground / statusBar.background
+  MISSING  statusBar.debuggingForeground / statusBar.debuggingBackground
+  MISSING  statusBarItem.remoteForeground / statusBarItem.remoteBackground
+  MISSING  statusBarItem.prominentForeground / statusBarItem.prominentBackground
+  MISSING  statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground
+  MISSING  titleBar.inactiveForeground / titleBar.inactiveBackground
+  IGNORED  tab.activeForeground / tab.activeBackground  (ignored: A former label in general mode.)
+  IGNORED  tab.inactiveForeground / tab.inactiveBackground  (ignored: A former label in general mode.)
+  IGNORED  tab.unfocusedActiveForeground / tab.unfocusedActiveBackground  (ignored: A check that general mode no longer has.)
+  IGNORED  panelTitle.activeForeground / panel.background: #7C7C7C on #12161C  4.35 < 7  (ignored: A former label in general mode.)
+  MISSING  button.foreground / button.background
+  MISSING  button.foreground / button.hoverBackground
+  MISSING  button.secondaryForeground / button.secondaryBackground
+  MISSING  button.secondaryForeground / button.secondaryHoverBackground
+  MISSING  input.foreground / input.background
+  MISSING  input.placeholderForeground / input.background
+  MISSING  dropdown.foreground / dropdown.background
+  MISSING  editorWidget.foreground / editorWidget.background
+  MISSING  editorSuggestWidget.foreground / editorSuggestWidget.background
+  MISSING  editorSuggestWidget.selectedForeground / editorSuggestWidget.selectedBackground
+  MISSING  editorSuggestWidget.highlightForeground / editorSuggestWidget.background
+  MISSING  editorHoverWidget.foreground / editorHoverWidget.background
+  MISSING  notifications.foreground / notifications.background
+  MISSING  quickInput.foreground / quickInput.background
+  MISSING  quickInputList.focusForeground / quickInputList.focusBackground
+  MISSING  menu.foreground / menu.background
+  MISSING  menu.selectionForeground / menu.selectionBackground
+  MISSING  peekViewResult.selectionForeground / peekViewResult.selectionBackground
+  MISSING  peekViewTitleLabel.foreground / peekViewTitle.background
+  MISSING  breadcrumb.foreground / breadcrumb.background
+  MISSING  textLink.foreground / editor.background
+  MISSING  textPreformat.foreground / textCodeBlock.background
+  MISSING  inputValidation.errorForeground / inputValidation.errorBackground
+  MISSING  descriptionForeground / sideBar.background
+  MISSING  gitDecoration.modifiedResourceForeground / sideBar.background
+  MISSING  gitDecoration.addedResourceForeground / sideBar.background
+  MISSING  gitDecoration.deletedResourceForeground / sideBar.background
+  MISSING  gitDecoration.untrackedResourceForeground / sideBar.background
+  MISSING  gitDecoration.conflictingResourceForeground / sideBar.background
+  MISSING  gitDecoration.ignoredResourceForeground / sideBar.background
+  IGNORED  gitDecoration.modifiedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.addedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.deletedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.untrackedResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  IGNORED  gitDecoration.conflictingResourceForeground / list.activeSelectionBackground  (ignored: A former label in general mode.)
+  MISSING  list.errorForeground / sideBar.background
+  MISSING  list.warningForeground / sideBar.background
+  MISSING  settings.headerForeground / editor.background
+  MISSING  keybindingLabel.foreground / keybindingLabel.background
+  MISSING  Status bar button / status bar
+  MISSING  Required key: chat.slashCommandBackground
+  MISSING  Required key: chat.slashCommandForeground
+  MISSING  Required key: chat.avatarBackground
+  MISSING  Required key: chat.editedFileForeground
+  MISSING  Required key: chat.linesAddedForeground
+  MISSING  Required key: chat.linesRemovedForeground
+  MISSING  Required key: chat.checkpointSeparator
+  MISSING  Required key: testing.iconPassed
+  MISSING  Required key: testing.iconFailed
+  MISSING  Required key: testing.iconErrored
+  MISSING  Required key: testing.iconQueued
+  MISSING  Required key: testing.iconSkipped
+  MISSING  Required key: testing.iconUnset
+  MISSING  Required key: testing.runAction
+  MISSING  Required key: scmGraph.foreground1
+  MISSING  Required key: scmGraph.foreground2
+  MISSING  Required key: scmGraph.foreground3
+  MISSING  Required key: scmGraph.foreground4
+  MISSING  Required key: scmGraph.foreground5
+  MISSING  Required key: scmGraph.historyItemRefColor
+  MISSING  Required key: scmGraph.historyItemRemoteRefColor
+  MISSING  Required key: scmGraph.historyItemBaseRefColor
+  MISSING  Required key: scmGraph.historyItemHoverAdditionsForeground
+  MISSING  Required key: scmGraph.historyItemHoverDeletionsForeground
+  MISSING  Required key: mergeEditor.change.background
+  MISSING  Required key: mergeEditor.change.word.background
+  MISSING  Required key: mergeEditor.changeBase.background
+  MISSING  Required key: mergeEditor.changeBase.word.background
+  MISSING  Required key: mergeEditor.conflictingLines.background
+  MISSING  Required key: mergeEditor.conflict.unhandledFocused.border
+  MISSING  Required key: mergeEditor.conflict.handledFocused.border
+  MISSING  Required key: multiDiffEditor.headerBackground
+  MISSING  Required key: symbolIcon.classForeground
+  MISSING  Required key: symbolIcon.constructorForeground
+  MISSING  Required key: symbolIcon.enumeratorForeground
+  MISSING  Required key: symbolIcon.enumeratorMemberForeground
+  MISSING  Required key: symbolIcon.eventForeground
+  MISSING  Required key: symbolIcon.fieldForeground
+  MISSING  Required key: symbolIcon.functionForeground
+  MISSING  Required key: symbolIcon.interfaceForeground
+  MISSING  Required key: symbolIcon.methodForeground
+  MISSING  Required key: symbolIcon.variableForeground
+  MISSING  Chat: slash command / its background
+  MISSING  Chat: avatar
+  MISSING  Chat: chat.editedFileForeground / side bar
+  MISSING  Chat: chat.linesAddedForeground / side bar
+  MISSING  Chat: chat.linesRemovedForeground / side bar
+  FAIL     Inline chat: placeholder: #B37400 on #000000  5.41 < 7
+  MISSING  Testing: testing.iconPassed / side bar
+  MISSING  Testing: testing.iconFailed / side bar
+  MISSING  Testing: testing.iconErrored / side bar
+  MISSING  Testing: testing.iconQueued / side bar
+  MISSING  Testing: testing.iconSkipped / side bar
+  MISSING  Testing: testing.iconUnset / side bar
+  MISSING  Testing: testing.runAction / editor
+  MISSING  Notebook: token keyword / cell
+  MISSING  Notebook: token function / cell
+  MISSING  Notebook: token string / cell
+  MISSING  Notebook: token number / cell
+  MISSING  Notebook: token class / cell
+  MISSING  Merge: text / mergeEditor.change.background
+  MISSING  Merge: text / mergeEditor.change.word.background
+  MISSING  Merge: text / mergeEditor.changeBase.background
+  MISSING  Merge: text / mergeEditor.changeBase.word.background
+  MISSING  Merge: text / mergeEditor.conflictingLines.background
+  MISSING  Merge: unhandled conflict
+  MISSING  Merge: handled conflict
+  MISSING  Multi-diff: text / header
+  MISSING  Git graph: line 1
+  MISSING  Git graph: line 2
+  MISSING  Git graph: line 3
+  MISSING  Git graph: line 4
+  MISSING  Git graph: line 5
+  MISSING  Git graph: scmGraph.historyItemRefColor
+  MISSING  Git graph: scmGraph.historyItemRemoteRefColor
+  MISSING  Git graph: scmGraph.historyItemBaseRefColor
+  MISSING  Git graph: scmGraph.historyItemHoverAdditionsForeground / hover
+  MISSING  Git graph: scmGraph.historyItemHoverDeletionsForeground / hover
+  IGNORED  Command center: text (inactive window)  (ignored: A check that general mode no longer has.)
+  MISSING  Agent sessions: panel text
+  FAIL     Agent sessions: placeholder: #B37400 on #000000  5.41 < 7
+  MISSING  Token: keyword
+  MISSING  Token: function
+  MISSING  Token: string
+  MISSING  Token: number
+  MISSING  Token: class
+  MISSING  Token: operator
+  MISSING  Token: punctuation
+  MISSING  Token: tag
+  MISSING  Token: attribute
+  MISSING  Token: regex
+  MISSING  Token: JSON key
+  MISSING  Token: invalid
+  MISSING  Semantic: variable.readonly
+  MISSING  Semantic: parameter
+  MISSING  Semantic: function
+  MISSING  Semantic: method
+  MISSING  Semantic: class
+  MISSING  Semantic: enum
+  MISSING  Semantic: interface
+  MISSING  Semantic: namespace
+  MISSING  Semantic: typeParameter
+  MISSING  Semantic: enumMember
+  MISSING  Semantic: property
+  MISSING  Semantic: variable.defaultLibrary
+  MISSING  Semantic: keyword
+  MISSING  Semantic: comment.documentation
+  MISSING  terminal.foreground / terminalStickyScrollHover.background
+  FAIL     Style (WCAG 1.4.1): invalid code underlined: expected underline
+  FAIL     Style (WCAG 1.4.1): deprecated code struck through: expected strikethrough
+  FAIL     Style (WCAG 1.4.1): link underlined: expected underline
+  FAIL     Style (WCAG 1.4.1): Markdown heading in bold: expected bold
+  FAIL     Style (WCAG 1.4.1): Markdown bold in bold: expected bold
+  FAIL     Style (WCAG 1.4.1): Markdown italic in italic: expected italic
+  FAIL     Style (WCAG 1.4.1): deprecated semantic token struck through: expected strikethrough
+  227 checks: 17 pass, 198 fail (189 colors that the theme does not set), 12 ignored by the configuration
+  37 pairs to tell apart: 1 distinct in every vision, 0 confused in at least one vision, 36 not measured because a color is missing; 0 of 4 pair–vision results under ΔE2000 7
+  Achromatopsia: 0 of 1 syntax pair under 7 (information)
+
+2 themes: 2 with failures, 392 failures (392 failed checks)

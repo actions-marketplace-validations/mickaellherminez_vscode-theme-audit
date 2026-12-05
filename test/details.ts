@@ -21,6 +21,7 @@ import { readColor } from '../src/theme.ts';
 import type { Theme, UiTheme } from '../src/theme.ts';
 import { TokenColors, normalizeColor, workbenchColor } from '../src/tokens.ts';
 import { VSCODE_COLORS } from '../src/vscode-colors.ts';
+import { drawn } from './golden-control.ts';
 
 interface ThemeFile { colors?: Record<string, unknown>; settings?: unknown[]; tokenColors?: unknown[]; semanticTokenColors?: Record<string, unknown> }
 
@@ -134,6 +135,13 @@ export function verifyDetails(audited: Audited, seen: Seen = new Map()): Seen {
         verify(source.color);
         verify(source.on);
         break;
+      case 'dimmed':
+        note(`dimmed: ${String(source.percent)}%`);
+        assert.ok(!strict && source.color.color !== undefined && source.on.color !== undefined);
+        assert.equal(color, drawn(source.color.color, source.on.color, source.percent));
+        verify(source.color);
+        verify(source.on);
+        break;
       case 'terminal':
         note('terminal');
         assert.ok(!strict && source.color.color !== undefined && source.on.color !== undefined);
@@ -187,6 +195,7 @@ function verifyCheck(check: Check, detail: CheckDetails | undefined, measured: (
   switch (detail.measure) {
     case 'contrast':
       assert.equal(detail.minimum.value, check.minimum, check.label);
+      assert.equal(detail.minimum.policy === 'information', check.information === true, check.label);
       if (check.status === 'missing') {
         detail.colors.forEach(verify);
         assert.ok(detail.colors.some((c) => c.color === undefined), `${check.label}: no color is missing`);

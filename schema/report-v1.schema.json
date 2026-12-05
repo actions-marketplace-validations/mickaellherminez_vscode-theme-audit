@@ -85,7 +85,7 @@
             "checks": { "type": "integer", "minimum": 0 },
             "failed": { "type": "integer", "minimum": 0 },
             "missing": { "type": "integer", "minimum": 0, "description": "Outside strict mode: colors not resolved within the scope of the audit, for information." },
-            "information": { "type": "integer", "minimum": 0, "description": "Checks for information that do not pass." },
+            "information": { "type": "integer", "minimum": 0, "description": "Checks for information that do not pass: styles of WCAG 1.4.1, and texts that VS Code dims below their minimum." },
             "pairs": { "type": "integer", "minimum": 0 },
             "confused": { "type": "integer", "minimum": 0 },
             "ignored": { "type": "integer", "minimum": 0, "description": "Checks and pairs that would fail, but that the configuration ignores, each with its reason." }
@@ -119,7 +119,7 @@
         "value": { "type": ["number", "null"], "description": "Contrast ratio or ΔE; null for a style or a missing color." },
         "minimum": { "type": ["number", "string"], "description": "The minimum value, or the style expected (italic, bold, underline, strikethrough)." },
         "status": { "enum": ["pass", "fail", "missing"], "description": "missing: a color is not there, a failure only in strict mode." },
-        "information": { "const": true, "description": "Measured for information: never a failure." },
+        "information": { "const": true, "description": "Measured for information, a style or a contrast (the minimum is then a number): never a failure." },
         "ignored": { "type": "string", "description": "Ignored by the configuration, with this reason: never a failure, still reported." },
         "colors": { "$ref": "#/$defs/colors", "description": "The two colors measured, as shown: opaque, after composition." }
       }

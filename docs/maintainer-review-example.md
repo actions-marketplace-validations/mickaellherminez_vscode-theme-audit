@@ -15,7 +15,7 @@ The findings are based on automated measurements and simulations. They are inten
 
 | Kind of result | Total | Of which |
 | --- | ---: | --- |
-| Contrast ratios | 256 | 233 at or above the applied minimum<br>15 below it<br>8 not measured: a color is not resolved within the scope of the audit |
+| Contrast ratios | 254 | 231 at or above the applied minimum<br>15 below it<br>8 not measured: a color is not resolved within the scope of the audit |
 | Styles (information) | 7 | 0 set by the theme<br>7 not set |
 | Color pairs | 37 | 16 at or above 7 in every vision<br>21 below it in at least one |
 | Pair × vision results | 148 | 64 at or above 7<br>84 below it |
@@ -29,7 +29,7 @@ Contrast ratios by area:
 | Syntax | 28 | 0 | 0 | 0 |
 | Terminal | 19 | 0 | 0 | 0 |
 | Debug | 10 | 1 | 0 | 0 |
-| Interface | 107 | 6 | 0 | 5 |
+| Interface | 105 | 6 | 0 | 5 |
 | Git | 25 | 4 | 0 | 0 |
 | Tests | 7 | 0 | 0 | 0 |
 | Chat | 7 | 3 | 0 | 1 |
@@ -51,9 +51,9 @@ These results reach the minimums applied by the audit. They do not mean that the
 
 ## Contrast opportunities
 
-15 of the 248 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
+15 of the 246 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
 
-### Theme colors combined with defaults (13)
+### Theme colors combined with defaults (12)
 
 Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
 
@@ -69,13 +69,12 @@ Both the theme and defaults contribute to these measures. For example, a theme c
 | `Inline chat: placeholder`<br>Chat: **3.24:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#7B7F86` `inlineChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (VS Code default))), transparent (`#CCCCCC80`) over `#2A3140` (`inlineChatInput.background`)<br>`#2A3140` `inlineChatInput.background` (VS Code default, which reads `input.background` (set by `dark-base.json`, which the theme includes)) |
 | `Git graph: line 3`<br>Git: **2.85:1**, minimum 3:1<br>WCAG 1.4.11 | `#994F00` `scmGraph.foreground3` (VS Code default)<br>`#151B26` `sideBar.background` (set by `dark-base.json`, which the theme includes) |
 | `Git graph: scmGraph.historyItemHoverDeletionsForeground / hover`<br>Git: **3.14:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#C74E39` `scmGraph.historyItemHoverDeletionsForeground` (VS Code default)<br>`#232A38` `editorHoverWidget.background` (VS Code default, which reads `editorWidget.background` (set by `dark-base.json`, which the theme includes)) |
-| `Command center: text (inactive window)`<br>Interface: **3.92:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#8D8E90` `commandCenter.inactiveForeground` (VS Code default, which reads `titleBar.inactiveForeground` (VS Code default, which reads `titleBar.activeForeground` (VS Code default))), transparent (`#CCCCCC99`) over `#2F3237` (`titleBar.inactiveBackground`)<br>`#2F3237` `titleBar.inactiveBackground` (VS Code default, which reads `titleBar.activeBackground` (VS Code default)), transparent (`#3C3C3C99`) over `#1B2230` (`editor.background`) |
 | `Agent sessions: placeholder`<br>Chat: **3.24:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#7B7F86` `agentsChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (VS Code default))), transparent (`#CCCCCC80`) over `#2A3140` (`agentsChatInput.background`)<br>`#2A3140` `agentsChatInput.background` (VS Code default, which reads `input.background` (set by `dark-base.json`, which the theme includes)) |
 | `Agent sessions: badges`<br>Chat: **2.08:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#FFFFFF` `agentsBadge.foreground` (VS Code default, which reads `activityBarBadge.foreground` (VS Code default))<br>`#8FBCBB` `agentsBadge.background` (VS Code default, which reads `activityBarBadge.background` (set by the theme)) |
 
 **Suggested next step:** check whether each default suits the theme color that it is shown with. A value in the `colors` of the theme would be used instead of a default.
 
-### Default-provided colors (2)
+### Default-provided colors (3)
 
 The theme defines neither color: defaults of VS Code, or of the extension, provide both. These measures describe what VS Code shows with the theme.
 
@@ -83,6 +82,7 @@ The theme defines neither color: defaults of VS Code, or of the extension, provi
 | --- | --- |
 | `statusBar.debuggingForeground / statusBar.debuggingBackground`<br>Interface: **3.81:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#FFFFFF` `statusBar.debuggingForeground` (VS Code default, which reads `statusBar.foreground` (VS Code default))<br>`#CC6633` `statusBar.debuggingBackground` (VS Code default) |
 | `gitDecoration.deletedResourceForeground / list.inactiveSelectionBackground`<br>Git: **2.58:1**, minimum 3:1<br>project rule | `#C74E39` `gitDecoration.deletedResourceForeground` (VS Code default)<br>`#37373D` `list.inactiveSelectionBackground` (VS Code default) |
+| `Command center: text`<br>Interface: **3.55:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#929292` `commandCenter.foreground` (VS Code default, which reads `titleBar.activeForeground` (VS Code default)), `#CCCCCC` drawn by VS Code at 60% over `#3C3C3C` (`titleBar.activeBackground`)<br>`#3C3C3C` `titleBar.activeBackground` (VS Code default) |
 
 **Suggested next step:** decide whether the theme is meant to cover these parts of the interface. A value in the `colors` of the theme would be used instead of a default.
 
@@ -93,7 +93,7 @@ Several of these measures use the same key or rule. Changing it may affect all o
 - `activityBarBadge.foreground` (VS Code default): text or element in 3 measures (2 of them through another key).
 - `activityBarBadge.background` (set by the theme): background in 3 measures (2 of them through another key).
 - `titleBar.activeForeground` (VS Code default): text or element in 2 measures (always through another key).
-- `titleBar.activeBackground` (VS Code default): background in 2 measures (always through another key).
+- `titleBar.activeBackground` (VS Code default): background in 2 measures (1 of them through another key).
 - `foreground` (VS Code default): text or element in 3 measures (always through another key).
 - `input.background` (set by `dark-base.json`, which the theme includes): background in 3 measures (2 of them through another key).
 - `gitDecoration.deletedResourceForeground` (VS Code default): text or element in 2 measures.
@@ -121,7 +121,7 @@ The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 differenc
 ## Additional observations
 
 - **Styles not set by the theme (7):** `Style (WCAG 1.4.1): comment in italic`, `Style (WCAG 1.4.1): invalid code underlined`, `Style (WCAG 1.4.1): deprecated code struck through`, `Style (WCAG 1.4.1): link underlined`, `Style (WCAG 1.4.1): Markdown heading in bold`, `Style (WCAG 1.4.1): Markdown bold in bold`, `Style (WCAG 1.4.1): Markdown italic in italic`. WCAG 1.4.1 asks that color is not the only way to convey information. It requires none of these styles: the syntax, or VS Code itself, may already convey it. This is information only.
-- **Colors not resolved within the scope of the audit (8):** `Find: border of the current match`, `Occurrences: border`, `sideBar.foreground / sideBar.background`, `list.inactiveSelectionForeground / list.inactiveSelectionBackground`, `list.hoverForeground / list.hoverBackground`, `sideBarSectionHeader.foreground / sideBarSectionHeader.background`, `inputValidation.errorForeground / inputValidation.errorBackground`, `Agent sessions: panel text`. Neither the theme, nor VS Code defaults, nor the extension provide them, but a view may choose a color in its own code. This is information only.
+- **Colors not resolved within the scope of the audit (8):** `Find: border of the current match`, `Occurrences: border`, `sideBar.foreground / sideBar.background`, `list.inactiveSelectionForeground / list.inactiveSelectionBackground`, `list.hoverForeground / list.hoverBackground`, `sideBarSectionHeader.foreground / sideBar.background`, `inputValidation.errorForeground / inputValidation.errorBackground`, `Agent sessions: panel text`. Neither the theme, nor VS Code defaults, nor the extension provide them, but a view may choose a color in its own code. This is information only.
 - **Syntax color distinctions below 7 under simulated achromatopsia (21):** `keyword / function` 0.0, `keyword / string` 0.0, `keyword / number` 0.0, `keyword / class` 0.0, `keyword / comment` 0.0, `keyword / variable` 0.0, `function / string` 0.0, `function / number` 0.0, `function / class` 0.0, `function / comment` 0.0, `function / variable` 0.0, `string / number` 0.0, `string / class` 0.0, `string / comment` 0.0, `string / variable` 0.0, `number / class` 0.0, `number / comment` 0.0, `number / variable` 0.0, `class / comment` 0.0, `class / variable` 0.0, `comment / variable` 0.0. Only lightness is compared, which approximates vision without color. This is information only.
 
 ## Understanding the findings
@@ -145,10 +145,12 @@ Where their colors come from, and what it means for a change:
 - **VS Code default, or extension default:** the theme leaves this key out. A value in its `colors` would be used instead of the default.
 - **Default that reads other keys:** it may change when they do, but not every key that it reads necessarily counts. A value for the key itself would be used instead.
 - **Transparent:** the color measured also depends on the color under it.
+- **Drawn by VS Code at a percentage:** VS Code itself makes this text partly transparent, whatever the theme. The color measured also depends on the color under it, and it has less contrast than the one of the theme.
 
 ## Methodology and limitations
 
 - **Colors** are resolved statically, from the theme files, following how VS Code `1.147.0` (commit `8a14f0cc1b`) reads them, with its defaults and those of the extension. Another version may have other defaults.
+- **The interface** is measured as VS Code `1.147.0` shows it by default: with its Modern UI (`workbench.experimental.modernUI`), its default tab style and its AI features. The classic layout uses other keys for the tabs, the panel and section titles, the Activity Bar, the unstyled text of the debug console and the background of the Command Center. The Command Center also changes without the AI features. This review does not measure these other displays.
 - **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.
 - **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules when the theme enables them. Real code has more scopes, and grammars differ.
 - **Find matches** have the text color that the theme gives them: `editor.findMatchForeground` for the current one, and `editor.findMatchHighlightForeground` for the others. Without it, VS Code keeps the syntax colors there, and only the text color of the editor is measured, not each syntax color.

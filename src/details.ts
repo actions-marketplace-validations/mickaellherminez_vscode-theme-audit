@@ -61,7 +61,9 @@ export type ColorSource =
   /** A transparent color, composed on the one under it. Any color, without result, when there is none under it. */
   | { kind: 'composed'; color: TracedColor; on: TracedColor }
   /** A text of the terminal that xterm.js darkens or lightens to reach its minimum contrast. */
-  | { kind: 'terminal'; color: TracedColor; on: TracedColor; minimum: number };
+  | { kind: 'terminal'; color: TracedColor; on: TracedColor; minimum: number }
+  /** A text that VS Code itself draws partly transparent, whatever the theme, with this opacity. */
+  | { kind: 'dimmed'; color: TracedColor; on: TracedColor; percent: number };
 
 /** The first color, or the second one when it has none. */
 export function either(first: TracedColor, second: TracedColor, by: 'vscode' | 'audit' = 'audit'): TracedColor {
@@ -74,6 +76,21 @@ export function compose(color: TracedColor, on: TracedColor): TracedColor {
   if (on.color === undefined) return { color: undefined, source: { kind: 'composed', color, on } };
   const opaque = parse(color.color).alpha >= 1;
   return { color: over(color.color, on.color), source: opaque ? color.source : { kind: 'composed', color, on } };
+}
+
+/**
+ * A text with the opacity that VS Code gives it, in percent, over an opaque color, as the screen shows it: the exact mix,
+ * also with its own transparency, rounded once for each channel, the halves up. Whole numbers: a half is seen as such.
+ */
+export function dim(color: TracedColor, on: TracedColor, percent: number): TracedColor {
+  const source: ColorSource = { kind: 'dimmed', color, on, percent };
+  if (color.color === undefined || on.color === undefined) return { color: undefined, source };
+  const { rgb, alpha } = parse(color.color);
+  const under = parse(on.color).rgb;
+  const whole = 255 * 100;
+  const part = Math.round(alpha * 255) * percent;
+  const channels = rgb.map((v, i) => Math.floor((Math.round(v * 255) * part + Math.round((under[i] ?? 0) * 255) * (whole - part)) / whole + 0.5));
+  return { color: `#${channels.map((v) => v.toString(16).padStart(2, '0')).join('')}`.toUpperCase(), source };
 }
 
 // ----- Minimums
@@ -112,6 +129,7 @@ const UNDOCUMENTED = { policy: 'project', undocumented: true } as const;
 export const MINIMUMS = {
   text: { value: 4.5, criterion: '1.4.3', policy: 'wcag', reason: 'text' },
   textHighContrast: { value: 7, criterion: '1.4.6', policy: 'project', reason: 'the audit asks for enhanced contrast for the text of high contrast themes' },
+  textDimmed: { value: 7, criterion: '1.4.6', policy: 'information', reason: 'VS Code draws this text partly transparent in high contrast themes: at 50%, no text reaches this value, and at 60%, no dark text does' },
   textStrict: { value: 7, criterion: '1.4.6', policy: 'strict', reason: 'strict mode asks for enhanced contrast for the main text' },
   consoleSelectedText: { value: 4.5, criterion: '1.4.3', policy: 'project', reason: 'the debug console keeps its colors on the selection: asking for 7 on both backgrounds would make some of them almost black' },
   nonText: { value: 3, criterion: '1.4.11', policy: 'wcag', reason: 'indicator, border, icon or line' },

@@ -8,7 +8,7 @@
 import { contrast, parse } from './color.ts';
 import { WorkbenchColors } from './colors.ts';
 import type { ColorRegistry } from './colors.ts';
-import { MINIMUMS, compose, differenceMinimum, either, styleMinimum } from './details.ts';
+import { MINIMUMS, compose, differenceMinimum, dim, either, styleMinimum } from './details.ts';
 import type { Area, AuditDetails, CheckDetails, DistinctionDetails, Minimum, ThemeSources, TokenRule, TracedColor } from './details.ts';
 import { deltaE, deltaE2000, lab } from './difference.ts';
 import { formatMeasure } from './presentation.ts';
@@ -207,12 +207,15 @@ const STATUS_BAR_BUTTON = '365DayNight.statusBarButton';
 /**
  * Colors that a view replaces in its own code when the key has no color: the terminal takes the background of the
  * panel (xtermTerminal.ts), and the cells of a notebook show the editor background in high contrast, where these
- * keys have no default.
+ * keys have no default. In the Modern UI, a text without a color has the one of the interface, and a strip of tabs
+ * without a background shows the one of the editor.
  */
 const VIEW_FALLBACKS: Readonly<Record<string, string>> = {
   'terminal.background': 'panel.background',
   'notebook.cellEditorBackground': 'editor.background',
   'notebook.editorBackground': 'editor.background',
+  'surface.foreground': 'foreground',
+  'editorGroupHeader.connectedTabsBackground': 'editor.background',
 };
 
 /**
@@ -405,15 +408,16 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
     // In high contrast, all text needs 7:1 (WCAG AAA), the text of the interface too. The only exception: the selected
     // text of the debug console keeps its color on the selection (consoleSelectedText)
     const minimum = hc && rule === MINIMUMS.text ? MINIMUMS.textHighContrast : rule;
+    const information = minimum.policy === 'information' ? { information: true as const } : {};
     if (fg.color === undefined || back.color === undefined) {
-      rows.push({ result: { label, value: null, minimum: minimum.value, status: 'missing' }, details: { area, measure: 'contrast', minimum, colors: [fg, back] } });
+      rows.push({ result: { label, value: null, minimum: minimum.value, status: 'missing', ...information }, details: { area, measure: 'contrast', minimum, colors: [fg, back] } });
       return;
     }
     const under = opaque(back, bg);
     const top = opaque(fg, under);
     const ratio = contrast(top.color, under.color);
     rows.push({
-      result: { label, value: ratio, minimum: minimum.value, status: ratio >= minimum.value ? 'pass' : 'fail', colors: [top.color.toUpperCase(), under.color.toUpperCase()] },
+      result: { label, value: ratio, minimum: minimum.value, status: ratio >= minimum.value ? 'pass' : 'fail', colors: [top.color.toUpperCase(), under.color.toUpperCase()], ...information },
       details: { area, measure: 'contrast', minimum, colors: [top, under] },
     });
   };
@@ -486,23 +490,23 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   }
 
   // Debug console: a view of the panel (debug.contribution.ts, viewPane.ts). A text without a color of its own has the
-  // one of the interface, and each text keeps its color on the selection. Strict mode measures it as in the terminal
+  // one that the Modern UI gives to the panel (floatingPanels.css), and each text keeps its color on the selection.
+  // Strict mode measures it as in the terminal
   area = 'debug';
   const dbg = strict ? tbg : behind(g('panel.background'));
   const onConsole = compose(wsel, dbg);
   chk('Debug console: selection visible', onConsole, dbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
-  for (const key of [strict ? 'terminal.foreground' : 'foreground', 'debugConsole.infoForeground', 'debugConsole.warningForeground',
+  for (const key of [strict ? 'terminal.foreground' : 'surface.foreground', 'debugConsole.infoForeground', 'debugConsole.warningForeground',
     'debugConsole.errorForeground', 'debugConsole.sourceForeground']) {
     const name = key.split('.').at(-1) ?? key;
-    chk(`Debug console: ${name}`, g(key), dbg, text);
-    chk(`Debug console: ${name} selected`, g(key), onConsole, hc ? MINIMUMS.consoleSelectedText : aa);
+    const color = strict ? g(key) : r(key);
+    chk(`Debug console: ${name}`, color, dbg, text);
+    chk(`Debug console: ${name} selected`, color, onConsole, hc ? MINIMUMS.consoleSelectedText : aa);
   }
 
   // Interface
   area = 'workbench';
   const side = behind(g('sideBar.background', bg));
-  // The icons of the Activity Bar, not its badge, which shows text. Strict mode measures them as text
-  const [activeIcon, inactiveIcon] = strict ? [text, aa] : [nonText, nonText];
   // A selected file keeps the color of its Git state when its list does not have the focus: it must stay visible on the
   // selection. In a focused list, the color of the selection replaces it (iconlabel.css): strict mode measures it there
   const gitSelection = strict ? 'list.activeSelectionBackground' : 'list.inactiveSelectionBackground';
@@ -513,8 +517,8 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
     ['list.hoverForeground', 'list.hoverBackground', text],
     ['list.highlightForeground', 'sideBar.background', aa],
     ['sideBarSectionHeader.foreground', 'sideBarSectionHeader.background', text],
-    ['activityBar.foreground', 'activityBar.background', activeIcon],
-    ['activityBar.inactiveForeground', 'activityBar.background', inactiveIcon],
+    ['activityBar.foreground', 'activityBar.background', text],
+    ['activityBar.inactiveForeground', 'activityBar.background', aa],
     ['activityBarBadge.foreground', 'activityBarBadge.background', aa],
     ['badge.foreground', 'badge.background', aa],
     ['statusBar.foreground', 'statusBar.background', text],
@@ -569,10 +573,17 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
     ['settings.headerForeground', 'editor.background', text],
     ['keybindingLabel.foreground', 'keybindingLabel.background', text],
   ];
+  const modern = strict ? undefined : modernUI(r, bg, hc);
   for (const [fgKey, bgKey, minimum] of pairs) {
     area = fgKey.startsWith('gitDecoration.') ? 'git' : 'workbench';
+    const label = `${fgKey} / ${bgKey}`;
+    const replaced = modern?.get(label);
+    if (replaced !== undefined) {
+      if (replaced !== null) chk(...replaced);
+      continue;
+    }
     const back = g(bgKey);
-    chk(`${fgKey} / ${bgKey}`, g(fgKey), back.color?.length === 9 ? compose(back, bgKey.startsWith('list') ? side : bg) : back, minimum);
+    chk(label, g(fgKey), back.color?.length === 9 ? compose(back, bgKey.startsWith('list') ? side : bg) : back, minimum);
   }
   area = 'workbench';
 
@@ -650,8 +661,17 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   }
   // Command center and agent sessions
   area = 'workbench';
-  chk('Command center: text', r('commandCenter.foreground'), g('titleBar.activeBackground'), text);
-  chk('Command center: text (inactive window)', r('commandCenter.inactiveForeground'), g('titleBar.inactiveBackground'), aa);
+  if (strict) {
+    chk('Command center: text', r('commandCenter.foreground'), g('titleBar.activeBackground'), text);
+    chk('Command center: text (inactive window)', r('commandCenter.inactiveForeground'), g('titleBar.inactiveBackground'), aa);
+  } else {
+    // With the AI features, the default, the agents widget replaces the classic box: its text has an opacity of 0.6
+    // (agentTitleBarStatusWidget.ts), and the Modern UI makes its background transparent (commandCenter.css). At 60%, a
+    // light text can reach 7:1, on a title bar up to #181818, and no dark text can. No style sheet reads
+    // commandCenter.inactiveForeground
+    const title = behind(g('titleBar.activeBackground'));
+    chk('Command center: text', dim(r('commandCenter.foreground'), title, 60), title, hc && light ? MINIMUMS.textDimmed : text);
+  }
   area = 'chat';
   chk('Agent sessions: panel text', r('agentsPanel.foreground'), r('agentsPanel.background'), text);
   chk('Agent sessions: input', r('agentsChatInput.foreground'), r('agentsChatInput.background'), text);
@@ -709,6 +729,62 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   rows.push(...styleChecks(theme, syntax, strict));
   return rows;
 }
+
+/** What chk() measures: a label, the color on top, the one under it and the minimum. */
+type ContrastCheck = [label: string, top: TracedColor, under: TracedColor, minimum: Minimum & { value: number }];
+
+/**
+ * General mode: the parts that the Modern UI of VS Code (`workbench.experimental.modernUI`, on by default) shows with
+ * other colors than the classic layout, with its default tab style. Each takes the place of the check of the classic
+ * layout, or null when there is nothing left to measure. The style sheets are in contrib/modernUI/browser/media.
+ */
+function modernUI(r: (key: string) => TracedColor, bg: TracedColor, hc: boolean): ReadonlyMap<string, ContrastCheck | null> {
+  const { text, textDimmed, nonText } = MINIMUMS;
+  const on = (key: string, under = bg) => compose(r(key), under);
+  const check = (top: string, under: string, back: TracedColor, minimum: ContrastCheck[3]): ContrastCheck => [`${top} / ${under}`, r(top), back, minimum];
+  // The strip behind the inactive tabs of the editor and of the panel. The active one opens on the part that it shows
+  const tabs = 'editorGroupHeader.connectedTabsBackground';
+  const strip = on(tabs);
+  const bar = on('modernActivityBar.background');
+  // The background that the theme gives to the active icon, otherwise the one of the Modern UI. None in high contrast
+  const item = r('activityBar.activeBackground').color === undefined ? 'modernActivityBarItem.activeBackground' : 'activityBar.activeBackground';
+  const icon = 'modernActivityBarItem.activeForeground';
+  return new Map<string, ContrastCheck | null>([
+    ['tab.activeForeground / tab.activeBackground', check('modernEditorTab.activeForeground', 'editor.background', bg, text)],
+    // tabs.css draws the inactive tabs with the text color at 50%. The default style gives them their own color back, but
+    // not in high contrast: no color can then reach 7:1
+    ['tab.inactiveForeground / tab.inactiveBackground', hc
+      ? [`foreground (dimmed) / ${tabs}`, dim(r('foreground'), strip, 50), strip, textDimmed]
+      : check('tab.inactiveForeground', tabs, strip, text)],
+    // The active tab has the same colors in a group without the focus
+    ['tab.unfocusedActiveForeground / tab.unfocusedActiveBackground', null],
+    ['panelTitle.activeForeground / panel.background', check('modernTab.activeForeground', 'panel.background', on('panel.background'), text)],
+    ['panelTitle.inactiveForeground / panel.background', check('panelTitle.inactiveForeground', tabs, strip, text)],
+    // The icons of the Activity Bar: 3:1, also in high contrast. Its badge shows text
+    ['activityBar.foreground / activityBar.background', [`${icon} / active item`, r(icon), hc ? bar : on(item, bar), nonText]],
+    ['activityBar.inactiveForeground / activityBar.background', check('activityBar.inactiveForeground', 'modernActivityBar.background', bar, nonText)],
+    ['sideBarSectionHeader.foreground / sideBarSectionHeader.background', check('sideBarSectionHeader.foreground', 'sideBar.background', on('sideBar.background'), text)],
+  ]);
+}
+
+const GIT_STATES = ['modified', 'added', 'deleted', 'untracked', 'conflicting'];
+
+/**
+ * The checks that general mode measures with other keys than strict mode and 0.2.2, under their label there, with the
+ * label that they have in general mode. Their colors are not the same: an exception for one does not apply to the other.
+ */
+export const RENAMED_CHECKS: ReadonlyMap<string, readonly string[]> = new Map([
+  ...GIT_STATES.map((state) => `gitDecoration.${state}ResourceForeground / list.`).map((start): [string, string[]] => [`${start}activeSelectionBackground`, [`${start}inactiveSelectionBackground`]]),
+  ['tab.activeForeground / tab.activeBackground', ['modernEditorTab.activeForeground / editor.background']],
+  ['tab.inactiveForeground / tab.inactiveBackground', [
+    'tab.inactiveForeground / editorGroupHeader.connectedTabsBackground', 'foreground (dimmed) / editorGroupHeader.connectedTabsBackground',
+  ]],
+  ['panelTitle.activeForeground / panel.background', ['modernTab.activeForeground / panel.background']],
+  ['panelTitle.inactiveForeground / panel.background', ['panelTitle.inactiveForeground / editorGroupHeader.connectedTabsBackground']],
+  ['activityBar.foreground / activityBar.background', ['modernActivityBarItem.activeForeground / active item']],
+  ['activityBar.inactiveForeground / activityBar.background', ['activityBar.inactiveForeground / modernActivityBar.background']],
+  ['sideBarSectionHeader.foreground / sideBarSectionHeader.background', ['sideBarSectionHeader.foreground / sideBar.background']],
+]);
 
 /** A color as chk() and the terminal measure it: unchanged in '#RRGGBB', otherwise composed on what is under it. */
 function opaque(color: TracedColor, on: TracedColor): TracedColor & { color: string } {

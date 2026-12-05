@@ -1,0 +1,26 @@
+{
+  // On the screen, VS Code 1.147.0 shows this inactive tab in #8080FF on #FFFFFF, and this Command Center in #665C00 on
+  // #FFE600: both are given for information.
+  "name": "Modern UI High Contrast Light",
+  "type": "hcLight",
+  "colors": {
+    "editor.background": "#FFFFFF",
+    "editor.foreground": "#000000",
+    "foreground": "#0000FF",
+    "tab.activeForeground": "#006400",
+    "tab.inactiveForeground": "#FF0000",
+    "tab.unfocusedActiveForeground": "#767676",
+    "panelTitle.activeForeground": "#8A8A8A",
+    "panelTitle.inactiveForeground": "#5A5A5A",
+    "sideBar.background": "#D0D8E4",
+    "sideBarSectionHeader.foreground": "#4A4A4A",
+    "selection.background": "#9CC0F0",
+    "titleBar.activeBackground": "#FFE600",
+    "titleBar.activeForeground": "#000000",
+    "commandCenter.foreground": "#000000",
+    "commandCenter.background": "#1D4ED8"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#3F5F3F", "fontStyle": "italic" } }
+  ]
+}

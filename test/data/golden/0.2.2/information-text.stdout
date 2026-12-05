@@ -1,0 +1,8 @@
+vscode-theme-audit 0.2.2, colors of VS Code 1.147.0
+
+365 01-January High Contrast Light (hc-light): test/data/365/themes/365-01-hc-light-theme.json
+  297 checks: 297 pass, 0 fail
+  37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+1 theme: 0 with failures, 0 failures

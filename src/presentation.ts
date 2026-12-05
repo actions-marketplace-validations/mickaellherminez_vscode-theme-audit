@@ -38,8 +38,13 @@ export interface CheckCounts {
   notSet: number;
   /** Checks that would fail, but that the configuration ignores. */
   ignored: number;
-  /** Checks for information that do not pass: the styles of WCAG 1.4.1, outside strict mode (`summary.information`). */
+  /**
+   * Checks for information that do not pass, outside strict mode (`summary.information`): the styles of WCAG 1.4.1 and the
+   * texts that VS Code dims.
+   */
   information: number;
+  /** Among them, the contrasts: texts that VS Code dims, below their minimum. */
+  dimmed: number;
   /**
    * Outside strict mode: colors not resolved within the scope of the audit (`summary.missing`): neither the theme,
    * nor the defaults of VS Code, nor the colors of the extension give one.
@@ -48,10 +53,13 @@ export interface CheckCounts {
 }
 
 export function checkCounts(checks: readonly Check[], strict: boolean): CheckCounts {
-  const counts: CheckCounts = { total: checks.length, passed: 0, failed: 0, notSet: 0, ignored: 0, information: 0, notShown: 0 };
+  const counts: CheckCounts = { total: checks.length, passed: 0, failed: 0, notSet: 0, ignored: 0, information: 0, dimmed: 0, notShown: 0 };
   for (const check of checks) {
     if (check.status === 'pass') counts.passed++;
-    else if (check.information === true) counts.information++;
+    else if (check.information === true) {
+      counts.information++;
+      if (typeof check.minimum === 'number') counts.dimmed++;
+    }
     else if (check.status === 'missing' && !strict) counts.notShown++;
     else if (check.ignored !== undefined) counts.ignored++;
     else {
@@ -139,7 +147,8 @@ export function checkSummary(counts: CheckCounts): string {
   const notSet = counts.notSet > 0 ? ` (${count(counts.notSet, 'color')} that the theme does not set)` : '';
   const parts = [`${String(counts.passed)} pass`, `${String(counts.failed)} fail${notSet}`];
   if (counts.ignored > 0) parts.push(`${String(counts.ignored)} ignored by the configuration`);
-  if (counts.information > 0) parts.push(`${count(counts.information, 'style')} of WCAG 1.4.1 missing (information)`);
+  if (counts.information > counts.dimmed) parts.push(`${count(counts.information - counts.dimmed, 'style')} of WCAG 1.4.1 missing (information)`);
+  if (counts.dimmed > 0) parts.push(`${count(counts.dimmed, 'text')} that VS Code dims below the minimum (information)`);
   if (counts.notShown > 0) parts.push(`${count(counts.notShown, 'color')} not resolved within the scope of the audit (information)`);
   return `${count(counts.total, 'check')}: ${parts.join(', ')}`;
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schema/config-v1.schema.json",
+  // Labels that 0.2.2 and strict mode give to checks that general mode now measures with other colors
+  "ignore": [
+    { "check": "gitDecoration.modifiedResourceForeground / list.activeSelectionBackground", "reason": "A former label in general mode." },
+    { "check": "gitDecoration.addedResourceForeground / list.activeSelectionBackground", "reason": "A former label in general mode." },
+    { "check": "gitDecoration.deletedResourceForeground / list.activeSelectionBackground", "reason": "A former label in general mode." },
+    { "check": "gitDecoration.untrackedResourceForeground / list.activeSelectionBackground", "reason": "A former label in general mode." },
+    { "check": "gitDecoration.conflictingResourceForeground / list.activeSelectionBackground", "reason": "A former label in general mode." },
+    { "check": "tab.activeForeground / tab.activeBackground", "reason": "A former label in general mode." },
+    { "check": "tab.inactiveForeground / tab.inactiveBackground", "reason": "A former label in general mode." },
+    { "check": "panelTitle.activeForeground / panel.background", "reason": "A former label in general mode." },
+    { "check": "panelTitle.inactiveForeground / panel.background", "reason": "A former label in general mode." },
+    { "check": "activityBar.foreground / activityBar.background", "reason": "A former label in general mode." },
+    { "check": "activityBar.inactiveForeground / activityBar.background", "reason": "A former label in general mode." },
+    { "check": "sideBarSectionHeader.foreground / sideBarSectionHeader.background", "reason": "A former label in general mode." },
+    { "check": "tab.unfocusedActiveForeground / tab.unfocusedActiveBackground", "reason": "A check that general mode no longer has." },
+    { "check": "Command center: text (inactive window)", "reason": "A check that general mode no longer has." },
+    { "check": "Command center: text", "theme": "Modern UI Dark", "reason": "A label that stays, with other colors." },
+    { "check": "tab.inactiveForeground / tab.inactiveBackground", "theme": "Modern UI High Contrast Dark", "reason": "A former label, in one theme." }
+  ]
+}

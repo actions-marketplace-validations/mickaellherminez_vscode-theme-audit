@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 import { MIN_DELTA_E_2000, auditTheme, auditWithDetails } from '../src/audit.ts';
 import { extensionColors } from '../src/colors.ts';
-import { MINIMUMS } from '../src/details.ts';
+import { MINIMUMS, dim } from '../src/details.ts';
 import type { CheckDetails, ReportDetails, ThemeDetails, TracedColor } from '../src/details.ts';
 import * as api from '../src/index.ts';
 import { auditInputs, auditInputsWithDetails } from '../src/report.ts';
@@ -23,6 +23,7 @@ import type { Theme, UiTheme } from '../src/theme.ts';
 import { VSCODE_COLORS } from '../src/vscode-colors.ts';
 import { verifyDetails } from './details.ts';
 import type { Seen } from './details.ts';
+import { drawn } from './golden-control.ts';
 import { schemaErrors, validateReport } from './report-schema.ts';
 import { EXTENSION, zip } from './zip.ts';
 
@@ -227,6 +228,43 @@ describe('where a color comes from', () => {
     assert.deepEqual(check('Semantic: enumMember').colors[0], { color: '#94E2D5', source: { kind: 'semantic', selector: 'enumMember', file: 1 } });
   });
 
+  test('a text that VS Code draws partly transparent, with the color of the theme and the one under it', () => {
+    const title = { color: '#2B3242', source: { kind: 'key', key: 'titleBar.activeBackground', origin: 'theme', file: 0 } };
+    const text = { color: '#B9C2D3', source: { kind: 'key', key: 'commandCenter.foreground', origin: 'theme', file: 0 } };
+    const colors = { 'titleBar.activeBackground': '#2B3242', 'commandCenter.foreground': '#B9C2D3' };
+    assert.deepEqual(audit({ colors }).check('Command center: text').colors, [{ color: '#808899', source: { kind: 'dimmed', color: text, on: title, percent: 60 } }, title]);
+    // Strict mode measures the color of the theme
+    assert.deepEqual(audit({ colors }, 'vs-dark', { strict: true }).check('Command center: text').colors, [text, title]);
+    const { colors: [tab], detail } = audit({ colors: { foreground: '#FFA500' } }, 'hc-black').check('foreground (dimmed) / editorGroupHeader.connectedTabsBackground');
+    assert.ok(tab.source.kind === 'dimmed');
+    assert.deepEqual([tab.source.percent, tab.source.color], [50, { color: '#FFA500', source: { kind: 'key', key: 'foreground', origin: 'theme', file: 0 } }]);
+    assert.equal(detail.minimum, MINIMUMS.textDimmed);
+    assert.deepEqual([MINIMUMS.textDimmed.value, MINIMUMS.textDimmed.criterion, MINIMUMS.textDimmed.policy], [7, '1.4.6', 'information']);
+  });
+
+  test('the color of a text at 50% or 60% is the exact mix, rounded once with the halves up', () => {
+    const color = (value: string): TracedColor => ({ color: value, source: { kind: 'key', key: 'foreground', origin: 'theme' } });
+    const mixed = (top: string, under: string, percent: number) => dim(color(top), color(under), percent).color;
+    // Read on the screen of VS Code 1.147.0: 165 at 50% over 0 is 82.5, and shows as 83
+    assert.deepEqual([mixed('#FFA500', '#000000', 50), mixed('#0000FF', '#FFFFFF', 50), mixed('#FFFFFF', '#B00000', 60), mixed('#000000', '#FFE600', 60)], ['#805300', '#8080FF', '#DF9999', '#665C00']);
+    // A color with its own transparency has both
+    assert.equal(mixed('#2F2A20E6', '#E2D9C4', 60), '#817A6B');
+    // Every value of a channel over several others, with the formula of the golden control
+    const hex = (value: number) => value.toString(16).padStart(2, '0').toUpperCase();
+    for (let value = 0; value < 256; value++) {
+      for (const under of [0, 1, 37, 128, 200, 254, 255]) {
+        for (const alpha of ['', '00', '01', '80', 'E6']) {
+          const [top, on] = [`#${hex(value)}${hex(255 - value)}00${alpha}`, `#${hex(under)}${hex(under)}${hex(255 - under)}`];
+          for (const percent of [50, 60]) assert.equal(mixed(top, on, percent), drawn(top, on, percent), `${top} on ${on}`);
+        }
+      }
+    }
+    // No color without the two of them
+    for (const [top, under] of [[undefined, '#000000'], ['#FFFFFF', undefined]] as const) {
+      assert.equal(dim({ ...color(''), color: top }, { ...color(''), color: under }, 50).color, undefined);
+    }
+  });
+
   test('a color that nothing gives', () => {
     const { check, detail, colors } = audit({}).check('Find: border of the current match');
     assert.deepEqual([check.status, detail.measure], ['missing', 'contrast']);
@@ -268,7 +306,7 @@ describe('what a check measures, and where its minimum comes from', () => {
     }
     assert.deepEqual(Object.fromEntries([...labels].map(([name, set]) => [name, [...set].sort()])), {
       nonText: ['Cursor', 'Find: border of the current match', 'Focus indicator', 'Git graph: …', 'Indicator …', 'Merge: handled conflict', 'Merge: unhandled conflict', 'Notebook: border of the focused cell', 'Symbol: …', 'Testing: …',
-        'activityBar.foreground / activityBar.background', 'activityBar.inactiveForeground / activityBar.background'],
+        'activityBar.inactiveForeground / modernActivityBar.background', 'modernActivityBarItem.activeForeground / active item'],
       ansiBlack: ['Terminal ANSI Black', 'Terminal ANSI BrightBlack'],
       gitIgnored: ['gitDecoration.ignoredResourceForeground / sideBar.background'],
       gitSelected: ['added', 'conflicting', 'deleted', 'modified', 'untracked'].map((state) => `gitDecoration.${state}ResourceForeground / list.inactiveSelectionBackground`),
@@ -309,10 +347,10 @@ describe('what a check measures, and where its minimum comes from', () => {
   test('every check has an area, from the part of VS Code that it is about', () => {
     const { audit: result, details } = audit({}, 'hc-light', { strict: false });
     const area = (label: string) => details.checks[result.checks.findIndex((check) => check.label === label)]?.area;
-    assert.deepEqual(['Line numbers', 'Token: string', 'Terminal ANSI Blue', 'Debug console: infoForeground', 'tab.activeForeground / tab.activeBackground',
+    assert.deepEqual(['Line numbers', 'Token: string', 'Terminal ANSI Blue', 'Debug console: infoForeground', 'modernEditorTab.activeForeground / editor.background',
       'gitDecoration.addedResourceForeground / sideBar.background', 'list.errorForeground / sideBar.background', 'Testing: testing.runAction / editor', 'Agent sessions: input', 'Notebook: text / cell',
-      'Merge: handled conflict', 'debugView.exceptionLabelForeground / debugView.exceptionLabelBackground', 'Command center: text'].map(area),
-    ['editor', 'syntax', 'terminal', 'debug', 'workbench', 'git', 'workbench', 'testing', 'chat', 'notebook', 'git', 'debug', 'workbench']);
+      'Merge: handled conflict', 'debugView.exceptionLabelForeground / debugView.exceptionLabelBackground', 'Command center: text', 'foreground (dimmed) / editorGroupHeader.connectedTabsBackground'].map(area),
+    ['editor', 'syntax', 'terminal', 'debug', 'workbench', 'git', 'workbench', 'testing', 'chat', 'notebook', 'git', 'debug', 'workbench', 'workbench']);
     assert.ok(details.checks.every((detail) => detail.area.length > 0));
   });
 });
@@ -369,7 +407,7 @@ test('every step of every color of whole themes gives the next one, in both mode
       check(theme, sources, uiTheme);
     }
   }
-  for (const kind of ['key: theme', 'key: default', 'key: derived', 'key: none', 'key: unset', 'key: replaced', 'key: included file', 'token', 'token: no rule', 'semantic', 'fallback: vscode', 'fallback: audit', 'composed', 'terminal']) {
+  for (const kind of ['key: theme', 'key: default', 'key: derived', 'key: none', 'key: unset', 'key: replaced', 'key: included file', 'token', 'token: no rule', 'semantic', 'fallback: vscode', 'fallback: audit', 'composed', 'terminal', 'dimmed: 50%', 'dimmed: 60%']) {
     assert.ok((seen.get(kind) ?? 0) > 0, `${kind} was not reached`);
   }
   // Every minimum of the list is the one of a check

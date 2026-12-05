@@ -1,6 +1,7 @@
 # Checks a version of the package as users get it: installed from npm with npx, in an empty folder, on Linux,
 # Windows and macOS with Node.js 22 and 24. It prints its version, then audits the 48 themes of 365 Day & Night
-# (test/data/365), which pass every check.
+# (test/data/365) in strict mode, whose rules come from these themes: they pass it with every published version. In
+# general mode, 24 of them fail since 0.3.0, on the Command Center.
 #
 # - After each release: the release workflow calls it with the tag it published.
 # - By hand, on any published version: gh workflow run published.yml -f version=0.1.0
@@ -82,13 +83,13 @@ jobs:
           echo "$printed"
           [ "$printed" = "$VERSION" ] || { echo "::error::npx printed $printed"; exit 1; }
 
-      - name: npx audits the themes of 365 Day & Night
+      - name: npx audits the themes of 365 Day & Night in strict mode
         working-directory: ${{ runner.temp }}/empty
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          npx --yes "vscode-theme-audit@$VERSION" "$GITHUB_WORKSPACE/test/data/365" > report.txt
+          npx --yes "vscode-theme-audit@$VERSION" "$GITHUB_WORKSPACE/test/data/365" --strict > report.txt
           tail -n 1 report.txt
           [ "$(tail -n 1 report.txt)" = "48 themes: 0 with failures, 0 failures" ]
-          npx --yes "vscode-theme-audit@$VERSION" "$GITHUB_WORKSPACE/test/data/365" --json > report.json
+          npx --yes "vscode-theme-audit@$VERSION" "$GITHUB_WORKSPACE/test/data/365" --strict --json > report.json
           node -e "const r = JSON.parse(require('fs').readFileSync('report.json', 'utf8')); if (r.format !== 1 || r.tool.version !== process.argv[1] || r.summary.themes !== 48 || r.summary.failures !== 0) process.exit(1)" "$VERSION"

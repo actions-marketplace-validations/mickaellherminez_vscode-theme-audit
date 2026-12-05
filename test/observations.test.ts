@@ -56,7 +56,11 @@ const rows = (part: string, columns: number) => part.split('\n').filter((line) =
 /** The names written as code in a text. */
 const names = (text = '') => [...text.matchAll(/`([^`]+)`/g)].map((match) => match[1] ?? '');
 const kind = (entry: Review, measure: CheckDetails['measure']) => (entry.theme.checks ?? []).filter((_, i) => entry.details.themes[0]?.audit?.checks[i]?.measure === measure);
-const below = (check: Check) => check.status === 'fail' && check.value !== null && check.ignored === undefined;
+/** A contrast for information, ignored or not: a text that VS Code dims, which is not with the ones below their minimum. */
+const isDimmed = (check: Check) => check.status === 'fail' && check.value !== null && check.information === true;
+const below = (check: Check) => check.status === 'fail' && check.value !== null && check.ignored === undefined && !isDimmed(check);
+/** The contrasts of each area: their numbers for information have a column only when there are some. */
+const byArea = (entry: Review) => [5, 6].flatMap((columns) => rows(entry.part('At a glance'), columns));
 
 const CONFIG = `${FIXTURES}/exceptions.json`;
 const CASES: [string, Partial<AuditPathOptions>][] = [
@@ -138,8 +142,11 @@ test('the counts of the first part are those of the results, each kind apart, in
     const failed = contrasts.filter(below).length + kind(entry, 'difference').filter(below).length
       + (theme.checks ?? []).filter((c) => c.ignored === undefined && c.value === null && wouldFail(c, report.strict)).length;
     assert.equal(failed, theme.summary?.failed, file);
-    const areas = rows(entry.part('At a glance'), 5).map((cells) => cells.slice(1).map(Number));
-    for (const [column, expected] of [[0, contrasts.filter((c) => c.status === 'pass').length], [1, contrasts.filter(below).length]] as const) {
+    const areas = byArea(entry).map((cells) => cells.slice(1).map(Number));
+    const dimmed = contrasts.filter(isDimmed).length;
+    assert.ok(areas.every((cells) => cells.length === (dimmed > 0 ? 5 : 4)), file);
+    assert.equal(/<br>(\d+) below it, for information: VS Code dims this text/.exec(entry.part('At a glance'))?.[1], dimmed > 0 ? String(dimmed) : undefined);
+    for (const [column, expected] of [[0, contrasts.filter((c) => c.status === 'pass').length], [1, contrasts.filter(below).length], ...(dimmed > 0 ? [[3, dimmed] as const] : [])] as const) {
       assert.equal(areas.reduce((sum, cells) => sum + (cells[column] ?? 0), 0), expected);
     }
     assert.equal(areas.flat().reduce((a, b) => a + b, 0), contrasts.length);
@@ -152,7 +159,7 @@ test('what works well is measured, complete, and reaches its minimum', async () 
     const part = entry.part('What already works well');
     for (const [, value, minimum] of part.matchAll(/(\d+\.\d+):1, for a minimum of (\d+(?:\.\d+)?):1/g)) assert.ok(Number(value) >= Number(minimum), part);
     // An area is complete only when each of its ratios reaches the minimum: none is below, ignored or without a color
-    const complete = rows(entry.part('At a glance'), 5).filter((cells) => cells.slice(2).every((cell) => cell === '0')).map(([name]) => name);
+    const complete = byArea(entry).filter((cells) => cells.slice(2).every((cell) => cell === '0')).map(([name]) => name);
     assert.deepEqual(/reaches its minimum in ([^\n]+)\.\n/.exec(part)?.[1]?.split(/, | and /) ?? [], complete, file);
   }
   // A main measure that does not reach its minimum is not there, nor a group with a pair below it, even ignored
@@ -240,7 +247,9 @@ test('a measure is given to the defaults alone only when no color of the theme h
   const key = (name: string, origin: KeySource['origin'], reads?: TracedColor[]): TracedColor => ({ color: '#123456', source: { kind: 'key', key: name, origin, ...(reads ? { reads } : {}) } });
   const [theme, preset] = [key('a', 'theme'), key('b', 'default')];
   const color = '#123456';
-  const on = (kind: 'composed' | 'terminal', top: TracedColor, under: TracedColor): TracedColor => ({ color, source: kind === 'composed' ? { kind, color: top, on: under } : { kind, color: top, on: under, minimum: 4.5 } });
+  const on = (kind: 'composed' | 'terminal' | 'dimmed', top: TracedColor, under: TracedColor): TracedColor => (
+    { color, source: kind === 'composed' ? { kind, color: top, on: under } : kind === 'dimmed' ? { kind, color: top, on: under, percent: 60 } : { kind, color: top, on: under, minimum: 4.5 } }
+  );
   const rule: TracedColor = { color, source: { kind: 'token', scope: 's', rule: { index: 0, selector: 's' } } };
   const cases: [string, TracedColor, ReturnType<typeof owner>][] = [
     ['a key of the theme', theme, 'theme'], ['a default', preset, 'default'], ['a rule', rule, 'theme'], ['a default of the extension', { color, source: { kind: 'key', key: 'c', origin: 'default', contributed: true } }, 'default'],
@@ -249,6 +258,7 @@ test('a measure is given to the defaults alone only when no color of the theme h
     ['a transparent default over the theme', on('composed', preset, theme), 'mixed'], ['a transparent color of the theme over a default', on('composed', theme, preset), 'mixed'],
     ['both of the theme', on('composed', theme, rule), 'theme'], ['both defaults', on('composed', preset, preset), 'default'],
     ['a color of the theme that the terminal adjusts', on('terminal', theme, theme), 'mixed'], ['a default that it adjusts over the theme', on('terminal', preset, theme), 'mixed'], ['a default over a default', on('terminal', preset, preset), 'default'],
+    ['two colors of the theme that VS Code mixes', on('dimmed', theme, theme), 'theme'], ['a default that it mixes with the theme', on('dimmed', preset, theme), 'mixed'], ['two defaults that it mixes', on('dimmed', preset, preset), 'default'],
     ['a scope without rule', { color, source: { kind: 'fallback', by: 'vscode', missing: { color: undefined, source: { kind: 'token', scope: 's' } }, used: theme } }, 'mixed'],
   ];
   for (const [name, traced, expected] of cases) assert.equal(owner(traced), expected, name);
@@ -271,6 +281,44 @@ test('the next step names a key of colors, or a rule, only where one gives the c
   assert.ok(known?.audit && detail);
   const only = review({ report: tokens.report, details: { ...plain.details, themes: [{ ...known, audit: { ...known.audit, checks: [detail] } }] } });
   assert.equal(step(groups(only).group(MIXED)), 'check whether the text color suits the scopes that no rule colors. A rule of `tokenColors` would give such a scope its own color.');
+});
+
+test('a text that VS Code dims: its percentage, and apart from the ratios below their minimum when it is for information', async () => {
+  const content = (type: string, background: string, text: string) => ({
+    type, colors: { 'editor.background': background, 'editor.foreground': text, 'foreground': text, 'titleBar.activeBackground': background, 'commandCenter.foreground': text },
+  });
+  const [tabs, center] = ['foreground (dimmed) / editorGroupHeader.connectedTabsBackground', 'Command center: text'];
+  const line = (entry: Review) => /^- \*\*Texts that VS Code dims below the minimum .*$/m.exec(entry.part('Additional observations'))?.[0];
+  const meaning = /\n- \*\*Drawn by VS Code at a percentage:\*\* VS Code itself makes this text partly transparent, whatever the theme\./;
+  const end = 'VS Code draws these texts partly transparent: at 50%, no color reaches 7:1, and at 60%, no dark text does. This is information only.';
+  const tab = (shown: string, ratio: string, text: string, background: string) => (
+    `\`${tabs}\` ${ratio}:1, minimum 7:1 (\`${shown}\` \`foreground\` (set by the theme), \`${text}\` drawn by VS Code at 50% over \`${background}\` (\`editorGroupHeader.connectedTabsBackground\`))`
+  );
+  // Light high contrast: both are for information
+  const light = await observe(content('hcLight', '#FFFFFF', '#000000'));
+  assert.equal(line(light), `- **Texts that VS Code dims below the minimum (2):** ${tab('#808080', '3.95', '#000000', '#FFFFFF')}; \`${center}\` 5.74:1, minimum 7:1 (\`#666666\` \`commandCenter.foreground\` (set by the theme), \`#000000\` drawn by VS Code at 60% over \`#FFFFFF\` (\`titleBar.activeBackground\`)). ${end}`);
+  for (const label of [tabs, center]) assert.ok(!light.part('Contrast opportunities').includes(label), label);
+  assert.match(light.part('At a glance'), /<br>2 below it, for information: VS Code dims this text/);
+  assert.match(light.part('At a glance'), /\n\| Interface \| \d+ \| \d+ \| 0 \| 2 \| \d+ \|\n/);
+  // Dark high contrast: the Command Center is below its minimum like any other text, and says why
+  const dark = await observe(content('hcDark', '#0A0C10', '#F0F3F6'));
+  assert.ok(line(dark)?.startsWith(`- **Texts that VS Code dims below the minimum (1):** \`${tabs}\``));
+  const cells = rows(dark.part('Contrast opportunities'), 2).find(([check = '']) => check.includes(center)) ?? [];
+  assert.ok(cells[0]?.includes('**6.67:1**, minimum 7:1<br>'), cells[0]);
+  assert.ok(cells[1]?.startsWith('`#94979A` `commandCenter.foreground` (set by the theme), `#F0F3F6` drawn by VS Code at 60% over `#0A0C10` (`titleBar.activeBackground`)<br>'), cells[1]);
+  assert.match(dark.part('Contrast opportunities') + dark.text, meaning);
+  // A theme that reaches every minimum there has no such line, and no column
+  const plain = await observe(content('dark', '#1E1E2E', '#FFFFFF'));
+  assert.equal(line(plain), undefined);
+  assert.doesNotMatch(plain.text, /for information: VS Code dims|Below, for information/);
+  // An exception for it changes nothing: it does not count as a failure
+  const config = join(temp, 'dimmed.json');
+  writeFileSync(config, JSON.stringify({ ignore: [{ check: center, reason: 'Known.' }] }));
+  const ignored = await observe(content('hcLight', '#FFFFFF', '#000000'), { config });
+  assert.equal(line(ignored), line(light));
+  assert.doesNotMatch(ignored.part('Additional observations'), /Ignored by the configuration/);
+  // Strict mode measures the colors of the theme, and dims nothing
+  assert.doesNotMatch((await observe(content('hcLight', '#FFFFFF', '#000000'), { strict: true })).text, /dims|drawn by VS Code/);
 });
 
 test('what was measured does not depend on the status nor on the exceptions', async () => {
@@ -450,7 +498,8 @@ test('the review neither judges nor promises', async () => {
     // Without the names of the checks, keys and pairs, such as `error / warning`, nor the one of the test results, the
     // technical part, and the reasons of a configuration
     const words = text.split('\n## ').filter((part) => !part.startsWith('Technical audit result')).join('\n').split('\n').filter((line) => !line.startsWith('  - ')).join('\n').replace(/`[^`]*`|Passed and failed tests/g, '');
+    // The opacities that VS Code gives to a text are facts, not a proportion of the results
     assert.doesNotMatch(words, /\b(?:scores?|severe|severity|critical|serious|bad|poor|wrong|error|violat\w*|inaccessible|must fix|should|fail(?:s|ed|ure|ures)?|guarantee\w*|compliant|fix(?:es)?|confused|illegible|unreadable)\b/i, file);
-    assert.doesNotMatch(words, /\d\s?%/);
+    assert.doesNotMatch(words.replace(/\bat (?:50|60)%/g, ''), /\d\s?%/);
   }
 });

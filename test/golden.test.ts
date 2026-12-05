@@ -1,10 +1,11 @@
 // Golden tests: for each scenario of test/golden.ts, the command, run from its sources, gives the exit code of the
 // published vscode-theme-audit 0.2.2 and writes the same bytes on stdout and stderr, with the changes that are declared:
-// the rules of test/golden-rules.ts for the reports of general mode, INTENDED_CHANGES for the maintainer review, the
-// help and the messages, and nothing for the reports of strict mode. Two differences only are replaced, each where it is
-// checked: the version of the tool, at the places where each format writes it, and the folder where the command runs, at
-// the start of the absolute paths of stderr. `node scripts/golden.ts` writes the references again; a change of a public
-// behavior on purpose is explained in its pull request (see CONTRIBUTING). test/golden-control.test.ts tests the rules.
+// the rules and the text changes of test/golden-rules.ts for the reports of general mode, INTENDED_CHANGES for the
+// maintainer review, the help and the messages, and nothing for the reports of strict mode. Two differences only are
+// replaced, each where it is checked: the version of the tool, at the places where each format writes it, and the folder
+// where the command runs, at the start of the absolute paths of stderr. `node scripts/golden.ts` writes the references
+// again; a change of a public behavior on purpose is explained in its pull request (see CONTRIBUTING).
+// test/golden-control.test.ts tests the rules.
 
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
@@ -15,9 +16,9 @@ import type { TestContext } from 'node:test';
 
 import { maintainerReport } from '../src/maintainer.ts';
 import { auditInputsWithDetails } from '../src/report.ts';
-import { expectedOutput, expectedReport, reportDifferences, unusedRules } from './golden-control.ts';
+import { expectedOutput, expectedReport, reportDifferences, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected } from './golden-control.ts';
-import { RULES } from './golden-rules.ts';
+import { RULES, TEXT_CHANGES } from './golden-rules.ts';
 import {
   GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareJson,
   compareOutput, firstDifference, generalFormat, intendedChangeProblem, jsonScenario, readManifest, run, sameEnvironment,
@@ -187,7 +188,7 @@ const shown = (args: readonly string[]) => args.map((arg) => (arg === '' || /\s/
 const where = (scenario: Scenario) => (scenario.cwd === '.' ? '' : ` (in ${scenario.cwd})`);
 
 test(`without a rule, the control expects the outputs and the exit codes of ${REFERENCE.version} in general mode`, () => {
-  assert.equal(GENERAL.length, 20);
+  assert.equal(GENERAL.length, 28);
   for (const scenario of GENERAL) {
     const { exitCode, stdout } = reference(scenario);
     const json = jsonScenario(scenario);
@@ -201,6 +202,12 @@ test(`without a rule, the control expects the outputs and the exit codes of ${RE
 
 test('each rule changes a result of the scenarios, so that they show whether the sources apply it', () => {
   assert.deepEqual(unusedRules(RULES, GENERAL.map(audit)).map(({ task, before }) => `${task}: ${before}`), []);
+});
+
+test('each text change is about a result of the scenarios, in the text and Markdown reports', () => {
+  for (const format of ['text', 'markdown'] as const) {
+    assert.deepEqual(unusedTextChanges(TEXT_CHANGES, GENERAL.filter((scenario) => generalFormat(scenario) === format).map(audit)).map(({ task }) => task), [], format);
+  }
 });
 
 test('each intended change is about the maintainer review, the help or a message, and names the scenarios that write it', () => {

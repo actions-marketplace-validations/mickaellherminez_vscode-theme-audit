@@ -4,10 +4,11 @@
 // messages on stderr. `test/golden.test.ts` runs the scenarios with the sources; `scripts/golden.ts` writes the
 // references again from npm, and compares the sources with 0.2.2 on other inputs, such as a private corpus.
 //
-// A change made on purpose is declared, and nothing else may change: in the reports of general mode, the results that
-// test/golden-rules.ts names (test/golden-control.ts computes the report expected), not the wording; in the maintainer
-// review, the help and the messages, the texts of INTENDED_CHANGES, and for the inputs that are not scenarios the notes
-// of REVIEW_NOTES; in the reports of strict mode, nothing.
+// A change made on purpose is declared, and nothing else may change: in the reports of general mode, the results that the
+// rules of test/golden-rules.ts name (test/golden-control.ts computes the report expected), and the texts of its
+// TEXT_CHANGES, about a kind of result that the reference never gives; in the maintainer review, the help and the
+// messages, the texts of INTENDED_CHANGES, and for the inputs that are not scenarios the notes of REVIEW_NOTES; in the
+// reports of strict mode, nothing.
 //
 // Two differences are replaced, each where it is checked: the version of the tool, at the places where each format
 // writes it, and the folder where the command runs, at the start of the absolute paths of stderr. A third one is
@@ -85,6 +86,10 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('365-markdown', [DAY_NIGHT, '--format=markdown'], 'markdown', 0),
   scenario('365-markdown-strict', [DAY_NIGHT, '--strict', '--format=markdown'], 'markdown', 0),
   scenario('variety-json-strict', [`${FIXTURES}/variety`, '--strict', '--format=json'], 'json', 0),
+  // One of its high contrast themes: the only results below their minimum are given for information, so it passes
+  scenario('information-text', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`], 'text', 0),
+  scenario('information-json', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`, '--json'], 'json', 0),
+  scenario('information-markdown', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`, '--format=markdown'], 'markdown', 0),
   // Theme files of two extensions in one command
   scenario('several-inputs-text', [`${ORACLE}/themes/hc-dark.json`, `${DAY_NIGHT}/themes/365-01-hc-dark-theme.json`], 'text', 1),
   scenario('several-inputs-json', [`${ORACLE}/themes/hc-dark.json`, `${DAY_NIGHT}/themes/365-01-hc-dark-theme.json`, '--json'], 'json', 1),
@@ -95,6 +100,11 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('exceptions-text-strict', ['--config', `${FIXTURES}/exceptions.json`, ORACLE, '--strict'], 'text', 1),
   scenario('exceptions-json', ['--config', `${FIXTURES}/exceptions.json`, ORACLE, '--json'], 'json', 1),
   scenario('exceptions-markdown', ['--config', `${FIXTURES}/exceptions.json`, ORACLE, '--format=markdown'], 'markdown', 1),
+  // --config with the labels of 0.2.2 for the checks that general mode now measures with other colors: their exceptions
+  // no longer apply there, with a warning that gives the new label, and still apply in strict mode
+  scenario('renamed-text', ['--config', `${FIXTURES}/renamed.json`, `${FIXTURES}/modern-ui/themes/dark.json`, `${FIXTURES}/modern-ui/themes/hc-dark.json`], 'text', 1),
+  scenario('renamed-text-strict', ['--config', `${FIXTURES}/renamed.json`, `${FIXTURES}/modern-ui/themes/dark.json`, `${FIXTURES}/modern-ui/themes/hc-dark.json`, '--strict'], 'text', 1),
+  scenario('renamed-json', ['--config', `${FIXTURES}/renamed.json`, `${FIXTURES}/modern-ui/themes/dark.json`, `${FIXTURES}/modern-ui/themes/hc-dark.json`, '--json'], 'json', 1),
   // --config with thresholds: a lowered one gives a warning, and a measure that rounds to its minimum gets the
   // decimals that keep it on its side: 4.318 < 4.32 for a contrast, 7.367 for a ΔE2000 under 7.37
   scenario('precision-text', [`--config=${FIXTURES}/precision.json`, ORACLE], 'text', 1),
@@ -106,6 +116,12 @@ export const SCENARIOS: readonly Scenario[] = [
   // other scenarios or in the corpus
   scenario('surfaces-json', [`${FIXTURES}/surfaces`, '--json'], 'json', 1),
   scenario('surfaces-json-strict', [`${FIXTURES}/surfaces`, '--json', '--strict'], 'json', 1),
+  // Four themes, one per type, where the Modern UI of VS Code shows other colors than its classic layout. Strict mode
+  // measures the classic layout
+  scenario('modern-ui-text', [`${FIXTURES}/modern-ui`], 'text', 1),
+  scenario('modern-ui-text-strict', [`${FIXTURES}/modern-ui`, '--strict'], 'text', 1),
+  scenario('modern-ui-json', [`${FIXTURES}/modern-ui`, '--json'], 'json', 1),
+  scenario('modern-ui-markdown', [`${FIXTURES}/modern-ui`, '--format=markdown'], 'markdown', 1),
   // An extension with its own .vscode-theme-audit.json, a theme that can be read and one that cannot: exit code 2,
   // with the report
   scenario('unreadable-theme-text', [`${FIXTURES}/extension`], 'text', 2),

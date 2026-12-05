@@ -188,6 +188,10 @@ function* understanding(report: Report, observed: readonly ObservedTheme[]): Gen
 
 function* methodology(report: Report): Generator<string> {
   yield `- **Colors** are resolved statically, from the theme files, following how VS Code ${code(report.vscode.version)} (commit ${code(report.vscode.commit.slice(0, 10))}) reads them, with its defaults and those of the extension. Another version may have other defaults.${report.strict ? ' In strict mode, defaults count only for a few checks.' : ''}`;
+  // Strict mode measures the classic layout
+  if (!report.strict) {
+    yield `- **The interface** is measured as VS Code ${code(report.vscode.version)} shows it by default: with its Modern UI (\`workbench.experimental.modernUI\`), its default tab style and its AI features. The classic layout uses other keys for the tabs, the panel and section titles, the Activity Bar, the unstyled text of the debug console and the background of the Command Center. The Command Center also changes without the AI features. This review does not measure these other displays.`;
+  }
   yield '- **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.';
   yield `- **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules${report.strict ? '' : ' when the theme enables them'}. Real code has more scopes, and grammars differ.`;
   if (!report.strict) yield '- **Find matches** have the text color that the theme gives them: `editor.findMatchForeground` for the current one, and `editor.findMatchHighlightForeground` for the others. Without it, VS Code keeps the syntax colors there, and only the text color of the editor is measured, not each syntax color.';

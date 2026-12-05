@@ -24,14 +24,14 @@ With several themes, a table gives them with a number, and each theme has the fi
 
 | Part | What it gives |
 | --- | --- |
-| At a glance | How many results of each kind: contrast ratios, styles, color pairs, results of a pair in a vision, and, in strict mode, color differences and required keys. Each kind says how many are at or above the minimum, below it, below it and ignored, or not measured. Their totals never mix |
+| At a glance | How many results of each kind: contrast ratios, styles, color pairs, results of a pair in a vision, and, in strict mode, color differences and required keys. Each kind says how many are at or above the minimum, below it, below it and ignored, below it for information, or not measured. Their totals never mix |
 | What already works well | Main measures that reach their minimum (text, cursor, focus...), and groups where each result was measured and reaches it. A group with one result below its minimum or not measured is not there, even when the configuration ignores it |
 | Contrast opportunities | Each contrast ratio below its minimum, with the two colors measured and their sources, in three groups: theme-defined colors, theme colors combined with defaults, and default-provided colors. When a key also colors something that its name does not say, the row says it: `debugConsole.infoForeground` is the color of the standard output of a debugged program too. A suggested next step for each group. Then the keys and rules that several of them use: changing one may affect all of them |
 | Color distinction observations | The pairs below the minimum CIEDE2000 difference, with each of their results: normal vision, and protanopia, deuteranopia and tritanopia, simulated. The pairs that share one rule, or that no rule colors, are together |
-| Additional observations | Styles, colors that were not resolved or that the theme does not set, what the configuration ignores with its reasons, syntax color distinctions under simulated achromatopsia, and the color differences of strict mode |
+| Additional observations | Styles, colors that were not resolved or that the theme does not set, the contrast of the texts that VS Code dims, when it is below the minimum, for information ([which ones](checks.md#text-that-vs-code-dims)), what the configuration ignores with its reasons, syntax color distinctions under simulated achromatopsia, and the color differences of strict mode |
 | Variety between the themes | Strict mode only: the comparison of the themes of one type |
 | Understanding the findings | What a measure, a WCAG reference, a project-defined threshold, a strict mode rule and a configured value are, and what each minimum and source of the review means |
-| Methodology and limitations | How the colors are resolved and compared, what VS Code does to them, such as the correction of the text of the terminal, and what the audit does not cover |
+| Methodology and limitations | How the colors are resolved and compared, which display of VS Code is measured (in general mode, the Modern UI with its default tab style and the AI features), what VS Code does to the colors, such as the correction of the text of the terminal, and what the audit does not cover |
 | Technical audit result | The status, the exit code and the results that block under the current policy, as in a CI, without the exceptions and the information. Then the warnings |
 | How to reproduce this review | The commands for the same review, and what each SHA-256 covers |
 
@@ -40,6 +40,10 @@ With several themes, a table gives them with a number, and each theme has the fi
 `#7B7F86` `input.placeholderForeground` (VS Code default, which reads `foreground` (VS Code default)), transparent (`#CCCCCC80`) over `#2A3140` (`input.background`)
 
 The color measured is `#7B7F86`. The theme does not set `input.placeholderForeground`. Its default is transparent, and reads `foreground`, which the theme does not set either. It was composed over `#2A3140`, the color of `input.background`, which is behind it.
+
+VS Code draws the text of the Command Center, and the tabs that are not active in high contrast themes, partly transparent, whatever the theme. The source then gives the color of the theme, the percentage and the color under it:
+
+`#94979A` `commandCenter.foreground` (set by the theme), `#F0F3F6` drawn by VS Code at 60% over `#0A0C10` (`titleBar.activeBackground`)
 
 The three groups follow every color that has a part in the measure, the one under a transparent color included:
 

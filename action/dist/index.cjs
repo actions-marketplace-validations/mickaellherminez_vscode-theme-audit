@@ -3939,10 +3939,21 @@ function compose(color, on) {
   const opaque2 = parse(color.color).alpha >= 1;
   return { color: over(color.color, on.color), source: opaque2 ? color.source : { kind: "composed", color, on } };
 }
+function dim(color, on, percent) {
+  const source = { kind: "dimmed", color, on, percent };
+  if (color.color === void 0 || on.color === void 0) return { color: void 0, source };
+  const { rgb, alpha } = parse(color.color);
+  const under = parse(on.color).rgb;
+  const whole = 255 * 100;
+  const part = Math.round(alpha * 255) * percent;
+  const channels = rgb.map((v, i) => Math.floor((Math.round(v * 255) * part + Math.round((under[i] ?? 0) * 255) * (whole - part)) / whole + 0.5));
+  return { color: `#${channels.map((v) => v.toString(16).padStart(2, "0")).join("")}`.toUpperCase(), source };
+}
 var UNDOCUMENTED = { policy: "project", undocumented: true };
 var MINIMUMS = {
   text: { value: 4.5, criterion: "1.4.3", policy: "wcag", reason: "text" },
   textHighContrast: { value: 7, criterion: "1.4.6", policy: "project", reason: "the audit asks for enhanced contrast for the text of high contrast themes" },
+  textDimmed: { value: 7, criterion: "1.4.6", policy: "information", reason: "VS Code draws this text partly transparent in high contrast themes: at 50%, no text reaches this value, and at 60%, no dark text does" },
   textStrict: { value: 7, criterion: "1.4.6", policy: "strict", reason: "strict mode asks for enhanced contrast for the main text" },
   consoleSelectedText: { value: 4.5, criterion: "1.4.3", policy: "project", reason: "the debug console keeps its colors on the selection: asking for 7 on both backgrounds would make some of them almost black" },
   nonText: { value: 3, criterion: "1.4.11", policy: "wcag", reason: "indicator, border, icon or line" },
@@ -4139,11 +4150,13 @@ function wouldFail(check, strict) {
   return check.information !== true && (check.status === "fail" || strict && check.status === "missing");
 }
 function checkCounts(checks2, strict) {
-  const counts = { total: checks2.length, passed: 0, failed: 0, notSet: 0, ignored: 0, information: 0, notShown: 0 };
+  const counts = { total: checks2.length, passed: 0, failed: 0, notSet: 0, ignored: 0, information: 0, dimmed: 0, notShown: 0 };
   for (const check of checks2) {
     if (check.status === "pass") counts.passed++;
-    else if (check.information === true) counts.information++;
-    else if (check.status === "missing" && !strict) counts.notShown++;
+    else if (check.information === true) {
+      counts.information++;
+      if (typeof check.minimum === "number") counts.dimmed++;
+    } else if (check.status === "missing" && !strict) counts.notShown++;
     else if (check.ignored !== void 0) counts.ignored++;
     else {
       counts.failed++;
@@ -4198,7 +4211,8 @@ function checkSummary(counts) {
   const notSet = counts.notSet > 0 ? ` (${count(counts.notSet, "color")} that the theme does not set)` : "";
   const parts = [`${String(counts.passed)} pass`, `${String(counts.failed)} fail${notSet}`];
   if (counts.ignored > 0) parts.push(`${String(counts.ignored)} ignored by the configuration`);
-  if (counts.information > 0) parts.push(`${count(counts.information, "style")} of WCAG 1.4.1 missing (information)`);
+  if (counts.information > counts.dimmed) parts.push(`${count(counts.information - counts.dimmed, "style")} of WCAG 1.4.1 missing (information)`);
+  if (counts.dimmed > 0) parts.push(`${count(counts.dimmed, "text")} that VS Code dims below the minimum (information)`);
   if (counts.notShown > 0) parts.push(`${count(counts.notShown, "color")} not resolved within the scope of the audit (information)`);
   return `${count(counts.total, "check")}: ${parts.join(", ")}`;
 }
@@ -4745,7 +4759,9 @@ var STATUS_BAR_BUTTON = "365DayNight.statusBarButton";
 var VIEW_FALLBACKS = {
   "terminal.background": "panel.background",
   "notebook.cellEditorBackground": "editor.background",
-  "notebook.editorBackground": "editor.background"
+  "notebook.editorBackground": "editor.background",
+  "surface.foreground": "foreground",
+  "editorGroupHeader.connectedTabsBackground": "editor.background"
 };
 var Colors = class {
   strict;
@@ -4897,15 +4913,16 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   }
   const chk = (label, fg, back, rule) => {
     const minimum = hc && rule === MINIMUMS.text ? MINIMUMS.textHighContrast : rule;
+    const information = minimum.policy === "information" ? { information: true } : {};
     if (fg.color === void 0 || back.color === void 0) {
-      rows.push({ result: { label, value: null, minimum: minimum.value, status: "missing" }, details: { area, measure: "contrast", minimum, colors: [fg, back] } });
+      rows.push({ result: { label, value: null, minimum: minimum.value, status: "missing", ...information }, details: { area, measure: "contrast", minimum, colors: [fg, back] } });
       return;
     }
     const under = opaque(back, bg);
     const top = opaque(fg, under);
     const ratio = contrast(top.color, under.color);
     rows.push({
-      result: { label, value: ratio, minimum: minimum.value, status: ratio >= minimum.value ? "pass" : "fail", colors: [top.color.toUpperCase(), under.color.toUpperCase()] },
+      result: { label, value: ratio, minimum: minimum.value, status: ratio >= minimum.value ? "pass" : "fail", colors: [top.color.toUpperCase(), under.color.toUpperCase()], ...information },
       details: { area, measure: "contrast", minimum, colors: [top, under] }
     });
   };
@@ -4973,19 +4990,19 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   const onConsole = compose(wsel, dbg);
   chk("Debug console: selection visible", onConsole, dbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
   for (const key of [
-    strict ? "terminal.foreground" : "foreground",
+    strict ? "terminal.foreground" : "surface.foreground",
     "debugConsole.infoForeground",
     "debugConsole.warningForeground",
     "debugConsole.errorForeground",
     "debugConsole.sourceForeground"
   ]) {
     const name = key.split(".").at(-1) ?? key;
-    chk(`Debug console: ${name}`, g(key), dbg, text);
-    chk(`Debug console: ${name} selected`, g(key), onConsole, hc ? MINIMUMS.consoleSelectedText : aa);
+    const color = strict ? g(key) : r(key);
+    chk(`Debug console: ${name}`, color, dbg, text);
+    chk(`Debug console: ${name} selected`, color, onConsole, hc ? MINIMUMS.consoleSelectedText : aa);
   }
   area = "workbench";
   const side = behind(g("sideBar.background", bg));
-  const [activeIcon, inactiveIcon] = strict ? [text, aa] : [nonText, nonText];
   const gitSelection = strict ? "list.activeSelectionBackground" : "list.inactiveSelectionBackground";
   const pairs = [
     ["sideBar.foreground", "sideBar.background", main],
@@ -4994,8 +5011,8 @@ function checks(theme, uiTheme, colors, registry, syntax) {
     ["list.hoverForeground", "list.hoverBackground", text],
     ["list.highlightForeground", "sideBar.background", aa],
     ["sideBarSectionHeader.foreground", "sideBarSectionHeader.background", text],
-    ["activityBar.foreground", "activityBar.background", activeIcon],
-    ["activityBar.inactiveForeground", "activityBar.background", inactiveIcon],
+    ["activityBar.foreground", "activityBar.background", text],
+    ["activityBar.inactiveForeground", "activityBar.background", aa],
     ["activityBarBadge.foreground", "activityBarBadge.background", aa],
     ["badge.foreground", "badge.background", aa],
     ["statusBar.foreground", "statusBar.background", text],
@@ -5050,10 +5067,17 @@ function checks(theme, uiTheme, colors, registry, syntax) {
     ["settings.headerForeground", "editor.background", text],
     ["keybindingLabel.foreground", "keybindingLabel.background", text]
   ];
+  const modern = strict ? void 0 : modernUI(r, bg, hc);
   for (const [fgKey, bgKey, minimum] of pairs) {
     area = fgKey.startsWith("gitDecoration.") ? "git" : "workbench";
+    const label = `${fgKey} / ${bgKey}`;
+    const replaced = modern?.get(label);
+    if (replaced !== void 0) {
+      if (replaced !== null) chk(...replaced);
+      continue;
+    }
     const back = g(bgKey);
-    chk(`${fgKey} / ${bgKey}`, g(fgKey), back.color?.length === 9 ? compose(back, bgKey.startsWith("list") ? side : bg) : back, minimum);
+    chk(label, g(fgKey), back.color?.length === 9 ? compose(back, bgKey.startsWith("list") ? side : bg) : back, minimum);
   }
   area = "workbench";
   if (strict) {
@@ -5134,8 +5158,13 @@ function checks(theme, uiTheme, colors, registry, syntax) {
     chk(`Git graph: ${key} / hover`, g(key), g("editorHoverWidget.background"), aa);
   }
   area = "workbench";
-  chk("Command center: text", r("commandCenter.foreground"), g("titleBar.activeBackground"), text);
-  chk("Command center: text (inactive window)", r("commandCenter.inactiveForeground"), g("titleBar.inactiveBackground"), aa);
+  if (strict) {
+    chk("Command center: text", r("commandCenter.foreground"), g("titleBar.activeBackground"), text);
+    chk("Command center: text (inactive window)", r("commandCenter.inactiveForeground"), g("titleBar.inactiveBackground"), aa);
+  } else {
+    const title = behind(g("titleBar.activeBackground"));
+    chk("Command center: text", dim(r("commandCenter.foreground"), title, 60), title, hc && light ? MINIMUMS.textDimmed : text);
+  }
   area = "chat";
   chk("Agent sessions: panel text", r("agentsPanel.foreground"), r("agentsPanel.background"), text);
   chk("Agent sessions: input", r("agentsChatInput.foreground"), r("agentsChatInput.background"), text);
@@ -5185,6 +5214,44 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   rows.push(...styleChecks(theme, syntax, strict));
   return rows;
 }
+function modernUI(r, bg, hc) {
+  const { text, textDimmed, nonText } = MINIMUMS;
+  const on = (key, under = bg) => compose(r(key), under);
+  const check = (top, under, back, minimum) => [`${top} / ${under}`, r(top), back, minimum];
+  const tabs = "editorGroupHeader.connectedTabsBackground";
+  const strip = on(tabs);
+  const bar = on("modernActivityBar.background");
+  const item = r("activityBar.activeBackground").color === void 0 ? "modernActivityBarItem.activeBackground" : "activityBar.activeBackground";
+  const icon = "modernActivityBarItem.activeForeground";
+  return /* @__PURE__ */ new Map([
+    ["tab.activeForeground / tab.activeBackground", check("modernEditorTab.activeForeground", "editor.background", bg, text)],
+    // tabs.css draws the inactive tabs with the text color at 50%. The default style gives them their own color back, but
+    // not in high contrast: no color can then reach 7:1
+    ["tab.inactiveForeground / tab.inactiveBackground", hc ? [`foreground (dimmed) / ${tabs}`, dim(r("foreground"), strip, 50), strip, textDimmed] : check("tab.inactiveForeground", tabs, strip, text)],
+    // The active tab has the same colors in a group without the focus
+    ["tab.unfocusedActiveForeground / tab.unfocusedActiveBackground", null],
+    ["panelTitle.activeForeground / panel.background", check("modernTab.activeForeground", "panel.background", on("panel.background"), text)],
+    ["panelTitle.inactiveForeground / panel.background", check("panelTitle.inactiveForeground", tabs, strip, text)],
+    // The icons of the Activity Bar: 3:1, also in high contrast. Its badge shows text
+    ["activityBar.foreground / activityBar.background", [`${icon} / active item`, r(icon), hc ? bar : on(item, bar), nonText]],
+    ["activityBar.inactiveForeground / activityBar.background", check("activityBar.inactiveForeground", "modernActivityBar.background", bar, nonText)],
+    ["sideBarSectionHeader.foreground / sideBarSectionHeader.background", check("sideBarSectionHeader.foreground", "sideBar.background", on("sideBar.background"), text)]
+  ]);
+}
+var GIT_STATES = ["modified", "added", "deleted", "untracked", "conflicting"];
+var RENAMED_CHECKS = new Map([
+  ...GIT_STATES.map((state) => `gitDecoration.${state}ResourceForeground / list.`).map((start) => [`${start}activeSelectionBackground`, [`${start}inactiveSelectionBackground`]]),
+  ["tab.activeForeground / tab.activeBackground", ["modernEditorTab.activeForeground / editor.background"]],
+  ["tab.inactiveForeground / tab.inactiveBackground", [
+    "tab.inactiveForeground / editorGroupHeader.connectedTabsBackground",
+    "foreground (dimmed) / editorGroupHeader.connectedTabsBackground"
+  ]],
+  ["panelTitle.activeForeground / panel.background", ["modernTab.activeForeground / panel.background"]],
+  ["panelTitle.inactiveForeground / panel.background", ["panelTitle.inactiveForeground / editorGroupHeader.connectedTabsBackground"]],
+  ["activityBar.foreground / activityBar.background", ["modernActivityBarItem.activeForeground / active item"]],
+  ["activityBar.inactiveForeground / activityBar.background", ["activityBar.inactiveForeground / modernActivityBar.background"]],
+  ["sideBarSectionHeader.foreground / sideBarSectionHeader.background", ["sideBarSectionHeader.foreground / sideBar.background"]]
+]);
 function opaque(color, on) {
   const result = color.color?.length === 7 ? color : compose(color, on);
   if (result.color === void 0) throw new Error("a color to measure is missing");
@@ -5858,7 +5925,8 @@ function auditEntries(entries, options2, cwd) {
   }
   for (const { config, show, use } of configs.values()) {
     for (const exception of config.ignore) {
-      if (!use.used.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} matches nothing: fix its name or remove it`);
+      const renamed = strict || !("check" in exception) ? void 0 : RENAMED_CHECKS.get(exception.check);
+      if (!use.used.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} matches nothing: ${renamed ? `${renamed.map((label) => `"${label}"`).join(" or ")} replaces it in general mode, with other colors: ` : ""}fix its name or remove it`);
       else if (!use.needed.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} passes: the exception can be removed`);
     }
   }

@@ -11,11 +11,12 @@
 //                                              or .vsix): the text, JSON and Markdown reports in both modes, and the
 //                                              maintainer review in strict mode. Print only whether the sources give
 //                                              the exit code and the bytes of 0.2.2, with what test/golden-rules.ts
-//                                              declares in general mode, as 0.2.2 itself would write it, and with the
-//                                              notes that REVIEW_NOTES declares in the review. With --out, write both
-//                                              outputs of each difference into that folder, which must be outside the
-//                                              repository. For a private corpus: the printed lines name no theme, no
-//                                              input and no result.
+//                                              declares in general mode, as 0.2.2 itself would write it but for the
+//                                              texts that it declares too, and with the notes that REVIEW_NOTES
+//                                              declares in the review. With --out, write both outputs of each
+//                                              difference into that folder, which must be outside the repository.
+//                                              For a private corpus: the printed lines name no theme, no input and no
+//                                              result.
 
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -28,7 +29,7 @@ import { parseArgs } from 'node:util';
 import { extractVsix } from '../src/vsix.ts';
 import { expectedOutput, expectedReport, reportDifferences, unusedRules } from '../test/golden-control.ts';
 import type { Expected, PathOf, Writers } from '../test/golden-control.ts';
-import { RULES } from '../test/golden-rules.ts';
+import { RULES, TEXT_CHANGES } from '../test/golden-rules.ts';
 import {
   CWD, GOLDEN, MANIFEST, MAX_BYTES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareOutput, environment, firstDifference, pool, readManifest,
   run, storedOutput, storedText, sameEnvironment, withCwdPlaceholder, withReferenceVersion, withReviewNotes, writeOutput,
@@ -286,6 +287,10 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
   const tasks = new Map<string, number>();
   for (const { changed } of reports) for (const [rule, results] of changed) tasks.set(rule.task, (tasks.get(rule.task) ?? 0) + results);
   for (const [task, results] of tasks) console.log(`${task}: ${String(results)} results`);
+  for (const { task, about } of TEXT_CHANGES) {
+    const themes = reports.flatMap(({ report }) => report.themes).filter(({ checks }) => checks?.some(about) === true).length;
+    if (themes > 0) console.log(`${task}: another text in the text and Markdown reports of ${String(themes)} themes`);
+  }
   for (const { task, note } of REVIEW_NOTES) {
     const added = reviews.reduce((sum, review) => sum + review.split(note).length - 1, 0);
     if (added > 0) console.log(`${task}: ${String(added)} notes in the strict reviews`);

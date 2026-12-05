@@ -5,9 +5,10 @@ Every check of the audit, with the colors it reads, its minimum and where that m
 ## How a check is measured
 
 - **Contrast:** the contrast ratio of [WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio), from the relative luminance of each color, between 1:1 and 21:1. A transparent background is first composed on what is behind it: the side bar for a list, the terminal or the panel for their selections, the editor background for the rest, the side bar, the terminal and the panel included. A transparent text is then composed on its background. The report gives both colors after composition.
-- **Minimums:** 4.5:1 for text ([1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum), level AA), 3:1 for indicators, borders, icons and lines ([1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast)). **In a high contrast theme** (`hc-black`, `hc-light`), every minimum of 4.5 becomes 7 ([1.4.6 Contrast (Enhanced)](https://www.w3.org/TR/WCAG22/#contrast-enhanced), level AAA), except the selected text of the debug console. The minimums for a selection or the current line (1.2 to 3) are project rules: they make sure that the selection shows, not that a text is readable.
+- **Minimums:** 4.5:1 for text ([1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum), level AA), 3:1 for indicators, borders, icons and lines ([1.4.11 Non-text Contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast)). **In a high contrast theme** (`hc-black`, `hc-light`), every minimum of 4.5 becomes 7 ([1.4.6 Contrast (Enhanced)](https://www.w3.org/TR/WCAG22/#contrast-enhanced), level AAA), except the selected text of the debug console. Two texts that VS Code dims are then given for information (see [below](#text-that-vs-code-dims)). The minimums for a selection or the current line (1.2 to 3) are project rules: they make sure that the selection shows, not that a text is readable.
 - **Main text:** the editor, the terminal, the side bar and the notebook cells need 4.5:1, or 7:1 in strict mode and in high contrast.
 - **Colors read:** by default, the colors that VS Code 1.147.0 shows: the theme, then the defaults of VS Code. A check whose color the audit cannot resolve has the status `missing`, which is information: neither the theme, nor the defaults of VS Code, nor the colors of the extension give one. It does not prove that VS Code shows nothing there: a view may choose a color in its own code, which the audit follows only for the terminal and the notebook cells. In strict mode, only the colors that the theme sets count, and a missing one is a failure.
+- **The interface that VS Code shows by default:** VS Code 1.147.0 shows its Modern UI (`workbench.experimental.modernUI`, on by default), with the tab style `connected` and the AI features. General mode measures this display. The classic layout, without the Modern UI, shows other keys for the tabs, the panel and section titles, the Activity Bar, the unstyled text of the debug console and the background of the Command Center: they are not measured. Without the AI features (`chat.disableAIFeatures`, `chat.agentsControl.enabled`), the Command Center is another box, which is not measured either. Strict mode measures the classic layout.
 - **Limit, a transparent side bar, panel or terminal:** the audit composes it on `editor.background`, which is not what VS Code 1.147.0 draws there. The panel is behind the terminal. Behind the side bar and the panel, VS Code draws `modernUI.shellBackground`, by default the color of the title bar; without its Modern UI (`workbench.experimental.modernUI`, on by default), it draws a fixed color for each type of theme. For such a theme, these measures can differ from what the screen shows.
 - **Color difference:** CIEDE2000 (ΔE2000), as specified in CIE 15:2004, implemented after G. Sharma, W. Wu and E. N. Dalal, *Color Research & Application* 30(1), 2005, and checked against their test data. The report also gives the CIE76 difference (the distance in CIELAB) for information.
 
@@ -52,31 +53,37 @@ The terminal background is `terminal.background`; when VS Code has no color for 
 | `Terminal: inactive selection visible` | `terminal.inactiveSelectionBackground` | terminal background | 1.25 |
 | `Terminal ANSI <name>` | `terminal.ansi<name>`, the 16 ANSI colors | terminal background | 4.5; 3 for `Black` and `BrightBlack`. Not checked: `Black` in a dark theme, `White` and `BrightWhite` in a light theme that is not high contrast, which are meant for the opposite background |
 | `Debug console: selection visible` | `selection.background` | `panel.background` | 1.35 (2 in high contrast) |
-| `Debug console: <name>` | `foreground`, `debugConsole.infoForeground`, `debugConsole.warningForeground`, `debugConsole.errorForeground`, `debugConsole.sourceForeground` | `panel.background` | 4.5 |
+| `Debug console: <name>` | `foreground` (the key `surface.foreground`), `debugConsole.infoForeground`, `debugConsole.warningForeground`, `debugConsole.errorForeground`, `debugConsole.sourceForeground` | `panel.background` | 4.5 |
 | `Debug console: <name> selected` | the same | `selection.background` | 4.5, also in high contrast |
 
 **The debug console** is a view of the panel (`debug.contribution.ts`, `viewPane.ts`), on its background and not on the one of the terminal. The minimum contrast of the terminal does not apply there, and a selected text keeps its color.
 
-- `foreground` is the color of a text that has none of its own, such as a command typed there once it has run. With the Modern UI, VS Code shows `surface.foreground` instead (by default `sideBar.foreground`), which the audit does not measure yet.
+- `Debug console: foreground` is a text that has no color of its own, such as a command typed there once it has run. The Modern UI gives the panel the color `surface.foreground` (`floatingPanels.css`), whose default is `sideBar.foreground`. When the theme gives neither, the text has the key `foreground`.
 - `debugConsole.infoForeground` is also the color of the standard output of a debugged program (`debugSession.ts`, `replViewer.ts`), except the parts that the program colors itself.
 
 ## Interface
 
-Each of these checks is labeled with its two keys, `<text> / <background>`. A transparent list background is composed on the side bar.
+Each of these checks is labeled with its two keys, `<text> / <background>`, unless the table gives its label. A transparent list background is composed on the side bar.
+
+The rows of the tabs, of the panel and section titles and of the Activity Bar are those of the Modern UI (style sheets in `modernUI/browser/media`).
 
 | Text | Background | Minimum |
 | --- | --- | --- |
 | `sideBar.foreground` | `sideBar.background` | main text |
 | `list.activeSelectionForeground`, `list.inactiveSelectionForeground`, `list.hoverForeground` | the matching `...Background` | 4.5 |
 | `list.highlightForeground`, `descriptionForeground`, `list.errorForeground`, `list.warningForeground` | `sideBar.background` | 4.5 |
-| `sideBarSectionHeader.foreground` | `sideBarSectionHeader.background` | 4.5 |
-| `activityBar.foreground`, `activityBar.inactiveForeground`: icons | `activityBar.background` | 3 |
+| `sideBarSectionHeader.foreground`, the section titles of the side bar, which have no background of their own | `sideBar.background` | 4.5 |
+| `modernActivityBarItem.activeForeground`, the active icon. Label: `modernActivityBarItem.activeForeground / active item` | `activityBar.activeBackground` when the theme gives it, otherwise `modernActivityBarItem.activeBackground`, both over `modernActivityBar.background`. In high contrast, the active icon has no background of its own: `modernActivityBar.background` | 3 |
+| `activityBar.inactiveForeground`, the other icons | `modernActivityBar.background`, whose default is `activityBar.background` | 3 |
 | `activityBarBadge.foreground`, `badge.foreground` | `activityBarBadge.background`, `badge.background` | 4.5 |
 | `statusBar.foreground`, `statusBar.debuggingForeground`, `statusBarItem.remoteForeground` | the matching background | 4.5 |
 | `statusBarItem.prominentForeground` | `statusBarItem.prominentBackground` and `statusBarItem.prominentHoverBackground` | 4.5 |
 | `titleBar.activeForeground`, `titleBar.inactiveForeground` | the matching background | 4.5 |
-| `tab.activeForeground`, `tab.inactiveForeground`, `tab.unfocusedActiveForeground` | the matching background | 4.5 |
-| `panelTitle.activeForeground`, `panelTitle.inactiveForeground` | `panel.background` | 4.5 |
+| `modernEditorTab.activeForeground`, the active tab of the editor, in a group with or without the focus | `editor.background` | 4.5 |
+| `tab.inactiveForeground`, the other tabs, in dark and light themes | `editorGroupHeader.connectedTabsBackground`, the strip of tabs | 4.5 |
+| `foreground` at 50%, the other tabs, in high contrast themes. Label: `foreground (dimmed) / editorGroupHeader.connectedTabsBackground` | `editorGroupHeader.connectedTabsBackground` | 7, information |
+| `modernTab.activeForeground`, the active title of the panel | `panel.background` | 4.5 |
+| `panelTitle.inactiveForeground`, the other titles of the panel | `editorGroupHeader.connectedTabsBackground` | 4.5 |
 | `button.foreground` | `button.background` and `button.hoverBackground` | 4.5 |
 | `button.secondaryForeground` | `button.secondaryBackground` and `button.secondaryHoverBackground` | 4.5 |
 | `input.foreground`, `input.placeholderForeground` | `input.background` | 4.5 |
@@ -95,6 +102,8 @@ Each of these checks is labeled with its two keys, `<text> / <background>`. A tr
 | `gitDecoration.<state>ResourceForeground` (modified, added, deleted, untracked, conflicting) | `sideBar.background` | 4.5 |
 | `gitDecoration.ignoredResourceForeground` | `sideBar.background` | 3 |
 | `gitDecoration.<state>ResourceForeground` (the same five) | `list.inactiveSelectionBackground`: a selected file keeps the color of its Git state when its list does not have the focus | 3 |
+
+**The strip of tabs**, `editorGroupHeader.connectedTabsBackground`, has the default `editorGroupHeader.tabsBackground`, the key that themes usually give. High contrast themes have no default for it: the strip then shows `editor.background`, and so does the audit. `modernEditorTab.activeForeground` and `modernTab.activeForeground` have the default `list.inactiveSelectionForeground`, then `foreground`. The default background of the active icon is the one of an active tab, `list.inactiveSelectionBackground`.
 
 In a list that has the focus, the color of the selection replaces the one of the Git state (`iconlabel.css`): `list.activeSelectionForeground` on `list.activeSelectionBackground` is measured above.
 
@@ -121,11 +130,35 @@ In high contrast themes, a few defaults of VS Code are meant for another text, a
 | `Git graph: line 1` to `5` | `scmGraph.foreground1` to `5` | `sideBar.background` | 3 |
 | `Git graph: <key>` | `scmGraph.historyItemRefColor`, `scmGraph.historyItemRemoteRefColor`, `scmGraph.historyItemBaseRefColor` | `sideBar.background` | 3 |
 | `Git graph: <key> / hover` | `scmGraph.historyItemHoverAdditionsForeground`, `scmGraph.historyItemHoverDeletionsForeground` | `editorHoverWidget.background` | 4.5 |
-| `Command center: text` | `commandCenter.foreground` | `titleBar.activeBackground` | 4.5 |
-| `Command center: text (inactive window)` | `commandCenter.inactiveForeground` | `titleBar.inactiveBackground` | 4.5 |
+| `Command center: text` | `commandCenter.foreground` at 60% | `titleBar.activeBackground` | 4.5. Information in `hc-light` (see [below](#text-that-vs-code-dims)) |
 | `Agent sessions: panel text` | `agentsPanel.foreground` | `agentsPanel.background` | 4.5 |
 | `Agent sessions: input`, `Agent sessions: placeholder` | `agentsChatInput.foreground`, `agentsChatInput.placeholderForeground` | `agentsChatInput.background` | 4.5 |
 | `Agent sessions: badges` | `agentsBadge.foreground` | `agentsBadge.background` | 4.5 |
+
+`commandCenter.inactiveForeground` is not measured: VS Code 1.147.0 registers this key, but none of its style sheets reads it.
+
+### Text that VS Code dims
+
+VS Code draws two texts partly transparent, whatever the theme. The color measured is the one that shows: the exact mix of the color of the theme and of the background, rounded once for each channel.
+
+- **The Command Center, at 60%.** With the AI features, on by default, a widget of the agents takes the place of the classic box. Its text has an opacity of 0.6 (`agentTitleBarStatusWidget.ts`), and the Modern UI makes its background transparent, so it shows on the title bar (`commandCenter.css`).
+- **The tabs that are not active, in high contrast themes, at 50%.** The Modern UI draws these tabs with `foreground` at 50% (`tabs.css`). The default tab style gives them back `tab.inactiveForeground`, but not in high contrast.
+
+Such a text has less contrast than the colors that the theme gives. Over every possible background, the best ratios are:
+
+| Text | Light text | Dark text |
+| --- | ---: | ---: |
+| At 50% | 5.37:1 | 3.97:1 |
+| At 60% | 7.38:1 | 5.74:1 |
+
+Two results are then always information (`"information": true`): the report has their value and their minimum, and they are never failures.
+
+- **The tabs that are not active, in high contrast themes:** no text reaches 7:1 at 50%.
+- **The Command Center of `hc-light` themes:** no dark text reaches 7:1 at 60%. The type of the theme decides, not its colors, so this is also true with a dark title bar, where a light text can reach 7:1. On a title bar `#000000`, `#FFFFFF` has 7.37:1, and `#333333` has 1.27:1, which is not a failure either.
+
+The Command Center of the other themes can fail: it needs 4.5:1 in dark and light themes, and 7:1 in `hc-black`, where white text reaches it on a gray title bar up to `#181818`. The text is not always enough: at 60% on `#007ACC`, neither white (2.58:1) nor black (2.98:1) reaches 4.5:1, so the title bar has to change too.
+
+A configuration that changes `enhancedText` changes the minimum of these two results, which stay information.
 
 ## Syntax
 
@@ -214,13 +247,16 @@ The tables above describe general mode, the default, which follows what VS Code 
 
 | Checks | General mode | Strict mode |
 | --- | --- | --- |
-| Every check | The colors of the theme, then the defaults of VS Code. A missing one is information | The colors of the theme only. A missing one is a failure. The inline chat, the notebooks, the command center and the agent sessions also have the defaults of VS Code |
+| Every check | The colors of the theme, then the defaults of VS Code. A missing one is information | The colors of the theme only. A missing one is a failure. The inline chat, the notebooks, the Command Center and the agent sessions also have the defaults of VS Code |
 | Main text | 4.5:1, and 7:1 in high contrast | 7:1 |
 | `Find: text / current match`, `Find: text / other matches` | `editor.findMatchForeground`, `editor.findMatchHighlightForeground`, otherwise `editor.foreground` | `editor.foreground` |
 | `Line numbers`, `Active line number`, `Indicator editorGutter.…`, `Testing: testing.runAction / editor` | On `editorGutter.background` | On `editor.background` |
 | `Terminal: text / background`, `Terminal: selected text`, `Terminal ANSI …` | The color that the terminal shows, after its minimum contrast | The color that the theme sets |
-| `Debug console: …` | On `panel.background`. A text without a color of its own is `foreground` | On the terminal background. A text without a color of its own is `terminal.foreground` |
-| `activityBar.foreground` and `activityBar.inactiveForeground` | Icons: 3:1, also in high contrast. They follow the threshold `nonText` of a configuration | As text: 4.5:1, and 7:1 in high contrast. They follow the thresholds `text` and `enhancedText` |
+| `Debug console: …` | On `panel.background`. A text without a color of its own is `surface.foreground`, then `foreground` | On the terminal background. A text without a color of its own is `terminal.foreground` |
+| The tabs of the editor, the titles of the panel, the section titles of the side bar and the icons of the Activity Bar | The colors of the Modern UI | The colors of the classic layout |
+| The icons of the Activity Bar | 3:1, also in high contrast. They follow the threshold `nonText` of a configuration | As text: 4.5:1, and 7:1 in high contrast. They follow the thresholds `text` and `enhancedText` |
+| `Command center: text` | At 60%, on the title bar. Information in `hc-light` | The color of the theme |
+| The tabs that are not active, in high contrast | `foreground` at 50%. Information | `tab.inactiveForeground` |
 | The five Git colors on the selection of a list | `list.inactiveSelectionBackground` | `list.activeSelectionBackground` |
 | A selection, or the background of an item of a list, on a transparent side bar, panel or terminal | That part is first composed on `editor.background` | The transparency of that part is ignored |
 | `Terminal ANSI …`, `Symbol: …` | The keys that the theme sets and those that VS Code knows | The keys that the theme sets |
@@ -228,7 +264,22 @@ The tables above describe general mode, the default, which follows what VS Code 
 | `Semantic: …` | When the theme enables the semantic colors | Always |
 | `Style (WCAG 1.4.1): …` | Information | A failure |
 
-**Labels.** A check has the same label in both modes, except the five Git colors on a selection, whose label gives the background measured: `gitDecoration.modifiedResourceForeground / list.inactiveSelectionBackground` in general mode, `gitDecoration.modifiedResourceForeground / list.activeSelectionBackground` in strict mode. A configuration that ignores one of them in both modes needs an entry for each label. Each mode then warns that the label of the other one matches nothing.
+**Labels.** A check has the same label in both modes, except these twelve, whose colors are not the same. Strict mode keeps the labels of version 0.2.2:
+
+| Strict mode, and 0.2.2 | General mode |
+| --- | --- |
+| `tab.activeForeground / tab.activeBackground` | `modernEditorTab.activeForeground / editor.background` |
+| `tab.inactiveForeground / tab.inactiveBackground` | `tab.inactiveForeground / editorGroupHeader.connectedTabsBackground`; in high contrast, `foreground (dimmed) / editorGroupHeader.connectedTabsBackground` |
+| `panelTitle.activeForeground / panel.background` | `modernTab.activeForeground / panel.background` |
+| `panelTitle.inactiveForeground / panel.background` | `panelTitle.inactiveForeground / editorGroupHeader.connectedTabsBackground` |
+| `activityBar.foreground / activityBar.background` | `modernActivityBarItem.activeForeground / active item` |
+| `activityBar.inactiveForeground / activityBar.background` | `activityBar.inactiveForeground / modernActivityBar.background` |
+| `sideBarSectionHeader.foreground / sideBarSectionHeader.background` | `sideBarSectionHeader.foreground / sideBar.background` |
+| `gitDecoration.<state>ResourceForeground / list.activeSelectionBackground`, for the five states | `gitDecoration.<state>ResourceForeground / list.inactiveSelectionBackground` |
+
+Two checks are in strict mode only, since VS Code shows nothing else there to measure: `tab.unfocusedActiveForeground / tab.unfocusedActiveBackground` (the active tab has the same colors in a group without the focus) and `Command center: text (inactive window)`.
+
+A configuration that ignores one of these checks in both modes needs an entry for each label. Each mode then warns that the label of the other one matches nothing. In general mode, the warning gives the label that replaces it. To use one mode without these warnings, give each mode its own file with `--config`.
 
 ## Strict mode only
 

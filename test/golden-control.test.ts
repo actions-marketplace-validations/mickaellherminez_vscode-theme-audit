@@ -11,9 +11,10 @@ import type { Check } from '../src/audit.ts';
 import { markdownReport } from '../src/markdown.ts';
 import { textReport } from '../src/report.ts';
 import type { Report, ThemeReport } from '../src/report.ts';
-import { expectedOutput, expectedReport, reportDifferences, unusedRules } from './golden-control.ts';
+import { drawn, expectedOutput, expectedReport, reportDifferences, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected, Writers } from './golden-control.ts';
-import type { Measure, Rule } from './golden-rules.ts';
+import { RULES } from './golden-rules.ts';
+import type { Measure, Rule, TextChange } from './golden-rules.ts';
 import { ROOT, compareOutput, readManifest, storedText } from './golden.ts';
 
 const manifest = readManifest();
@@ -222,6 +223,88 @@ test('the configuration applies to the result of a rule: its thresholds, and its
   isClose(result('precision-extension-json', numbers('Test: other', 4.3)).check, { label: 'Test: other', value: measured.value, minimum: 4.3, status: 'pass', colors: measured.colors });
 });
 
+describe('the warnings about the exceptions follow the results that the rules give', () => {
+  // exceptions.json names "Cursor", which passes everywhere, and "Line numbers" twice: in Oracle Dark, where it is the only
+  // result below its minimum, and in a theme that the extension does not have
+  const json = output('exceptions-json');
+  const FILE = 'test/data/golden/fixtures/exceptions.json: ';
+  const [CURSOR_PASSES, UNKNOWN, SEPIA, PAIR] = [
+    'the check "Cursor" passes: the exception can be removed', 'the check "No such check" matches nothing: fix its name or remove it',
+    'the check "Line numbers" of the theme "Oracle Sepia" matches nothing: fix its name or remove it', 'the pair error / info passes: the exception can be removed',
+  ];
+  const NUMBERS_PASS = 'the check "Line numbers" of the theme "Oracle Dark" passes: the exception can be removed';
+  const gives = (label: string, theme: string) => `the check "Line numbers" of the theme "${theme}" matches nothing: ${label} replaces it in general mode, with other colors: fix its name or remove it`;
+  const numbers = (label: string, minimum: number) => rule('Line numbers', { label, color: 'editorLineNumber.foreground', on: ['editor.background'], minimum, information: false });
+  const cursor = (minimum: number, information = false) => rule('Cursor', { label: 'Cursor', color: 'editorCursor.foreground', on: ['editor.background'], minimum, information });
+  /** The warnings written by hand, in the order of the configuration, after the one that the reference has before them. */
+  const cases: [string, readonly Rule[], readonly string[]][] = [
+    ['a rule about a check that no exception names', [LINK], [CURSOR_PASSES, UNKNOWN, SEPIA, PAIR]],
+    ['an exception that keeps a failure out, where it passed', [cursor(22)], [UNKNOWN, SEPIA, PAIR]],
+    ['the same for a result for information, as the reference does for a style', [cursor(22, true)], [UNKNOWN, SEPIA, PAIR]],
+    ['an exception that passes, where it kept a failure out', [numbers('Line numbers', 3)], [NUMBERS_PASS, CURSOR_PASSES, UNKNOWN, SEPIA, PAIR]],
+    ['both', [cursor(22), numbers('Line numbers', 3)], [NUMBERS_PASS, UNKNOWN, SEPIA, PAIR]],
+    ['a check that is removed', [rule('Line numbers', null)], ['the check "Line numbers" of the theme "Oracle Dark" matches nothing: fix its name or remove it', CURSOR_PASSES, UNKNOWN, SEPIA, PAIR]],
+    ['a check with a new label', [numbers('Test: new', 4.5)], [gives('"Test: new"', 'Oracle Dark'), CURSOR_PASSES, UNKNOWN, gives('"Test: new"', 'Oracle Sepia'), PAIR]],
+    ['a check with a new label by theme type', [numbers('Test: new', 4.5), { ...numbers('Test: other', 7), types: ['hc-black', 'hc-light'] }],
+      [gives('"Test: new" or "Test: other"', 'Oracle Dark'), CURSOR_PASSES, UNKNOWN, gives('"Test: new" or "Test: other"', 'Oracle Sepia'), PAIR]],
+    ['a check with a new label in another theme type only', [{ ...numbers('Test: new', 4.5), types: ['vs'] }], [CURSOR_PASSES, UNKNOWN, gives('"Test: new"', 'Oracle Sepia'), PAIR]],
+    ['a new label that another exception names', [rule('badge.foreground / badge.background', { ...(numbers('No such check', 22).after ?? assert.fail()) })], [CURSOR_PASSES, SEPIA, PAIR]],
+  ];
+  for (const [name, rules, warnings] of cases) {
+    test(name, () => {
+      const expected = expect(json, rules);
+      const list = warnings.map((warning) => FILE + warning);
+      assert.deepEqual(expected.report.warnings, list);
+      // The report of the reference, with the results of these rules and these warnings, and nothing else
+      const actual = `${JSON.stringify({ ...expected.report, warnings: list }, null, 2)}\n`;
+      assert.ok(accepts(expected, json, actual, true));
+      assert.deepEqual(reportDifferences(expected, actual), []);
+      // Each warning is needed, once, at its place, with its words; and nothing else is accepted
+      const wrong: [string, string[]][] = [
+        ...list.map((warning, i): [string, string[]] => [`without ${warning}`, list.toSpliced(i, 1)]),
+        ...list.map((warning, i): [string, string[]] => [`twice ${warning}`, list.toSpliced(i, 0, warning)]),
+        ...list.map((warning, i): [string, string[]] => [`another word in ${warning}`, list.with(i, warning.replace(/remove(d|)/, 'delete$1'))]),
+        ['another order', [...list].reverse()], ['one more', [...list, `${FILE}the check "Cursor" passes`]],
+      ];
+      const reference = expected.reference.warnings;
+      if (reference.join('\n') !== list.join('\n')) wrong.push(['the warnings of the reference', reference]);
+      for (const [error, others] of wrong) {
+        const report = `${JSON.stringify({ ...expected.report, warnings: others }, null, 2)}\n`;
+        for (const exact of [true, false]) assert.ok(!accepts(expected, json, report, exact), error);
+        assert.deepEqual(reportDifferences(expected, report), ['"warnings" changes without a rule'], error);
+      }
+      // The text and Markdown reports say the same
+      assert.deepEqual(expectedOutput(expected, 'text', output('exceptions-text')).split('\n').filter((line) => line.startsWith('warning: ')), list.map((warning) => `warning: ${warning}`));
+      assert.equal(expectedOutput(expected, 'markdown', output('exceptions-markdown')), markdownReport(expected.report));
+    });
+  }
+
+  test('refused: an exception for the former label that applies to the new check, and a new label that is not the one of the rule', () => {
+    const renamed = numbers('Test: new', 4.5);
+    const expected = expect(json, [renamed]);
+    const actual = expectedOutput(expected, 'json', json);
+    const applied = edit(actual, (report) => { checkOf(themeOf(report, 'Oracle Dark'), 'Test: new').ignored = 'A failing check, ignored in one theme.'; });
+    assert.ok(!accepts(expected, json, applied, false));
+    assert.match(reportDifferences(expected, applied).join('\n'), /^Oracle Dark: the check "Test: new" is not what its rule gives/m);
+    const other = actual.replaceAll('matches nothing: \\"Test: new\\"', 'matches nothing: \\"Test: news\\"');
+    assert.notEqual(other, actual);
+    assert.ok(!accepts(expected, json, other, false));
+  });
+
+  test('refused: a reference whose warnings are not those that its own results give', () => {
+    const without = edit(json, (report) => { report.warnings.splice(1, 1); });
+    assert.throws(() => expect(without, [cursor(22)]), /does not write the warnings about the exceptions as/);
+    const more = edit(json, (report) => { report.warnings.push(`${FILE}one more`); });
+    assert.throws(() => expect(more, [cursor(22)]), /does not write the warnings about the exceptions as/);
+  });
+
+  test('the other warnings stay, before these ones', () => {
+    const others = ['an extension says something', `${FILE}the configuration lowers the minimum for something`];
+    const { report } = expect(edit(json, ({ warnings }) => { warnings.unshift(...others); }), [cursor(22)]);
+    assert.deepEqual(report.warnings, [...others, ...[UNKNOWN, SEPIA, PAIR].map((warning) => FILE + warning)]);
+  });
+});
+
 describe('a text that the terminal corrects', () => {
   // VS Code 1.147.0 shows #B798F7 for the selected text #6524E9 on #65116E, with both renderers of its terminal: read on
   // the screen. #D7C5FC is what the same steps of 10% give for 7:1, computed apart, like each contrast.
@@ -363,12 +446,256 @@ describe('for the same results, the text and Markdown reports keep the wording o
     const expected = expect(oracle, [FOCUS]);
     for (const format of ['text', 'markdown'] as const) {
       const actual = wrong[format](expected.report);
-      const wanted = (writers: { sources: Writers; published?: Writers }) => expectedOutput(expected, format, output(`oracle-${format}`), writers);
+      const wanted = (writers: { sources: Writers; published?: Writers }) => expectedOutput(expected, format, output(`oracle-${format}`), { ...writers, changes: [] });
       assert.notEqual(wanted({ sources: wrong, published }), actual);
       assert.equal(wanted({ sources: wrong, published }), published[format](expected.report));
       // Without them, as in the golden tests, the change is on both sides: only --compare has these functions
       assert.equal(wanted({ sources: wrong }), actual);
     }
+  });
+});
+
+describe('a text that VS Code draws partly transparent', () => {
+  // The two high contrast themes of modern-ui, where VS Code 1.147.0 shows these colors: read on the screen. The contrasts
+  // are computed apart.
+  const [DARK, LIGHT] = ['Modern UI High Contrast Dark', 'Modern UI High Contrast Light'];
+  const [TAB, CENTER] = ['tab.inactiveForeground / tab.inactiveBackground', 'Command center: text'];
+  const json = output('modern-ui-json');
+  const hc = (before: string, after: Omit<Measure, 'minimum' | 'information'>): Rule => ({ ...rule(before, { ...after, minimum: 7, information: false }), types: ['hc-black', 'hc-light'] });
+  const tab = { label: 'Test: tab', color: 'foreground', on: [['editorGroupHeader.connectedTabsBackground', 'editor.background'], 'editor.background'] };
+  const center = { label: CENTER, color: 'commandCenter.foreground', on: ['titleBar.activeBackground', 'editor.background'] };
+  const rules = [hc(TAB, { ...tab, opacity: 50 }), hc(CENTER, { ...center, opacity: 60 })];
+  const shown: [string, string, string, Check][] = [
+    [DARK, TAB, 'Test: tab', { label: 'Test: tab', value: 3.155141455455107, minimum: 7, status: 'fail', colors: ['#805300', '#000000'] }],
+    [DARK, CENTER, CENTER, { label: CENTER, value: 3.2164446012433516, minimum: 7, status: 'fail', colors: ['#DF9999', '#B00000'] }],
+    [LIGHT, TAB, 'Test: tab', { label: 'Test: tab', value: 3.256062605554633, minimum: 7, status: 'fail', colors: ['#8080FF', '#FFFFFF'] }],
+    [LIGHT, CENTER, CENTER, { label: CENTER, value: 5.352622184957245, minimum: 7, status: 'fail', colors: ['#665C00', '#FFE600'] }],
+  ];
+  /** The report of the reference with these results, and the counts that follow. */
+  const give = (results: readonly (typeof shown)[number][]) => edit(json, (report) => {
+    for (const [name, before, , after] of results) {
+      const theme = themeOf(report, name);
+      const index = indexOf(theme, before);
+      const summary = theme.summary ?? assert.fail();
+      const count = (status: Check['status']) => Number(after.status === status) - Number(theme.checks[index]?.status === status);
+      // The background of an inactive tab has no default in high contrast: the reference does not measure this check
+      summary.missing += count('missing');
+      summary.failed += count('fail');
+      report.summary.failures += count('fail');
+      theme.checks[index] = after;
+    }
+  });
+  const right = give(shown);
+
+  test('the colors that VS Code shows are accepted', () => {
+    // The control computes them: the reference does not give them
+    for (const color of ['#805300', '#DF9999', '#8080FF', '#665C00']) assert.ok(!json.includes(color));
+    const expected = expect(json, rules);
+    assert.ok(accepts(expected, json, right, false));
+    assert.deepEqual(reportDifferences(expected, right), []);
+    assert.deepEqual(expected.changed, new Map(rules.map((r) => [r, 2])));
+  });
+
+  const errors: [string, number, Partial<Check>][] = [
+    ['the color of the theme, at 100%', 1, { value: 7.3787221085306856, status: 'pass', colors: ['#FFFFFF', '#B00000'] }],
+    ['the opacity of another text', 0, { value: 4.0749, colors: ['#996300', '#000000'] }],
+    ['an opacity rounded to 8 bits: 0x80 for 50%', 2, { value: 3.2867, colors: ['#7F7FFF', '#FFFFFF'] }],
+    ['a channel one unit away', 3, { value: 5.3526, colors: ['#665C01', '#FFE600'] }],
+    ['another status', 0, { status: 'pass' }],
+    ['another minimum', 2, { minimum: 3, status: 'pass' }],
+    ['information instead of a failure', 3, { information: true }],
+  ];
+  for (const [error, index, result] of errors) {
+    test(`refused: ${error}`, () => {
+      const wrong = give(shown.map(([name, before, label, after], i) => [name, before, label, i === index ? { ...after, ...result } : after]));
+      const expected = expect(json, rules);
+      for (const exact of [true, false]) assert.ok(!accepts(expected, json, wrong, exact));
+      const [name, , label] = shown[index] ?? assert.fail();
+      assert.ok(reportDifferences(expected, wrong).some((line) => line.startsWith(`${name}: the check "${label}" is not what its rule gives`)), reportDifferences(expected, wrong).join('\n'));
+    });
+  }
+
+  test('refused: an opacity that no rule declares, or that its rule leaves out or gives with another number', () => {
+    for (const [name, list] of Object.entries({
+      none: [], without: [hc(TAB, tab), hc(CENTER, center)], other: [hc(TAB, { ...tab, opacity: 60 }), hc(CENTER, { ...center, opacity: 50 })],
+    })) {
+      assert.ok(!accepts(expect(json, list), json, right, false), name);
+      assert.ok(reportDifferences(expect(json, list), right).length >= 4, name);
+    }
+  });
+
+  test('an exact mix, rounded once for each channel, the halves up', () => {
+    assert.deepEqual([
+      drawn('#FFFFFF', '#000000', 60), drawn('#F0F3F6', '#0A0C10', 60), drawn('#000000', '#FFFFFF', 60), drawn('#010101', '#000000', 50), drawn('#123456', '#FEDCBA', 100), drawn('#123456', '#FEDCBA', 0),
+      // Its own transparency, then the opacity: 0xE6 of 255, and 60% of it
+      drawn('#2F2A20E6', '#E2D9C4', 60), drawn('#FFFFFF00', '#123456', 60),
+    ], ['#999999', '#94979A', '#666666', '#010101', '#123456', '#FEDCBA', '#817A6B', '#123456']);
+  });
+});
+
+describe('a contrast given for information', () => {
+  // No dark text at 60% reaches 7:1, so this one is for information in a light theme, and a failure in a dark one. This
+  // theme of 365 Day & Night passes every other check. The contrast is computed apart
+  const CENTER = 'Command center: text';
+  const THEME = '365 01-January High Contrast Light';
+  const json = output('information-json');
+  const measured: Measure = { label: CENTER, color: 'commandCenter.foreground', on: ['titleBar.activeBackground', 'editor.background'], opacity: 60, minimum: 7, information: true };
+  const forInformation: Rule = { ...rule(CENTER, measured), types: ['hc-light'] };
+  const failure: Rule = { ...rule(CENTER, { ...measured, information: false }), types: ['hc-black'] };
+  const shown: Check = { label: CENTER, value: 4.647197181804727, minimum: 7, status: 'fail', colors: ['#5E6873', '#DDEAF9'], information: true };
+  const right = edit(json, (report) => {
+    const theme = themeOf(report, THEME);
+    theme.checks[indexOf(theme, CENTER)] = shown;
+    (theme.summary ?? assert.fail()).information++;
+  });
+
+  test('it changes the count of informations, not the failures or the exit code', () => {
+    const expected = expect(json, [forInformation, failure]);
+    assert.ok(accepts(expected, json, right, false));
+    assert.deepEqual(reportDifferences(expected, right), []);
+    assert.deepEqual(themeOf(expected.report, THEME).summary, { checks: 297, failed: 0, missing: 0, information: 1, pairs: 148, confused: 0, ignored: 0 });
+    assert.deepEqual([expected.exitCode, expected.report.summary], [0, { themes: 1, themesWithFailures: 0, failures: 0, unreadable: 0 }]);
+    // No failure is listed, and only the line of the counts changes
+    for (const format of ['text', 'markdown'] as const) {
+      const written = output(`information-${format}`);
+      assert.equal(expectedOutput(expected, format, written), written.replace('297 pass, 0 fail', '296 pass, 0 fail, 1 text that VS Code dims below the minimum (information)'));
+    }
+  });
+
+  test('the theme type decides, when the rules say so', () => {
+    const results = (name: string, rules: readonly Rule[]) => (JSON.parse(expectedOutput(expect(output(name), rules), 'json', output(name))) as Report).themes
+      .filter(({ uiTheme }) => uiTheme.startsWith('hc')).map((theme) => {
+        const check = checkOf(theme as ThemeReport & { checks: Check[] }, CENTER);
+        return [theme.uiTheme, check.status, check.information];
+      });
+    assert.deepEqual(results('modern-ui-json', [forInformation, failure]), [['hc-black', 'fail', undefined], ['hc-light', 'fail', true]]);
+    // White on black reaches 7:1 at 60%
+    assert.deepEqual(results('oracle-json', [forInformation, failure]), [['hc-black', 'pass', undefined], ['hc-light', 'fail', true]]);
+  });
+
+  const errors: [string, (theme: ThemeReport & { checks: Check[] }, report: Report) => void, RegExp][] = [
+    ['a failure', (theme, report) => {
+      delete checkOf(theme, CENTER).information;
+      Object.assign(theme.summary ?? assert.fail(), { information: 0, failed: 1 });
+      Object.assign(report.summary, { themesWithFailures: 1, failures: 1 });
+    }, /the check "Command center: text" is not what its rule gives/],
+    ['counted as a failure too', (theme, report) => {
+      (theme.summary ?? assert.fail()).failed = 1;
+      Object.assign(report.summary, { themesWithFailures: 1, failures: 1 });
+    }, /"summary" changes without a rule/],
+    ['not counted', (theme) => { (theme.summary ?? assert.fail()).information = 0; }, /"summary" changes without a rule/],
+    ['a result that passes', (theme) => {
+      checkOf(theme, CENTER).status = 'pass';
+      (theme.summary ?? assert.fail()).information = 0;
+    }, /the check "Command center: text" is not what its rule gives/],
+    ['a lower minimum', (theme) => {
+      Object.assign(checkOf(theme, CENTER), { minimum: 4.5, status: 'pass' });
+      (theme.summary ?? assert.fail()).information = 0;
+    }, /the check "Command center: text" is not what its rule gives/],
+    ['another result for information', (theme) => { checkOf(theme, 'Cursor').information = true; }, /the check "Cursor" changes without a rule/],
+  ];
+  for (const [error, change, message] of errors) {
+    test(`refused: ${error}`, () => {
+      const expected = expect(json, [forInformation, failure]);
+      const wrong = edit(right, (report) => { change(themeOf(report, THEME), report); });
+      for (const exact of [true, false]) assert.ok(!accepts(expected, json, wrong, exact));
+      assert.match(reportDifferences(expected, wrong).join('\n'), message);
+    });
+  }
+
+  test('refused: an information that no rule declares, or where the rule declares a failure', () => {
+    const asFailure: Rule = { ...failure, types: ['hc-light'] };
+    for (const rules of [[], [asFailure]]) assert.ok(!accepts(expect(json, rules), json, right, false));
+    assert.equal(expect(json, [asFailure]).exitCode, 1);
+  });
+});
+
+describe('a text of the reports changes on purpose, and is declared by itself', () => {
+  // A contrast for information, which the reference never gives: its functions count it with the styles of WCAG 1.4.1
+  const isAbout = (check: Check) => check.information === true && typeof check.minimum === 'number' && check.status === 'fail';
+  const counted = (n: number) => `${String(n)} styles of WCAG 1.4.1 missing (information)`;
+  const change: TextChange = {
+    task: 'Test: contrasts for information', why: 'a contrast is not a style', about: isAbout,
+    like: { value: null, minimum: 'italic', status: 'fail', information: true },
+    text: (checks) => ({ before: counted(8), after: `${counted(7)}, ${String(checks.filter(isAbout).length)} contrast (information)` }),
+  };
+  // The focus indicator of Oracle Dark, which passed, is below the minimum of this rule, for information
+  const expected = expect(oracle, [FOCUS]);
+  // The functions of the reference, made from those of the sources, which have their own words for these results
+  const published = Object.fromEntries(Object.entries({ text: textReport, markdown: markdownReport }).map(([name, write]) => [name, (report: Report) => write({
+    ...report, themes: report.themes.map((theme) => (theme.checks ? { ...theme, checks: theme.checks.map((check) => (isAbout(check) ? { ...check, ...change.like } : check)) } : theme)),
+  })])) as unknown as Writers;
+
+  for (const format of ['text', 'markdown'] as const) {
+    const written = output(`oracle-${format}`);
+    test(`the ${format} report has the new text once, in the line of the theme`, () => {
+      const counts = written.split('\n').find((line) => line.includes('263 checks: ')) ?? assert.fail();
+      assert.ok(counts.includes('232 pass, 16 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors'));
+      const wanted = expectedOutput(expected, format, written, { changes: [change] });
+      const now = counts.replace('232 pass, 16 fail, 7 styles of WCAG 1.4.1 missing (information), 8 colors', '231 pass, 16 fail, 7 styles of WCAG 1.4.1 missing (information), 1 contrast (information), 8 colors');
+      assert.equal(wanted, written.replace(counts, now));
+      // With the functions of the reference too, which write these results as the change says
+      assert.equal(expectedOutput(expected, format, written, { published, changes: [change] }), wanted);
+      // It is needed: without it, the text is the one of the reference
+      assert.equal(expectedOutput(expected, format, written, { sources: published, changes: [] }), written.replace(counts, counts.replace('232 pass', '231 pass').replace('7 styles', '8 styles')));
+    });
+    test(`the sources do not write such a result of the ${format} report for the control`, () => {
+      // Sources that would write these results in another way, or fail on them: the control does not ask them
+      const sources: Writers = Object.fromEntries(['text', 'markdown'].map((name) => [name, (report: Report) => {
+        assert.ok(!report.themes.some((theme) => theme.checks?.some(isAbout)));
+        return published[name as 'text' | 'markdown'](report);
+      }])) as unknown as Writers;
+      assert.equal(expectedOutput(expected, format, written, { sources, changes: [change] }), expectedOutput(expected, format, written, { changes: [change] }));
+    });
+    test(`refused: a change that does not fit the ${format} report`, () => {
+      const wanted = (changes: readonly TextChange[], writers: object = {}) => expectedOutput(expected, format, written, { changes, ...writers });
+      // A text that the reference does not write, or twice in the line, or in another line only
+      for (const before of [counted(9), ' checks: 231 pass and', 'a', `${format === 'text' ? '' : '## '}Oracle Dark`]) {
+        assert.throws(() => wanted([{ ...change, text: () => ({ before, after: 'x' }) }]), /Oracle Dark: the (text|markdown) report of .* does not write once what this change replaces \(a contrast is not a style\)/, before);
+      }
+      // A kind of result that the reference writes in another way: only --compare has its functions
+      const like = { value: null, minimum: 'italic', status: 'pass', information: true } as const;
+      assert.throws(() => wanted([{ ...change, like }], { published }), /does not write the results of a text change as the change says, at line/);
+      // Nothing changes for a theme that has no such result, or for a report without a rule
+      assert.equal(wanted([{ ...change, about: () => false }]), wanted([]));
+      assert.equal(expectedOutput(expect(oracle, []), format, written, { changes: [change] }), written);
+    });
+  }
+
+  test('a truncated Markdown report keeps the lines that fit its limit', () => {
+    // The themes twice, so that the report is truncated
+    const twice = edit(oracle, (report) => {
+      report.themes.push(...structuredClone(report.themes));
+      report.summary = { ...report.summary, themes: 8, themesWithFailures: 8, failures: 2 * report.summary.failures };
+    });
+    const written = markdownReport(JSON.parse(twice) as Report);
+    assert.match(written, /\n\*\*Details truncated:\*\* this report is limited to 60,000 UTF-8 bytes/);
+    const both = expect(twice, [FOCUS]);
+    const longer = 'x'.repeat(2_000);
+    const [short, long] = ['', longer].map((more) => expectedOutput(both, 'markdown', written, {
+      changes: [{ ...change, text: () => ({ before: counted(8), after: counted(8) + more }) }],
+    })) as [string, string];
+    const end = written.split('\n').at(-2) ?? assert.fail();
+    assert.ok(end.startsWith('**Details truncated:**'));
+    const body = (text: string) => text.slice(0, text.lastIndexOf('\n**Details truncated:**'));
+    // The same lines, with the longer text, and as many as fit: the next one would not
+    const all = body(short).split(counted(8)).join(counted(8) + longer);
+    assert.ok(long.endsWith(`${end}\n`) && Buffer.byteLength(long) <= 60_000 && all.startsWith(body(long)) && body(long).endsWith('\n'));
+    const next = all.slice(body(long).length).split('\n')[0] ?? '';
+    assert.ok(next !== '' && Buffer.byteLength(long) + Buffer.byteLength(next) + 1 > 60_000);
+    // The text that the sources really write, for the texts that VS Code dims, is cut at the same place
+    const real = expect(twice, RULES);
+    const shown = expectedOutput(real, 'markdown', written);
+    assert.ok(shown.includes('1 text that VS Code dims below the minimum (information)') && shown.includes('**Details truncated:**'));
+    assert.equal(markdownReport(real.report), shown);
+    // A shorter one would leave room for lines that the reference does not give
+    assert.throws(() => expectedOutput(both, 'markdown', written, { changes: [{ ...change, text: () => ({ before: counted(8), after: '' }) }] }), /a shorter text in a truncated report/);
+  });
+
+  test('a change that is about no result is not used', () => {
+    const never = { ...change, about: () => false };
+    assert.deepEqual(unusedTextChanges([change, never], [expect(oracle, []), expected]), [never]);
+    assert.deepEqual(unusedTextChanges([change], [expect(oracle, [CURSOR])]), [change]);
   });
 });
 
