@@ -410,9 +410,9 @@ test('two categories have one source when one rule colors both, or none, and not
     ],
   });
   const part = entry.part('Color distinction observations');
-  assert.match(part, /\n- \*\*keyword and function\*\* have the same color, `#CBA6F7`: they share the rule `keyword` of `tokenColors`, “Words”\. Their difference is 0 in normal vision and in each simulation, for this pair: `keyword \/ function`\.\n/);
+  assert.match(part, /\n- \*\*keyword and function\*\* have the same color, `#CBA6F7`, for conditional keywords and function declarations in TypeScript: they share the rule `keyword` of `tokenColors`, “Words”\. Their difference is 0 in normal vision and in each simulation, for this pair: `keyword \/ function`\.\n/);
   // No rule colors any context of these categories (test/syntax.test.ts has one that colors some of them)
-  assert.match(part, /\n- \*\*class, comment and variable\*\* have the same color, `#CDD6F4`: no rule colors them in any of the contexts measured, so VS Code uses the text color, `editor\.foreground` \(set by the theme\)\. .*, for these 3 pairs: /);
+  assert.match(part, /\n- \*\*class, comment and variable\*\* have the same color, `#CDD6F4`, for class declarations, line comments and variable references in TypeScript: no rule colors them in any of the contexts measured, so VS Code uses the text color, `editor\.foreground` \(set by the theme\)\. .*, for these 3 pairs: /);
   const row = rows(part, 5).find(([pair]) => names(pair)[0] === 'string / number');
   // The contexts that give the difference, the same in every vision: the first ones, on a tie
   assert.equal(row?.[0], '`string / number`<br>`#A6E3A1` rule `string` of `tokenColors`<br>`#A6E3A1` rule `constant.numeric` of `tokenColors`<br>TypeScript: string literals / number literals');
@@ -423,7 +423,7 @@ test('two categories have one source when one rule colors both, or none, and not
   const cells = rows(partial.part('Color distinction observations'), 5).find(([pair]) => names(pair)[0] === 'keyword / function');
   assert.deepEqual(cells?.slice(1, 3), ['**0.0** (ignored)', '**0.0**<br>Machado 2009']);
   // In general mode, it covers the pairs of contexts of each language
-  assert.match(partial.part('Additional observations'), /\n {2}- `keyword \/ function` \(normal vision 0\.0; it covers 15 pairs of syntax contexts, 15 of them below the minimum in these visions: TypeScript: control keywords \/ function declarations; .*; Go: control keywords \/ function declarations\): Known\.(?:\n|$)/);
+  assert.match(partial.part('Additional observations'), /\n {2}- `keyword \/ function` \(normal vision 0\.0; it covers 15 pairs of syntax contexts, 15 of them below the minimum in these visions: TypeScript: conditional keywords \/ function declarations; .*; Go: control keywords \/ function declarations\): Known\.(?:\n|$)/);
 });
 
 test('a test result shows the colors of each vision when the place measured changes', async () => {

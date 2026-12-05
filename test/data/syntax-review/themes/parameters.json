@@ -1,0 +1,6 @@
+{
+  "type": "dark",
+  "colors": { "editor.background": "#101010", "editor.foreground": "#eeeeee" },
+  "semanticHighlighting": true,
+  "semanticTokenColors": { "parameter": "#555555" }
+}

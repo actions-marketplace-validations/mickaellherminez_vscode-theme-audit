@@ -30,11 +30,36 @@ const ROLES: Readonly<Record<string, string>> = {
   'number literal': 'number literals', 'comment line': 'line comments',
 };
 
-/** What a syntax context is, in words: a constant or a parameter is not only a declaration. */
-function contextWord({ category, role, scopes }: SyntaxContext): string {
+/** Name the semantic and scope roles, so distinct contexts of one language keep distinct words. */
+function contextWord({ category, role, scopes, semantic, language }: SyntaxContext): string {
   const last = scopes.at(-1) ?? '';
-  if (category === 'variable' && last.includes('constant')) return 'constants';
-  if (category === 'variable' && last.includes('parameter')) return 'parameters';
+  if (category === 'variable') {
+    const parameter = semantic?.type === 'parameter' || last.includes('parameter')
+      || (language === 'rust' && role === 'declaration' && scopes.includes('meta.function.definition.rust'));
+    const constant = semantic?.modifiers.includes('readonly') === true || last.includes('constant');
+    if (parameter || constant) return `${parameter ? 'parameter' : 'constant'} ${role === 'reference' ? 'references' : 'declarations'}`;
+  }
+  if (category === 'function' && (semantic?.type === 'method' || scopes.includes('meta.member.access.python'))) {
+    return role === 'call' ? 'method calls' : 'method declarations';
+  }
+  if (category === 'class' && role === 'reference') {
+    if (last.includes('inherited-class')) return 'inherited classes';
+    if (scopes.some((scope) => scope.startsWith('meta.type.annotation'))) return 'type annotations';
+  }
+  if (category === 'keyword') {
+    if (role === 'control') {
+      if (last.includes('conditional')) return 'conditional keywords';
+      if (last.includes('loop')) return 'loop keywords';
+      if (language === 'typescript' || language === 'javascript') return 'control flow keywords';
+    } else {
+      if (last.includes('function') || last.includes('.fn.')) return 'function declaration keywords';
+      if (last.includes('class')) return 'class declaration keywords';
+      if (scopes.some((scope) => scope.includes('.struct.'))) return 'struct declaration keywords';
+      if (last.includes('.const.') || (language === 'rust' && scopes.length === 2)) return 'constant declaration keywords';
+      if (last.includes('keyword.type.')) return 'type declaration keywords';
+      return 'variable declaration keywords';
+    }
+  }
   return ROLES[`${category} ${role}`] ?? role;
 }
 
@@ -447,8 +472,10 @@ export function* distinctionObservations(observed: ObservedTheme): Generator<str
     const why = color.source.kind === 'fallback'
       ? `${uncolored}, so VS Code uses the text color, ${describe(color.source.used, files)}`
       : `they share the ${describe(color, files)}`;
+    const compared = group.flatMap(({ details }) => details.flatMap((detail) => detail.contexts?.[0]?.contexts ?? []));
+    const where = compared.length > 0 ? `, for ${contextList(compared)}` : '';
     yield '';
-    yield `- **${list(names)}** have the same color, ${code(color.color?.toUpperCase() ?? '')}: ${why}. Their difference is 0 in normal vision and in each simulation, for ${group.length === 1 ? 'this pair' : `these ${String(group.length)} pairs`}: ${group.map(({ pair }) => code(pair.join(' / '))).join(', ')}.`;
+    yield `- **${list(names)}** have the same color, ${code(color.color?.toUpperCase() ?? '')}${where}: ${why}. Their difference is 0 in normal vision and in each simulation, for ${group.length === 1 ? 'this pair' : `these ${String(group.length)} pairs`}: ${group.map(({ pair }) => code(pair.join(' / '))).join(', ')}.`;
   }
   if (alone.length > 0) {
     yield '';

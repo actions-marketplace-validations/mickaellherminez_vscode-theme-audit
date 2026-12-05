@@ -151,13 +151,13 @@ describe('the review', () => {
   const text = review(general);
 
   test('names the lowest context, and says when it is a constant', () => {
-    assert.match(text, /\| `Token: function`<br>Syntax: \*\*2\.55:1\*\*, minimum 4\.5:1<br>WCAG 1\.4\.3<br>Lowest: \*\*TypeScript, function declarations\*\*<br>Also below the minimum: function declarations in TypeScript and JavaScript \(2\.55:1\)<br>At or above the minimum: /);
-    assert.match(text, /\| `Token: variable`<br>Syntax: \*\*2\.36:1\*\*, minimum 4\.5:1<br>WCAG 1\.4\.3<br>Lowest: \*\*Python, constants\*\*<br>Also below the minimum: constants in Rust \(2\.36:1\); parameters in TypeScript, JavaScript, Python and Go \(2\.55:1\)<br>/);
+    assert.match(text, /\| `Token: function`<br>Syntax: \*\*2\.55:1\*\*, minimum 4\.5:1<br>WCAG 1\.4\.3<br>Lowest: \*\*TypeScript, function declarations\*\*<br>Also below the minimum: method declarations in TypeScript and JavaScript; function declarations in JavaScript \(2\.55:1\)<br>At or above the minimum: /);
+    assert.match(text, /\| `Token: variable`<br>Syntax: \*\*2\.36:1\*\*, minimum 4\.5:1<br>WCAG 1\.4\.3<br>Lowest: \*\*Python, constant declarations\*\*<br>Also below the minimum: constant declarations in Rust \(2\.36:1\); parameter declarations in TypeScript, JavaScript, Python and Go \(2\.55:1\)<br>/);
   });
 
   test('never says that no rule colors a category that a rule colors in some context', async () => {
     assert.ok(!text.includes('no rule of `tokenColors` colors them'));
-    assert.match(text, /no rule of `tokenColors` colors the contexts compared, control keywords in Python and TypeScript; function declarations in Python; /);
+    assert.match(text, /no rule of `tokenColors` colors the contexts compared, control keywords and function declarations in Python; conditional keywords in TypeScript; /);
     // A rule brighter than the text: the lowest context of functions has the text color, but a rule colors the category
     const brighter = extension({ tokenColors: [{ scope: 'meta.definition entity.name.function', settings: { foreground: '#ffffff' } }] });
     const output = review(await audit([brighter]));
@@ -180,7 +180,7 @@ describe('the review', () => {
       [['function', 'variable'], 0, ['#555555', '#555555'], ['javascript declaration', 'javascript declaration']],
       [['function', 'variable'], 0, ['#555555', '#555555'], ['javascript declaration', 'javascript declaration']],
     ]);
-    assert.ok(text.includes('- **Other roles of the syntax colors below 7 (1):** `function / variable` 0.0 (TypeScript and JavaScript: function declarations and parameters have the same color, `#555555`). The color distinctions compare the main role of each category. This is information only.'));
+    assert.ok(text.includes('- **Other roles of the syntax colors below 7 (1):** `function / variable` 0.0 (TypeScript and JavaScript: function declarations and parameter declarations have the same color, `#555555`). The color distinctions compare the main role of each category. This is information only.'));
   });
 
   test('does not give one language the colors of another when other roles have the same difference', async () => {
@@ -206,7 +206,7 @@ describe('the review', () => {
       { pair: ['keyword', 'function'], view: 'normal', theme: 'Syntax Low', reason: 'One color for both.' },
     ] }));
     const output = review(await audit([FOLDER], { config }));
-    assert.ok(output.includes('  - `Token: function` (2.55, minimum 4.5; it covers 15 syntax contexts, 4 of them below the minimum: function declarations in TypeScript and JavaScript (2.55:1)): Declarations stay dim.'));
+    assert.ok(output.includes('  - `Token: function` (2.55, minimum 4.5; it covers 15 syntax contexts, 4 of them below the minimum: function declarations and method declarations in TypeScript and JavaScript (2.55:1)): Declarations stay dim.'));
     assert.ok(output.includes('  - `keyword / function` (normal vision 0.0; it covers 15 pairs of syntax contexts, 3 of them below the minimum in these visions: Python: control keywords / function declarations; Rust: control keywords / function declarations; Go: control keywords / function declarations): One color for both.'));
     // The same 15 pairs are compared in each vision; an exception for every vision still covers 15, not 60.
     writeFileSync(config, JSON.stringify({ ignore: [{ pair: ['keyword', 'function'], theme: 'Syntax Low', reason: 'One color for both.' }] }));
