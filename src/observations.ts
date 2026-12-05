@@ -472,8 +472,7 @@ export function* distinctionObservations(observed: ObservedTheme): Generator<str
     const why = color.source.kind === 'fallback'
       ? `${uncolored}, so VS Code uses the text color, ${describe(color.source.used, files)}`
       : `they share the ${describe(color, files)}`;
-    const compared = group.flatMap(({ details }) => details.flatMap((detail) => detail.contexts?.[0]?.contexts ?? []));
-    const where = compared.length > 0 ? `, for ${contextList(compared)}` : '';
+    const where = contexts.length > 0 ? `, for ${contextList(contexts)}` : '';
     yield '';
     yield `- **${list(names)}** have the same color, ${code(color.color?.toUpperCase() ?? '')}${where}: ${why}. Their difference is 0 in normal vision and in each simulation, for ${group.length === 1 ? 'this pair' : `these ${String(group.length)} pairs`}: ${group.map(({ pair }) => code(pair.join(' / '))).join(', ')}.`;
   }

@@ -1,6 +1,6 @@
 # Reference data
 
-The tests compare the calculations of `src/` with these files. The first two come from the cited publications, unchanged except for their format. The next two are computed by a reference implementation, with the script that rebuilds them. The next eleven are test themes, code samples, what each word of some of them is, what VS Code itself showed for them, and how well the syntax contexts stand for them. The next two are the themes of 365 Day & Night and the results of its own audit. The last two are the inputs written for the golden tests and what the published version 0.2.2 wrote for them.
+The tests compare the calculations of `src/` with these files. The first two come from the cited publications, unchanged except for their format. The next two are computed by a reference implementation, with the script that rebuilds them. The next twelve are test themes, code samples, what each word of some of them is, what VS Code itself showed for them, and how well the syntax contexts stand for them. The next two are the themes of 365 Day & Night and the results of its own audit. The last two are the inputs written for the golden tests and what the published version 0.2.2 wrote for them.
 
 | File | Content | Source |
 |---|---|---|

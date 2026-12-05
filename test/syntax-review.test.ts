@@ -1,5 +1,8 @@
 // Synthetic regressions for the words of syntax contexts. No measure or JSON field changes with these descriptions.
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -22,12 +25,31 @@ test('parameter references and declarations do not contradict other variables in
   assert.ok(!cell.includes('Lowest: **TypeScript, variable references**'), cell);
 });
 
-test('a shared syntax rule names the contexts where the two categories have the same color', () => {
-  const sentence = text.split('\n').find((line) => line.startsWith('- **keyword and function** have the same color, `#C0C0FF`'));
-  assert.ok(sentence);
-  assert.ok(sentence.includes('for control keywords and function declarations in Python'), sentence);
-  assert.ok(!sentence.includes('TypeScript'), sentence);
-  assert.ok(!sentence.includes('JavaScript'), sentence);
+test('a shared syntax rule names the contexts where the two categories have the same original color', async () => {
+  const checkSentence = (output: string) => {
+    const sentence = output.split('\n').find((line) => line.startsWith('- **keyword and function** have the same color, `#C0C0FF`'));
+    assert.ok(sentence);
+    assert.ok(sentence.includes('for control keywords and function declarations in Python'), sentence);
+    assert.ok(!sentence.includes('TypeScript'), sentence);
+    assert.ok(!sentence.includes('JavaScript'), sentence);
+  };
+  checkSentence(text);
+  // Two different original colors round to the same simulated color. That vision then selects TypeScript, but
+  // the sentence about the original shared color must still describe Python, the pair selected in normal vision.
+  const folder = mkdtempSync(join(tmpdir(), 'syntax-review-rounding-'));
+  try {
+    const source = readFileSync(join(ROOT, 'test/data/syntax-review/themes/shared-python.json'), 'utf8');
+    const file = join(folder, 'theme.json');
+    writeFileSync(file, source.replace('#ff8080', '#010000').replace('#80ff80', '#020000'));
+    const result = await auditInputsWithDetails([file], { version: 'test', cwd: ROOT });
+    const pair = result.report.themes[0]?.distinctions?.filter(({ pair }) => pair.join('/') === 'keyword/function') ?? [];
+    assert.deepEqual(pair.find(({ view }) => view === 'normal')?.colors, ['#C0C0FF', '#C0C0FF']);
+    assert.deepEqual(pair.find(({ view }) => view === 'protan')?.colors, ['#010000', '#020000']);
+    assert.equal(pair.find(({ view }) => view === 'protan')?.deltaE2000, 0);
+    checkSentence(maintainerReport(result.report, result.details));
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 // Render two synthetic context values through the actual contrast-cell renderer. Trying every pair of contexts of
