@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [0.3.0] - 2026-12-06
 
+### Upgrade notes
+
 In general mode, several checks now measure what VS Code 1.147.0 shows, where 0.2.2 measured another color, another background or another minimum. **A CI that passes with 0.2.2 can fail after the update: read the changes below.** To keep the previous measures, stay on `vscode-theme-audit@0.2.2`, or on the commit `69c2ba6f2e64810d1f6e56903bd53a5d7204b9cd` of the action. No result of strict mode (`--strict`) changes: it keeps the classic layout, and one scope for each syntax category.
 
 ### Added
