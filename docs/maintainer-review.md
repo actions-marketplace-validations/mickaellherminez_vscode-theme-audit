@@ -74,6 +74,10 @@ General mode measures keywords, functions, strings, numbers, classes, comments a
 
 Strict mode keeps one scope for each category, and the review of version 0.2.2 for the syntax.
 
+## Transparent backgrounds
+
+The method names an approximation that applies in both modes: a transparent status bar item background is composed on `editor.background`, rather than the status bar. The audit does not render the window. A transparent side bar, panel or terminal has limitations too ([the checks](checks.md#how-a-check-is-measured)); moving a view, highlighting a line or selecting text can change what is behind a color.
+
 ## Sharing it
 
 A review has the names of the themes, files and extension. A file inside what was audited keeps its path there, and any other file keeps its last name only: the review leaves out the folders of the computer that ran the audit, such as the home folder or the temporary folder of a `.vsix`.

@@ -23,6 +23,8 @@ import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
 
+import { REVIEW_REPLACEMENTS } from './golden-review.ts';
+
 /** The release that the references come from, as npm publishes it, and the dependencies it runs with. */
 export const REFERENCE = {
   name: 'vscode-theme-audit',
@@ -194,6 +196,7 @@ export interface IntendedChange {
 const STANDARD_OUTPUT = 'part 2, standard output of a debugged program (#68): it has the class info, so the color debugConsole.infoForeground (debugSession.ts, replViewer.ts)';
 
 export const INTENDED_CHANGES: readonly IntendedChange[] = [
+  ...REVIEW_REPLACEMENTS.map((change) => ({ ...change, scenarios: SCENARIOS.filter(({ stdout }) => stdout === 'review').map(({ name }) => name) })),
   {
     why: STANDARD_OUTPUT,
     before: '| `Debug console: infoForeground`<br>Debug: **4.03:1**, minimum 4.5:1<br>WCAG 1.4.3 |',

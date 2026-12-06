@@ -1,3 +1,34 @@
+// Exact replacements of common review text, also applied to the reference for --compare on any input.
+export interface ReviewReplacement {
+  why: string;
+  before: string;
+  after: string;
+}
+
+export const REVIEW_REPLACEMENTS: readonly ReviewReplacement[] = [
+  {
+    why: 'Part 7 (#77, Refs #68): state the editor-background approximation for transparent status bar item backgrounds',
+    before: '- **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.',
+    after: '- **Transparent colors** are composed over the background chosen by each check. This can be an approximation: transparent status bar item backgrounds are composed over `editor.background`, rather than the status bar. A highlighted line, a selection or a moved view can put another color behind them.',
+  },
+];
+
+/** Replace one complete line, exactly once. An empty stdout is a fatal error, without a review. */
+export function withReviewReplacements(review: string, replacements: readonly ReviewReplacement[] = REVIEW_REPLACEMENTS): string {
+  if (review === '') return review;
+  const lines = review.split('\n');
+  for (const change of replacements) {
+    if (change.why.trim() === '' || change.before === '' || change.before === change.after || /[\r\n]/.test(change.before + change.after)) {
+      throw new Error('Review text: invalid declaration');
+    }
+    const found = lines.flatMap((line, at) => line === change.before ? [at] : []);
+    const [at] = found;
+    if (found.length !== 1 || at === undefined) throw new Error(`Review text: the reference must write this line exactly once (${change.why})`);
+    lines[at] = change.after;
+  }
+  return lines.join('\n');
+}
+
 // Declared additions to the strict maintainer review. Validate their entire contents against the complete contrast
 // tables before removing them; the rest must still match 0.2.2 byte for byte. This control reads Markdown, never the
 // engine or the functions that write the additions.
