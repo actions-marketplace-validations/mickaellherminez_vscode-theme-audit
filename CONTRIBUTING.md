@@ -344,8 +344,8 @@ The script needs the network. It downloads the `.tgz` of `vscode-theme-audit@0.3
 Once npm serves the next release, it becomes the reference, in a pull request of its own:
 
 1. In `REFERENCE` of `test/golden.ts`, give its version, its integrity (`npm view vscode-theme-audit@<version> dist.integrity`) and the dependencies of `package-lock.json` at its tag.
-2. Run `node scripts/golden.ts`, which writes its outputs in a folder of their own, and compare it with the previous one (`git diff --no-index test/data/golden/<previous> test/data/golden/<new>`): only the declared changes and the version may differ. Then delete the previous folder.
-3. Empty `RULES`, `TEXT_CHANGES`, `INTENDED_CHANGES` and `REVIEW_NOTES`, since the new references have these changes.
+2. Run `node scripts/golden.ts`, which writes its outputs in a folder of their own, and compare it with the previous one (`git diff --no-index test/data/golden/<previous> test/data/golden/<new>`): only the declared changes and the version may differ. Keep previous references needed by the control's regression tests.
+3. Empty `RULES`, `SYNTAX_CHANGES`, `TEXT_CHANGES`, `INTENDED_CHANGES`, `REVIEW_NOTES`, `REVIEW_REPLACEMENTS` and `REVIEW_ADDITIONS`, since the new references have these changes. A text declaration whose kind of result is already in its reference is unused and must fail the control.
 4. Update the version in the comments of `test/golden.ts`, `test/golden.test.ts` and `scripts/golden.ts`, in this document and in [test/data/README.md](test/data/README.md).
 
 ### Comparing other inputs with 0.3.0

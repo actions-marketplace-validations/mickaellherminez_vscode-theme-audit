@@ -543,9 +543,10 @@ export function expectedOutput(
   return withTextChanges(known, report, format, changes);
 }
 
-/** The text changes that are about no result of these reports: nothing shows that the sources write them. */
+/** A text change needs a kind of result absent from its reference, and present in the expected report. */
 export function unusedTextChanges(changes: readonly TextChange[], reports: readonly Expected[]): TextChange[] {
-  return changes.filter(({ about }) => !reports.some(({ report }) => report.themes.some(({ checks }) => checks?.some(about) === true)));
+  const has = (report: Report, about: TextChange['about']) => report.themes.some(({ checks }) => checks?.some(about) === true);
+  return changes.filter(({ about }) => !reports.some(({ reference, report }) => !has(reference, about) && has(report, about)));
 }
 
 /** The rules or the syntax changes that change no result of these reports: nothing shows that the sources apply them. */

@@ -704,6 +704,11 @@ describe('a text of the reports changes on purpose, and is declared by itself', 
     assert.deepEqual(unusedTextChanges([change, never], [expect(oracle, []), expected]), [never]);
     assert.deepEqual(unusedTextChanges([change], [expect(oracle, [CURSOR])]), [change]);
   });
+
+  test('a text change already represented by the reference is not used', () => {
+    const recorded = expect(`${JSON.stringify(expected.report, null, 2)}\n`, []);
+    assert.deepEqual(unusedTextChanges([change], [recorded]), [change]);
+  });
 });
 
 describe('the syntax contexts of general mode', async () => {
