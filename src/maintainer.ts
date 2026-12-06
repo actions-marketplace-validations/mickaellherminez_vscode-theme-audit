@@ -7,7 +7,7 @@
 import { MIN_DELTA_E_2000, TERMINAL_MINIMUM_CONTRAST } from './audit.ts';
 import { DEFAULT_THRESHOLDS } from './config.ts';
 import type { ExtensionIdentity, InputDetails, ReportDetails, ThemeDetails } from './details.ts';
-import { additionalObservations, atAGlance, belowOfMeasured, contrastOpportunities, distinctionObservations, legend, whatWorks } from './observations.ts';
+import { additionalObservations, atAGlance, belowOfMeasured, contrastOpportunities, distinctionObservations, legend, whatWorks, whereToStart } from './observations.ts';
 import type { ObservedTheme } from './observations.ts';
 import { baseName, insideOrName, withoutFolders } from './paths.ts';
 import { failureParts, markdownText as text } from './presentation.ts';
@@ -138,10 +138,14 @@ function* themePart(theme: ThemeReport, i: number, observed: ObservedTheme | und
     yield `This theme could not be read, so this review has no measure for it: ${text(error)}.`;
     return;
   }
+  const anchor = `${single ? '' : `theme-${String(i + 1)}-`}before-changing`;
+  const opportunities = [...contrastOpportunities(observed, (title) => `#${heading(title)}`, anchor)];
+  const start = whereToStart(observed, opportunities.includes(`<a id="${anchor}"></a>`) ? `#${anchor}` : undefined);
   const sections: [string, Iterable<string>][] = [
     ['At a glance', atAGlance(observed)],
+    ...(start.length > 0 ? [['Where to start', start] as [string, Iterable<string>]] : []),
     ['What already works well', whatWorks(observed)],
-    ['Contrast opportunities', contrastOpportunities(observed, (title) => `#${heading(title)}`)],
+    ['Contrast opportunities', opportunities],
     ['Color distinction observations', distinctionObservations(observed)],
     ['Additional observations', additionalObservations(observed)],
   ];

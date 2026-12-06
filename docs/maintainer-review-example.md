@@ -35,6 +35,12 @@ Contrast ratios by area:
 | Chat | 7 | 3 | 0 | 1 |
 | Notebooks | 9 | 0 | 0 | 0 |
 
+## Where to start
+
+None of the 15 contrast ratios below the applied minimum has two identical colors.
+
+For the keys and rules that several results share, see [before changing a color](#before-changing).
+
 ## What already works well
 
 - **Editor text:** 11.79:1, for a minimum of 4.5:1 (WCAG 1.4.3).
@@ -55,7 +61,7 @@ These results reach the minimums applied by the audit. They do not mean that the
 
 ### Theme colors combined with defaults (12)
 
-Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
+Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one. A default can pass a theme color through unchanged.
 
 | Check and measure | Text or element, then what is behind it |
 | --- | --- |
@@ -85,6 +91,8 @@ The theme defines neither color: defaults of VS Code, or of the extension, provi
 | `Command center: text`<br>Interface: **3.55:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#929292` `commandCenter.foreground` (VS Code default, which reads `titleBar.activeForeground` (VS Code default)), `#CCCCCC` drawn by VS Code at 60% over `#3C3C3C` (`titleBar.activeBackground`)<br>`#3C3C3C` `titleBar.activeBackground` (VS Code default) |
 
 **Suggested next step:** decide whether the theme is meant to cover these parts of the interface. A value in the `colors` of the theme would be used instead of a default.
+
+<a id="before-changing"></a>
 
 ### Before changing a color
 
