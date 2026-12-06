@@ -99,11 +99,11 @@ Each argument is a theme file, an extension folder, a `.vsix` file or an Open VS
 
 | Exit code | Meaning |
 | --- | --- |
-| `0` | Every check passes |
+| `0` | No failure under the current policy and no unreadable theme |
 | `1` | A check fails, or a pair of colors is confused (in strict mode, also a missing color or a variety failure) |
-| `2` | A theme cannot be read, a path does not exist, a folder has no themes, or an option is unknown. The other themes are still audited and reported |
+| `2` | A theme cannot be read, or the command cannot start the audit (for example, a missing path, a folder without themes or an unknown option) |
 
-Outside strict mode, a color that the audit cannot resolve (neither the theme nor the defaults of VS Code give one), and the styles of WCAG 1.4.1, are information: they never change the exit code. The errors of exit code `2` (path missing, folder without themes, unknown option) go to the standard error, and then no JSON is printed.
+Outside strict mode, a color that the audit cannot resolve (neither the theme nor the defaults of VS Code give one), and the styles of WCAG 1.4.1, are information: they never change the exit code. A theme that cannot be read stays in the report with its error; the other themes are still audited. An error that prevents the audit (path missing, folder without themes, unknown option) goes to the standard error, with no report on the standard output.
 
 ## Reading the report
 
@@ -193,7 +193,7 @@ vscode-theme-audit path/to/my-extension --profile maintainer > review.md
 
 This profile comes with version 0.2.2: 0.2.1 and earlier versions refuse the option.
 
-The review starts with what was reviewed and a summary that keeps each kind of result apart, then gives what already works well, the contrast ratios below their minimum, the color distinctions that may deserve attention, and the rest for information. For each contrast ratio, it says which keys or rules the two colors come from, whether the theme, defaults or both provide them, and whether the minimum is a WCAG reference, a project-defined threshold or a value of the configuration. It suggests what to look at, never a new color, a score or a severity. It is not a certification, and it asks for no change.
+The review starts with what was reviewed and a summary that keeps each kind of result apart, then gives "Where to start" when contrast ratios are below their minimum, what already works well, the contrast ratios below their minimum, the color distinctions that may deserve attention, and the rest for information. For each contrast ratio, it says which keys or rules the two colors come from, whether the theme, defaults or both provide them, and whether the minimum is a WCAG reference, a project-defined threshold or a value of the configuration. It suggests what to look at, never a new color, a score or a severity. It is not a certification, and it asks for no change.
 
 The review is complete, however long it is: keep it in a file rather than in a comment, and audit one theme file for a shorter one. It leaves out the folders of the computer that ran the audit, but it is not a check for confidential information: read it before you share it. [docs/maintainer-review.md](docs/maintainer-review.md) describes each part, and [docs/maintainer-review-example.md](docs/maintainer-review-example.md) is a real one. To go back to the other reports, leave out `--profile maintainer`.
 
@@ -301,7 +301,7 @@ The checks of the audit of 365 Day & Night. In [strict mode](#strict-mode), they
 | Styles (WCAG 1.4.1) | Comments in italics, invalid code underlined, deprecated code struck through, links underlined, Markdown headings and bold in bold, Markdown italics in italics | Information (a failure in strict mode) |
 | Achromatopsia | The same difference between the syntax colors, seen without color | Information |
 
-The colors measured are those that VS Code 1.147.0 shows: the theme, then the defaults of VS Code for the colors that the theme leaves out (see [Colors that a theme leaves out](#colors-that-a-theme-leaves-out)). The interface is the one that VS Code shows by default: its Modern UI, with its default tab style and the AI features. The classic layout (`"workbench.experimental.modernUI": false`) shows other keys in the tabs, the panel and section titles, the Activity Bar, the debug console and the Command Center, and these are not measured (see [how a check is measured](docs/checks.md#how-a-check-is-measured)). In the terminal, the color measured is the one VS Code shows after its minimum contrast of 4.5:1, also for a selected text: VS Code makes this correction, not the theme. The semantic colors are checked when the theme enables semantic highlighting, since VS Code shows them only then. A transparent color is composed on what is under it, also for the colors that must stay distinct, which are measured on the background where VS Code draws them (the editor, its gutter, the side bar or the panel).
+The colors measured are those that VS Code 1.147.0 shows: the theme, then the defaults of VS Code for the colors that the theme leaves out (see [Colors that a theme leaves out](#colors-that-a-theme-leaves-out)). The interface is the one that VS Code shows by default: its Modern UI, with its default tab style and the AI features. The classic layout (`"workbench.experimental.modernUI": false`) shows other keys in the tabs, the panel and section titles, the Activity Bar, the debug console and the Command Center, and these are not measured (see [how a check is measured](docs/checks.md#how-a-check-is-measured)). In the terminal, the color measured is the one VS Code shows after its minimum contrast of 4.5:1, also for a selected text: VS Code makes this correction, not the theme. The semantic colors are checked when the theme enables semantic highlighting, since VS Code shows them only then. A transparent color is composed on the background chosen by its check, also for the colors that must stay distinct (the editor, its gutter, the side bar or the panel). Some backgrounds are approximations, including those of transparent status bar items (see [Limits](#limits)).
 
 The syntax colors of keywords, functions, strings, numbers, classes, comments and variables are measured in the contexts that VS Code 1.147.0 gives to common code in TypeScript, JavaScript, Python, Rust and Go, such as a function where it is declared and where it is called, with the semantic colors when the theme enables them ([the syntax contexts](docs/syntax-contexts.md)). Each contrast is that of the weakest context of its category, and two categories are compared within one language. The JSON report gives the color of each context and the rule that gives it (`syntax`).
 
@@ -337,7 +337,7 @@ A theme almost never sets all the workbench colors. For a key it leaves out, VS 
 
 For a theme of any author, a missing key is information, not a failure. The strict mode keeps the rule of 365 Day & Night, where every key that a check uses must be set by the theme. The colors that the extension of the theme contributes (`contributes.colors`) have their defaults too.
 
-The command does not show the origin yet; the API gives it (see below).
+The maintainer review explains these sources. The other command reports do not give each workbench color's origin; the API does (see below).
 
 ## API
 
@@ -371,7 +371,7 @@ import { VSCODE_COLORS, WorkbenchColors, extensionColors, loadTheme, missingKeys
 const registry = { ...VSCODE_COLORS, ...extensionColors('.').colors };
 const colors = new WorkbenchColors(loadTheme('themes/my-theme.json'), 'vs-dark', registry);
 colors.get('inlineChat.background');
-// For a dark theme that sets neither inlineChat.background nor editorWidget.background:
+// For a dark theme that sets editor.background, but neither inlineChat.background nor editorWidget.background:
 // { key: 'inlineChat.background', color: '#252526', origin: 'derived', from: ['editorWidget.background'], registered: true }
 missingKeys(colors, ['editor.background', 'inlineChat.background'], { strict: true });
 // [{ key: 'inlineChat.background', origin: 'derived', color: '#252526', failure: true }]
@@ -393,7 +393,7 @@ Before version 1.0.0, the API can change in any release, as [Semantic Versioning
 - **Defaults of one version of VS Code.** The defaults change from one version to the next, a few keys at a time. The version used is written in the report (`vscode`) and in the package (`VSCODE_SOURCE`).
 - **Colors of the theme, not choices made in the code of a view.** When a key has no color, some views choose another one in their own code: the terminal, for example, takes the background of the panel when `terminal.background` has none. The audit gives the color of the key, except for the terminal and the notebook cells, whose replacement it follows.
 - **Files, not what an extension does when it runs.** The audit runs no code of the extension. An extension that changes colors once installed, for example by writing `workbench.colorCustomizations` or by adding its own styles to the window, is measured as its theme files declare it, without those changes.
-- **Default places.** A transparent color to tell apart is measured on the background where VS Code draws it by default: the Git graph on the side bar, though a user can move it to the panel; a highlighted or selected line is not considered (see [docs/checks.md](docs/checks.md#colors-that-must-stay-distinct)). A transparent side bar, panel or terminal is composed on the editor background, which is not what VS Code draws there (see [how a check is measured](docs/checks.md#how-a-check-is-measured)).
+- **Default places.** A transparent color to tell apart is measured on the background where VS Code draws it by default: the Git graph on the side bar, though a user can move it to the panel; a highlighted or selected line is not considered (see [docs/checks.md](docs/checks.md#colors-that-must-stay-distinct)). A transparent side bar, panel or terminal is composed on the editor background, which is not what VS Code draws there (see [how a check is measured](docs/checks.md#how-a-check-is-measured)). Transparent status bar item backgrounds are also composed on `editor.background`, rather than the status bar.
 - **Colors, not rendering.** The audit reads the theme files. It does not look at a rendered window, antialiasing or a display. Its token colors were checked against the editor of VS Code itself on five themes (see [CONTRIBUTING](CONTRIBUTING.md#checked-in-the-editor-of-vs-code)).
 
 ## Pilot with theme authors

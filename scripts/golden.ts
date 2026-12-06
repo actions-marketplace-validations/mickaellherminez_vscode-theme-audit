@@ -30,7 +30,7 @@ import { extractVsix } from '../src/vsix.ts';
 import { expectedOutput, expectedReport, reportDifferences, unusedRules } from '../test/golden-control.ts';
 import type { Expected, PathOf, Writers } from '../test/golden-control.ts';
 import { RULES, SYNTAX_CHANGES, TEXT_CHANGES } from '../test/golden-rules.ts';
-import { withoutReviewAdditions } from '../test/golden-review.ts';
+import { withReviewReplacements, withoutReviewAdditions } from '../test/golden-review.ts';
 import {
   CWD, GOLDEN, MANIFEST, MAX_BYTES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareOutput, environment, firstDifference, pool, readManifest,
   run, storedOutput, storedText, sameEnvironment, withCwdPlaceholder, withReferenceVersion, withReviewNotes, writeOutput,
@@ -218,8 +218,8 @@ function compareRun(variant: Variant, old: Run, now: Run, expected: Expected | E
   const identical = old.exitCode === now.exitCode && old.stdout === output && old.stderr === now.stderr;
   const is = (result: Comparison['result'], why: string[] = []): Comparison => ({ variant, old, now, result, why });
   if (variant.stdout === 'review') {
-    const wanted = withReviewNotes(old.stdout);
     try {
+      const wanted = withReviewReplacements(withReviewNotes(old.stdout));
       const checked = output === undefined ? undefined : withoutReviewAdditions(output);
       if (old.exitCode === now.exitCode && wanted === checked && old.stderr === now.stderr) return is(identical ? 'identical' : 'declared');
       return is('different', checked === undefined || checked === wanted ? [] : [`the review is not the one expected, at ${firstDifference(wanted, checked)}`]);

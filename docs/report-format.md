@@ -1,12 +1,14 @@
 # The JSON report, format 1
 
-`vscode-theme-audit --json` prints one JSON document on the standard output. It is described by the schema [`schema/report-v1.schema.json`](../schema/report-v1.schema.json) (JSON Schema 2020-12), published in the package (`node_modules/vscode-theme-audit/schema/report-v1.schema.json` once installed). The API gives the same object: `auditInputs()`, or `auditPaths()` for theme files and folders (see the [README](../README.md#api)).
+`vscode-theme-audit <themes> --json` prints one JSON document on the standard output. It is described by the schema [`schema/report-v1.schema.json`](../schema/report-v1.schema.json) (JSON Schema 2020-12), published in the package (`node_modules/vscode-theme-audit/schema/report-v1.schema.json` once installed). The API gives the same object: `auditInputs()`, or `auditPaths()` for theme files and folders (see the [README](../README.md#api)).
 
 `--format json` and `--format=json` select the same document; `--json` remains an alias. Text is the default, and `--format markdown` produces a [bounded report for PR comments and job summaries](../README.md#the-markdown-report). These are renderers of the same audit and have the same exit codes. Contradictory format choices fail with code 2. To return to text, remove the format option or use `--format text`. The Markdown renderer does not change JSON format 1.
 
 ## Versions
 
 `format` is the version of this format. **Format 1 can gain fields**: read the fields you need and ignore the others. A field removed, renamed or changing meaning gives format 2, with a new schema file, announced in the [CHANGELOG](../CHANGELOG.md). The schema of format 1 refuses unknown fields, so a report of a later 1.x release can fail the schema of an earlier one: validate a report with the schema of the package that wrote it.
+
+The colors are those measured by the audit, with the [composition approximations](checks.md#how-a-check-is-measured), not a capture of the screen.
 
 The numbers are not rounded: round them for display, as the text and Markdown reports do (see [measures in the text and Markdown reports](#measures-in-the-text-and-markdown-reports)). Colors are uppercase, `#RRGGBB`, or `#RRGGBBAA` when transparent.
 
@@ -102,7 +104,7 @@ The report of a test theme of this repository, in general mode, with each list c
 | `status` | `"pass"`, `"fail"`, `"missing"` | `missing`: a color the check needs is not there, a failure only in strict mode |
 | `information` | `true` | Present only on checks measured for information, which are never failures: a style, whose `minimum` is a string, or the contrast of a text that VS Code dims, whose `minimum` is a number and which has a `value` and `colors` like the others |
 | `ignored` | string | Present only on checks that the configuration ignores: its reason. They are never failures |
-| `colors` | [string, string] | Present when both colors exist: the text and the background as shown, opaque, after a transparent color is composed on what is under it, and after VS Code dims the text when it does |
+| `colors` | [string, string] | Present when both colors exist: the text and the background as measured, opaque, after a transparent color is composed on what is under it, and after VS Code dims the text when it does |
 | `context` | object | In general mode only, on `Token: <category>`, `Token: <category> selected` and `Notebook: token <category> / cell` for keyword, function, string, number, class, comment and variable: the weakest context of the category, whose ratio the check gives, as `{ "language", "role" }`. Absent in high contrast on `… selected`, whose text is `editor.selectionForeground` |
 
 A check is a failure when it has neither `information: true` nor `ignored`, and its `status` is `"fail"` (or `"missing"` in strict mode). This is `isFailure(check, strict)` in the API. The `minimum` of a check is the threshold of the configuration, when it changes the default one.
@@ -116,7 +118,7 @@ A check is a failure when it has neither `information: true` nor `ignored`, and 
 | `deltaE2000` | number | The smallest CIEDE2000 difference among the models of this vision |
 | `model` | string or `null` | The model that gives it: `"Machado 2009"`, `"Brettel 1997"` or `"Viénot 1999"`; `null` in normal vision |
 | `cie76` | number | The CIE76 difference with the same model, for information |
-| `colors` | [string, string] | The two colors measured, as they show: opaque, a transparent color composed on the background where VS Code draws it ([docs/checks.md](checks.md#colors-that-must-stay-distinct)); for test results, in the place where the pair is the closest. Not simulated: `deltaE2000` is measured again from them with the simulation of `model`. An opaque color is the one that the theme or VS Code gives |
+| `colors` | [string, string] | The two colors measured, with the documented background approximations: opaque, a transparent color composed on the background where VS Code draws it ([docs/checks.md](checks.md#colors-that-must-stay-distinct)); for test results, in the place where the pair is the closest. Not simulated: `deltaE2000` is measured again from them with the simulation of `model`. An opaque color is the one that the theme or VS Code gives |
 | `contexts` | [object, object] | In general mode only, on a pair of syntax categories: the two contexts, of the main role in the same language, whose difference `deltaE2000` gives, as `{ "language", "role" }` |
 | `status` | `"pass"`, `"fail"` | `fail` when `deltaE2000` is under `minimumDeltaE2000`, or under the `deltaE2000` threshold of the configuration |
 | `ignored` | string | Present only on pairs that the configuration ignores: its reason. They are never failures |

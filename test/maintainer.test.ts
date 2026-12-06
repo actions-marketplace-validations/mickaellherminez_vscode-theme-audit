@@ -343,6 +343,32 @@ test('the method says what VS Code does to the text of the terminal and to the t
   assert.deepEqual(about(strict, 'Find matches'), []);
 });
 
+test('the method names the editor-background approximation for transparent status bar items in both modes', async () => {
+  const temp = mkdtempSync(join(tmpdir(), 'audit-transparency-'));
+  const file = join(temp, 'theme.json');
+  writeFileSync(file, JSON.stringify({ type: 'hcLight', colors: {
+    'editor.background': '#101010', 'editor.foreground': '#EEEEEE', 'statusBar.background': '#0000FF',
+    'statusBarItem.remoteForeground': '#FFFFFF', 'statusBarItem.remoteBackground': '#FF000080',
+    'statusBarItem.prominentForeground': '#FFFFFF', 'statusBarItem.prominentBackground': '#FF000080',
+    'statusBarItem.prominentHoverBackground': '#FF000080',
+    'statusBarItem.warningForeground': '#FFFFFF', 'statusBarItem.warningBackground': '#FF000080',
+  } }));
+  try {
+    for (const strict of [false, true]) {
+      const { report, details } = await auditInputsWithDetails([file], { strict, version: '0.2.2', cwd: temp });
+      const checks = report.themes[0]?.checks?.filter(({ label }) => /^statusBarItem\./.test(label));
+      assert.ok(checks);
+      assert.equal(checks.length, 4);
+      for (const check of checks) assert.deepEqual(check.colors, ['#FFFFFF', '#880808'], check.label);
+      const review = maintainerReport(report, details);
+      const lines = review.split('\n').filter((line) => line.startsWith('- **Transparent colors**'));
+      assert.deepEqual(lines, ['- **Transparent colors** are composed over the background chosen by each check. This can be an approximation: transparent status bar item backgrounds are composed over `editor.background`, rather than the status bar. A highlighted line, a selection or a moved view can put another color behind them.']);
+    }
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
 test('a theme that cannot be read says so, and nothing else about its colors', async () => {
   const { out, code } = await run([`${FIXTURES}/extension`, ...MAINTAINER]);
   assert.equal(code, 2);

@@ -109,6 +109,8 @@ In a list that has the focus, the color of the selection replaces the one of the
 
 In high contrast themes, a few defaults of VS Code are meant for another text, and are checked too, labeled with their keys: `terminal.foreground / terminalStickyScrollHover.background`, and in `hc-light` `textPreformat.foreground / textPreformat.background`, `debugView.exceptionLabelForeground / debugView.exceptionLabelBackground` and `statusBarItem.warningForeground / statusBarItem.warningBackground` (4.5, so 7).
 
+**Transparent status bar item backgrounds** (`statusBarItem.remoteBackground`, `statusBarItem.prominentBackground`, `statusBarItem.prominentHoverBackground` and, in high contrast light, `statusBarItem.warningBackground`) are composed on `editor.background`, rather than the status bar. This approximation applies in both modes; these ratios can differ from what VS Code shows.
+
 ## Recent surfaces
 
 | Label | Text | Background | Minimum |

@@ -19,7 +19,7 @@ import { auditInputsWithDetails } from '../src/report.ts';
 import { expectedOutput, expectedReport, reportDifferences, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected } from './golden-control.ts';
 import { RULES, SYNTAX_CHANGES, TEXT_CHANGES } from './golden-rules.ts';
-import { withoutReviewAdditions } from './golden-review.ts';
+import { withReviewReplacements, withoutReviewAdditions } from './golden-review.ts';
 import {
   GOLDEN, INTENDED_CHANGES, MAX_BYTES, MEASURES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareJson,
   compareOutput, firstDifference, generalFormat, intendedChangeProblem, jsonScenario, readManifest, run, sameEnvironment,
@@ -241,7 +241,7 @@ test('each intended change is about the maintainer review, the help or a message
 
 test('the notes of the review, declared for any input of --compare, are the intended changes of the scenarios', () => {
   const reviews = SCENARIOS.filter(({ stdout }) => stdout === 'review').map((scenario) => ({ name: scenario.name, outputs: reference(scenario) }));
-  for (const { name, outputs } of reviews) assert.equal(withReviewNotes(outputs.stdout), withIntendedChanges(name, outputs).stdout, name);
+  for (const { name, outputs } of reviews) assert.equal(withReviewReplacements(withReviewNotes(outputs.stdout)), withIntendedChanges(name, outputs).stdout, name);
   // Each check of a note is in a scenario: the test above shows that the sources write it
   for (const note of REVIEW_NOTES) {
     for (const check of note.checks) {

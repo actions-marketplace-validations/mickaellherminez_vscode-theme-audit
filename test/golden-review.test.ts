@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { REVIEW_ADDITIONS, withoutReviewAdditions } from './golden-review.ts';
+import { REVIEW_ADDITIONS, REVIEW_REPLACEMENTS, withReviewReplacements, withoutReviewAdditions } from './golden-review.ts';
 
 const row = (name: string, top: string, under: string, minimum: string, source = '`foreground` (set by the theme)') => `| ${name}<br>Editor: **1.00:1**, minimum 3:1<br>${minimum} | \`${top}\` ${source}<br>\`${under}\` \`background\` (set by the theme) |`;
 const rows = [
@@ -106,4 +106,27 @@ test('the review control handles no failed contrast, one unequal pair, and a sec
   const single = empty.replace('| --- | --- |', `| --- | --- |\n${row('`Editor: text / background`', '#101010', '#111111', 'WCAG 1.4.3')}`);
   const sentence = '\n## Where to start\n\nNone of the 1 contrast ratio below the applied minimum has two identical colors.\n';
   assert.equal(withoutReviewAdditions(single.replace('\n## What already works well\n', `${sentence}\n## What already works well\n`)), single);
+});
+
+test('common review text has one exact declaration, for both golden scenarios and any comparison input', () => {
+  assert.equal(REVIEW_REPLACEMENTS.length, 1);
+  const change = REVIEW_REPLACEMENTS[0];
+  assert.ok(change);
+  assert.ok(change.why.includes('#77') && change.why.includes('#68'));
+  const reference = `Other text.\n${change.before}\nMore text.\n`;
+  const expected = `Other text.\n${change.after}\nMore text.\n`;
+  assert.equal(withReviewReplacements(reference), expected);
+  assert.equal(withReviewReplacements('', []), '');
+  assert.equal(withReviewReplacements(''), '');
+  assert.equal(withReviewReplacements(reference, []), reference);
+  for (const wrong of ['', change.before + ' Changed.', change.after, `${change.before}\n${change.before}`]) {
+    assert.throws(() => withReviewReplacements(`Other text.\n${wrong}\nMore text.\n`), /exactly once/);
+  }
+  for (const invalid of [{ ...change, why: '' }, { ...change, before: '' }, { ...change, after: change.before }, { ...change, after: `${change.after}\nExtra line.` }]) {
+    assert.throws(() => withReviewReplacements(reference, [invalid]), /invalid declaration/);
+  }
+  assert.throws(() => withReviewReplacements(reference, [...REVIEW_REPLACEMENTS, ...REVIEW_REPLACEMENTS]), /exactly once/);
+  for (const changed of [expected.replace('Other text.', 'Changed text.'), expected.replace(change.after, change.after + ' Extra.'), expected.replace(change.after, change.before), expected + 'Undeclared recommendation.\n']) {
+    assert.notEqual(changed, withReviewReplacements(reference));
+  }
 });
