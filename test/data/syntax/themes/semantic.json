@@ -1,0 +1,10 @@
+{
+  "type": "light",
+  "semanticHighlighting": true,
+  "colors": { "editor.background": "#ffffff", "editor.foreground": "#333333" },
+  "tokenColors": [
+    { "name": "Comments", "scope": "comment", "settings": { "foreground": "#00000080" } },
+    { "name": "Types", "scope": "entity.name.type", "settings": { "foreground": "#267f99" } }
+  ],
+  "semanticTokenColors": { "variable.readonly": "#af00db" }
+}

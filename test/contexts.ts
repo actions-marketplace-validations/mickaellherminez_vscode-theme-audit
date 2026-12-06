@@ -281,7 +281,7 @@ export function tableSource(record: Recording): string {
     `  ['${category}', '${role}', '${language}', '${scopes}'${semantic ? `, '${semantic}'` : ''}], // ${[...new Set(words)].join(', ')}`);
   return `// The syntax contexts: what VS Code ${record.vscode.version} (commit ${record.vscode.commit.slice(0, 10)}) gives to common code, by category, role and language.
 // Written by scripts/contexts.ts from a record of the editor (test/data/vscode-contexts.json): do not edit it by hand.
-// The audit does not use this table yet. docs/syntax-contexts.md describes it.
+// In general mode, the audit measures the syntax with it (docs/checks.md#syntax). docs/syntax-contexts.md describes it.
 
 /** The main role of each category. */
 export const MAIN_ROLES = { ${main} } as const;
@@ -393,7 +393,7 @@ export function contextsDocument(record: Recording, check: CheckResult, checkRec
 
 A theme can give a function one color where it is declared and another one where it is called, or color it in some languages only. This page lists what VS Code ${record.vscode.version} gives to common code in TypeScript, JavaScript, Python, Rust and Go: ${String(rows.length)} contexts, for the seven syntax categories that must stay distinct.
 
-**The audit does not use this table yet.** Today, it measures each category with one scope ([the checks](checks.md#syntax)). Part 5 of [#68](https://github.com/mickaellherminez/vscode-theme-audit/issues/68) changes that.
+**In general mode, the audit measures the syntax with this table**: each contrast of a category is that of its weakest context, and two categories are compared within one language, on their main role ([the checks](checks.md#syntax)). Strict mode keeps one scope for each category.
 
 No stack of scopes is written by hand. Each one was read in a running VS Code ${record.vscode.version} (commit \`${record.vscode.commit.slice(0, 10)}\`), in its widget *Developer: Inspect Editor Tokens and Scopes*, on the samples of [\`test/data/inspect/contexts/\`](../test/data/inspect/contexts/), with ${String(themes)} themes. \`scripts/contexts.ts\` copies them from this record to \`src/contexts.ts\` and to this page, which is not edited by hand. [CONTRIBUTING.md](../CONTRIBUTING.md#syntax-contexts) describes how to do it again.
 

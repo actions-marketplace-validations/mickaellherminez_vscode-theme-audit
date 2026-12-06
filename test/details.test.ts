@@ -102,7 +102,8 @@ describe('where a color comes from', () => {
     assert.deepEqual(check('Cursor').colors[0].source, { kind: 'key', key: 'editorCursor.foreground', origin: 'theme', file: 1 });
     assert.deepEqual(check('Focus indicator').colors[0].source, { kind: 'key', key: 'focusBorder', origin: 'theme', file: 0 });
     assert.deepEqual(check('badge.foreground / badge.background').colors[1].source, { kind: 'key', key: 'badge.background', origin: 'default' });
-    assert.deepEqual(check('Token: string').colors[0].source, { kind: 'token', scope: 'string', rule: { index: 0, selector: 'string', name: 'Strings', file: 1 } });
+    // In general mode, the weakest context of the category: the first one, here, since one rule colors them all
+    assert.deepEqual(check('Token: string').colors[0].source, { kind: 'token', scope: 'source.ts meta.block.ts string.quoted.single.ts', rule: { index: 0, selector: 'string', name: 'Strings', file: 1 } });
   });
 
   test('a value that VS Code replaces by another color', () => {
@@ -205,7 +206,7 @@ describe('where a color comes from', () => {
     // No rule: the default color of vscode-textmate is the text color of the editor
     const { source } = check('Token: string').colors[0];
     assert.deepEqual(source, {
-      kind: 'fallback', by: 'vscode', missing: { color: undefined, source: { kind: 'token', scope: 'string' } },
+      kind: 'fallback', by: 'vscode', missing: { color: undefined, source: { kind: 'token', scope: 'source.ts meta.block.ts string.quoted.single.ts' } },
       used: { color: '#CDD6F4', source: { kind: 'key', key: 'editor.foreground', origin: 'theme', file: 0 } },
     });
     // Strict mode: no color at all, except for variables, which take the text color
@@ -217,7 +218,7 @@ describe('where a color comes from', () => {
 
   test('a rule with an empty scope gives a default color, that strict mode does not count', () => {
     const content = { tokenColors: [{ scope: ' ', settings: { foreground: '#FAB387' } }] };
-    assert.deepEqual(audit(content).check('Token: string').colors[0], { color: '#FAB387', source: { kind: 'token', scope: 'string', rule: { index: 0, selector: '', file: 0 } } });
+    assert.deepEqual(audit(content).check('Token: string').colors[0], { color: '#FAB387', source: { kind: 'token', scope: 'source.ts meta.block.ts string.quoted.single.ts', rule: { index: 0, selector: '', file: 0 } } });
     assert.equal(audit(content, 'vs-dark', { strict: true }).check('Token: string').check.status, 'missing');
   });
 

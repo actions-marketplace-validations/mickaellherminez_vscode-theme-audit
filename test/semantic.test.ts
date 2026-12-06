@@ -275,3 +275,32 @@ describe('semantic styles of a theme', () => {
     assert.deepEqual(withSemantic(textMate, { foreground: '#222222', italic: false }), { ...textMate, foreground: '#222222', italic: false });
   });
 });
+
+describe('the origin of a semantic fallback color', () => {
+  for (const { name, scope, selector } of [
+    { name: 'a string', scope: '(entity.name.function, support.function)', selector: '(entity.name.function, support.function)' },
+    { name: 'an array', scope: ['(entity.name.function, support.function)'], selector: '(entity.name.function, support.function)' },
+    { name: 'a string with nested parentheses', scope: 'comment, ((entity.name.function, support.function)), variable', selector: '((entity.name.function, support.function))' },
+    { name: 'an array with nested parentheses', scope: ['comment', '((entity.name.function, support.function))', 'variable'], selector: '((entity.name.function, support.function))' },
+  ]) {
+    test(`keeps commas inside parentheses in ${name}`, () => {
+      const colors = semantic({ tokenColors: [{ scope, settings: { foreground: '#FF8800' } }] });
+      const traced = colors.traced('function', [], 'typescript');
+      assert.deepEqual(traced, {
+        style: { foreground: '#FF8800' },
+        foreground: { kind: 'token', rule: 0, selector, scopes: ['entity.name.function.ts'] },
+      });
+      assert.deepEqual(colors.style('function', [], 'typescript'), traced.style);
+    });
+  }
+
+  test('names the last highest-scoring selector without changing the color', () => {
+    const colors = semantic({ tokenColors: [{
+      scope: '(entity.name.function, support.function), entity.name.function',
+      settings: { foreground: '#FF8800' },
+    }] });
+    const traced = colors.traced('function', [], 'typescript');
+    assert.equal(traced?.style.foreground, '#FF8800');
+    assert.equal(traced.foreground?.selector, 'entity.name.function');
+  });
+});

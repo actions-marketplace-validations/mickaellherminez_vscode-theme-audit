@@ -22,20 +22,31 @@
 //     },
 //   }
 //
+// The syntax contexts of part 5 also change what is not one check: SYNTAX_CHANGES declares each of these changes.
+//
 // When npm serves the next release, it becomes the reference, and these lists are emptied.
 
 import type { Check } from '../src/audit.ts';
+import type { SyntaxContext } from '../src/contexts.ts';
 import type { UiTheme } from '../src/theme.ts';
 
 /** A color key, or several in the order in which VS Code reads them: the first one that has a color gives it. */
 export type Key = string | readonly string[];
 
+/**
+ * The colors of a syntax category in the contexts of src/contexts.ts, as VS Code shows them: the check measures each one
+ * and has the lowest ratio, the first context on a tie, and the result names that context (`context`).
+ */
+export interface SyntaxColors {
+  syntax: SyntaxContext['category'];
+}
+
 /** A contrast check, described by what VS Code shows. */
 export interface Measure {
   /** The label of the check: the one that it had, or a new one. */
   label: string;
-  /** The color on top: a text, an icon, a border or a selection. */
-  color: Key;
+  /** The color on top: a text, an icon, a border or a selection, or the colors of a syntax category. */
+  color: Key | SyntaxColors;
   /** The colors under it, the closest first. The last one is opaque, such as `editor.background`. */
   on: readonly Key[];
   /**
@@ -68,6 +79,18 @@ export interface Rule {
   before: string;
   /** What the check becomes, or null when it is removed. */
   after: Measure | null;
+}
+
+/**
+ * A change of general mode that is not about one check. `pairs`: the pairs of syntax categories, in each vision, are those
+ * of their contexts in the same language, on their main role, the closest pair counting (`contexts` gives it), and the
+ * pairs of the other colors stay where they are. `achromatopsia`: the same, without color. `syntax`: each theme gives
+ * the color of each context once, and the rule that gives it.
+ */
+export interface SyntaxChange {
+  task: string;
+  why: string;
+  changes: 'pairs' | 'achromatopsia' | 'syntax';
 }
 
 /**
@@ -117,6 +140,15 @@ export const TEXT_CHANGES: readonly TextChange[] = [
       };
     },
   },
+];
+
+const SYNTAX_TASK = 'Part 5, syntax contexts (#68)';
+const SYNTAX_WHY = 'one scope for each category is not what VS Code gives to common code: the colors are those of the contexts that VS Code 1.147.0 gives to TypeScript, JavaScript, Python, Rust and Go (src/contexts.ts), with the semantic colors when the theme enables them';
+
+export const SYNTAX_CHANGES: readonly SyntaxChange[] = [
+  { task: SYNTAX_TASK, why: `${SYNTAX_WHY}. Two categories are compared within one language, on their main role (decision 4)`, changes: 'pairs' },
+  { task: SYNTAX_TASK, why: `${SYNTAX_WHY}. Achromatopsia compares the same contexts as the other visions`, changes: 'achromatopsia' },
+  { task: SYNTAX_TASK, why: 'the JSON report gives the color of each context, so that a program can see which rule a language uses (decision 7)', changes: 'syntax' },
 ];
 
 const EDITOR = 'editor.background';
@@ -262,5 +294,16 @@ export const RULES: readonly Rule[] = [
     'Part 3, Command Center of an inactive window',
     'commandCenter.inactiveForeground is registered, and no style sheet reads it: VS Code never shows this color',
     [['Command center: text (inactive window)', null]],
+  ),
+  // The other categories (operator, punctuation, tag...) keep one scope each
+  ...rules(
+    'Part 5, syntax contrasts',
+    `${SYNTAX_WHY}. A category has the ratio of its weakest context (decision 3). In high contrast, the selected text has editor.selectionForeground, which does not change`,
+    (['keyword', 'function', 'string', 'number', 'class', 'comment', 'variable'] as const).flatMap((syntax): Change[] => [
+      [`Token: ${syntax}`, { color: { syntax }, on: [EDITOR], minimum: TEXT }],
+      [`Token: ${syntax} selected`, { color: { syntax }, on: ['editor.selectionBackground', EDITOR], minimum: 3 }, ['vs', 'vs-dark']],
+      // Without a color, a cell shows the editor background
+      [`Notebook: token ${syntax} / cell`, { color: { syntax }, on: [['notebook.cellEditorBackground', EDITOR], EDITOR], minimum: TEXT }],
+    ]),
   ),
 ];

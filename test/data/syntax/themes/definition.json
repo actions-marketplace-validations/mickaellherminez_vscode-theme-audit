@@ -1,0 +1,5 @@
+{
+  "type": "dark",
+  "colors": { "editor.background": "#101010", "editor.foreground": "#eeeeee" },
+  "tokenColors": [{ "scope": "meta.definition entity.name.function", "settings": { "foreground": "#ff8800" } }]
+}

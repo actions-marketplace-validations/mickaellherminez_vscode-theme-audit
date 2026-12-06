@@ -100,7 +100,7 @@ export function verifyDetails(audited: Audited, seen: Seen = new Map()): Seen {
         const scopes = typeof rule?.scope === 'string' ? rule.scope.split(',') : Array.isArray(rule?.scope) ? rule.scope.map(String) : [];
         assert.ok(scopes.some((scope) => scope.trim() === source.rule?.selector), `${source.scope}: ${source.rule.selector} is not in ${JSON.stringify(rule?.scope)}`);
         assert.equal(normalizeColor(rule?.settings?.foreground), color, `${source.scope}: the color of its rule`);
-        assert.equal(tokens.style([source.scope]).foreground, color, source.scope);
+        assert.equal(tokens.style(source.scope.split(' ')).foreground, color, source.scope);
         assert.equal(source.rule.name, typeof rule?.name === 'string' && rule.name !== '' ? rule.name : undefined);
         assert.equal(source.rule.file !== undefined, files);
         if (source.rule.file !== undefined) {

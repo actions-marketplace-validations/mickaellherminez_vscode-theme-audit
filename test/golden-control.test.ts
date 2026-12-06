@@ -4,18 +4,22 @@
 // so that the control does not prove itself.
 
 import assert from 'node:assert/strict';
-import { resolve } from 'node:path';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, test } from 'node:test';
 
 import type { Check } from '../src/audit.ts';
 import { markdownReport } from '../src/markdown.ts';
-import { textReport } from '../src/report.ts';
+import { auditPaths, textReport } from '../src/report.ts';
 import type { Report, ThemeReport } from '../src/report.ts';
-import { drawn, expectedOutput, expectedReport, reportDifferences, unusedRules, unusedTextChanges } from './golden-control.ts';
+import { loadTheme } from '../src/theme.ts';
+import type { UiTheme } from '../src/theme.ts';
+import { drawn, expectedOutput, expectedReport, reportDifferences, syntaxField, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected, Writers } from './golden-control.ts';
-import { RULES } from './golden-rules.ts';
+import { RULES, SYNTAX_CHANGES } from './golden-rules.ts';
 import type { Measure, Rule, TextChange } from './golden-rules.ts';
-import { ROOT, compareOutput, readManifest, storedText } from './golden.ts';
+import { ROOT, compareOutput, readManifest, run, storedText } from './golden.ts';
 
 const manifest = readManifest();
 
@@ -697,6 +701,138 @@ describe('a text of the reports changes on purpose, and is declared by itself', 
     assert.deepEqual(unusedTextChanges([change, never], [expect(oracle, []), expected]), [never]);
     assert.deepEqual(unusedTextChanges([change], [expect(oracle, [CURSOR])]), [change]);
   });
+});
+
+describe('the syntax contexts of general mode', async () => {
+  // A theme of 365 Day & Night: rules of tokenColors and semanticTokenColors color its contexts
+  const FILE = 'test/data/365/themes/365-01-hc-light-theme.json';
+  const reference = output('information-json');
+  const { stdout: sources } = await run(resolve(ROOT, 'src', 'cli.ts'), [FILE, '--json'], ROOT);
+  const syntax = expectedReport(reference, RULES, (name) => resolve(ROOT, name), SYNTAX_CHANGES);
+  const differences = (json: string) => reportDifferences(syntax, json);
+  const PART_5 = RULES.filter(({ task }) => task === 'Part 5, syntax contrasts (#68)');
+  const theme = (report: Report) => {
+    const [found] = report.themes;
+    assert.ok(found?.checks && found.syntax && found.distinctions && found.achromatopsia);
+    return { ...found, checks: found.checks, syntax: found.syntax, distinctions: found.distinctions, achromatopsia: found.achromatopsia };
+  };
+
+  test('the control computes what the sources give: the colors, origins and contexts', () => {
+    assert.deepEqual(differences(sources), []);
+    const written = theme(JSON.parse(sources) as Report);
+    assert.deepEqual(new Set(written.syntax.map(({ origin }) => origin)), new Set(['tokenColors', 'semanticTokenColors', 'default']));
+    // Each rule of part 5 for a light high contrast theme changes its check, and each syntax change is used
+    const used = PART_5.filter(({ types }) => types?.includes('hc-light') ?? true);
+    assert.deepEqual(used.map(({ before }) => before).sort(), ['keyword', 'function', 'string', 'number', 'class', 'comment', 'variable'].flatMap((name) => [`Token: ${name}`, `Notebook: token ${name} / cell`]).sort());
+    for (const change of [...used, ...SYNTAX_CHANGES]) assert.ok(syntax.changed.has(change), 'task' in change ? change.task : '');
+  });
+
+  test('refused: the changes of the pairs, of achromatopsia or of the field syntax, without their declaration', () => {
+    const T = '365 01-January High Contrast Light: ';
+    const lines = (field: string) => [`${T}"${field}" changes without a rule`];
+    // The pairs are counted in the summaries of the theme and of the report
+    const summaries = [`${T}"summary" changes without a rule`, '"summary" changes without a rule'];
+    const found = reportDifferences(expectedReport(reference, RULES, (name) => resolve(ROOT, name)), sources);
+    assert.deepEqual(found.sort(), [...summaries, ...lines('distinctions'), ...lines('achromatopsia'), ...lines('syntax')].sort());
+    for (const left of SYNTAX_CHANGES) {
+      const fewer = reportDifferences(expectedReport(reference, RULES, (name) => resolve(ROOT, name), SYNTAX_CHANGES.filter((change) => change !== left)), sources);
+      const expected = left.changes === 'pairs' ? [...summaries, ...lines('distinctions')] : lines(left.changes);
+      assert.deepEqual(fewer.sort(), expected.sort(), left.changes);
+    }
+  });
+
+  test('refused: the contrasts of the syntax, without their rules', () => {
+    const found = reportDifferences(expectedReport(reference, RULES.filter((rule) => !PART_5.includes(rule)), (name) => resolve(ROOT, name), SYNTAX_CHANGES), sources);
+    assert.ok(found.length > 0);
+    for (const line of found) assert.match(line, /^365 01-January High Contrast Light: the check "(Token: \w+|Notebook: token \w+ \/ cell)" changes without a rule: /);
+  });
+
+  test('the control and the sources give each context the same color and rule, also when two selectors of a rule tie', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-control-'));
+    try {
+      // Both selectors score the same on the scope probed for a class; the report names the later one by convention.
+      const tie = join(folder, 'tie.json');
+      writeFileSync(tie, JSON.stringify({ type: 'light', semanticHighlighting: true, colors: { 'editor.background': '#ffffff', 'editor.foreground': '#333333' }, tokenColors: [{ scope: 'entity.name.type, (entity.name.type)', settings: { foreground: '#267f99' } }] }));
+      const files: [string, UiTheme][] = [[tie, 'vs'], ...['definition', 'python', 'low'].map((name): [string, UiTheme] => [resolve(ROOT, `test/data/syntax/themes/${name}.json`), 'vs-dark']), [resolve(ROOT, 'test/data/syntax/themes/semantic.json'), 'vs']];
+      for (const [file, uiTheme] of files) {
+        const [found] = auditPaths([file], { version: 'test' }).themes;
+        assert.deepEqual(found?.syntax, syntaxField(loadTheme(file), uiTheme), file);
+      }
+      const [found] = auditPaths([tie], { version: 'test' }).themes;
+      assert.deepEqual(new Set(found?.syntax?.flatMap(({ semantic, selector }) => (semantic?.startsWith('class') ? [selector] : []))), new Set(['(entity.name.type)']));
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
+
+  test('a provenance marker cannot turn the editor text color into an unrelated rule', () => {
+    const loaded = loadTheme(resolve(ROOT, FILE));
+    const found = syntaxField({ ...loaded, semanticHighlighting: false,
+      colors: { ...loaded.colors, 'editor.foreground': '#00000101' },
+      tokenColors: [{ scope: 'unrelated', settings: { foreground: '#123456' } }], semanticTokenColors: [],
+    }, 'vs-dark');
+    assert.ok(found.length > 0);
+    for (const context of found) {
+      assert.deepEqual([context.color, context.origin, context.selector], ['#00000101', 'default', undefined]);
+    }
+  });
+
+  test('the control keeps a parenthesized semantic fallback selector whole, for a string or an array', () => {
+    const loaded = loadTheme(resolve(ROOT, FILE));
+    const selector = '(entity.name.function, support.function)';
+    for (const scope of [selector, [selector], `unrelated, ${selector}`, ['unrelated', selector]]) {
+      const found = syntaxField({ ...loaded, semanticHighlighting: true,
+        colors: { 'editor.background': '#101010', 'editor.foreground': '#EEEEEE' },
+        tokenColors: [{ scope, settings: { foreground: '#FF0000' } }], semanticTokenColors: [],
+      }, 'vs-dark').filter(({ semantic }) => semantic === 'function' || semantic?.startsWith('function.'));
+      assert.ok(found.length > 0);
+      for (const context of found) assert.deepEqual([context.color, context.origin, context.selector], ['#FF0000', 'tokenColors', selector]);
+    }
+  });
+
+  test('the control preserves whether a semantic fallback color belongs to the original color index', () => {
+    const loaded = loadTheme(resolve(ROOT, FILE));
+    // TextMate ignores this invalid color, while semantic scope resolution reads it as black. It is only kept when
+    // another rule puts black in the theme's color index; marking rules must not change either case.
+    for (const indexed of [false, true]) {
+      const found = syntaxField({ ...loaded, semanticHighlighting: true,
+        colors: { 'editor.background': '#101010', 'editor.foreground': '#EEEEEE' },
+        tokenColors: [
+          { scope: 'entity.name.type', settings: { foreground: '#GG0000' } },
+          ...(indexed ? [{ scope: 'unrelated', settings: { foreground: '#000000' } }] : []),
+        ], semanticTokenColors: [],
+      }, 'vs-dark').filter(({ semantic }) => semantic === 'class' || semantic?.startsWith('class.'));
+      assert.ok(found.length > 0);
+      const expected = indexed ? ['#000000', 'tokenColors', 'entity.name.type'] : ['#EEEEEE', 'default', undefined];
+      for (const context of found) assert.deepEqual([context.color, context.origin, context.selector], expected);
+    }
+  });
+
+  const ERRORS: [string, (written: ReturnType<typeof theme>) => void][] = [
+    ['another context for a check', (written) => { (written.checks.find(({ context }) => context) ?? assert.fail()).context = { language: 'python', role: 'declaration' }; }],
+    ['a check without its context', (written) => { delete (written.checks.find(({ context }) => context) ?? assert.fail()).context; }],
+    ['a check with the ratio of another context', (written) => { const found = written.checks.find(({ context }) => context) ?? assert.fail(); found.value = (found.value ?? 0) + 0.01; }],
+    ['a pair with other contexts', (written) => { const found = written.distinctions.find(({ contexts }) => contexts) ?? assert.fail(); const [x, y] = found.contexts ?? assert.fail(); found.contexts = [y, x]; }],
+    ['a pair without its contexts', (written) => { delete (written.distinctions.find(({ contexts }) => contexts) ?? assert.fail()).contexts; }],
+    ['a pair of contexts with another difference', (written) => { const found = written.distinctions.find(({ contexts }) => contexts) ?? assert.fail(); found.deltaE2000 += 0.5; }],
+    ['achromatopsia with other contexts', (written) => { const found = written.achromatopsia.find(({ contexts }) => contexts) ?? assert.fail(); found.contexts = [found.contexts?.[0] ?? assert.fail(), { language: 'go', role: 'reference' }]; }],
+    ['a context with another color', (written) => { (written.syntax.find(({ origin }) => origin === 'tokenColors') ?? assert.fail()).color = '#000000'; }],
+    ['a context with another origin', (written) => { (written.syntax.find(({ origin }) => origin === 'semanticTokenColors') ?? assert.fail()).origin = 'tokenColors'; }],
+    ['a context with another selector', (written) => { (written.syntax.find(({ selector }) => selector !== undefined) ?? assert.fail()).selector = 'source'; }],
+    ['a context without its selector', (written) => { delete (written.syntax.find(({ selector }) => selector !== undefined) ?? assert.fail()).selector; }],
+    ['a context left out', (written) => { written.syntax.pop(); }],
+    ['two contexts in another order', (written) => { const [first, second] = written.syntax; written.syntax.splice(0, 2, second ?? assert.fail(), first ?? assert.fail()); }],
+  ];
+  for (const [name, error] of ERRORS) {
+    test(`refused: ${name}`, () => {
+      const changed = JSON.parse(sources) as Report;
+      error(theme(changed));
+      const json = `${JSON.stringify(changed, null, 2)}\n`;
+      assert.notEqual(json, sources);
+      assert.ok(differences(json).length > 0);
+      assert.ok(!accepts(syntax, reference, json, false));
+    });
+  }
 });
 
 test('the control refuses what it cannot compare', () => {

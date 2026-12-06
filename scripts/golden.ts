@@ -29,7 +29,7 @@ import { parseArgs } from 'node:util';
 import { extractVsix } from '../src/vsix.ts';
 import { expectedOutput, expectedReport, reportDifferences, unusedRules } from '../test/golden-control.ts';
 import type { Expected, PathOf, Writers } from '../test/golden-control.ts';
-import { RULES, TEXT_CHANGES } from '../test/golden-rules.ts';
+import { RULES, SYNTAX_CHANGES, TEXT_CHANGES } from '../test/golden-rules.ts';
 import {
   CWD, GOLDEN, MANIFEST, MAX_BYTES, MEASURE_TOLERANCE, REFERENCE, REVIEW_NOTES, ROOT, SCENARIOS, commandCwd, compareOutput, environment, firstDifference, pool, readManifest,
   run, storedOutput, storedText, sameEnvironment, withCwdPlaceholder, withReferenceVersion, withReviewNotes, writeOutput,
@@ -196,7 +196,7 @@ async function publishedWriters(cli: string): Promise<Writers> {
 /** Where the files that the reports name for an input are: those of a .vsix are extracted, when a rule needs them. */
 async function pathsOf(input: string, temp: string): Promise<PathOf> {
   const path = resolve(input);
-  if (RULES.length === 0 || extname(path).toLowerCase() !== '.vsix' || !existsSync(path) || !statSync(path).isFile()) return (name) => resolve(name);
+  if (RULES.length + SYNTAX_CHANGES.length === 0 || extname(path).toLowerCase() !== '.vsix' || !existsSync(path) || !statSync(path).isFile()) return (name) => resolve(name);
   await extractVsix(path, temp);
   const prefix = `${relative(process.cwd(), path).split(sep).join('/')}/extension/`;
   return (name) => (name.startsWith(prefix) ? join(temp, name.slice(prefix.length)) : resolve(name));
@@ -237,7 +237,7 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
   const version = (JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string }).version;
   if (out !== undefined) mkdirSync(out, { recursive: true });
   const published = await publishedWriters(cli);
-  console.log(`sources ${version} against ${REFERENCE.version}, with ${RULES.length === 0 ? 'no declared change' : `${String(RULES.length)} rules`}`);
+  console.log(`sources ${version} against ${REFERENCE.version}, with ${RULES.length + SYNTAX_CHANGES.length === 0 ? 'no declared change' : `${String(RULES.length)} rules and ${String(SYNTAX_CHANGES.length)} syntax changes`}`);
   const counts = { identical: 0, declared: 0, different: 0 };
   const reports: Expected[] = [];
   const reviews: string[] = [];
@@ -251,7 +251,7 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
     const extracted = join(temp, 'extracted');
     let expected: Expected | Error | undefined;
     try {
-      if (json !== '') expected = expectedReport(json, RULES, await pathsOf(input, extracted));
+      if (json !== '') expected = expectedReport(json, RULES, await pathsOf(input, extracted), SYNTAX_CHANGES);
     } catch (error) {
       expected = error instanceof Error ? error : new Error(String(error));
     } finally {
@@ -285,7 +285,12 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
   console.log(`${String(total)} runs: ${String(counts.identical)} identical, ${String(counts.declared)} with declared changes only, ${String(counts.different)} different`);
   // The results that the rules change here, by task: the inputs need not exercise every rule, as the golden tests do
   const tasks = new Map<string, number>();
-  for (const { changed } of reports) for (const [rule, results] of changed) tasks.set(rule.task, (tasks.get(rule.task) ?? 0) + results);
+  for (const { changed } of reports) {
+    for (const [rule, results] of changed) {
+      const task = 'changes' in rule ? `${rule.task}, ${rule.changes}` : rule.task;
+      tasks.set(task, (tasks.get(task) ?? 0) + results);
+    }
+  }
   for (const [task, results] of tasks) console.log(`${task}: ${String(results)} results`);
   for (const { task, about } of TEXT_CHANGES) {
     const themes = reports.flatMap(({ report }) => report.themes).filter(({ checks }) => checks?.some(about) === true).length;
@@ -297,6 +302,8 @@ async function compare(cli: string, temp: string, out: string | undefined): Prom
   }
   const unused = unusedRules(RULES, reports).length;
   if (unused > 0) console.log(`${String(unused)} of ${String(RULES.length)} rules change no result of these inputs`);
+  const unusedSyntax = unusedRules(SYNTAX_CHANGES, reports).length;
+  if (unusedSyntax > 0) console.log(`${String(unusedSyntax)} of ${String(SYNTAX_CHANGES.length)} syntax changes change no result of these inputs`);
   return counts.different === 0 ? 0 : 1;
 }
 

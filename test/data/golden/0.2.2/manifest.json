@@ -635,6 +635,41 @@
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
+    "syntax-json": {
+      "args": [
+        "test/data/syntax",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 479125,
+        "sha256": "38c3acd9218888c768712ec0017ac68a9252f68c51a21d4278cb1f96548d52cf",
+        "file": "syntax-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "syntax-json-strict": {
+      "args": [
+        "test/data/syntax",
+        "--json",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 159441,
+        "sha256": "70027b25f05f88ee5766ab43b4863dec6eac82fd0c3800e71c4db9cab5737276",
+        "file": "syntax-json-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
     "unreadable-theme-text": {
       "args": [
         "test/data/golden/fixtures/extension"

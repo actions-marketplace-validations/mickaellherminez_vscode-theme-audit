@@ -5,7 +5,8 @@
 
 import { DISTINCT_PAIRS, distinctionArea } from './audit.ts';
 import type { Check, Distinction } from './audit.ts';
-import type { Area, AuditDetails, CheckDetails, DistinctionDetails, Minimum, TracedColor } from './details.ts';
+import type { SyntaxContext } from './contexts.ts';
+import type { Area, AuditDetails, CheckDetails, ContextValue, DistinctionDetails, Minimum, OtherRole, TracedColor } from './details.ts';
 import { formatMeasure, pairCounts, wouldFail } from './presentation.ts';
 import { asked, code, count, describe, keyOrigin, levers, list, meanings, minimums, owner, prose, reference, root, shown } from './provenance.ts';
 import type { Levers, Root } from './provenance.ts';
@@ -18,6 +19,91 @@ const AREAS: Record<Area, string> = {
 };
 const VIEW_NAMES: Record<View, string> = { normal: 'Normal vision', protan: 'Protanopia, simulated', deutan: 'Deuteranopia, simulated', tritan: 'Tritanopia, simulated' };
 const VIEW_LIST = Object.keys(VIEWS) as View[];
+
+// ----- Syntax contexts in words
+
+const LANGUAGES: Record<SyntaxContext['language'], string> = { typescript: 'TypeScript', javascript: 'JavaScript', python: 'Python', rust: 'Rust', go: 'Go' };
+const ROLES: Readonly<Record<string, string>> = {
+  'keyword control': 'control keywords', 'keyword declaration': 'declaration keywords', 'function declaration': 'function declarations',
+  'function call': 'function calls', 'class declaration': 'class declarations', 'class reference': 'type references',
+  'variable declaration': 'variable declarations', 'variable reference': 'variable references', 'string literal': 'string literals',
+  'number literal': 'number literals', 'comment line': 'line comments',
+};
+
+/** Name the semantic and scope roles, so distinct contexts of one language keep distinct words. */
+function contextWord({ category, role, scopes, semantic, language }: SyntaxContext): string {
+  const last = scopes.at(-1) ?? '';
+  if (category === 'variable') {
+    const parameter = semantic?.type === 'parameter' || last.includes('parameter')
+      || (language === 'rust' && role === 'declaration' && scopes.includes('meta.function.definition.rust'));
+    const constant = semantic?.modifiers.includes('readonly') === true || last.includes('constant');
+    if (parameter || constant) return `${parameter ? 'parameter' : 'constant'} ${role === 'reference' ? 'references' : 'declarations'}`;
+  }
+  if (category === 'function' && (semantic?.type === 'method' || scopes.includes('meta.member.access.python'))) {
+    return role === 'call' ? 'method calls' : 'method declarations';
+  }
+  if (category === 'class' && role === 'reference') {
+    if (last.includes('inherited-class')) return 'inherited classes';
+    if (scopes.some((scope) => scope.startsWith('meta.type.annotation'))) return 'type annotations';
+  }
+  if (category === 'keyword') {
+    if (role === 'control') {
+      if (last.includes('conditional')) return 'conditional keywords';
+      if (last.includes('loop')) return 'loop keywords';
+      if (language === 'typescript' || language === 'javascript') return 'control flow keywords';
+    } else {
+      if (last.includes('function') || last.includes('.fn.')) return 'function declaration keywords';
+      if (last.includes('class')) return 'class declaration keywords';
+      if (scopes.some((scope) => scope.includes('.struct.'))) return 'struct declaration keywords';
+      if (last.includes('.const.') || (language === 'rust' && scopes.length === 2)) return 'constant declaration keywords';
+      if (last.includes('keyword.type.')) return 'type declaration keywords';
+      return 'variable declaration keywords';
+    }
+  }
+  return ROLES[`${category} ${role}`] ?? role;
+}
+
+/** Contexts in words, the languages of the same words together: “function declarations and calls in Rust and Go”. */
+function contextList(contexts: readonly SyntaxContext[]): string {
+  const words = new Map<string, string[]>();
+  for (const context of contexts) {
+    const known = words.get(contextWord(context)) ?? [];
+    if (!known.includes(LANGUAGES[context.language])) known.push(LANGUAGES[context.language]);
+    words.set(contextWord(context), known);
+  }
+  const groups = new Map<string, string[]>();
+  for (const [word, languages] of words) groups.set(list(languages), [...(groups.get(list(languages)) ?? []), word]);
+  return [...groups].map(([languages, group]) => `${list(group)} in ${languages}`).join('; ');
+}
+
+/** Contexts with their ratio, the lowest first, those of the same ratio together. */
+function contextRatios(contexts: readonly ContextValue[], minimum: number): string {
+  const groups = new Map<string, SyntaxContext[]>();
+  for (const { context, value } of [...contexts].sort((a, b) => a.value - b.value)) {
+    const ratio = `${formatMeasure(value, minimum, 2)}:1`;
+    groups.set(ratio, [...(groups.get(ratio) ?? []), context]);
+  }
+  return [...groups].map(([ratio, group]) => `${contextList(group)} (${ratio})`).join('; ');
+}
+
+/** A check of a category of the syntax contexts: its weakest context, then the others, when their ratios differ. */
+function contextLines(check: Check, details: CheckDetails): string[] {
+  const contexts = details.measure === 'contrast' ? details.contexts : undefined;
+  if (!contexts || new Set(contexts.map(({ value }) => value)).size < 2) return [];
+  const minimum = Number(check.minimum);
+  const lowest = contexts.reduce((low, next) => (next.value < low.value ? next : low));
+  const others = contexts.filter((entry) => entry !== lowest);
+  const below = others.filter(({ value }) => value < minimum);
+  const reached = others.filter(({ value }) => value >= minimum);
+  return [
+    `Lowest: **${LANGUAGES[lowest.context.language]}, ${contextWord(lowest.context)}**`,
+    ...(below.length > 0 ? [`Also below the minimum: ${contextRatios(below, minimum)}`] : []),
+    ...(reached.length > 0 ? [`At or above the minimum: ${contextRatios(reached, minimum)}`] : []),
+  ];
+}
+
+/** Two contexts in words: “Python: function calls / variable references”. */
+const contextPair = ([a, b]: readonly [SyntaxContext, SyntaxContext]) => `${LANGUAGES[a.language]}: ${contextWord(a)} / ${contextWord(b)}`;
 
 /** A theme of the report, with what the audit knows about it. */
 export interface ObservedTheme {
@@ -135,7 +221,10 @@ export function* whatWorks(observed: ObservedTheme): Generator<string> {
   const syntax = contrasts.filter(({ details }) => details.area === 'syntax' && asked(details.colors[1]) === 'editor.background');
   const [lowest] = syntax.filter(({ check }) => check.value !== null).sort((a, b) => (a.check.value ?? 0) - (b.check.value ?? 0));
   if (lowest && syntax.every(({ check }) => check.status === 'pass')) {
-    const plain = syntax.filter(({ details }) => details.colors[0].source.kind === 'fallback').length;
+    // In general mode, a rule may color another context of the category than the lowest one
+    const colored = (category?: string) => (theme.syntax ?? []).some((context) => context.category === category && context.origin !== 'default');
+    const plain = syntax.filter(({ details }) => details.colors[0].source.kind === 'fallback'
+      && !(details.measure === 'contrast' && colored(details.contexts?.[0]?.context.category))).length;
     lines.push(`- **Syntax colors on the editor background:** all ${String(syntax.length)} contrast ratios reach their minimum. The lowest is ${ratio(lowest)}.${plain > 0 ? ` ${plain === syntax.length ? 'All' : String(plain)} of them are measured with the text color, since no rule colors these scopes.` : ''}`);
   }
   // A group of pairs counts only when each of its pairs was measured, and none is below the minimum, even ignored
@@ -226,14 +315,14 @@ export function* contrastOpportunities(observed: ObservedTheme, heading: (title:
     const lines = new Map<string, Measured[]>();
     for (const entry of group) {
       const { check, details } = entry;
-      const key = JSON.stringify([details.area, check.value, check.minimum, details.minimum, details.colors]);
+      const key = JSON.stringify([details.area, check.value, check.minimum, details.minimum, details.colors, contextLines(check, details)]);
       lines.set(key, [...(lines.get(key) ?? []), entry]);
     }
     for (const entries of lines.values()) {
       const [{ check, details } = { check: undefined, details: undefined }] = entries;
       if (!check) continue;
       const also = ALSO_SHOWN[asked(details.colors[0]) ?? ''];
-      const measure = `${AREAS[details.area]}: **${formatMeasure(check.value ?? 0, Number(check.minimum), 2)}:1**, minimum ${String(check.minimum)}:1<br>${minimumReference(check, details.minimum)}${also === undefined ? '' : `<br>${also}`}`;
+      const measure = [`${AREAS[details.area]}: **${formatMeasure(check.value ?? 0, Number(check.minimum), 2)}:1**, minimum ${String(check.minimum)}:1`, minimumReference(check, details.minimum), ...(also === undefined ? [] : [also]), ...contextLines(check, details)].join('<br>');
       yield `| ${entries.map((entry) => code(entry.check.label)).join(', ')}<br>${measure} | ${shown(details.colors[0], files)}<br>${shown(details.colors[1], files)} |`;
     }
     yield '';
@@ -375,11 +464,17 @@ export function* distinctionObservations(observed: ObservedTheme): Generator<str
     const color = group[0]?.details[0]?.colors[0];
     if (!color) continue;
     const names = [...new Set(group.flatMap(({ pair }) => pair))];
+    // In general mode, a rule may color other contexts of these categories: the sentence names those compared
+    const contexts = group.flatMap(({ details }) => details[0]?.contexts?.[0]?.contexts ?? []);
+    const colored = (theme.syntax ?? []).some(({ category, origin }) => names.includes(category) && origin !== 'default');
+    const uncolored = contexts.length === 0 ? 'no rule of `tokenColors` colors them'
+      : colored ? `no rule of \`tokenColors\` colors the contexts compared, ${contextList(contexts)}` : 'no rule colors them in any of the contexts measured';
     const why = color.source.kind === 'fallback'
-      ? `no rule of \`tokenColors\` colors them, so VS Code uses the text color, ${describe(color.source.used, files)}`
+      ? `${uncolored}, so VS Code uses the text color, ${describe(color.source.used, files)}`
       : `they share the ${describe(color, files)}`;
+    const where = contexts.length > 0 ? `, for ${contextList(contexts)}` : '';
     yield '';
-    yield `- **${list(names)}** have the same color, ${code(color.color?.toUpperCase() ?? '')}: ${why}. Their difference is 0 in normal vision and in each simulation, for ${group.length === 1 ? 'this pair' : `these ${String(group.length)} pairs`}: ${group.map(({ pair }) => code(pair.join(' / '))).join(', ')}.`;
+    yield `- **${list(names)}** have the same color, ${code(color.color?.toUpperCase() ?? '')}${where}: ${why}. Their difference is 0 in normal vision and in each simulation, for ${group.length === 1 ? 'this pair' : `these ${String(group.length)} pairs`}: ${group.map(({ pair }) => code(pair.join(' / '))).join(', ')}.`;
   }
   if (alone.length > 0) {
     yield '';
@@ -395,13 +490,17 @@ export function* distinctionObservations(observed: ObservedTheme): Generator<str
         colors.set(line, [...(colors.get(line) ?? []), VIEW_NAMES[result.view].split(',')[0]?.toLowerCase() ?? '']);
       });
       const sources = colors.size === 1 ? [...colors.keys()] : [...colors].map(([line, visions]) => `In ${list(visions)}:<br>${line}`);
+      // The contexts that give the difference, once when they are the same in every vision
+      const compared = details.map((detail) => detail.contexts?.[0]?.contexts);
+      const same = new Set(compared.map((contexts) => (contexts ? contextPair(contexts) : ''))).size === 1;
+      const contexts = (i: number) => compared[i] ? `<br>${contextPair(compared[i])}` : '';
       const cells = VIEW_LIST.map((view) => {
         const result = views.find((r) => r.view === view);
         if (!result) return '—';
         const value = formatMeasure(result.deltaE2000, minimum, 1);
-        return `${result.status === 'fail' ? `**${value}**` : value}${result.model === null ? '' : `<br>${result.model}`}${result.status === 'fail' && result.ignored !== undefined ? ' (ignored)' : ''}`;
+        return `${result.status === 'fail' ? `**${value}**` : value}${result.model === null ? '' : `<br>${result.model}`}${result.status === 'fail' && result.ignored !== undefined ? ' (ignored)' : ''}${same ? '' : contexts(views.indexOf(result))}`;
       });
-      yield `| ${code(pair.join(' / '))}<br>${sources.join('<br>')} | ${cells.join(' | ')} |`;
+      yield `| ${code(pair.join(' / '))}<br>${sources.join('<br>')}${same ? contexts(0) : ''} | ${cells.join(' | ')} |`;
     }
   }
   yield '';
@@ -432,25 +531,56 @@ export function* additionalObservations(observed: ObservedTheme): Generator<stri
   lines.push(...item('Texts that VS Code dims below the minimum', dimmed, 'VS Code draws these texts partly transparent: at 50%, no color reaches 7:1, and at 60%, no dark text does. This is information only.', '; '));
   const without = (theme.achromatopsia ?? []).filter((pair) => pair.deltaE2000 < minimum);
   lines.push(...item(`Syntax color distinctions below ${String(minimum)} under simulated achromatopsia`, without.map((pair) => `${code(pair.pair.join(' / '))} ${formatMeasure(pair.deltaE2000, minimum, 1)}`), 'Only lightness is compared, which approximates vision without color. This is information only.'));
+  lines.push(...item(`Other roles of the syntax colors below ${String(minimum)}`, otherRoles(observed.audit.otherRoles ?? [], minimum), 'The color distinctions compare the main role of each category. This is information only.'));
   const exceptions = [
-    ...checks.filter((entry) => isIgnored(entry, strict)).map(({ check }) => `  - ${code(check.label)}${check.value === null ? '' : ` (${formatMeasure(check.value, Number(check.minimum), 2)}, minimum ${String(check.minimum)})`}: ${prose(check.ignored ?? '')}`),
-    ...ignoredPairs(theme, minimum),
+    ...checks.filter((entry) => isIgnored(entry, strict)).map(({ check, details }) => `  - ${code(check.label)}${check.value === null ? '' : ` (${formatMeasure(check.value, Number(check.minimum), 2)}, minimum ${String(check.minimum)}${covered(check, details)})`}: ${prose(check.ignored ?? '')}`),
+    ...ignoredPairs(observed),
   ];
   if (exceptions.length > 0) lines.push(`- **Ignored by the configuration (${String(exceptions.length)}),** with the reason that it gives:`, ...exceptions);
   if (lines.length === 0) yield 'None.';
   yield* lines;
 }
 
-function ignoredPairs(theme: ThemeReport, minimum: number): string[] {
-  const pairs = new Map<string, { pair: string; reason: string; views: string[] }>();
-  for (const { pair, view, deltaE2000, status, ignored } of theme.distinctions ?? []) {
+/** What an exception for a category of the syntax contexts covers: all its contexts, some of them below the minimum. */
+function covered(check: Check, details: CheckDetails): string {
+  const contexts = details.measure === 'contrast' ? details.contexts : undefined;
+  if (!contexts) return '';
+  const below = contexts.filter(({ value }) => value < Number(check.minimum));
+  return `; it covers ${count(contexts.length, 'syntax context')}, ${String(below.length)} of them below the minimum${below.length === 0 ? '' : `: ${contextRatios(below, Number(check.minimum))}`}`;
+}
+
+function ignoredPairs({ theme, audit, minimum }: ObservedTheme): string[] {
+  const pairs = new Map<string, { pair: string; reason: string; views: string[]; compared: Set<string>; below: Map<string, string> }>();
+  for (const [i, { pair, view, deltaE2000, status, ignored }] of (theme.distinctions ?? []).entries()) {
     if (status !== 'fail' || ignored === undefined) continue;
     const key = JSON.stringify([pair, ignored]);
-    const known = pairs.get(key) ?? { pair: code(pair.join(' / ')), reason: prose(ignored), views: [] };
+    const known = pairs.get(key) ?? { pair: code(pair.join(' / ')), reason: prose(ignored), views: [], compared: new Set<string>(), below: new Map<string, string>() };
     known.views.push(`${VIEW_NAMES[view].split(',')[0]?.toLowerCase() ?? ''} ${formatMeasure(deltaE2000, minimum, 1)}`);
+    for (const { contexts, value } of audit.distinctions[i]?.contexts ?? []) {
+      // Several scope stacks have the same language and role: count their identities, not their words.
+      const identity = JSON.stringify(contexts);
+      known.compared.add(identity);
+      if (value < minimum) known.below.set(identity, contextPair(contexts));
+    }
     pairs.set(key, known);
   }
-  return [...pairs.values()].map(({ pair, reason, views }) => `  - ${pair} (${views.join(', ')}): ${reason}`);
+  return [...pairs.values()].map(({ pair, reason, views, compared, below }) => `  - ${pair} (${views.join(', ')}${compared.size === 0 ? ''
+    : `; it covers ${count(compared.size, 'pair')} of syntax contexts, ${String(below.size)} of them below the minimum in these visions${below.size === 0 ? '' : `: ${[...new Set(below.values())].join('; ')}`}`}): ${reason}`);
+}
+
+/** The other roles of two categories below the minimum, for information: the lowest of each pair, in its languages. */
+function otherRoles(roles: readonly OtherRole[], minimum: number): string[] {
+  const pairs = new Map<string, OtherRole[]>();
+  for (const role of roles) if (role.value < minimum) pairs.set(role.pair.join(' / '), [...(pairs.get(role.pair.join(' / ')) ?? []), role]);
+  return [...pairs].map(([pair, found]) => {
+    const words = ({ contexts }: OtherRole) => `${contextWord(contexts[0])} and ${contextWord(contexts[1])}`;
+    const lowest = found.reduce((low, next) => (next.value < low.value ? next : low));
+    const value = formatMeasure(lowest.value, minimum, 1);
+    const languages = new Set(found.filter((role) => role.value === lowest.value && words(role) === words(lowest)
+      && role.colors.every((color, i) => color === lowest.colors[i])).map(({ contexts }) => LANGUAGES[contexts[0].language]));
+    const [a, b] = lowest.colors;
+    return `${code(pair)} ${value} (${list([...languages])}: ${words(lowest)}${a === b ? ` have the same color, ${code(a)}` : `, ${code(a)} and ${code(b)}`})`;
+  });
 }
 
 /** Strict mode: what the theme does not set, each key, scope and rule once. */

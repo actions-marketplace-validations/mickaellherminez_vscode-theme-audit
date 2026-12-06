@@ -1,0 +1,12 @@
+{
+  "name": "synthetic-syntax-review",
+  "publisher": "test",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.90.0" },
+  "contributes": {
+    "themes": [
+      { "label": "Synthetic Parameters", "uiTheme": "vs-dark", "path": "./themes/parameters.json" },
+      { "label": "Synthetic Shared Python", "uiTheme": "vs-dark", "path": "./themes/shared-python.json" }
+    ]
+  }
+}

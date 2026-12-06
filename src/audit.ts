@@ -8,16 +8,19 @@
 import { contrast, parse } from './color.ts';
 import { WorkbenchColors } from './colors.ts';
 import type { ColorRegistry } from './colors.ts';
+import { MAIN_ROLES, SYNTAX_CONTEXTS } from './contexts.ts';
+import type { SyntaxContext } from './contexts.ts';
 import { MINIMUMS, compose, differenceMinimum, dim, either, styleMinimum } from './details.ts';
-import type { Area, AuditDetails, CheckDetails, DistinctionDetails, Minimum, ThemeSources, TokenRule, TracedColor } from './details.ts';
+import type { Area, AuditDetails, CheckDetails, DistinctionDetails, Minimum, OtherRole, ThemeSources, TokenRule, TracedColor } from './details.ts';
 import { deltaE, deltaE2000, lab } from './difference.ts';
 import { formatMeasure } from './presentation.ts';
+import { SemanticTokenColors } from './semantic.ts';
 import { ACHROMATOPSIA, MACHADO, VIEWS } from './simulation.ts';
 import type { Deficiency, Simulation, View } from './simulation.ts';
 import { FontStyle, TextMateTheme, traceStyle } from './textmate.ts';
 import { THEME_TYPES, readColor } from './theme.ts';
 import type { Theme, UiTheme } from './theme.ts';
-import { ruleFinder, textMateRules } from './tokens.ts';
+import { ruleFinder, textMateRules, tokenRule } from './tokens.ts';
 import { VSCODE_COLORS } from './vscode-colors.ts';
 
 /** `pass` and `fail` for a measure; `missing` when a color is not there (a failure only in strict mode). */
@@ -36,6 +39,31 @@ export interface Check {
   colors?: [string, string];
   /** Ignored by the configuration, with its reason: never a failure, still reported. */
   ignored?: string;
+  /** In general mode, for a category of the syntax contexts: the context that gives the value, the weakest one. */
+  context?: ContextName;
+}
+
+/** A syntax context (src/contexts.ts), as the report names it. */
+export interface ContextName {
+  language: SyntaxContext['language'];
+  role: SyntaxContext['role'];
+}
+
+/** The color of a syntax context in general mode, as VS Code shows it in the editor. */
+export interface SyntaxColor {
+  category: SyntaxContext['category'];
+  language: SyntaxContext['language'];
+  role: SyntaxContext['role'];
+  /** The TextMate scopes, outermost first. */
+  scopes: string[];
+  /** Its semantic token, `type.modifier`, which applies when the theme enables semantic colors. */
+  semantic?: string;
+  /** As the theme gives it, before a transparent color is composed. */
+  color: string;
+  /** The kind of rule that gives it, or `default` for the text color of the editor. */
+  origin: 'tokenColors' | 'semanticTokenColors' | 'default';
+  /** The selector of that rule. */
+  selector?: string;
 }
 
 /** Two colors that must stay distinct, and their closest simulation for one vision. */
@@ -53,6 +81,8 @@ export interface Distinction {
    * it (for test results, the place where the pair is the closest). Not simulated.
    */
   colors: [string, string];
+  /** In general mode, for two syntax categories: the two contexts that give the difference, in the same language. */
+  contexts?: [ContextName, ContextName];
   status: 'pass' | 'fail';
   /** Ignored by the configuration, with its reason: never a failure, still reported. */
   ignored?: string;
@@ -63,6 +93,8 @@ export interface ThemeAudit {
   distinctions: Distinction[];
   /** Syntax colors without any color (achromatopsia): information only, never a failure. */
   achromatopsia: Omit<Distinction, 'view' | 'model' | 'status'>[];
+  /** In general mode: each syntax context once, with its color. */
+  syntax?: SyntaxColor[];
 }
 
 export interface AuditOptions {
@@ -295,6 +327,13 @@ interface Syntax {
   tokens: Map<string, TracedColor>;
   /** The flags of FontStyle of a scope, and the rule that sets them. */
   style: (scope: string) => { fontStyle: number; rule: ReturnType<ReturnType<typeof ruleFinder>> };
+  /** In general mode, each syntax context with its color; empty in strict mode. */
+  contexts: ContextColor[];
+}
+
+interface ContextColor {
+  context: SyntaxContext;
+  color: TracedColor & { color: string };
 }
 
 function syntaxColors(theme: Theme, uiTheme: UiTheme, strict: boolean, sources?: ThemeSources): Syntax {
@@ -303,6 +342,7 @@ function syntaxColors(theme: Theme, uiTheme: UiTheme, strict: boolean, sources?:
   // The text color of the editor as vscode-textmate receives it, without the colors of the extension
   const editor = new Colors(theme, uiTheme, strict, VSCODE_COLORS, sources);
   const tokens = new Map<string, TracedColor>();
+  const textColor = (scope: string) => either({ color: undefined, source: { kind: 'token', scope } }, editor.shown('editor.foreground'), 'vscode').source;
   for (const [label, scope] of Object.entries(TOKEN_PROBES)) {
     const { foreground, setBy } = traceStyle(textMate, [scope]);
     const rule = find(setBy.foreground);
@@ -310,12 +350,34 @@ function syntaxColors(theme: Theme, uiTheme: UiTheme, strict: boolean, sources?:
     // A rule with an empty scope gives the default color of every scope: strict mode does not count it
     if (strict && (setBy.foreground === null || setBy.foreground.scope === '')) tokens.set(label, uncolored);
     else if (rule) tokens.set(label, { color: foreground, source: { kind: 'token', scope, rule } });
-    else tokens.set(label, { color: foreground, source: either(uncolored, editor.shown('editor.foreground'), 'vscode').source });
+    else tokens.set(label, { color: foreground, source: textColor(scope) });
   }
   const variable = tokens.get('variable');
   if (strict && variable && variable.color === undefined) {
     tokens.delete('variable');
     tokens.set('variable', either(variable, editor.get('editor.foreground')));
+  }
+  // General mode: the color of each syntax context, then its semantic color when the theme enables them, as VS Code
+  // merges them (decision 5)
+  const contexts: ContextColor[] = [];
+  const semantic = strict ? undefined : new SemanticTokenColors(theme, uiTheme);
+  const rules = semanticColors(theme);
+  for (const context of semantic ? SYNTAX_CONTEXTS : []) {
+    const scope = context.scopes.join(' ');
+    const { foreground, setBy } = traceStyle(textMate, context.scopes);
+    const rule = find(setBy.foreground);
+    let color: ContextColor['color'] = { color: foreground, source: rule ? { kind: 'token', scope, rule } : textColor(scope) };
+    const traced = context.semantic && semantic?.traced(context.semantic.type, context.semantic.modifiers, context.language);
+    const origin = traced ? traced.foreground : undefined;
+    if (traced && traced.style.foreground !== undefined && origin) {
+      color = {
+        color: traced.style.foreground,
+        source: origin.kind === 'token'
+          ? { kind: 'token', scope: origin.scopes.join(' '), rule: tokenRule(theme, origin.rule, origin.selector, sources) }
+          : rules.get(origin.selector)?.source ?? { kind: 'semantic', selector: origin.selector },
+      };
+    }
+    contexts.push({ context, color });
   }
   return {
     tokens,
@@ -323,7 +385,25 @@ function syntaxColors(theme: Theme, uiTheme: UiTheme, strict: boolean, sources?:
       const { fontStyle, setBy } = traceStyle(textMate, [scope]);
       return { fontStyle, rule: find(setBy.fontStyle) };
     },
+    contexts,
   };
+}
+
+/** A syntax context as the report names it. */
+const contextName = ({ language, role }: SyntaxContext): ContextName => ({ language, role });
+
+/** Two contexts that VS Code shows alike whatever the theme: the same scopes and the same semantic token. */
+const sameCode = (a: SyntaxContext, b: SyntaxContext) => a.scopes.join(' ') === b.scopes.join(' ') && JSON.stringify(a.semantic) === JSON.stringify(b.semantic);
+
+/** The JSON report of the syntax contexts: each one once, with its color and the rule that gives it. */
+function syntaxField(contexts: readonly ContextColor[]): SyntaxColor[] {
+  return contexts.map(({ context: { category, language, role, scopes, semantic }, color: { color, source } }) => ({
+    category, language, role, scopes: [...scopes],
+    ...(semantic ? { semantic: [semantic.type, ...semantic.modifiers].join('.') } : {}),
+    color: color.toUpperCase(),
+    ...(source.kind === 'semantic' ? { origin: 'semanticTokenColors' as const, selector: source.selector }
+      : source.kind === 'token' && source.rule ? { origin: 'tokenColors' as const, selector: source.rule.selector } : { origin: 'default' as const }),
+  }));
 }
 
 /** The semantic rules of a theme with their color, the last rule of a selector winning (as in a JSON object). */
@@ -364,20 +444,25 @@ export function auditWithDetails(theme: Theme, uiTheme: UiTheme, options: AuditO
   const registry = options.registry ?? VSCODE_COLORS;
   const syntax = syntaxColors(theme, uiTheme, strict, sources);
   const colors = new Colors(theme, uiTheme, strict, registry, sources);
-  const distinct = distinctColors(colors, syntax.tokens);
+  const distinct = distinctColors(colors, syntax.tokens, syntax.contexts);
+  const syntaxPairs: SyntaxPairs = strict
+    ? (models) => closest(distinct.syntax, combinations([...distinct.syntax.keys()]), models)
+    : (models) => contextPairs(distinct.syntax, syntax.contexts, models);
   const [checkResults, checkDetails] = separate(checks(theme, uiTheme, colors, registry, syntax));
-  const [distinctionResults, distinctionDetails] = separate(distinctions(distinct.syntax, distinct.alerts));
-  const [achromatopsia, achromatopsiaDetails] = separate(closest(distinct.syntax, combinations([...distinct.syntax.keys()]), { '': ACHROMATOPSIA }));
+  const [distinctionResults, distinctionDetails] = separate(distinctions(syntaxPairs, distinct.alerts));
+  const [achromatopsia, achromatopsiaDetails] = separate(syntaxPairs({ '': ACHROMATOPSIA }));
   return {
     audit: {
       checks: checkResults,
       distinctions: distinctionResults,
-      achromatopsia: achromatopsia.map(({ pair, deltaE2000, cie76, colors: measured }) => ({ pair, deltaE2000, cie76, colors: measured })),
+      achromatopsia: achromatopsia.map(({ pair, deltaE2000, cie76, colors: measured, contexts }) => ({ pair, deltaE2000, cie76, colors: measured, ...(contexts ? { contexts } : {}) })),
+      ...(strict ? {} : { syntax: syntaxField(syntax.contexts) }),
     },
     details: {
       checks: checkDetails,
       distinctions: distinctionDetails,
       achromatopsia: achromatopsiaDetails.map((details) => ({ ...details, minimum: differenceMinimum(MIN_DELTA_E_2000, true) })),
+      ...(strict ? {} : { otherRoles: otherRoles(distinct.syntax, syntax.contexts) }),
     },
   };
 }
@@ -426,6 +511,23 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   // mode ignores its transparency under a selection, as audit.py does
   const behind = (color: TracedColor) => (strict ? color : onBg(color));
   const token = (label: string): TracedColor => tokens.get(label) ?? { color: undefined, source: { kind: 'token', scope: TOKEN_PROBES[label] ?? label } };
+  // General mode: a category of the syntax contexts has the ratio of its weakest context, the first one on a tie
+  // (decision 3). The other categories, and strict mode, measure one scope
+  const syntaxCheck = (label: string, category: string, back: TracedColor, rule: Minimum & { value: number }) => {
+    const own = syntax.contexts.filter(({ context }) => context.category === category);
+    if (own.length === 0 || back.color === undefined) {
+      chk(label, token(category), back, rule);
+      return;
+    }
+    const under = opaque(back, bg);
+    const measured = own.map(({ context, color }) => ({ context, color, value: contrast(opaque(color, under).color, under.color) }));
+    const lowest = measured.reduce((low, next) => (next.value < low.value ? next : low));
+    chk(label, lowest.color, back, rule);
+    const row = rows.at(-1);
+    if (row?.details.measure !== 'contrast') return;
+    row.result.context = contextName(lowest.context);
+    row.details.contexts = measured.map(({ context, value }) => ({ context, value }));
+  };
 
   const { text: aa, nonText } = MINIMUMS;
   const text = hc ? MINIMUMS.textHighContrast : aa;
@@ -633,7 +735,7 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   area = 'notebook';
   const cell = r('notebook.cellEditorBackground');
   chk('Notebook: text / cell', g('editor.foreground'), cell, main);
-  for (const label of DISTINCT_TOKENS) chk(`Notebook: token ${label} / cell`, token(label), cell, text);
+  for (const label of DISTINCT_TOKENS) syntaxCheck(`Notebook: token ${label} / cell`, label, cell, text);
   chk('Notebook: border of the focused cell', r('notebook.focusedCellBorder'), r('notebook.editorBackground'), nonText);
   // Merge editor and multi-diff editor
   area = 'git';
@@ -682,10 +784,10 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   area = 'syntax';
   const selected = hc ? MINIMUMS.textHighContrast : MINIMUMS.syntaxSelected;
   for (const label of Object.keys(TOKEN_PROBES)) {
-    const color = token(label);
-    chk(`Token: ${label}`, color, bg, text);
-    if (sel.color !== undefined && color.color !== undefined) {
-      chk(`Token: ${label} selected`, hc ? g('editor.selectionForeground') : color, sel, selected);
+    syntaxCheck(`Token: ${label}`, label, bg, text);
+    if (sel.color !== undefined && token(label).color !== undefined) {
+      if (hc) chk(`Token: ${label} selected`, g('editor.selectionForeground'), sel, selected);
+      else syntaxCheck(`Token: ${label} selected`, label, sel, selected);
     }
   }
 
@@ -858,16 +960,21 @@ function shownOn(color: TracedColor, background: TracedColor, editor: TracedColo
   return compose(color, background.color === undefined || parse(background.color).alpha >= 1 ? background : compose(background, editor));
 }
 
-/** The colors to tell apart as they show: the syntax colors, then the alerts, test results and Git graph lines. */
-function distinctColors(colors: Colors, tokens: Map<string, TracedColor>): { syntax: ShownColors; alerts: ShownColors } {
+/**
+ * The colors to tell apart as they show: the syntax colors, then the alerts, test results and Git graph lines. In
+ * general mode, the syntax colors are those of the contexts, by their index in SYNTAX_CONTEXTS.
+ */
+function distinctColors(colors: Colors, tokens: Map<string, TracedColor>, contexts: readonly ContextColor[]): { syntax: ShownColors; alerts: ShownColors } {
   const editor = colors.shown('editor.background');
   const shown = (color: TracedColor, places: { area: Area; backgrounds: readonly string[] }) => (
     { ...places, colors: places.backgrounds.map((key) => shownOn(color, colors.shown(key), editor)) }
   );
-  const syntax: ShownColors = new Map(DISTINCT_TOKENS.flatMap((name) => {
-    const color = tokens.get(name);
-    return color?.color === undefined ? [] : [[name, shown(color, SYNTAX_PLACES)] as const];
-  }));
+  const syntax: ShownColors = contexts.length > 0
+    ? new Map(contexts.map(({ color }, i) => [String(i), shown(color, SYNTAX_PLACES)]))
+    : new Map(DISTINCT_TOKENS.flatMap((name) => {
+      const color = tokens.get(name);
+      return color?.color === undefined ? [] : [[name, shown(color, SYNTAX_PLACES)] as const];
+    }));
   const alerts = new Map(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
   alerts.set('test passed', colors.get('testing.iconPassed'));
   alerts.set('test failed', colors.get('testing.iconFailed'));
@@ -905,11 +1012,69 @@ function closest(colors: ShownColors, pairs: readonly [string, string][], models
   return found.sort((x, y) => x.result.deltaE2000 - y.result.deltaE2000);
 }
 
+/** The closest syntax pairs for some simulation models. */
+type SyntaxPairs = (models: Readonly<Record<string, Simulation | null>>) => Entry<Closest, DistinctionDetails>[];
+
+/** The pairs of contexts of two categories in the same language, by their index in SYNTAX_CONTEXTS, for some roles. */
+function samePlace(contexts: readonly ContextColor[], [a, b]: readonly [string, string], role: (context: SyntaxContext) => boolean): [string, string][] {
+  const of = (category: string) => contexts.flatMap(({ context }, i) => (context.category === category && role(context) ? [i] : []));
+  return of(a).flatMap((i) => of(b).flatMap((j): [string, string][] => {
+    const [x, y] = [contexts[i]?.context, contexts[j]?.context];
+    return x && y && x.language === y.language && !sameCode(x, y) ? [[String(i), String(j)]] : [];
+  }));
+}
+
+const isMain = (context: SyntaxContext) => context.role === MAIN_ROLES[context.category];
+
+/** A context by its key in the syntax colors, its index in SYNTAX_CONTEXTS. */
+function contextAt(contexts: readonly ContextColor[], key: string): SyntaxContext {
+  const found = contexts[Number(key)];
+  if (!found) throw new Error(`no syntax context ${key}`);
+  return found.context;
+}
+
+/**
+ * General mode: two syntax categories are compared in each language, on their main roles, and the smallest difference
+ * counts, the first one on a tie (decision 4). Two contexts with the same scopes and semantic token are not compared.
+ */
+function contextPairs(shown: ShownColors, contexts: readonly ContextColor[], models: Readonly<Record<string, Simulation | null>>): Entry<Closest, DistinctionDetails>[] {
+  const found: Entry<Closest, DistinctionDetails>[] = [];
+  const of = (key: string) => contextAt(contexts, key);
+  for (const pair of combinations(DISTINCT_TOKENS)) {
+    const measured = closest(shown, samePlace(contexts, pair, isMain), models);
+    const [best] = measured;
+    if (!best) continue;
+    found.push({
+      result: { ...best.result, pair: [...pair], contexts: [contextName(of(best.result.pair[0])), contextName(of(best.result.pair[1]))] },
+      details: { ...best.details, contexts: measured.map(({ result }) => ({ contexts: [of(result.pair[0]), of(result.pair[1])], value: result.deltaE2000, colors: result.colors })) },
+    });
+  }
+  return found.sort((x, y) => x.result.deltaE2000 - y.result.deltaE2000);
+}
+
+/**
+ * General mode, for information: two categories in the same language, when one of them is not in its main role, with
+ * colors that no pair of main roles already compares. The smallest difference over every vision and simulation.
+ */
+function otherRoles(shown: ShownColors, contexts: readonly ContextColor[]): OtherRole[] {
+  const models = Object.fromEntries(Object.entries(VIEWS).flatMap(([view, simulations]) => Object.entries(simulations).map(([model, simulation]) => [`${view} ${model}`, simulation])));
+  const colorsOf = (pair: [string, string]) => pair.map((key) => shown.get(key)?.colors[0]?.color).join(' ');
+  const found: OtherRole[] = [];
+  for (const pair of combinations(DISTINCT_TOKENS)) {
+    const compared = new Set(samePlace(contexts, pair, isMain).map(colorsOf));
+    const others = samePlace(contexts, pair, () => true).filter((keys) => !keys.every((key) => isMain(contextAt(contexts, key))) && !compared.has(colorsOf(keys)));
+    for (const { result } of closest(shown, others, models)) {
+      found.push({ pair: [...pair], contexts: [contextAt(contexts, result.pair[0]), contextAt(contexts, result.pair[1])], value: result.deltaE2000, colors: result.colors });
+    }
+  }
+  return found;
+}
+
 /** The pairs to tell apart in each vision: syntax categories, then alerts, test results and Git graph lines. */
-function distinctions(syntax: ShownColors, alerts: ShownColors): Entry<Distinction, DistinctionDetails>[] {
+function distinctions(syntaxPairs: SyntaxPairs, alerts: ShownColors): Entry<Distinction, DistinctionDetails>[] {
   const found: Entry<Distinction, DistinctionDetails>[] = [];
   for (const [view, models] of Object.entries(VIEWS) as [View, Readonly<Record<string, Simulation | null>>][]) {
-    for (const { result, details } of [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, ALERT_PAIRS, models)]) {
+    for (const { result, details } of [...syntaxPairs(models), ...closest(alerts, ALERT_PAIRS, models)]) {
       found.push({ result: { view, ...result, status: result.deltaE2000 >= MIN_DELTA_E_2000 ? 'pass' : 'fail' }, details });
     }
   }

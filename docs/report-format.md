@@ -14,7 +14,7 @@ When the command fails before the audit (a path that does not exist, a folder wi
 
 ## Example
 
-The report of a test theme of this repository, with each list cut to one entry:
+The report of a test theme of this repository, in general mode, with each list cut to one or two entries:
 
 ```json
 {
@@ -26,24 +26,28 @@ The report of a test theme of this repository, with each list cut to one entry:
   "warnings": [],
   "themes": [
     {
-      "label": "Oracle Dark",
-      "file": "test/data/oracle-extension/themes/dark.json",
+      "label": "Syntax Low",
+      "file": "test/data/syntax/themes/low.json",
       "uiTheme": "vs-dark",
       "warnings": [],
-      "summary": { "checks": 261, "failed": 15, "missing": 8, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
+      "summary": { "checks": 261, "failed": 16, "missing": 14, "information": 7, "pairs": 148, "confused": 84, "ignored": 0 },
       "checks": [
-        { "label": "Line numbers", "value": 4.317608886674965, "minimum": 4.5, "status": "fail", "colors": ["#858585", "#1B2230"] }
+        { "label": "Token: variable", "value": 2.3598448918485433, "minimum": 4.5, "status": "fail", "colors": ["#505050", "#101010"], "context": { "language": "python", "role": "declaration" } }
       ],
       "distinctions": [
-        { "view": "deutan", "pair": ["keyword", "function"], "deltaE2000": 0, "model": "Machado 2009", "cie76": 0, "colors": ["#D8DEE9", "#D8DEE9"], "status": "fail" }
+        { "view": "deutan", "pair": ["function", "variable"], "deltaE2000": 0, "model": "Machado 2009", "cie76": 0, "colors": ["#EEEEEE", "#EEEEEE"], "contexts": [{ "language": "python", "role": "declaration" }, { "language": "python", "role": "reference" }], "status": "fail" }
       ],
       "achromatopsia": [
-        { "pair": ["keyword", "function"], "deltaE2000": 0, "cie76": 0, "colors": ["#D8DEE9", "#D8DEE9"] }
+        { "pair": ["function", "variable"], "deltaE2000": 0, "cie76": 0, "colors": ["#EEEEEE", "#EEEEEE"], "contexts": [{ "language": "python", "role": "declaration" }, { "language": "python", "role": "reference" }] }
+      ],
+      "syntax": [
+        { "category": "variable", "language": "typescript", "role": "reference", "scopes": ["source.ts", "meta.block.ts", "variable.other.readwrite.ts"], "semantic": "variable", "color": "#EEEEEE", "origin": "default" },
+        { "category": "variable", "language": "python", "role": "declaration", "scopes": ["source.python", "constant.other.caps.python"], "color": "#505050", "origin": "tokenColors", "selector": "constant.other.caps" }
       ]
     }
   ],
   "variety": [],
-  "summary": { "themes": 1, "themesWithFailures": 1, "failures": 99, "unreadable": 0 }
+  "summary": { "themes": 1, "themesWithFailures": 1, "failures": 100, "unreadable": 0 }
 }
 ```
 
@@ -86,6 +90,7 @@ The report of a test theme of this repository, with each list cut to one entry:
 | `checks` | object[] | Every check (see [A check](#a-check)) |
 | `distinctions` | object[] | Every pair in every vision (see [A pair](#a-pair)) |
 | `achromatopsia` | object[] | The syntax colors seen without color: information only |
+| `syntax` | object[] | In general mode only: each [syntax context](syntax-contexts.md) once, in the order of that table, with its color (see [A syntax context](#a-syntax-context)). Absent in strict mode and when the theme cannot be read |
 
 ## A check
 
@@ -98,6 +103,7 @@ The report of a test theme of this repository, with each list cut to one entry:
 | `information` | `true` | Present only on checks measured for information, which are never failures: a style, whose `minimum` is a string, or the contrast of a text that VS Code dims, whose `minimum` is a number and which has a `value` and `colors` like the others |
 | `ignored` | string | Present only on checks that the configuration ignores: its reason. They are never failures |
 | `colors` | [string, string] | Present when both colors exist: the text and the background as shown, opaque, after a transparent color is composed on what is under it, and after VS Code dims the text when it does |
+| `context` | object | In general mode only, on `Token: <category>`, `Token: <category> selected` and `Notebook: token <category> / cell` for keyword, function, string, number, class, comment and variable: the weakest context of the category, whose ratio the check gives, as `{ "language", "role" }`. Absent in high contrast on `… selected`, whose text is `editor.selectionForeground` |
 
 A check is a failure when it has neither `information: true` nor `ignored`, and its `status` is `"fail"` (or `"missing"` in strict mode). This is `isFailure(check, strict)` in the API. The `minimum` of a check is the threshold of the configuration, when it changes the default one.
 
@@ -111,10 +117,28 @@ A check is a failure when it has neither `information: true` nor `ignored`, and 
 | `model` | string or `null` | The model that gives it: `"Machado 2009"`, `"Brettel 1997"` or `"Viénot 1999"`; `null` in normal vision |
 | `cie76` | number | The CIE76 difference with the same model, for information |
 | `colors` | [string, string] | The two colors measured, as they show: opaque, a transparent color composed on the background where VS Code draws it ([docs/checks.md](checks.md#colors-that-must-stay-distinct)); for test results, in the place where the pair is the closest. Not simulated: `deltaE2000` is measured again from them with the simulation of `model`. An opaque color is the one that the theme or VS Code gives |
+| `contexts` | [object, object] | In general mode only, on a pair of syntax categories: the two contexts, of the main role in the same language, whose difference `deltaE2000` gives, as `{ "language", "role" }` |
 | `status` | `"pass"`, `"fail"` | `fail` when `deltaE2000` is under `minimumDeltaE2000`, or under the `deltaE2000` threshold of the configuration |
 | `ignored` | string | Present only on pairs that the configuration ignores: its reason. They are never failures |
 
-An entry of `achromatopsia` has `pair`, `deltaE2000`, `cie76` (both measured on the colors seen without color) and `colors` (as they show, like the colors of a pair), and no `status`.
+An entry of `achromatopsia` has `pair`, `deltaE2000`, `cie76` (both measured on the colors seen without color) and `colors` (as they show, like the colors of a pair), and no `status`. In general mode, it also has `contexts`, like a pair.
+
+## A syntax context
+
+In general mode, the field `syntax` of a theme gives the color of each context that the audit measures, so that a script can see which rule colors a language or a role. [docs/checks.md](checks.md#syntax) says how they are measured.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `category` | `"keyword"`, `"function"`, `"string"`, `"number"`, `"class"`, `"comment"`, `"variable"` | The syntax category |
+| `language` | `"typescript"`, `"javascript"`, `"python"`, `"rust"`, `"go"` | The language |
+| `role` | `"control"`, `"declaration"`, `"call"`, `"reference"`, `"literal"`, `"line"` | The role of the word in the code ([what each role is](syntax-contexts.md#what-each-role-is)) |
+| `scopes` | string[] | The TextMate scopes that VS Code 1.147.0 gives to it, outermost first |
+| `semantic` | string | In TypeScript and JavaScript, when the language server of VS Code gives one: the semantic token, its type then its modifiers, separated by dots (`variable.declaration.readonly`). Its color counts only when the theme sets `"semanticHighlighting": true` |
+| `color` | string | The color that VS Code gives to the context, before it is composed on a background: `#RRGGBB`, or `#RRGGBBAA` when transparent. The checks and the pairs compose it on their background |
+| `origin` | `"tokenColors"`, `"semanticTokenColors"`, `"default"` | Where the color comes from: a rule of `tokenColors`, a rule of `semanticTokenColors`, or neither, and then the text color of the editor |
+| `selector` | string | Present when a rule gives the color: its selector (`meta.definition entity.name.function`, `variable.readonly`), its scopes separated by one space. For a semantic fallback rule with several selectors, the one that matches best, the last one on a tie by the report's convention. All selectors of that rule give the same color; VS Code resolves the rule without naming a winning selector inside it |
+
+Each context appears once, in the same order in every theme. The checks and the pairs name a context by its `language` and `role`; several contexts can share them, such as a function and a method, and the check gives the color of the weakest one.
 
 ## Variety
 

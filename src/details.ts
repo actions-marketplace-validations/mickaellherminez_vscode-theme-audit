@@ -5,6 +5,7 @@
 // `checks[i]` are at `i`, also after applyConfig(), which keeps the order.
 
 import { over, parse } from './color.ts';
+import type { SyntaxContext } from './contexts.ts';
 
 // ----- Colors
 
@@ -52,7 +53,7 @@ export interface TokenRule {
 
 export type ColorSource =
   | KeySource
-  /** The color of a TextMate scope. Without `rule`, no rule of the theme colors it. */
+  /** The color of a TextMate scope, or of a stack of them, outermost first, with spaces between. Without `rule`, no rule of the theme colors it. */
   | { kind: 'token'; scope: string; rule?: TokenRule }
   /** The last rule of `semanticTokenColors` with this selector. */
   | ({ kind: 'semantic'; selector: string } & Written)
@@ -179,8 +180,11 @@ interface Colors {
 }
 
 export type CheckDetails = Measured & (
-  /** A contrast ratio of WCAG 2. */
-  | ({ measure: 'contrast' } & Colors)
+  /**
+   * A contrast ratio of WCAG 2. In general mode, a category of the syntax contexts has `contexts`: each of its contexts
+   * with its ratio, in the order of src/contexts.ts. The check has the lowest one, the first one on a tie.
+   */
+  | ({ measure: 'contrast'; contexts?: ContextValue[] } & Colors)
   /** A CIE76 difference: not a ratio. */
   | ({ measure: 'difference'; metric: 'CIE76' } & Colors)
   /** A font style, given by a TextMate scope or by a semantic rule; `rule` sets the font style of the scope. */
@@ -196,6 +200,26 @@ export interface DistinctionDetails extends Measured, Colors {
    * transparent one, `colors` gives the background where the pair is the closest, the one measured.
    */
   places: readonly string[];
+  /** In general mode, for two syntax categories: each pair of contexts compared, with its smallest difference. */
+  contexts?: ContextPairValue[];
+}
+
+/** A syntax context that a check measures, with its ratio. */
+export interface ContextValue {
+  context: SyntaxContext;
+  value: number;
+}
+
+/** Two syntax contexts in the same language, with their smallest difference, and the colors measured. */
+export interface ContextPairValue {
+  contexts: [SyntaxContext, SyntaxContext];
+  value: number;
+  colors: [string, string];
+}
+
+/** For information: two syntax categories in other roles than their main ones, with colors that no pair compares. */
+export interface OtherRole extends ContextPairValue {
+  pair: [string, string];
 }
 
 /** The details of a ThemeAudit, each list in the order of its results. */
@@ -203,6 +227,8 @@ export interface AuditDetails {
   checks: CheckDetails[];
   distinctions: DistinctionDetails[];
   achromatopsia: DistinctionDetails[];
+  /** In general mode: the other roles of the syntax categories, in each vision and simulation. */
+  otherRoles?: OtherRole[];
 }
 
 /** What identifies an extension in its package.json, as written there. */
@@ -230,6 +256,8 @@ export interface ThemeDetails {
   files: string[];
   /** Absent when the theme cannot be read. */
   audit?: AuditDetails;
+  /** In general mode, the measured languages into which its extension injects grammars (`injectTo`), such as `source.ts`. */
+  injected?: string[];
   /** Why it cannot be read, as in the report, without the folders of this computer: those of a .vsix are temporary. */
   error?: string;
 }

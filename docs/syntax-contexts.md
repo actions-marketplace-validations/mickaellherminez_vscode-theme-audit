@@ -2,7 +2,7 @@
 
 A theme can give a function one color where it is declared and another one where it is called, or color it in some languages only. This page lists what VS Code 1.147.0 gives to common code in TypeScript, JavaScript, Python, Rust and Go: 90 contexts, for the seven syntax categories that must stay distinct.
 
-**The audit does not use this table yet.** Today, it measures each category with one scope ([the checks](checks.md#syntax)). Part 5 of [#68](https://github.com/mickaellherminez/vscode-theme-audit/issues/68) changes that.
+**In general mode, the audit measures the syntax with this table**: each contrast of a category is that of its weakest context, and two categories are compared within one language, on their main role ([the checks](checks.md#syntax)). Strict mode keeps one scope for each category.
 
 No stack of scopes is written by hand. Each one was read in a running VS Code 1.147.0 (commit `8a14f0cc1b`), in its widget *Developer: Inspect Editor Tokens and Scopes*, on the samples of [`test/data/inspect/contexts/`](../test/data/inspect/contexts/), with 5 themes. `scripts/contexts.ts` copies them from this record to `src/contexts.ts` and to this page, which is not edited by hand. [CONTRIBUTING.md](../CONTRIBUTING.md#syntax-contexts) describes how to do it again.
 

@@ -1,0 +1,9 @@
+{
+  "type": "dark",
+  "colors": { "editor.background": "#101010", "editor.foreground": "#eeeeee" },
+  "tokenColors": [
+    { "scope": "keyword, storage", "settings": { "foreground": "#ff8080" } },
+    { "scope": "entity.name.function, meta.function-call.generic", "settings": { "foreground": "#80ff80" } },
+    { "scope": "source.python keyword.control, source.python entity.name.function", "settings": { "foreground": "#c0c0ff" } }
+  ]
+}
