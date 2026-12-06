@@ -1,17 +1,17 @@
-// The references of the golden tests (test/golden.ts): the outputs of the published vscode-theme-audit 0.2.2. The
+// The references of the golden tests (test/golden.ts): the outputs of the published vscode-theme-audit 0.3.0. The
 // script downloads its .tgz from npm, checks its SHA-512 against the integrity that npm published, installs it in a
 // temporary folder with the dependencies of package-lock.json at the time, and runs it with this Node.js.
 //
-//   node scripts/golden.ts                     Run each scenario twice with 0.2.2 (both runs must give the same exit
-//                                              code and bytes), then write test/data/golden/0.2.2/ again
-//   node scripts/golden.ts --check             The same, but compare with the files of test/data/golden/0.2.2/
+//   node scripts/golden.ts                     Run each scenario twice with 0.3.0 (both runs must give the same exit
+//                                              code and bytes), then write test/data/golden/0.3.0/ again
+//   node scripts/golden.ts --check             The same, but compare with the files of test/data/golden/0.3.0/
 //                                              instead of writing them
 //   node scripts/golden.ts --compare <input>... [--out <folder>]
-//                                              Run 0.2.2 and the sources on each input (theme file, extension folder
+//                                              Run 0.3.0 and the sources on each input (theme file, extension folder
 //                                              or .vsix): the text, JSON and Markdown reports in both modes, and the
 //                                              maintainer review in strict mode. Print only whether the sources give
-//                                              the exit code and the bytes of 0.2.2, with what test/golden-rules.ts
-//                                              declares in general mode, as 0.2.2 itself would write it but for the
+//                                              the exit code and the bytes of 0.3.0, with what test/golden-rules.ts
+//                                              declares in general mode, as 0.3.0 itself would write it but for the
 //                                              texts that it declares too, and with the notes that REVIEW_NOTES
 //                                              declares in the review. With --out, write both outputs of each
 //                                              difference into that folder, which must be outside the repository.
@@ -59,7 +59,7 @@ try {
   process.exit(2);
 }
 
-/** Downloads 0.2.2 from npm, checks its integrity, and installs it in a temporary folder: the path of its command. */
+/** Downloads 0.3.0 from npm, checks its integrity, and installs it in a temporary folder: the path of its command. */
 function installReference(folder: string): string {
   const spec = `${REFERENCE.name}@${REFERENCE.version}`;
   // execSync runs a shell, which finds npm on every system (npm.cmd on Windows)
@@ -79,7 +79,7 @@ function installReference(folder: string): string {
   return join(folder, 'node_modules', REFERENCE.name, 'dist', 'cli.js');
 }
 
-/** What 0.2.2 writes for a scenario, run twice: a difference between both runs throws. */
+/** What 0.3.0 writes for a scenario, run twice: a difference between both runs throws. */
 async function reference(cli: string, scenario: Scenario): Promise<Run> {
   const folder = join(ROOT, scenario.cwd);
   const [first, second] = [await run(cli, scenario.args, folder), await run(cli, scenario.args, folder)];
@@ -179,7 +179,7 @@ const VARIANTS: readonly Variant[] = [
   { label: 'strict review', args: ['--strict', '--profile=maintainer'], stdout: 'review' },
 ];
 
-/** An output of the sources, with the version of 0.2.2; undefined when the version is not where the format writes it. */
+/** An output of the sources, with the version of 0.3.0; undefined when the version is not where the format writes it. */
 function converted(result: Run, stdout: Stdout, version: string): string | undefined {
   try {
     return withReferenceVersion(result.stdout, result.stdout === '' ? 'plain' : stdout, version);
@@ -188,7 +188,7 @@ function converted(result: Run, stdout: Stdout, version: string): string | undef
   }
 }
 
-/** The functions of 0.2.2 that write the text and Markdown reports, from the package of npm. */
+/** The functions of 0.3.0 that write the text and Markdown reports, from the package of npm. */
 async function publishedWriters(cli: string): Promise<Writers> {
   const published = await import(pathToFileURL(join(dirname(cli), 'index.js')).href) as { textReport: Writers['text']; markdownReport: Writers['markdown'] };
   return { text: published.textReport, markdown: published.markdownReport };
@@ -203,7 +203,7 @@ async function pathsOf(input: string, temp: string): Promise<PathOf> {
   return (name) => (name.startsWith(prefix) ? join(temp, name.slice(prefix.length)) : resolve(name));
 }
 
-/** How a run compares with what 0.2.2 wrote: the same, the same with the changes that the rules declare, or different. */
+/** How a run compares with what 0.3.0 wrote: the same, the same with the changes that the rules declare, or different. */
 interface Comparison {
   variant: Variant;
   old: Run;

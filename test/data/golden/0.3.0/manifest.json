@@ -1,0 +1,1034 @@
+{
+  "description": "The outputs of the published vscode-theme-audit 0.3.0 for the scenarios of test/golden.ts, written by scripts/golden.ts: the exit code, and for stdout and stderr their size in UTF-8 bytes, their SHA-256 and the file that holds them, unless they are empty. A file whose name ends with .br holds an output over 1000000 bytes, compressed with Brotli. In stderr, <cwd>/ stands for the folder where the command ran.",
+  "reference": {
+    "name": "vscode-theme-audit",
+    "version": "0.3.0",
+    "integrity": "sha512-yTMpqoF+NLLZ6qoV3I3dxK14Ty6K2VbEteSmnQ2zP1nrHLUUAAI5zVkgvcNIxSLL6Zvr83uHCj9HrX0I1gOlUw==",
+    "dependencies": {
+      "jsonc-parser": "3.3.1",
+      "yauzl": "3.4.0",
+      "pend": "1.2.0"
+    }
+  },
+  "environment": {
+    "node": "v24.14.0",
+    "v8": "13.6.233.17-node.41",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "scenarios": {
+    "oracle-text": {
+      "args": [
+        "test/data/oracle-extension"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 28505,
+        "sha256": "6a019fa1ebfe65da7fe0aed061d54e05511f90e884c382f327035a058b03cb49",
+        "file": "oracle-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "oracle-text-strict": {
+      "args": [
+        "test/data/oracle-extension",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 47275,
+        "sha256": "d2c72320fe9e1f8fbde4f6ec5c32a9ab7f3f872c001a83c60a79b073b13e39eb",
+        "file": "oracle-text-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "oracle-json": {
+      "args": [
+        "test/data/oracle-extension",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 694456,
+        "sha256": "ff99886ec31e85946eb8e91a17336f9e99e8ce9736c7284810f579eb7bb3edba",
+        "file": "oracle-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "oracle-json-strict": {
+      "args": [
+        "--strict",
+        "--format",
+        "json",
+        "test/data/oracle-extension"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 153904,
+        "sha256": "34581e7a9e3b7f484730bdb2314b890c3366e0a18c9e366731857119095f4555",
+        "file": "oracle-json-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "oracle-markdown": {
+      "args": [
+        "test/data/oracle-extension",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 41704,
+        "sha256": "0d4950b6e7e916f694f2d487849eadd3e90e4f58d91e1332c80aba0d48b74531",
+        "file": "oracle-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "oracle-markdown-strict": {
+      "args": [
+        "test/data/oracle-extension",
+        "--format",
+        "markdown",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 59990,
+        "sha256": "bda5cf8c3a8a9722190617c72977bfa9d06e9d82bc918f4ff66441bc16c12579",
+        "file": "oracle-markdown-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "365-text": {
+      "args": [
+        "test/data/365"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 25647,
+        "sha256": "ff1872229618ed9b8b2abccfdb7ed82ea32a9a1c410beacd255c032b904d76a0",
+        "file": "365-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "365-text-strict": {
+      "args": [
+        "test/data/365",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 15386,
+        "sha256": "e0a700e95c4f922a81c4a85c99d6f0285ff52b9f0bf532d3b99cded03593a1a1",
+        "file": "365-text-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "365-json": {
+      "args": [
+        "test/data/365",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 9133744,
+        "sha256": "6f1e7d56b77c69763cd53afae74d22a91b26418d2b3cdddb65362d2b1f0b65f4",
+        "file": "365-json.stdout.br"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "365-markdown": {
+      "args": [
+        "test/data/365",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 50573,
+        "sha256": "fe47339241e6537fbcc4e410368c21f436782f04daf5f0cc78e0006d59efdb22",
+        "file": "365-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "365-markdown-strict": {
+      "args": [
+        "test/data/365",
+        "--strict",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 23832,
+        "sha256": "df11c706c5314146a607dc62284584ce901b93eb71fefbeca032ba2375e4a854",
+        "file": "365-markdown-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "variety-json-strict": {
+      "args": [
+        "test/data/golden/fixtures/variety",
+        "--strict",
+        "--format=json"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 259581,
+        "sha256": "9a6e40997b8e91de970ca6997fc6e771d215cb910bc982ab17ebff164b69c877",
+        "file": "variety-json-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "information-text": {
+      "args": [
+        "test/data/365/themes/365-01-hc-light-theme.json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 677,
+        "sha256": "eb071fcb43e926a764027199a02ef45d02824cefcc0e7a14cb84c2723905cf0d",
+        "file": "information-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "information-json": {
+      "args": [
+        "test/data/365/themes/365-01-hc-light-theme.json",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 191242,
+        "sha256": "63d06e0b132956518e39806334ac3796b3b78c999ec327f6bbc29a9c947b6afb",
+        "file": "information-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "information-markdown": {
+      "args": [
+        "test/data/365/themes/365-01-hc-light-theme.json",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 1434,
+        "sha256": "1bd0da482c4a0d4edfdd1600deb92175a1269c6cdce701fc60b3ceea8859287f",
+        "file": "information-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "several-inputs-text": {
+      "args": [
+        "test/data/oracle-extension/themes/hc-dark.json",
+        "test/data/365/themes/365-01-hc-dark-theme.json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 5660,
+        "sha256": "a61b6b5b4c19c42770f47e9480028045eb57135fcd4116a8e0e016de47e8df82",
+        "file": "several-inputs-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "several-inputs-json": {
+      "args": [
+        "test/data/oracle-extension/themes/hc-dark.json",
+        "test/data/365/themes/365-01-hc-dark-theme.json",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 360367,
+        "sha256": "30f1d046c49bd7ce441c41485a1334da790cc7fa1b72542572e77ba1a2789891",
+        "file": "several-inputs-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "several-inputs-markdown": {
+      "args": [
+        "test/data/oracle-extension/themes/hc-dark.json",
+        "test/data/365/themes/365-01-hc-dark-theme.json",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 9010,
+        "sha256": "c9d0a93a0f08aa410674fbaafc80248325d565f721948e4442fa7354f9d7e5ea",
+        "file": "several-inputs-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "exceptions-text": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/exceptions.json",
+        "test/data/oracle-extension"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 29706,
+        "sha256": "1db5f9d758747849f92a5c8b8b09dfa068e203024f9296efd2a2cc9a784b12d0",
+        "file": "exceptions-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "exceptions-text-strict": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/exceptions.json",
+        "test/data/oracle-extension",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 48741,
+        "sha256": "34955e5599a99a13b8539c94537cd27d71d32ae59dbb31c01af4e813473c8106",
+        "file": "exceptions-text-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "exceptions-json": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/exceptions.json",
+        "test/data/oracle-extension",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 697087,
+        "sha256": "16a07040a9f18a04a9870594b2152908d72130730f14af3e8a13684f6ec702a3",
+        "file": "exceptions-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "exceptions-markdown": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/exceptions.json",
+        "test/data/oracle-extension",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 43137,
+        "sha256": "7b95fd296cca4d19038ee46aecb84ad441bde850531261341822eab0fdb87c25",
+        "file": "exceptions-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "renamed-text": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/renamed.json",
+        "test/data/golden/fixtures/modern-ui/themes/dark.json",
+        "test/data/golden/fixtures/modern-ui/themes/hc-dark.json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 15657,
+        "sha256": "85af1a56eaf5b798fdc03ca7b6e74f1a197a3d765c67c32d032a56451ed610ff",
+        "file": "renamed-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "renamed-text-strict": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/renamed.json",
+        "test/data/golden/fixtures/modern-ui/themes/dark.json",
+        "test/data/golden/fixtures/modern-ui/themes/hc-dark.json",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 24379,
+        "sha256": "0da9baaf9d69ce4c810f4544dccc86fc769b4353f9a7fcde2f2dcebbb1318354",
+        "file": "renamed-text-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "renamed-json": {
+      "args": [
+        "--config",
+        "test/data/golden/fixtures/renamed.json",
+        "test/data/golden/fixtures/modern-ui/themes/dark.json",
+        "test/data/golden/fixtures/modern-ui/themes/hc-dark.json",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 356457,
+        "sha256": "5d381c39b1ad113192fb61e65b3aefe3c5d09a16ef7ce168912d43521a5b87b5",
+        "file": "renamed-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "precision-text": {
+      "args": [
+        "--config=test/data/golden/fixtures/precision.json",
+        "test/data/oracle-extension"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 29579,
+        "sha256": "809d3a77aebf2adafc30b065ebc4f1e7365a553d1386a916de9edc8b4d613ea8",
+        "file": "precision-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "precision-markdown": {
+      "args": [
+        "--config=test/data/golden/fixtures/precision.json",
+        "test/data/oracle-extension",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 42689,
+        "sha256": "830f9ac75d494f2ab61c30f80e354acdf5d9110a663c338626fa51ffaef57981",
+        "file": "precision-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "precision-json": {
+      "args": [
+        "--config=test/data/golden/fixtures/precision.json",
+        "test/data/oracle-extension/themes/dark.json",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 176520,
+        "sha256": "e4d8c4172038cda1cc35d745f86f73334378dc2a23a2677813f8f72ccf9cac6b",
+        "file": "precision-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "precision-extension-json": {
+      "args": [
+        "--config=test/data/golden/fixtures/precision.json",
+        "test/data/oracle-extension",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 695610,
+        "sha256": "67b30716b4751cee48fa5f6205d1535d4f6c32e5f973531c34ce75f6861ffd53",
+        "file": "precision-extension-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "surfaces-json": {
+      "args": [
+        "test/data/golden/fixtures/surfaces",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 710509,
+        "sha256": "04bd80db03f185d762c318b53fb2b85527d4fdfedc3aea581ad80720ddfe7af6",
+        "file": "surfaces-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "surfaces-json-strict": {
+      "args": [
+        "test/data/golden/fixtures/surfaces",
+        "--json",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 207377,
+        "sha256": "c182412c5ef2d6f790937bf72fe224214673feb48113900b2456af84bf3d55f6",
+        "file": "surfaces-json-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-text": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 24236,
+        "sha256": "251f2ac4a79287cb20644420c82d6b332f526f644965bf4f1025e6bfe414e728",
+        "file": "modern-ui-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-text-strict": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 45769,
+        "sha256": "adf1e541f13accf3148fb1a0040376b36c73ebe6a6bf0f957fdcebee0bda7df8",
+        "file": "modern-ui-text-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-json": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 705738,
+        "sha256": "5cdf906d4f868036f1ecd9cf9320b79bd3d447510984460dd9f9d6189845b10b",
+        "file": "modern-ui-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "modern-ui-markdown": {
+      "args": [
+        "test/data/golden/fixtures/modern-ui",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 34548,
+        "sha256": "02aa2e3840700be14f017bb09345791dd9212671af1b9a6f1a8b8979731f6c59",
+        "file": "modern-ui-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "syntax-json": {
+      "args": [
+        "test/data/syntax",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 704390,
+        "sha256": "4735b22c85f26ee3fe1d991a704ac4d3a35a3bc1aee79382b50cd6a15db5c14f",
+        "file": "syntax-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "syntax-json-strict": {
+      "args": [
+        "test/data/syntax",
+        "--json",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 159441,
+        "sha256": "c4d5d465fafd401cd1c9efd0bdf0de9d3b93601da545f1e426bc0e909870c1b9",
+        "file": "syntax-json-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "unreadable-theme-text": {
+      "args": [
+        "test/data/golden/fixtures/extension"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 3079,
+        "sha256": "c124355da2ce01148dc7232f70000493aef2e6d00ab095f15fb9c530b9943564",
+        "file": "unreadable-theme-text.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "unreadable-theme-json": {
+      "args": [
+        "test/data/golden/fixtures/extension",
+        "--json"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 179416,
+        "sha256": "b1cdaa06ee5ccdb006478b825fc59dd32b678235c6cbfd04a147db43edbc5117",
+        "file": "unreadable-theme-json.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "unreadable-theme-markdown": {
+      "args": [
+        "test/data/golden/fixtures/extension",
+        "--format=markdown"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 4811,
+        "sha256": "20216d737e3d3ae4df6a016dfed7e828159c1b995c1f2acfbf0a577a0dd76643",
+        "file": "unreadable-theme-markdown.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "oracle-review-strict": {
+      "args": [
+        "test/data/oracle-extension",
+        "--strict",
+        "--profile",
+        "maintainer"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 51277,
+        "sha256": "63116d42cbe88bcd7339fd3eb2d9b5f1b9cb4786cda6a31ef97a1c4eb205c3ef",
+        "file": "oracle-review-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "surfaces-review-strict": {
+      "args": [
+        "test/data/golden/fixtures/surfaces",
+        "--strict",
+        "--profile=maintainer"
+      ],
+      "cwd": ".",
+      "exitCode": 1,
+      "stdout": {
+        "bytes": 65323,
+        "sha256": "a99bf9bba7d1e43b542ac0e49a394e36d0c11378d8e006965d1c5a2eff772286",
+        "file": "surfaces-review-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "365-review-strict": {
+      "args": [
+        "test/data/365",
+        "--profile=maintainer",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 190844,
+        "sha256": "c8fb809699a3be4e54071dd911d419a3436f40fdc76ec8b503e5f999303e5e0e",
+        "file": "365-review-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "variety-review-strict": {
+      "args": [
+        "--profile",
+        "maintainer",
+        "test/data/golden/fixtures/variety",
+        "--strict"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 13927,
+        "sha256": "2bd08c988072c5a329b2316dfc6456ec37895a64a370408bb879fd39c526ca5f",
+        "file": "variety-review-strict.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "missing-input": {
+      "args": [
+        "missing"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 58,
+        "sha256": "3affab8bbd922c5960654c67533d12c59319a2e5a9ace5b30fa1497d978f1a8d",
+        "file": "missing-input.stderr"
+      }
+    },
+    "missing-config": {
+      "args": [
+        "--config",
+        "missing.json",
+        "test/data/oracle-extension"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 67,
+        "sha256": "ef5ee45f1b0604abd90023c0da89d0da824b20d2e21104869237ae1f9382141e",
+        "file": "missing-config.stderr"
+      }
+    },
+    "invalid-config": {
+      "args": [
+        "--config",
+        "invalid-config.json",
+        "../../oracle-extension"
+      ],
+      "cwd": "test/data/golden/fixtures",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 125,
+        "sha256": "b23a6393da4d6494477cc76357335bf7be6ff44d74fc2d5e774ef5b5cc0f7a87",
+        "file": "invalid-config.stderr"
+      }
+    },
+    "no-themes": {
+      "args": [
+        "."
+      ],
+      "cwd": "test/data/golden/fixtures/no-themes",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 105,
+        "sha256": "5cea989ccd0aee1db4fc1834c6cf1f3e6b932b7ef416ef07227f5a696436d768",
+        "file": "no-themes.stderr"
+      }
+    },
+    "no-input": {
+      "args": [],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1917,
+        "sha256": "9524ef82afd4e25f4295b4677216c6336d18d6060310f260d2f3f5cd9b6e58c0",
+        "file": "no-input.stderr"
+      }
+    },
+    "unknown-option": {
+      "args": [
+        "--colors",
+        "test/data/365"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1943,
+        "sha256": "16b1e253374f1b67217be98b76a2aa8e15c78e8ec9b40087690a5b287b3bf317",
+        "file": "unknown-option.stderr"
+      }
+    },
+    "unknown-format": {
+      "args": [
+        "--format=html",
+        "test/data/365"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1946,
+        "sha256": "0b4dcb029436d1b889e77db49e698620e63e22fa3fbf1838eea2554b6bd6a1b0",
+        "file": "unknown-format.stderr"
+      }
+    },
+    "conflicting-formats": {
+      "args": [
+        "--json",
+        "--format=markdown",
+        "test/data/365"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1964,
+        "sha256": "52bc1f89355a5aec56c9bc087d8b924b41b67aba6873280d56641fa197ef7c05",
+        "file": "conflicting-formats.stderr"
+      }
+    },
+    "format-without-value": {
+      "args": [
+        "test/data/365",
+        "--format"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1956,
+        "sha256": "b2c5535e9e4e03dba02259af2d55e554fcd3fe5eed09bd5ab7e07dcdf84d5c51",
+        "file": "format-without-value.stderr"
+      }
+    },
+    "config-without-file": {
+      "args": [
+        "test/data/365",
+        "--config"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1940,
+        "sha256": "812f88af508c6e97fcfb993f87910d13791bd4bfc6f11836b636233bccfc6ddd",
+        "file": "config-without-file.stderr"
+      }
+    },
+    "config-twice": {
+      "args": [
+        "--config",
+        "a.json",
+        "--config=b.json",
+        "test/data/365"
+      ],
+      "cwd": ".",
+      "exitCode": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1942,
+        "sha256": "b2b76d67bdd103a391326570e4d3d18a405f3db9012c7e8c3bbf5e2774eb9e40",
+        "file": "config-twice.stderr"
+      }
+    },
+    "help": {
+      "args": [
+        "--help"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 1917,
+        "sha256": "9524ef82afd4e25f4295b4677216c6336d18d6060310f260d2f3f5cd9b6e58c0",
+        "file": "help.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "help-after-unknown-option": {
+      "args": [
+        "--colors",
+        "-h"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 1917,
+        "sha256": "9524ef82afd4e25f4295b4677216c6336d18d6060310f260d2f3f5cd9b6e58c0",
+        "file": "help-after-unknown-option.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "version": {
+      "args": [
+        "--version"
+      ],
+      "cwd": ".",
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 6,
+        "sha256": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0",
+        "file": "version.stdout"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  }
+}

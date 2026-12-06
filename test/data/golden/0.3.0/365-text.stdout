@@ -1,0 +1,315 @@
+vscode-theme-audit 0.3.0, colors of VS Code 1.147.0
+
+365 01-January Light (vs): test/data/365/themes/365-01-light-theme.json
+  FAIL     Command center: text: #577186 on #B9D5F0  3.37 < 4.5
+  CONFUSED number / variable (#733101 / #733101): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 13 of 21 syntax pairs under 7 (information)
+
+365 01-January High Contrast (hc-black): test/data/365/themes/365-01-hc-dark-theme.json
+  FAIL     Command center: text: #8F9AA3 on #010F1A  6.75 < 7
+  CONFUSED number / variable (#FCB74E / #FCB74E): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 11 of 21 syntax pairs under 7 (information)
+
+365 01-January High Contrast Light (hc-light): test/data/365/themes/365-01-hc-light-theme.json
+  CONFUSED number / variable (#7D3408 / #7D3408): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 13 of 21 syntax pairs under 7 (information)
+
+365 01-January Dark (vs-dark): test/data/365/themes/365-01-dark-theme.json
+  CONFUSED number / variable (#F7AD2F / #F7AD2F): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 02-February High Contrast (hc-black): test/data/365/themes/365-02-hc-dark-theme.json
+  FAIL     Command center: text: #9C96A3 on #110A18  6.76 < 7
+  CONFUSED number / variable (#87ED98 / #87ED98): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 02-February High Contrast Light (hc-light): test/data/365/themes/365-02-hc-light-theme.json
+  CONFUSED number / variable (#215330 / #215330): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 02-February Light (vs): test/data/365/themes/365-02-light-theme.json
+  FAIL     Command center: text: #776F81 on #E2DAEB  3.53 < 4.5
+  CONFUSED number / variable (#305C30 / #305C30): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 11 of 21 syntax pairs under 7 (information)
+
+365 02-February Dark (vs-dark): test/data/365/themes/365-02-dark-theme.json
+  CONFUSED number / variable (#2FF07E / #2FF07E): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 10 of 21 syntax pairs under 7 (information)
+
+365 03-March High Contrast (hc-black): test/data/365/themes/365-03-hc-dark-theme.json
+  FAIL     Command center: text: #99988A on #0D0C00  6.74 < 7
+  CONFUSED number / variable (#FF7CBA / #FF7CBA): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 03-March High Contrast Light (hc-light): test/data/365/themes/365-03-hc-light-theme.json
+  CONFUSED number / variable (#5F0136 / #5F0136): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 03-March Light (vs): test/data/365/themes/365-03-light-theme.json
+  FAIL     Command center: text: #70785C on #DDE6C1  3.57 < 4.5
+  CONFUSED number / variable (#8B0432 / #8B0432): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 03-March Dark (vs-dark): test/data/365/themes/365-03-dark-theme.json
+  CONFUSED number / variable (#FD73B6 / #FD73B6): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 04-April High Contrast (hc-black): test/data/365/themes/365-04-hc-dark-theme.json
+  FAIL     Command center: text: #889DA0 on #001316  6.68 < 7
+  CONFUSED number / variable (#F6BF1E / #F6BF1E): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 04-April High Contrast Light (hc-light): test/data/365/themes/365-04-hc-light-theme.json
+  CONFUSED number / variable (#604800 / #604800): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 10 of 21 syntax pairs under 7 (information)
+
+365 04-April Light (vs): test/data/365/themes/365-04-light-theme.json
+  FAIL     Command center: text: #477780 on #A8E2EE  3.50 < 4.5
+  CONFUSED number / variable (#72630F / #72630F): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 04-April Dark (vs-dark): test/data/365/themes/365-04-dark-theme.json
+  CONFUSED number / variable (#D4CB29 / #D4CB29): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 05-May High Contrast (hc-black): test/data/365/themes/365-05-hc-dark-theme.json
+  FAIL     Command center: text: #8E9D91 on #051208  6.73 < 7
+  CONFUSED number / variable (#63B6CC / #63B6CC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 10 of 21 syntax pairs under 7 (information)
+
+365 05-May High Contrast Light (hc-light): test/data/365/themes/365-05-hc-light-theme.json
+  CONFUSED number / variable (#003753 / #003753): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 11 of 21 syntax pairs under 7 (information)
+
+365 05-May Light (vs): test/data/365/themes/365-05-light-theme.json
+  FAIL     Command center: text: #607666 on #C8E0CD  3.50 < 4.5
+  CONFUSED number / variable (#0A6C94 / #0A6C94): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 10 of 21 syntax pairs under 7 (information)
+
+365 05-May Dark (vs-dark): test/data/365/themes/365-05-dark-theme.json
+  CONFUSED number / variable (#57A3CC / #57A3CC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 8 of 21 syntax pairs under 7 (information)
+
+365 06-June High Contrast (hc-black): test/data/365/themes/365-06-hc-dark-theme.json
+  FAIL     Command center: text: #8B999F on #020B0E  6.77 < 7
+  CONFUSED number / variable (#FE8525 / #FE8525): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 06-June High Contrast Light (hc-light): test/data/365/themes/365-06-hc-light-theme.json
+  CONFUSED number / variable (#9E0C00 / #9E0C00): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 06-June Light (vs): test/data/365/themes/365-06-light-theme.json
+  FAIL     Command center: text: #567781 on #CBE2EB  3.59 < 4.5
+  CONFUSED number / variable (#821900 / #821900): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 06-June Dark (vs-dark): test/data/365/themes/365-06-dark-theme.json
+  CONFUSED number / variable (#EEBD8E / #EEBD8E): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 15 of 21 syntax pairs under 7 (information)
+
+365 07-July High Contrast (hc-black): test/data/365/themes/365-07-hc-dark-theme.json
+  FAIL     Command center: text: #8CA29D on #011915  6.75 < 7
+  CONFUSED number / variable (#7BAFFF / #7BAFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 10 of 21 syntax pairs under 7 (information)
+
+365 07-July High Contrast Light (hc-light): test/data/365/themes/365-07-hc-light-theme.json
+  CONFUSED number / variable (#0F306A / #0F306A): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 11 of 21 syntax pairs under 7 (information)
+
+365 07-July Light (vs): test/data/365/themes/365-07-light-theme.json
+  FAIL     Command center: text: #4E7972 on #AEE6DC  3.52 < 4.5
+  CONFUSED number / variable (#00459A / #00459A): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 07-July Dark (vs-dark): test/data/365/themes/365-07-dark-theme.json
+  CONFUSED number / variable (#8299F5 / #8299F5): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 08-August High Contrast (hc-black): test/data/365/themes/365-08-hc-dark-theme.json
+  FAIL     Command center: text: #A4998A on #1B1100  6.66 < 7
+  CONFUSED number / variable (#F98E6E / #F98E6E): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 08-August High Contrast Light (hc-light): test/data/365/themes/365-08-hc-light-theme.json
+  CONFUSED number / variable (#A20E04 / #A20E04): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 08-August Light (vs): test/data/365/themes/365-08-light-theme.json
+  FAIL     Command center: text: #7D7057 on #EBD9B6  3.50 < 4.5
+  CONFUSED number / variable (#C3173F / #C3173F): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 10 of 21 syntax pairs under 7 (information)
+
+365 08-August Dark (vs-dark): test/data/365/themes/365-08-dark-theme.json
+  CONFUSED number / variable (#F98E79 / #F98E79): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 09-September Light (vs): test/data/365/themes/365-09-light-theme.json
+  FAIL     Command center: text: #846774 on #EFCBDB  3.41 < 4.5
+  CONFUSED number / variable (#2F4C04 / #2F4C04): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 09-September Dark (vs-dark): test/data/365/themes/365-09-dark-theme.json
+  CONFUSED number / variable (#CBB80B / #CBB80B): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 15 of 21 syntax pairs under 7 (information)
+
+365 09-September High Contrast (hc-black): test/data/365/themes/365-09-hc-dark-theme.json
+  FAIL     Command center: text: #A1939A on #15050E  6.75 < 7
+  CONFUSED number / variable (#8BB703 / #8BB703): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 09-September High Contrast Light (hc-light): test/data/365/themes/365-09-hc-light-theme.json
+  CONFUSED number / variable (#39492A / #39492A): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 10-October Light (vs): test/data/365/themes/365-10-light-theme.json
+  FAIL     Command center: text: #836A5E on #EED0C2  3.45 < 4.5
+  CONFUSED number / variable (#5F4103 / #5F4103): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 10-October Dark (vs-dark): test/data/365/themes/365-10-dark-theme.json
+  CONFUSED number / variable (#F5CF2B / #F5CF2B): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 5 of 21 syntax pairs under 7 (information)
+
+365 10-October High Contrast (hc-black): test/data/365/themes/365-10-hc-dark-theme.json
+  FAIL     Command center: text: #A1948F on #160600  6.74 < 7
+  CONFUSED number / variable (#F2BC1A / #F2BC1A): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 10-October High Contrast Light (hc-light): test/data/365/themes/365-10-hc-light-theme.json
+  CONFUSED number / variable (#634300 / #634300): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 12 of 21 syntax pairs under 7 (information)
+
+365 11-November Light (vs): test/data/365/themes/365-11-light-theme.json
+  FAIL     Command center: text: #776D62 on #D8D4D0  3.43 < 4.5
+  CONFUSED number / variable (#791448 / #791448): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 10 of 21 syntax pairs under 7 (information)
+
+365 11-November Dark (vs-dark): test/data/365/themes/365-11-dark-theme.json
+  CONFUSED number / variable (#F4A9E2 / #F4A9E2): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 15 of 21 syntax pairs under 7 (information)
+
+365 11-November High Contrast (hc-black): test/data/365/themes/365-11-hc-dark-theme.json
+  FAIL     Command center: text: #A09791 on #110D0B  6.75 < 7
+  CONFUSED number / variable (#E38DC4 / #E38DC4): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 13 of 21 syntax pairs under 7 (information)
+
+365 11-November High Contrast Light (hc-light): test/data/365/themes/365-11-hc-light-theme.json
+  CONFUSED number / variable (#4B0427 / #4B0427): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 14 of 21 syntax pairs under 7 (information)
+
+365 12-December Light (vs): test/data/365/themes/365-12-light-theme.json
+  FAIL     Command center: text: #6C6B85 on #CFCDF0  3.34 < 4.5
+  CONFUSED number / variable (#73008B / #73008B): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  289 checks: 288 pass, 1 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 12-December Dark (vs-dark): test/data/365/themes/365-12-dark-theme.json
+  CONFUSED number / variable (#D16FF5 / #D16FF5): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  290 checks: 290 pass, 0 fail
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+365 12-December High Contrast (hc-black): test/data/365/themes/365-12-hc-dark-theme.json
+  FAIL     Command center: text: #999AA3 on #111218  6.68 < 7
+  CONFUSED number / variable (#F18FFB / #F18FFB): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  291 checks: 289 pass, 1 fail, 1 text that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 16 of 21 syntax pairs under 7 (information)
+
+365 12-December High Contrast Light (hc-light): test/data/365/themes/365-12-hc-light-theme.json
+  CONFUSED number / variable (#541585 / #541585): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 293 pass, 0 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 11 of 21 syntax pairs under 7 (information)
+
+48 themes: 48 with failures, 216 failures (24 failed checks, 192 pair–vision results under the minimum)

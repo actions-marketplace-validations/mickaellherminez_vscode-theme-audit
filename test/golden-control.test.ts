@@ -15,19 +15,22 @@ import { auditPaths, textReport } from '../src/report.ts';
 import type { Report, ThemeReport } from '../src/report.ts';
 import { loadTheme } from '../src/theme.ts';
 import type { UiTheme } from '../src/theme.ts';
-import { drawn, expectedOutput, expectedReport, reportDifferences, syntaxField, unusedRules, unusedTextChanges } from './golden-control.ts';
+import { drawn, expectedOutput as computeOutput, expectedReport, reportDifferences, syntaxField, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected, Writers } from './golden-control.ts';
-import { RULES, SYNTAX_CHANGES } from './golden-rules.ts';
+import { LEGACY_RULES as RULES, LEGACY_SYNTAX_CHANGES as SYNTAX_CHANGES, LEGACY_TEXT_CHANGES } from './golden-0.2.2.ts';
 import type { Measure, Rule, TextChange } from './golden-rules.ts';
 import { ROOT, compareOutput, readManifest, run, storedText } from './golden.ts';
 
-const manifest = readManifest();
+// The hand-computed mutations below use the retained 0.2.2 fixture, independently of the active reference.
+const LEGACY = join(ROOT, 'test', 'data', 'golden', '0.2.2');
+const manifest = readManifest(LEGACY);
+const expectedOutput: typeof computeOutput = (expected, format, output, options) => computeOutput(expected, format, output, { changes: LEGACY_TEXT_CHANGES, ...options });
 
 /** What the reference wrote on stdout for a scenario. */
 function output(name: string): string {
   const entry = manifest.scenarios[name];
   assert.ok(entry, name);
-  return storedText(entry.stdout);
+  return storedText(entry.stdout, LEGACY);
 }
 
 const expect = (json: string, rules: readonly Rule[]) => expectedReport(json, rules, (name) => resolve(ROOT, name));
@@ -700,6 +703,11 @@ describe('a text of the reports changes on purpose, and is declared by itself', 
     const never = { ...change, about: () => false };
     assert.deepEqual(unusedTextChanges([change, never], [expect(oracle, []), expected]), [never]);
     assert.deepEqual(unusedTextChanges([change], [expect(oracle, [CURSOR])]), [change]);
+  });
+
+  test('a text change already represented by the reference is not used', () => {
+    const recorded = expect(`${JSON.stringify(expected.report, null, 2)}\n`, []);
+    assert.deepEqual(unusedTextChanges([change], [recorded]), [change]);
   });
 });
 

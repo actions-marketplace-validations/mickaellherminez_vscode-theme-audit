@@ -5,13 +5,7 @@ export interface ReviewReplacement {
   after: string;
 }
 
-export const REVIEW_REPLACEMENTS: readonly ReviewReplacement[] = [
-  {
-    why: 'Part 7 (#77, Refs #68): state the editor-background approximation for transparent status bar item backgrounds',
-    before: '- **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.',
-    after: '- **Transparent colors** are composed over the background chosen by each check. This can be an approximation: transparent status bar item backgrounds are composed over `editor.background`, rather than the status bar. A highlighted line, a selection or a moved view can put another color behind them.',
-  },
-];
+export const REVIEW_REPLACEMENTS: readonly ReviewReplacement[] = [];
 
 /** Replace one complete line, exactly once. An empty stdout is a fatal error, without a review. */
 export function withReviewReplacements(review: string, replacements: readonly ReviewReplacement[] = REVIEW_REPLACEMENTS): string {
@@ -30,7 +24,7 @@ export function withReviewReplacements(review: string, replacements: readonly Re
 }
 
 // Declared additions to the strict maintainer review. Validate their entire contents against the complete contrast
-// tables before removing them; the rest must still match 0.2.2 byte for byte. This control reads Markdown, never the
+// tables before removing them; the rest must still match the active reference byte for byte. This control reads Markdown, never the
 // engine or the functions that write the additions.
 
 export interface ReviewAddition {
@@ -38,9 +32,7 @@ export interface ReviewAddition {
   why: string;
 }
 
-export const REVIEW_ADDITIONS: readonly ReviewAddition[] = [
-  { kind: 'where-to-start', why: 'Part 6 (#76, Refs #68): list failed contrasts with identical composed colors, then link to the existing shared sources' },
-];
+export const REVIEW_ADDITIONS: readonly ReviewAddition[] = [];
 
 function require(condition: unknown, why: string): asserts condition {
   if (!condition) throw new Error(`Where to start: ${why}`);
