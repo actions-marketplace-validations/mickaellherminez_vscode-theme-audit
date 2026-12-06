@@ -90,6 +90,8 @@ It can be long, up to more than 1 MB for an extension with many themes: attach t
 
 ## Getting the same review again
 
+For an unpublished release candidate, version-pinned npm commands and documentation links become usable after that version and its tag are published. Before then, keep and run its source commit.
+
 In a review written by a published version, the links to the method of the audit go to the documentation of that version, not to the latest one. The last part gives its commands, with the version of vscode-theme-audit, the options, and the configuration given with `--config`. A configuration in the extension needs no option. Replace `path/to` with the folder of the files. When two inputs have the same name, each has its own folder in the commands, such as `path/to/input-1`.
 
 | What was audited | In the command | What identifies it |

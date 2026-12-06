@@ -12,9 +12,9 @@
 
 Accessibility audit for Visual Studio Code color themes, for theme authors and their CI: WCAG contrast of the text and the code, and color pairs that must stay distinct with color blindness simulations.
 
-> **Status: early releases (0.2).** Version 0.2.0 added `.vsix` and Eclipse Open VSX™ inputs, configuration, Markdown reports and a GitHub Action; version 0.2.1 makes the counts and the measures of the reports exact, and measures transparent colors to tell apart as they show; version 0.2.2 adds an accessibility review for theme maintainers, `--profile maintainer` ([milestones](https://github.com/mickaellherminez/vscode-theme-audit/milestones)).
+> **Status: early releases (0.3).** Version 0.3.0 updates general mode for the Modern UI and syntax contexts of VS Code 1.147.0, and makes maintainer reviews easier to read. A CI that passed with 0.2.2 can fail: read the [CHANGELOG](CHANGELOG.md). Strict mode keeps its previous measures.
 
-These documents describe the `main` branch. The latest version on npm is **0.2.2**, described by [its own documents](https://github.com/mickaellherminez/vscode-theme-audit/tree/v0.2.2#readme); the [CHANGELOG](CHANGELOG.md) lists what has changed since, under `Unreleased`, such as the colors and backgrounds that several checks measure. To try those changes before the next release, run the [sources](#from-the-sources): until then, their reports give the number 0.2.2 too. The action workflows in this repository demonstrate its GitHub Action independently of npm publication.
+These documents describe **0.3.0**. Its publication is a separate step: check [its npm version page](https://www.npmjs.com/package/vscode-theme-audit/v/0.3.0) before using the commands pinned to it. Until it is available, run the [sources](#from-the-sources), which report version 0.3.0. Version **0.2.2** and [its documents](https://github.com/mickaellherminez/vscode-theme-audit/tree/v0.2.2#readme) keep the previous checks. The action can run from a reviewed public commit independently of npm publication.
 
 ## Where it comes from
 
@@ -24,10 +24,10 @@ The themes of the Visual Studio Marketplace and of [Eclipse Open VSX™](https:/
 
 ## Quick start
 
-Node.js 22.18 or later. From the folder of your theme extension (the one with its `package.json`):
+Node.js 22.18 or later. Once 0.3.0 is available on npm, from the folder of your theme extension (the one with its `package.json`):
 
 ```sh
-npx vscode-theme-audit .
+npx vscode-theme-audit@0.3.0 .
 ```
 
 The command reads every theme that the `package.json` declares (`contributes.themes`), measures it as VS Code shows it, prints a report, and exits with `0` when every check passes, `1` when one fails.
@@ -110,7 +110,7 @@ Outside strict mode, a color that the audit cannot resolve (neither the theme no
 The text report starts with the version of the package and of VS Code whose colors it uses. Then, for each theme, its name, its type and its file, followed by one line per problem. This is an excerpt of the report of a test theme of this repository (`test/data/oracle-extension/themes/dark.json`), which sets few colors:
 
 ```text
-vscode-theme-audit 0.2.2, colors of VS Code 1.147.0
+vscode-theme-audit 0.3.0, colors of VS Code 1.147.0
 
 Oracle Dark (vs-dark): test/data/oracle-extension/themes/dark.json
   FAIL     Line numbers: #858585 on #1B2230  4.32 < 4.5
@@ -149,7 +149,7 @@ To fix a failure, change the color named in the line: a check named `foreground 
 ```jsonc
 {
   "format": 1,                                   // the version of this format
-  "tool": { "name": "vscode-theme-audit", "version": "0.2.2" },
+  "tool": { "name": "vscode-theme-audit", "version": "0.3.0" },
   "vscode": { "version": "1.147.0", "commit": "8a14f0cc1b08d531eb83255ea3764ae22aa932b5" },
   "strict": false,
   "minimumDeltaE2000": 7,
@@ -230,7 +230,7 @@ The [public action test](.github/workflows/action-public.yml) uses that exact SH
 
 ### The published command
 
-A job for version 0.2.2 of npm, auditing the themes on each push and pull request and keeping the JSON report as an artifact:
+After npm serves version 0.3.0, a job auditing the themes on each push and pull request and keeping the JSON report as an artifact:
 
 ```yaml
 name: Theme audit
@@ -243,8 +243,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npx --yes vscode-theme-audit@0.2.2 .
-      - run: npx --yes vscode-theme-audit@0.2.2 . --json > theme-audit.json
+      - run: npx --yes vscode-theme-audit@0.3.0 .
+      - run: npx --yes vscode-theme-audit@0.3.0 . --json > theme-audit.json
         if: always()
       - uses: actions/upload-artifact@v7
         if: always()
@@ -253,7 +253,7 @@ jobs:
           path: theme-audit.json
 ```
 
-The first step fails the job when a check fails (exit code `1`) or a theme cannot be read (`2`). Give a fixed version (`@0.2.2`), so that a new release of the package, with new checks or the colors of a newer VS Code, does not change the result of a commit. With the package in `devDependencies`, `npm ci` then `npx vscode-theme-audit .` uses the version of `package-lock.json`.
+The first step fails the job when a check fails (exit code `1`) or a theme cannot be read (`2`). Give a fixed version (`@0.3.0`), so that a new release of the package, with new checks or the colors of a newer VS Code, does not change the result of a commit. With the package in `devDependencies`, `npm ci` then `npx vscode-theme-audit .` uses the version of `package-lock.json`.
 
 ## Configuration
 
