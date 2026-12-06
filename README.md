@@ -317,7 +317,7 @@ There will be no score, ranking or badge before a pilot with theme authors.
 
 `--strict` applies the rules of 365 Day & Night, stricter than WCAG AA and meant for that project:
 
-- every color that a check uses must be set by the theme: a missing one is a failure, and the defaults of VS Code do not count;
+- colors must be set by the theme: a missing one is a failure. A few checks still use the defaults of VS Code, for inline chat, notebooks, the Command Center and agent sessions ([details](docs/checks.md#differences-between-the-two-modes));
 - the main text (editor, terminal, side bar, notebook cells) needs 7:1, and the terminal is measured with the colors of the theme, without the minimum contrast of VS Code;
 - several checks keep the color, the background or the minimum of the audit of 365 Day & Night, where general mode follows what VS Code shows: the find matches, the gutter, the debug console, the parts that the Modern UI shows with other colors (tabs, panel and section titles, Activity Bar, Command Center), the Git colors on the selection of a list, the selections on a transparent part of the window, and one scope for each syntax category, without its contexts ([each difference](docs/checks.md#differences-between-the-two-modes));
 - the styles of WCAG 1.4.1 are failures;
@@ -335,7 +335,7 @@ A theme almost never sets all the workbench colors. For a key it leaves out, VS 
 | `derived` | VS Code computes it from other keys, which are listed |
 | `none` | VS Code has no value for this key: its default is empty |
 
-For a theme of any author, a missing key is information, not a failure. The strict mode keeps the rule of 365 Day & Night, where every key that a check uses must be set by the theme. The colors that the extension of the theme contributes (`contributes.colors`) have their defaults too.
+For a theme of any author, a missing key is information, not a failure. Strict mode expects the theme to set these keys, with [a few documented exceptions](docs/checks.md#differences-between-the-two-modes). The colors that the extension of the theme contributes (`contributes.colors`) have their defaults too.
 
 The maintainer review explains these sources. The other command reports do not give each workbench color's origin; the API does (see below).
 
