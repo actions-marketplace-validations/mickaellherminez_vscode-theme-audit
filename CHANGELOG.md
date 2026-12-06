@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed
+
+- Golden tests now use the published 0.3.0 outputs; previous control fixtures are retained.
+
 ## [0.3.0] - 2026-12-06
 
 ### Upgrade notes

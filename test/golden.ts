@@ -1,8 +1,8 @@
 // The golden tests: what the command writes for a set of scenarios, compared byte for byte with what the published
-// vscode-theme-audit 0.2.2 wrote for them, so that a change of the code cannot change a public behavior of 0.2.2
+// vscode-theme-audit 0.3.0 wrote for them, so that a change of the code cannot change a public behavior of 0.3.0
 // unnoticed: the text, JSON and Markdown reports, the maintainer review in strict mode, the exit codes, and the
 // messages on stderr. `test/golden.test.ts` runs the scenarios with the sources; `scripts/golden.ts` writes the
-// references again from npm, and compares the sources with 0.2.2 on other inputs, such as a private corpus.
+// references again from npm, and compares the sources with 0.3.0 on other inputs, such as a private corpus.
 //
 // A change made on purpose is declared, and nothing else may change: in the reports of general mode, the results that the
 // rules of test/golden-rules.ts name (test/golden-control.ts computes the report expected), and the texts of its
@@ -14,7 +14,7 @@
 // Two differences are replaced, each where it is checked: the version of the tool, at the places where each format
 // writes it, and the folder where the command runs, at the start of the absolute paths of stderr. A third one is
 // measured, outside the environment where the reference ran: the measures of the JSON report may differ in their last
-// digits, as those of 0.2.2 itself do from one version of Node.js to another (MEASURE_TOLERANCE).
+// digits, as those of the published 0.2.2 do from one version of Node.js to another (MEASURE_TOLERANCE).
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -23,15 +23,13 @@ import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
 
-import { REVIEW_REPLACEMENTS } from './golden-review.ts';
-
 /** The release that the references come from, as npm publishes it, and the dependencies it runs with. */
 export const REFERENCE = {
   name: 'vscode-theme-audit',
-  version: '0.2.2',
+  version: '0.3.0',
   /** `dist.integrity` of the package on npm: the SHA-512 of its .tgz. */
-  integrity: 'sha512-Q3htSYZu2ZU25hG6PW7dSsMEcfEHBt5d9Qt9VWkFujKEuHNmA0MfqO70B0yfMRjRNxj6EvxMvha2vvNoIZ0o/g==',
-  /** The versions of package-lock.json when 0.2.2 was published, so that only the code of the package differs. */
+  integrity: 'sha512-yTMpqoF+NLLZ6qoV3I3dxK14Ty6K2VbEteSmnQ2zP1nrHLUUAAI5zVkgvcNIxSLL6Zvr83uHCj9HrX0I1gOlUw==',
+  /** The versions of package-lock.json when 0.3.0 was published, so that only the code of the package differs. */
   dependencies: { 'jsonc-parser': '3.3.1', yauzl: '3.4.0', pend: '1.2.0' },
 } as const;
 
@@ -80,19 +78,19 @@ export const SCENARIOS: readonly Scenario[] = [
   scenario('oracle-json-strict', ['--strict', '--format', 'json', ORACLE], 'json', 1),
   scenario('oracle-markdown', [ORACLE, '--format=markdown'], 'markdown', 1),
   scenario('oracle-markdown-strict', [ORACLE, '--format', 'markdown', '--strict'], 'markdown', 1),
-  // The 48 themes of 365 Day & Night pass in both modes: exit code 0. Strict mode adds the variety of each theme type.
+  // The 48 themes of 365 Day & Night fail in general mode: exit code 1. Strict mode passes and adds variety.
   // Their JSON report is over 6 MB, and stored compressed. In strict mode, two of their dark themes, copied as an
   // extension of their own, give the variety in a JSON report that passes.
-  scenario('365-text', [DAY_NIGHT], 'text', 0),
+  scenario('365-text', [DAY_NIGHT], 'text', 1),
   scenario('365-text-strict', [DAY_NIGHT, '--strict'], 'text', 0),
-  scenario('365-json', [DAY_NIGHT, '--json'], 'json', 0),
-  scenario('365-markdown', [DAY_NIGHT, '--format=markdown'], 'markdown', 0),
+  scenario('365-json', [DAY_NIGHT, '--json'], 'json', 1),
+  scenario('365-markdown', [DAY_NIGHT, '--format=markdown'], 'markdown', 1),
   scenario('365-markdown-strict', [DAY_NIGHT, '--strict', '--format=markdown'], 'markdown', 0),
   scenario('variety-json-strict', [`${FIXTURES}/variety`, '--strict', '--format=json'], 'json', 0),
-  // One of its high contrast themes: the only results below their minimum are given for information, so it passes
-  scenario('information-text', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`], 'text', 0),
-  scenario('information-json', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`, '--json'], 'json', 0),
-  scenario('information-markdown', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`, '--format=markdown'], 'markdown', 0),
+  // One high contrast theme: dimmed contrasts are information, but syntax pairs fail in general mode
+  scenario('information-text', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`], 'text', 1),
+  scenario('information-json', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`, '--json'], 'json', 1),
+  scenario('information-markdown', [`${DAY_NIGHT}/themes/365-01-hc-light-theme.json`, '--format=markdown'], 'markdown', 1),
   // Theme files of two extensions in one command
   scenario('several-inputs-text', [`${ORACLE}/themes/hc-dark.json`, `${DAY_NIGHT}/themes/365-01-hc-dark-theme.json`], 'text', 1),
   scenario('several-inputs-json', [`${ORACLE}/themes/hc-dark.json`, `${DAY_NIGHT}/themes/365-01-hc-dark-theme.json`, '--json'], 'json', 1),
@@ -192,24 +190,7 @@ export interface IntendedChange {
   scenarios: readonly string[];
 }
 
-/** The review says what else has the color of the two checks below, in both modes: general mode has no scenario. */
-const STANDARD_OUTPUT = 'part 2, standard output of a debugged program (#68): it has the class info, so the color debugConsole.infoForeground (debugSession.ts, replViewer.ts)';
-
-export const INTENDED_CHANGES: readonly IntendedChange[] = [
-  ...REVIEW_REPLACEMENTS.map((change) => ({ ...change, scenarios: SCENARIOS.filter(({ stdout }) => stdout === 'review').map(({ name }) => name) })),
-  {
-    why: STANDARD_OUTPUT,
-    before: '| `Debug console: infoForeground`<br>Debug: **4.03:1**, minimum 4.5:1<br>WCAG 1.4.3 |',
-    after: '| `Debug console: infoForeground`<br>Debug: **4.03:1**, minimum 4.5:1<br>WCAG 1.4.3<br>The standard output of a debugged program has this color too. |',
-    scenarios: ['surfaces-review-strict'],
-  },
-  {
-    why: STANDARD_OUTPUT,
-    before: '| `Debug console: infoForeground selected`<br>Debug: **2.32:1**, minimum 4.5:1<br>WCAG 1.4.3 |',
-    after: '| `Debug console: infoForeground selected`<br>Debug: **2.32:1**, minimum 4.5:1<br>WCAG 1.4.3<br>The standard output of a debugged program has this color too. |',
-    scenarios: ['surfaces-review-strict'],
-  },
-];
+export const INTENDED_CHANGES: readonly IntendedChange[] = [];
 
 /**
  * A note that the maintainer review writes next to some results, and that the reference does not write. The intended
@@ -227,14 +208,7 @@ export interface ReviewNote {
   note: string;
 }
 
-export const REVIEW_NOTES: readonly ReviewNote[] = [
-  {
-    task: 'Part 2, standard output of a debugged program (#68)',
-    why: 'it has the class info, so the color debugConsole.infoForeground (debugSession.ts, replViewer.ts), which its name does not say',
-    checks: ['Debug console: infoForeground', 'Debug console: infoForeground selected'],
-    note: 'The standard output of a debugged program has this color too.',
-  },
-];
+export const REVIEW_NOTES: readonly ReviewNote[] = [];
 
 /**
  * What the sources must write for a strict review of the reference, whatever its input: the same text, with the notes
@@ -435,8 +409,8 @@ export interface Manifest {
 
 export const MANIFEST = join(GOLDEN, 'manifest.json');
 
-export function readManifest(): Manifest {
-  return JSON.parse(readFileSync(MANIFEST, 'utf8')) as Manifest;
+export function readManifest(folder = GOLDEN): Manifest {
+  return JSON.parse(readFileSync(join(folder, 'manifest.json'), 'utf8')) as Manifest;
 }
 
 /**
@@ -449,9 +423,9 @@ export function sameEnvironment(reference: Environment): boolean {
 }
 
 /** The stored output of a scenario, as the reference wrote it. */
-export function storedText(output: StoredOutput): string {
+export function storedText(output: StoredOutput, folder = GOLDEN): string {
   if (output.file === undefined) return '';
-  const content = readFileSync(join(GOLDEN, output.file));
+  const content = readFileSync(join(folder, output.file));
   return (output.file.endsWith('.br') ? brotliDecompressSync(content) : content).toString('utf8');
 }
 

@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { REVIEW_ADDITIONS, REVIEW_REPLACEMENTS, withReviewReplacements, withoutReviewAdditions } from './golden-review.ts';
+import { REVIEW_ADDITIONS, REVIEW_REPLACEMENTS, withReviewReplacements as replaceText, withoutReviewAdditions as removeAdditions } from './golden-review.ts';
+
+import type { ReviewAddition, ReviewReplacement } from './golden-review.ts';
+
+const ADDITIONS: readonly ReviewAddition[] = [{ kind: 'where-to-start', why: 'Test: a complete section' }];
+const REPLACEMENTS: readonly ReviewReplacement[] = [{ why: 'Test: clarify a method', before: 'A former method line.', after: 'A clarified method line.' }];
+const withoutReviewAdditions = (review: string, additions = ADDITIONS) => removeAdditions(review, additions);
+const withReviewReplacements = (review: string, replacements = REPLACEMENTS) => replaceText(review, replacements);
 
 const row = (name: string, top: string, under: string, minimum: string, source = '`foreground` (set by the theme)') => `| ${name}<br>Editor: **1.00:1**, minimum 3:1<br>${minimum} | \`${top}\` ${source}<br>\`${under}\` \`background\` (set by the theme) |`;
 const rows = [
@@ -53,10 +60,11 @@ const after = before.replace('\n## What already works well\n', `${start}\n## Wha
   .replace('\n### Before changing a color\n', '\n<a id="before-changing"></a>\n\n### Before changing a color\n');
 
 test('the review additions have their own declaration, separate from row notes', () => {
-  assert.deepEqual(REVIEW_ADDITIONS.map(({ kind }) => kind), ['where-to-start']);
-  assert.ok(REVIEW_ADDITIONS.every(({ why }) => why.includes('#76') && why.includes('#68')));
+  assert.deepEqual(REVIEW_ADDITIONS, []);
+  assert.equal(removeAdditions(after), after);
+  assert.deepEqual(ADDITIONS.map(({ kind }) => kind), ['where-to-start']);
   assert.equal(withoutReviewAdditions(after, []), after);
-  assert.throws(() => withoutReviewAdditions(after, [...REVIEW_ADDITIONS, ...REVIEW_ADDITIONS]), /declaration/);
+  assert.throws(() => withoutReviewAdditions(after, [...ADDITIONS, ...ADDITIONS]), /declaration/);
   assert.throws(() => withoutReviewAdditions(after, [{ kind: 'where-to-start', why: '' }]), /declaration/);
 });
 
@@ -109,10 +117,10 @@ test('the review control handles no failed contrast, one unequal pair, and a sec
 });
 
 test('common review text has one exact declaration, for both golden scenarios and any comparison input', () => {
-  assert.equal(REVIEW_REPLACEMENTS.length, 1);
-  const change = REVIEW_REPLACEMENTS[0];
+  assert.deepEqual(REVIEW_REPLACEMENTS, []);
+  const change = REPLACEMENTS[0];
   assert.ok(change);
-  assert.ok(change.why.includes('#77') && change.why.includes('#68'));
+  assert.equal(replaceText(change.before), change.before);
   const reference = `Other text.\n${change.before}\nMore text.\n`;
   const expected = `Other text.\n${change.after}\nMore text.\n`;
   assert.equal(withReviewReplacements(reference), expected);
@@ -125,7 +133,7 @@ test('common review text has one exact declaration, for both golden scenarios an
   for (const invalid of [{ ...change, why: '' }, { ...change, before: '' }, { ...change, after: change.before }, { ...change, after: `${change.after}\nExtra line.` }]) {
     assert.throws(() => withReviewReplacements(reference, [invalid]), /invalid declaration/);
   }
-  assert.throws(() => withReviewReplacements(reference, [...REVIEW_REPLACEMENTS, ...REVIEW_REPLACEMENTS]), /exactly once/);
+  assert.throws(() => withReviewReplacements(reference, [...REPLACEMENTS, ...REPLACEMENTS]), /exactly once/);
   for (const changed of [expected.replace('Other text.', 'Changed text.'), expected.replace(change.after, change.after + ' Extra.'), expected.replace(change.after, change.before), expected + 'Undeclared recommendation.\n']) {
     assert.notEqual(changed, withReviewReplacements(reference));
   }
