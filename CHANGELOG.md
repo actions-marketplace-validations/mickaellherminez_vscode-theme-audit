@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Changed
 
 - Golden tests now use the published 0.3.0 outputs; previous control fixtures are retained.
+- In general mode, `Editor: text / inactive selection` measures `editor.selectionForeground` in a high contrast theme, where it measured `editor.foreground`: VS Code draws selected text in that color with or without the focus ([#86](https://github.com/mickaellherminez/vscode-theme-audit/issues/86)). Strict mode does not change.
 
 ## [0.3.0] - 2026-12-06
 

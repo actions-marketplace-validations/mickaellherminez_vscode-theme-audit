@@ -23,7 +23,7 @@ In the tables, *4.5* means 4.5:1, and 7:1 in high contrast. A configuration (`.v
 | `Editor: selection visible on the background` | `editor.selectionBackground` | `editor.background` | 1.35 (3 in high contrast) |
 | `Editor: selected text` | `editor.foreground` (`editor.selectionForeground` in high contrast) | `editor.selectionBackground` | 4.5 |
 | `Editor: inactive selection visible` | `editor.inactiveSelectionBackground` | `editor.background` | 1.25 |
-| `Editor: text / inactive selection` | `editor.foreground` | `editor.inactiveSelectionBackground` | 4.5 |
+| `Editor: text / inactive selection` | `editor.foreground` (`editor.selectionForeground` in high contrast, in general mode) | `editor.inactiveSelectionBackground` | 4.5 |
 | `Editor: selection distinct from the current line` | `editor.selectionBackground` | `editor.lineHighlightBackground` | 1.2 |
 | `Find: text / current match` | `editor.findMatchForeground` (or `editor.foreground`) | `editor.findMatchBackground` | 4.5 |
 | `Find: border of the current match` | `editor.findMatchBorder` | `editor.background` | 3 |

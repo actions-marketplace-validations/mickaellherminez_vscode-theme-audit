@@ -125,4 +125,18 @@ export interface TextChange {
 // The published 0.3.0 already contains the changes of #68. New differences need new declarations.
 export const TEXT_CHANGES: readonly TextChange[] = [];
 export const SYNTAX_CHANGES: readonly SyntaxChange[] = [];
-export const RULES: readonly Rule[] = [];
+export const RULES: readonly Rule[] = [
+  {
+    task: 'Text on an inactive selection in high contrast (#86)',
+    why: 'a high contrast theme draws selected text in editor.selectionForeground with or without the focus (viewLine.ts, selections.ts); only the background of the selection follows the focus (selections.css)',
+    types: ['hc-black', 'hc-light'],
+    before: 'Editor: text / inactive selection',
+    after: {
+      label: 'Editor: text / inactive selection',
+      color: 'editor.selectionForeground',
+      on: ['editor.inactiveSelectionBackground', 'editor.background'],
+      minimum: 7,
+      information: false,
+    },
+  },
+];

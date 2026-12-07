@@ -152,6 +152,19 @@ describe('where VS Code shows a color, in general mode only', () => {
     assert.deepEqual(result(modes({ ...found, 'editor.findMatchHighlightForeground': '#A3AD6B' }).general, current), written[0]);
   });
 
+  test('the text of an inactive selection in high contrast: the color of selected text, with or without the focus', () => {
+    // viewLine.ts adds inline-selected-text in a high contrast theme whatever the focus, and selections.ts colors it
+    // with editor.selectionForeground; only the background follows the focus (selections.css)
+    const selected = { 'editor.selectionForeground': '#000000', 'editor.inactiveSelectionBackground': '#163B63' };
+    const label = 'Editor: text / inactive selection';
+    const high = modes({ 'editor.background': '#000000', 'editor.foreground': '#FFFFFF', ...selected }, 'hc-black');
+    assert.deepEqual(result(high.general, label), ['#000000 on #163B63', 7, 'fail']);
+    // Strict mode keeps the text color of the editor, as audit.py does
+    assert.deepEqual(result(high.strict, label), ['#FFFFFF on #163B63', 7, 'pass']);
+    // The other theme types never draw selected text in its own color
+    assert.deepEqual(result(modes({ ...DARK, ...selected }).general, label), ['#CDD6F4 on #163B63', 4.5, 'pass']);
+  });
+
   test('the selected text of the terminal: corrected on the selection, as the other text of the terminal', () => {
     // The color that VS Code shows for this text on this selection, read on the screen
     const selected = { 'terminal.background': '#0E1119', 'terminal.selectionBackground': '#65116E', 'terminal.selectionForeground': '#6524E9' };
