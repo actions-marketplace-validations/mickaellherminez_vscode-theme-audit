@@ -372,12 +372,30 @@ function nameOf(exception: Exception): string {
   return exception.theme === undefined ? name : `${name} of the theme "${exception.theme}"`;
 }
 
+// Renames already present in npm 0.3.0, frozen independently of the current engine and change declarations.
+// The archived 0.2.2 reports predate them; their tests supply the renames through their own rules.
+const PUBLISHED_RENAMES: ReadonlyMap<string, readonly string[]> = new Map([
+  ...['modified', 'added', 'deleted', 'untracked', 'conflicting'].map((state): [string, string[]] => [
+    `gitDecoration.${state}ResourceForeground / list.activeSelectionBackground`,
+    [`gitDecoration.${state}ResourceForeground / list.inactiveSelectionBackground`],
+  ]),
+  ['tab.activeForeground / tab.activeBackground', ['modernEditorTab.activeForeground / editor.background']],
+  ['tab.inactiveForeground / tab.inactiveBackground', [
+    'tab.inactiveForeground / editorGroupHeader.connectedTabsBackground', 'foreground (dimmed) / editorGroupHeader.connectedTabsBackground',
+  ]],
+  ['panelTitle.activeForeground / panel.background', ['modernTab.activeForeground / panel.background']],
+  ['panelTitle.inactiveForeground / panel.background', ['panelTitle.inactiveForeground / editorGroupHeader.connectedTabsBackground']],
+  ['activityBar.foreground / activityBar.background', ['modernActivityBarItem.activeForeground / active item']],
+  ['activityBar.inactiveForeground / activityBar.background', ['activityBar.inactiveForeground / modernActivityBar.background']],
+  ['sideBarSectionHeader.foreground / sideBarSectionHeader.background', ['sideBarSectionHeader.foreground / sideBar.background']],
+]);
+
 /**
  * The warnings about the exceptions that do nothing, which end those of a report: an exception that names no result,
  * then one that names no result below its minimum. For each result, the first exception that names it counts. With the
  * rules, an exception that names nothing can have the label that a check had: its warning then gives the new one.
  */
-function exceptionWarnings(themes: readonly ThemeReport[], configOf: ConfigOf, rules: readonly Rule[]): string[] {
+function exceptionWarnings(themes: readonly ThemeReport[], configOf: ConfigOf, rules: readonly Rule[], published: ReadonlyMap<string, readonly string[]>): string[] {
   const configs = new Map<string, { config: Config; used: Set<Exception>; needed: Set<Exception> }>();
   for (const theme of themes) {
     const config = configOf(theme);
@@ -399,7 +417,10 @@ function exceptionWarnings(themes: readonly ThemeReport[], configOf: ConfigOf, r
   return [...configs].flatMap(([file, { config, used, needed }]) => config.ignore.filter((exception) => !needed.has(exception)).map((exception) => {
     const name = `${file}: ${nameOf(exception)}`;
     if (used.has(exception)) return `${name} passes: the exception can be removed`;
-    const labels = 'check' in exception ? rules.flatMap(({ before, after }) => (before === exception.check && after !== null && after.label !== before ? [after.label] : [])) : [];
+    const labels = 'check' in exception ? [
+      ...(published.get(exception.check) ?? []),
+      ...rules.flatMap(({ before, after }) => (before === exception.check && after !== null && after.label !== before ? [after.label] : [])),
+    ] : [];
     return labels.length === 0 ? `${name} matches nothing: fix its name or remove it` : `${name} ${renamedCheck([...new Set(labels)])}`;
   }));
 }
@@ -454,11 +475,12 @@ export function expectedReport(json: string, rules: readonly Rule[], pathOf: Pat
   const summary = summarizeReport(themes);
   let { warnings } = reference;
   if (changed.size > 0) {
+    const published = reference.tool.version === '0.2.2' ? new Map<string, readonly string[]>() : PUBLISHED_RENAMES;
     // The same count first gives the warnings of the reference from its own results: they end its list
-    const before = exceptionWarnings(reference.themes, configOf, []);
+    const before = exceptionWarnings(reference.themes, configOf, [], published);
     const others = warnings.slice(0, warnings.length - before.length);
     if (!same([...others, ...before], warnings)) throw new Error(`the control does not write the warnings about the exceptions as ${REFERENCE.version} does`);
-    warnings = [...others, ...exceptionWarnings(themes, configOf, rules)];
+    warnings = [...others, ...exceptionWarnings(themes, configOf, rules, published)];
   }
   return {
     reference, report: { ...reference, warnings, themes, summary }, ruled, changed,

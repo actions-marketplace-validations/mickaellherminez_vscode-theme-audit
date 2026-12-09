@@ -165,6 +165,24 @@ describe('where VS Code shows a color, in general mode only', () => {
     assert.deepEqual(result(modes({ ...DARK, ...selected }).general, label), ['#CDD6F4 on #163B63', 4.5, 'pass']);
   });
 
+  test('inactive selection text uses the high contrast defaults in both theme types, and ordinary text otherwise', () => {
+    const label = 'Editor: text / inactive selection';
+    for (const [uiTheme, background, foreground, inactive, selected] of [
+      ['hc-black', '#000000', '#FFFFFF', '#163B63', '#000000'],
+      ['hc-light', '#FFFFFF', '#000000', '#C5D6E9', '#FFFFFF'],
+    ] as const) {
+      // editor.selectionForeground is deliberately absent: VS Code still supplies its high contrast default.
+      const { general, strict } = modes({ 'editor.background': background, 'editor.foreground': foreground, 'editor.inactiveSelectionBackground': inactive }, uiTheme);
+      assert.deepEqual(result(general, label), [`${selected} on ${inactive}`, 7, 'fail']);
+      assert.equal(check(general, label).value, contrast(selected, inactive));
+      assert.deepEqual(result(strict, label), [`${foreground} on ${inactive}`, 7, 'pass']);
+    }
+    for (const uiTheme of ['vs', 'vs-dark'] as const) {
+      const { general } = modes({ ...DARK, 'editor.selectionForeground': '#000000', 'editor.inactiveSelectionBackground': '#163B63' }, uiTheme);
+      assert.deepEqual(result(general, label), ['#CDD6F4 on #163B63', 4.5, 'pass']);
+    }
+  });
+
   test('the selected text of the terminal: corrected on the selection, as the other text of the terminal', () => {
     // The color that VS Code shows for this text on this selection, read on the screen
     const selected = { 'terminal.background': '#0E1119', 'terminal.selectionBackground': '#65116E', 'terminal.selectionForeground': '#6524E9' };

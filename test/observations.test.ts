@@ -146,7 +146,8 @@ test('Where to start omits the link without shared sources, and ignores excluded
 
 test('Where to start is absent with no failed contrast, including information below its reference', async () => {
   for (const strict of [false, true]) {
-    const entry = await audit('test/data/365/themes/365-01-hc-light-theme.json', { strict });
+    const file = strict ? 'test/data/365/themes/365-01-hc-light-theme.json' : `${FIXTURES}/contrast-information.json`;
+    const entry = await audit(file, { strict });
     assert.equal(kind(entry, 'contrast').filter(below).length, 0);
     if (!strict) assert.ok(kind(entry, 'contrast').some(isDimmed));
     assert.doesNotMatch(entry.text, /Where to start|before-changing/);
