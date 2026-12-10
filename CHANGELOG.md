@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed
+
+- Golden tests now use the published 0.4.0 outputs, and their declarations are empty again. The change of #86 stays declared in `test/golden-0.3.0.ts` for the control tests that compare the archived 0.2.2 outputs with the sources; the 0.3.0 outputs are removed from the repository ([#89](https://github.com/mickaellherminez/vscode-theme-audit/issues/89)).
+
 ## [0.4.0] - 2026-12-10
 
 ### Upgrade notes

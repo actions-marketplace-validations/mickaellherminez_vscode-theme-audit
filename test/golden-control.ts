@@ -372,7 +372,7 @@ function nameOf(exception: Exception): string {
   return exception.theme === undefined ? name : `${name} of the theme "${exception.theme}"`;
 }
 
-// Renames already present in npm 0.3.0, frozen independently of the current engine and change declarations.
+// Renames published since npm 0.3.0, frozen independently of the current engine and change declarations.
 // The archived 0.2.2 reports predate them; their tests supply the renames through their own rules.
 const PUBLISHED_RENAMES: ReadonlyMap<string, readonly string[]> = new Map([
   ...['modified', 'added', 'deleted', 'untracked', 'conflicting'].map((state): [string, string[]] => [

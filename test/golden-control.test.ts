@@ -18,6 +18,7 @@ import type { UiTheme } from '../src/theme.ts';
 import { drawn, expectedOutput as computeOutput, expectedReport, reportDifferences, syntaxField, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected, Writers } from './golden-control.ts';
 import { LEGACY_RULES as RULES, LEGACY_SYNTAX_CHANGES as SYNTAX_CHANGES, LEGACY_TEXT_CHANGES } from './golden-0.2.2.ts';
+import { LEGACY_0_3_0_RULES } from './golden-0.3.0.ts';
 import { RULES as CURRENT_RULES } from './golden-rules.ts';
 import type { Measure, Rule, TextChange } from './golden-rules.ts';
 import { ROOT, compareOutput, readManifest, run, storedText } from './golden.ts';
@@ -740,8 +741,8 @@ describe('the syntax contexts of general mode', async () => {
   const FILE = 'test/data/365/themes/365-01-hc-light-theme.json';
   const reference = output('information-json');
   const { stdout: sources } = await run(resolve(ROOT, 'src', 'cli.ts'), [FILE, '--json'], ROOT);
-  // These sources include both the changes since 0.2.2 and those since the current npm reference.
-  const allRules = [...RULES, ...CURRENT_RULES];
+  // These sources include the changes since 0.2.2: those of 0.3.0, those of 0.4.0, and those since the current npm reference.
+  const allRules = [...RULES, ...LEGACY_0_3_0_RULES, ...CURRENT_RULES];
   const syntax = expectedReport(reference, allRules, (name) => resolve(ROOT, name), SYNTAX_CHANGES);
   const differences = (json: string) => reportDifferences(syntax, json);
   const PART_5 = RULES.filter(({ task }) => task === 'Part 5, syntax contrasts (#68)');
