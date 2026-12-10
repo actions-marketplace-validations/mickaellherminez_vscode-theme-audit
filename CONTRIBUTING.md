@@ -57,6 +57,8 @@ VS Code does not choose the color of a token itself: it gives the TextMate rules
 
 `test/textmate-oracle.test.ts` compares the port with vscode-textmate itself, a development dependency, on themes and scope paths generated at random with a fixed seed. vscode-textmate does not export its theme: a grammar with one pattern gives each scope path to its tokenizer, and the style is read back from the token metadata. If you change `src/textmate.ts`, this test must still pass.
 
+The oracle is the vscode-textmate that the pinned release of VS Code locks in its `pnpm-lock.yaml`: 9.3.2 for VS Code 1.147.0. `package.json` asks for this exact version and Dependabot ignores it (`.github/dependabot.yml`): a newer vscode-textmate could match scopes differently before VS Code uses it, and the oracle would then pull the port away from what VS Code shows. The test `the oracle is the vscode-textmate of the pinned release of VS Code` fails when the VS Code reference, `package.json` or the installed version no longer agree: it moves with the VS Code reference (see the steps below the default colors). To go back to a version range, remove the line `dependency-name: vscode-textmate` from `.github/dependabot.yml`, write `^9.3.2` in `package.json`, run `npm install` and remove the test; the oracle then follows the newest vscode-textmate, whether or not VS Code uses it.
+
 ## Semantic tokens
 
 In many languages, a language server classifies names (a read-only `variable`, a `parameter`...) and VS Code styles them over the TextMate colors, when the theme sets `"semanticHighlighting": true`. `src/semantic.ts` ports how VS Code finds that style (`getTokenStyle` in `colorThemeData.ts`, `tokenClassificationRegistry.ts`):
@@ -154,7 +156,7 @@ The script:
 - adds the colors that the built-in extensions contribute in their `package.json` (today, the `gitDecoration.*` colors of Git), with the rules of VS Code: the high contrast defaults fall back to the dark and light ones;
 - writes the version and the commit of VS Code in `VSCODE_SOURCE`, which the audit can report.
 
-To move to another release of VS Code: check it out, run the script, read the diff of `src/vscode-colors.ts`, update the version in the test `the defaults come from the pinned release of VS Code`, in this file and in the comments of the ported files (after checking that those files did not change), and run `npm run check`. To go back, check out the previous `src/vscode-colors.ts` from git, or run the script again on the previous release.
+To move to another release of VS Code: check it out, run the script, read the diff of `src/vscode-colors.ts`, update the version in the test `the defaults come from the pinned release of VS Code`, in this file and in the comments of the ported files (after checking that those files did not change), and run `npm run check`. Move vscode-textmate in the same change: read its version in the `pnpm-lock.yaml` of the new release, compare `src/theme.ts` of vscode-textmate between the old and the new version and port the changes to `src/textmate.ts`, then set the new version in `package.json` (exact, with `npm install --save-exact --save-dev vscode-textmate@<version>`) and in `PINNED` of `test/textmate-oracle.test.ts`, and run the oracle test. To go back, check out the previous `src/vscode-colors.ts` from git, or run the script again on the previous release.
 
 ### Checked against VS Code itself
 
@@ -405,7 +407,7 @@ To go back, check out `test/corpus/` from git and run `npm run test:corpus`: the
 | `npm run build:action` | Bundles the GitHub Action and its licenses into `action/dist/`, tracked in Git and excluded from the npm package |
 | `npm run check:action` | Builds the action in memory and compares it with the shipped files without changing them |
 | `npm run test:action` | Runs the shipped action from an isolated folder without `node_modules` or the repository sources; also checks VSIX extraction and licenses |
-| `npm run test:package` | Builds, then checks the content of the package that npm would publish (`test/package/`): `dist/`, the JSON schema, README, LICENSE, CHANGELOG and THIRD-PARTY-NOTICES only, under 155 kB (610 kB unpacked) |
+| `npm run test:package` | Builds, then checks the content of the package that npm would publish (`test/package/`): `dist/`, the JSON schema, README, LICENSE, CHANGELOG and THIRD-PARTY-NOTICES only, under 155 kB (611 kB unpacked) |
 | `npm run check` | Lint, types, source tests, npm build and package tests, then action reproducibility and isolated action tests; it does not rewrite the shipped action |
 | `npm run test:corpus` | The corpus test, after downloading what the cache lacks |
 | `node scripts/golden.ts --check` | Runs the scenarios of the golden tests with the published 0.2.2, and checks that `test/data/golden/0.2.2/` still gives its outputs (needs the network) |

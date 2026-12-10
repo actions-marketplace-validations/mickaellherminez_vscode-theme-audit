@@ -14,8 +14,21 @@ import textmate from 'vscode-textmate';
 
 import { TextMateTheme } from '../src/textmate.ts';
 import type { RawRule } from '../src/textmate.ts';
+import { VSCODE_SOURCE } from '../src/vscode-colors.ts';
 
 const require = createRequire(import.meta.url);
+
+// The vscode-textmate that the pinned release of VS Code locks (its pnpm-lock.yaml). Both move together: see the
+// steps to move to another release of VS Code in CONTRIBUTING.
+const PINNED = { vscode: '1.147.0', textmate: '9.3.2' } as const;
+
+test('the oracle is the vscode-textmate of the pinned release of VS Code', () => {
+  assert.equal(VSCODE_SOURCE.version, PINNED.vscode, 'the VS Code reference moved: set the vscode-textmate version that it locks');
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { devDependencies: Record<string, string> };
+  assert.equal(manifest.devDependencies['vscode-textmate'], PINNED.textmate, 'package.json must ask for this exact version');
+  const installed = require('vscode-textmate/package.json') as { version: string };
+  assert.equal(installed.version, PINNED.textmate, 'the installed version must be this one: run npm ci');
+});
 let onigLib: Promise<textmate.IOnigLib>;
 
 before(async () => {
