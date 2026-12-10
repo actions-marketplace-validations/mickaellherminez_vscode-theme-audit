@@ -6,12 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
 ### Upgrade notes
 
-Planned for 0.4.0: in general mode, high contrast themes can fail `Editor: text / inactive selection` where 0.3.0 passed, or pass where it failed. The check now measures the selected text color that VS Code actually draws. Strict mode is unchanged. To keep the previous measure, use `vscode-theme-audit@0.3.0`.
+In general mode, high contrast themes can fail `Editor: text / inactive selection` where 0.3.0 passed, or pass where it failed. The check now measures the selected text color that VS Code actually draws. Strict mode is unchanged. To keep the previous measure, use `vscode-theme-audit@0.3.0`, or the commit `1ded2b5c671535972f35dd9b853fedd7964115a7` of the action. Of the 48 themes of 365 Day & Night, the 24 high contrast ones now fail this check in general mode; they already failed on the Command Center, so no exit code changes there. They still pass in strict mode.
 
 ### Changed
 
+- The pilot protocol prepares new reports with 0.4.0 once npm serves it, instead of 0.3.0, since 0.4.0 measures the text on an inactive selection of high contrast themes as VS Code draws it. Reports already produced keep their original version ([#89](https://github.com/mickaellherminez/vscode-theme-audit/issues/89)).
 - Golden tests now use the published 0.3.0 outputs; previous control fixtures are retained.
 
 ### Fixed

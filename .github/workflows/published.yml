@@ -1,7 +1,8 @@
 # Checks a version of the package as users get it: installed from npm with npx, in an empty folder, on Linux,
 # Windows and macOS with Node.js 22 and 24. It prints its version, then audits the 48 themes of 365 Day & Night
 # (test/data/365) in strict mode, whose rules come from these themes: they pass it with every published version. In
-# general mode, all 48 fail since 0.3.0 on syntax pairs; 24 also fail on the Command Center.
+# general mode, all 48 fail since 0.3.0 on syntax pairs; 36 also fail on the Command Center, and since 0.4.0 the 24
+# high contrast ones also fail on the text of an inactive selection.
 #
 # - After each release: the release workflow calls it with the tag it published.
 # - By hand, on any published version: gh workflow run published.yml -f version=0.1.0
