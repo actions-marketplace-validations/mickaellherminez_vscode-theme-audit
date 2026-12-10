@@ -1,5 +1,5 @@
 // Golden tests: for each scenario of test/golden.ts, the command, run from its sources, gives the exit code of the
-// published vscode-theme-audit 0.3.0 and writes the same bytes on stdout and stderr, with the changes that are declared:
+// published vscode-theme-audit 0.4.0 and writes the same bytes on stdout and stderr, with the changes that are declared:
 // the rules and the text changes of test/golden-rules.ts for the reports of general mode, INTENDED_CHANGES for the
 // maintainer review, the help and the messages, and nothing for the reports of strict mode. Two differences only are
 // replaced, each where it is checked: the version of the tool, at the places where each format writes it, and the folder

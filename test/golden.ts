@@ -1,8 +1,8 @@
 // The golden tests: what the command writes for a set of scenarios, compared byte for byte with what the published
-// vscode-theme-audit 0.3.0 wrote for them, so that a change of the code cannot change a public behavior of 0.3.0
+// vscode-theme-audit 0.4.0 wrote for them, so that a change of the code cannot change a public behavior of 0.4.0
 // unnoticed: the text, JSON and Markdown reports, the maintainer review in strict mode, the exit codes, and the
 // messages on stderr. `test/golden.test.ts` runs the scenarios with the sources; `scripts/golden.ts` writes the
-// references again from npm, and compares the sources with 0.3.0 on other inputs, such as a private corpus.
+// references again from npm, and compares the sources with 0.4.0 on other inputs, such as a private corpus.
 //
 // A change made on purpose is declared, and nothing else may change: in the reports of general mode, the results that the
 // rules of test/golden-rules.ts name (test/golden-control.ts computes the report expected), and the texts of its
@@ -26,10 +26,10 @@ import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
 /** The release that the references come from, as npm publishes it, and the dependencies it runs with. */
 export const REFERENCE = {
   name: 'vscode-theme-audit',
-  version: '0.3.0',
+  version: '0.4.0',
   /** `dist.integrity` of the package on npm: the SHA-512 of its .tgz. */
-  integrity: 'sha512-yTMpqoF+NLLZ6qoV3I3dxK14Ty6K2VbEteSmnQ2zP1nrHLUUAAI5zVkgvcNIxSLL6Zvr83uHCj9HrX0I1gOlUw==',
-  /** The versions of package-lock.json when 0.3.0 was published, so that only the code of the package differs. */
+  integrity: 'sha512-XXXVEtFgDKicZZ9lQynZ7M5CkZRFpfU0xsSBoNfyI50Y0QQ5vdjjqV5vZ4QyjUan204zN5nsGn+lc8OpcrGoVg==',
+  /** The versions of package-lock.json when 0.4.0 was published, so that only the code of the package differs. */
   dependencies: { 'jsonc-parser': '3.3.1', yauzl: '3.4.0', pend: '1.2.0' },
 } as const;
 

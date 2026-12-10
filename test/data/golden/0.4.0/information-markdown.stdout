@@ -1,0 +1,36 @@
+# vscode-theme-audit
+
+**Result: FAIL. 1 theme: 1 with failures, 5 failures, 0 unreadable.**
+
+Failures: 1 failed check, 4 pair–vision results under the minimum.
+
+Tool version: 0&#46;4&#46;0. Colors of VS Code 1&#46;147&#46;0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5).
+Mode: general.
+
+## Themes
+
+| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 365 01&#45;January High Contrast Light | hc&#45;light | 1 | 1 | 4 | 0 | 0 |
+
+## 365 01&#45;January High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;01&#45;hc&#45;light&#45;theme&#46;json
+
+- 295 checks: 292 pass, 1 fail, 2 texts that VS Code dims below the minimum (information).
+- 37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 13 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+### Checks
+
+| Result | Check | Colors | Measured | Minimum | Reason |
+| --- | --- | --- | --- | --- | --- |
+| FAIL | Editor&#58; text &#47; inactive selection | &#35;FFFFFF on &#35;C5D6E9 | 1.48 | 7 | — |
+
+### Color distinctions
+
+CIEDE2000 minimum: 7. Each pair lists the visions where it falls below the minimum.
+
+| Result | Pair | Colors | Visions: ΔE2000 (model) | Reason |
+| --- | --- | --- | --- | --- |
+| CONFUSED | number &#47; variable | &#35;7D3408 &#47; &#35;7D3408 | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
