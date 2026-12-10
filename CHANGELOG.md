@@ -6,9 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Upgrade notes
+
+Planned for 0.4.0: in general mode, high contrast themes can fail `Editor: text / inactive selection` where 0.3.0 passed, or pass where it failed. The check now measures the selected text color that VS Code actually draws. Strict mode is unchanged. To keep the previous measure, use `vscode-theme-audit@0.3.0`.
+
 ### Changed
 
 - Golden tests now use the published 0.3.0 outputs; previous control fixtures are retained.
+
+### Fixed
+
+- In general mode, `Editor: text / inactive selection` measures `editor.selectionForeground` in a high contrast theme, where it measured `editor.foreground`: VS Code draws selected text in that color with or without the focus. Strict mode does not change. Reported and corrected by [Isaac Adjei (@zaccesss)](https://github.com/zaccesss) ([#86](https://github.com/mickaellherminez/vscode-theme-audit/issues/86), [#87](https://github.com/mickaellherminez/vscode-theme-audit/pull/87)).
+- The golden control retains exception warnings for check renames already published in 0.3.0 when a new rule changes a measure. Archived control tests include current declarations when comparing with current sources; review tests use a derived theme instead of assuming that the original 365 high contrast theme has no failed contrast.
 
 ## [0.3.0] - 2026-12-06
 

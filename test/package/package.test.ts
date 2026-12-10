@@ -15,10 +15,11 @@ interface PackResult { size: number; unpackedSize: number; files: { path: string
  * the syntax contexts in the audit, which made it 150,133 bytes (596,485 unpacked). The later clarification of context
  * words in the maintainer review needs 601,000 unpacked. Where to start and its source explanation need 605,000 unpacked;
  * the compressed limit stays at 155,000. The remaining documentation and transparent-background clarification need
- * 607,000 unpacked.
+ * 607,000 unpacked. The inactive-selection correction and its upgrade notes need 609,000 unpacked
+ * (608,814 measured); the compressed limit remains unchanged.
  */
 const MAX_SIZE = 155_000;
-const MAX_UNPACKED_SIZE = 607_000;
+const MAX_UNPACKED_SIZE = 609_000;
 
 const ROOT = new URL('../../', import.meta.url);
 // execSync runs a shell, which finds npm on every system (npm.cmd on Windows)

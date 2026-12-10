@@ -5529,7 +5529,7 @@ function checks(theme, uiTheme, colors, registry, syntax) {
   chk("Editor: selected text", hc ? g("editor.selectionForeground") : g("editor.foreground"), sel, aa);
   const isel = g("editor.inactiveSelectionBackground");
   chk("Editor: inactive selection visible", onBg(isel), bg, MINIMUMS.inactiveSelectionVisible);
-  chk("Editor: text / inactive selection", g("editor.foreground"), isel, aa);
+  chk("Editor: text / inactive selection", hc && !strict ? g("editor.selectionForeground") : g("editor.foreground"), isel, aa);
   const line = onBg(g("editor.lineHighlightBackground", bg));
   chk("Editor: selection distinct from the current line", onBg(sel), line, MINIMUMS.selectionOnLine);
   const found = (key) => strict ? g("editor.foreground") : firstOf(key, "editor.foreground");

@@ -555,7 +555,10 @@ function checks(theme: Theme, uiTheme: UiTheme, colors: Colors, registry: ColorR
   chk('Editor: selected text', hc ? g('editor.selectionForeground') : g('editor.foreground'), sel, aa);
   const isel = g('editor.inactiveSelectionBackground');
   chk('Editor: inactive selection visible', onBg(isel), bg, MINIMUMS.inactiveSelectionVisible);
-  chk('Editor: text / inactive selection', g('editor.foreground'), isel, aa);
+  // A high contrast theme draws selected text in editor.selectionForeground whether or not the editor has the focus
+  // (viewLine.ts, selections.ts); only the background follows the focus (selections.css). Strict mode keeps the
+  // editor foreground, as audit.py does
+  chk('Editor: text / inactive selection', hc && !strict ? g('editor.selectionForeground') : g('editor.foreground'), isel, aa);
   const line = onBg(g('editor.lineHighlightBackground', bg));
   chk('Editor: selection distinct from the current line', onBg(sel), line, MINIMUMS.selectionOnLine);
   // The text found has the color that the theme gives to the matches (findWidget.ts). Otherwise it keeps its syntax

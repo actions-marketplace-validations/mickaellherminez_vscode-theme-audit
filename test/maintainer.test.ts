@@ -161,7 +161,7 @@ test('several themes have a table with their own numbers and links, then each it
 });
 
 test('Where to start links to a unique Before changing a color anchor in its own theme', async () => {
-  const { out } = await run([DARK, DARK, 'test/data/365/themes/365-01-hc-light-theme.json', ...MAINTAINER]);
+  const { out } = await run([DARK, DARK, `${FIXTURES}/contrast-information.json`, ...MAINTAINER]);
   assert.equal(out.split('\n### Where to start\n').length - 1, 2);
   const anchors = [...out.matchAll(/<a id="([^"]*before-changing)"><\/a>/g)].map((match) => match[1]);
   assert.deepEqual(anchors, ['theme-1-before-changing', 'theme-2-before-changing']);
@@ -170,7 +170,7 @@ test('Where to start links to a unique Before changing a color anchor in its own
     assert.ok(theme.includes(`[before changing a color](#theme-${String(i)}-before-changing)`));
     assert.ok(theme.includes(`<a id="theme-${String(i)}-before-changing"></a>\n\n#### Before changing a color`));
   }
-  assert.doesNotMatch(part(out, '## 3. 365 01-January High Contrast Light (high contrast light)'), /Where to start|before-changing/);
+  assert.doesNotMatch(part(out, '## 3. Contrast information only (high contrast light)'), /Where to start|before-changing/);
 });
 
 test('the identification gives the extension, the configuration and what was audited, without the folders of the computer', async () => {

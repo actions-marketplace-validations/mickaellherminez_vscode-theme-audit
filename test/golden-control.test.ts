@@ -18,6 +18,7 @@ import type { UiTheme } from '../src/theme.ts';
 import { drawn, expectedOutput as computeOutput, expectedReport, reportDifferences, syntaxField, unusedRules, unusedTextChanges } from './golden-control.ts';
 import type { Expected, Writers } from './golden-control.ts';
 import { LEGACY_RULES as RULES, LEGACY_SYNTAX_CHANGES as SYNTAX_CHANGES, LEGACY_TEXT_CHANGES } from './golden-0.2.2.ts';
+import { RULES as CURRENT_RULES } from './golden-rules.ts';
 import type { Measure, Rule, TextChange } from './golden-rules.ts';
 import { ROOT, compareOutput, readManifest, run, storedText } from './golden.ts';
 
@@ -303,6 +304,29 @@ describe('the warnings about the exceptions follow the results that the rules gi
     assert.throws(() => expect(without, [cursor(22)]), /does not write the warnings about the exceptions as/);
     const more = edit(json, (report) => { report.warnings.push(`${FILE}one more`); });
     assert.throws(() => expect(more, [cursor(22)]), /does not write the warnings about the exceptions as/);
+  });
+
+  test('published renames stay when a new rule adds a warning, and incorrect reference warnings are refused', () => {
+    const recorded = readManifest().scenarios['renamed-json'] ?? assert.fail();
+    const json = storedText(recorded.stdout);
+    const renamed = rule('Command center: text', {
+      label: 'Test: command center', color: 'commandCenter.foreground', on: ['titleBar.activeBackground', 'editor.background'],
+      minimum: 4.5, information: false,
+    });
+    const expected = expect(json, [renamed]);
+    const original = expected.reference.warnings;
+    assert.match(original[0] ?? '', /inactiveSelectionBackground" replaces it in general mode/);
+    const added = 'test/data/golden/fixtures/renamed.json: the check "Command center: text" of the theme "Modern UI Dark" matches nothing: "Test: command center" replaces it in general mode, with other colors: fix its name or remove it';
+    assert.deepEqual(expected.report.warnings, [...original.slice(0, -1), added, ...original.slice(-1)]);
+    const mutations = [
+      original.slice(1), [...original, original[0] ?? assert.fail()], [...original].reverse(),
+      original.with(0, (original[0] ?? '').replace('inactiveSelectionBackground', 'activeSelectionBackground')),
+    ];
+    for (const warnings of mutations) {
+      assert.throws(() => expect(edit(json, (report) => { report.warnings = warnings; }), [renamed]), /does not write the warnings about the exceptions as/);
+      const wrong = JSON.stringify({ ...expected.report, warnings });
+      assert.deepEqual(reportDifferences(expected, wrong), ['"warnings" changes without a rule']);
+    }
   });
 
   test('the other warnings stay, before these ones', () => {
@@ -716,7 +740,9 @@ describe('the syntax contexts of general mode', async () => {
   const FILE = 'test/data/365/themes/365-01-hc-light-theme.json';
   const reference = output('information-json');
   const { stdout: sources } = await run(resolve(ROOT, 'src', 'cli.ts'), [FILE, '--json'], ROOT);
-  const syntax = expectedReport(reference, RULES, (name) => resolve(ROOT, name), SYNTAX_CHANGES);
+  // These sources include both the changes since 0.2.2 and those since the current npm reference.
+  const allRules = [...RULES, ...CURRENT_RULES];
+  const syntax = expectedReport(reference, allRules, (name) => resolve(ROOT, name), SYNTAX_CHANGES);
   const differences = (json: string) => reportDifferences(syntax, json);
   const PART_5 = RULES.filter(({ task }) => task === 'Part 5, syntax contrasts (#68)');
   const theme = (report: Report) => {
@@ -740,17 +766,17 @@ describe('the syntax contexts of general mode', async () => {
     const lines = (field: string) => [`${T}"${field}" changes without a rule`];
     // The pairs are counted in the summaries of the theme and of the report
     const summaries = [`${T}"summary" changes without a rule`, '"summary" changes without a rule'];
-    const found = reportDifferences(expectedReport(reference, RULES, (name) => resolve(ROOT, name)), sources);
+    const found = reportDifferences(expectedReport(reference, allRules, (name) => resolve(ROOT, name)), sources);
     assert.deepEqual(found.sort(), [...summaries, ...lines('distinctions'), ...lines('achromatopsia'), ...lines('syntax')].sort());
     for (const left of SYNTAX_CHANGES) {
-      const fewer = reportDifferences(expectedReport(reference, RULES, (name) => resolve(ROOT, name), SYNTAX_CHANGES.filter((change) => change !== left)), sources);
+      const fewer = reportDifferences(expectedReport(reference, allRules, (name) => resolve(ROOT, name), SYNTAX_CHANGES.filter((change) => change !== left)), sources);
       const expected = left.changes === 'pairs' ? [...summaries, ...lines('distinctions')] : lines(left.changes);
       assert.deepEqual(fewer.sort(), expected.sort(), left.changes);
     }
   });
 
   test('refused: the contrasts of the syntax, without their rules', () => {
-    const found = reportDifferences(expectedReport(reference, RULES.filter((rule) => !PART_5.includes(rule)), (name) => resolve(ROOT, name), SYNTAX_CHANGES), sources);
+    const found = reportDifferences(expectedReport(reference, allRules.filter((rule) => !PART_5.includes(rule)), (name) => resolve(ROOT, name), SYNTAX_CHANGES), sources);
     assert.ok(found.length > 0);
     for (const line of found) assert.match(line, /^365 01-January High Contrast Light: the check "(Token: \w+|Notebook: token \w+ \/ cell)" changes without a rule: /);
   });

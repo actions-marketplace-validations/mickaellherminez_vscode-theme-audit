@@ -24,6 +24,8 @@ The themes of the Visual Studio Marketplace and of [Eclipse Open VSX™](https:/
 
 ## Quick start
 
+The current sources include a correction planned for 0.4.0: in high contrast themes, text on an inactive editor selection is measured with `editor.selectionForeground`, as VS Code draws it. This can change general-mode results and make a previously passing CI fail; strict mode is unchanged. See the [upgrade notes](CHANGELOG.md#unreleased). Use `vscode-theme-audit@0.3.0` to keep the previous measure.
+
 Node.js 22.18 or later. Once 0.3.0 is available on npm, from the folder of your theme extension (the one with its `package.json`):
 
 ```sh
