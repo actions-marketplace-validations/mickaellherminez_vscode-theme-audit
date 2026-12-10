@@ -2,6 +2,8 @@
 # Minor and patch updates are grouped, to keep the number of pull requests low.
 # @types/node follows the oldest Node.js version supported (22), and
 # typescript stays below 6.1 as long as typescript-eslint requires it.
+# vscode-textmate stays on the version that the pinned release of VS Code locks: the oracle test
+# compares the port with it, so it moves by hand with the VS Code reference (CONTRIBUTING).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -14,6 +16,7 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: typescript
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: vscode-textmate
     groups:
       development-tools:
         update-types: [minor, patch]

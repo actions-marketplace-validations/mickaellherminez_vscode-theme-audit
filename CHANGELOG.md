@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Changed
 
 - Golden tests now use the published 0.4.0 outputs, and their declarations are empty again. The change of #86 stays declared in `test/golden-0.3.0.ts` for the control tests that compare the archived 0.2.2 outputs with the sources; the 0.3.0 outputs are removed from the repository ([#89](https://github.com/mickaellherminez/vscode-theme-audit/issues/89)).
+- The development dependency vscode-textmate, which the oracle test compares the port with, is pinned to 9.3.2, the version that VS Code 1.147.0 locks, and Dependabot no longer updates it: it moves by hand with the VS Code reference, and a test checks that both agree. CONTRIBUTING gives the steps and how to go back to a version range ([#92](https://github.com/mickaellherminez/vscode-theme-audit/issues/92)).
 
 ## [0.4.0] - 2026-12-10
 

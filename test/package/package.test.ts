@@ -17,10 +17,11 @@ interface PackResult { size: number; unpackedSize: number; files: { path: string
  * the compressed limit stays at 155,000. The remaining documentation and transparent-background clarification need
  * 607,000 unpacked. The inactive-selection correction and its upgrade notes need 609,000 unpacked
  * (608,814 measured); the compressed limit remains unchanged. The release notes and documentation of 0.4.0 need 610,000
- * unpacked (609,504 measured, 153,810 compressed).
+ * unpacked (609,504 measured, 153,810 compressed). The CHANGELOG entries after 0.4.0 (#89, #92) need 611,000 unpacked
+ * (610,284 measured, 153,971 compressed).
  */
 const MAX_SIZE = 155_000;
-const MAX_UNPACKED_SIZE = 610_000;
+const MAX_UNPACKED_SIZE = 611_000;
 
 const ROOT = new URL('../../', import.meta.url);
 // execSync runs a shell, which finds npm on every system (npm.cmd on Windows)
