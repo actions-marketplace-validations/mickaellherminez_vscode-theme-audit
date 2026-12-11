@@ -1,14 +1,23 @@
-# Runs the checks on every branch push and pull request, on Linux, Windows and
-# macOS, with the two Node.js versions that the package supports, then the
-# corpus test on the same systems.
+# Runs the checks on every pull request and every push to main, on Linux, Windows
+# and macOS, with the two Node.js versions that the package supports, then the
+# corpus test on the same systems. To test a branch without a pull request, open
+# a draft pull request or run the workflow from the Actions tab.
 
 name: CI
 
 on:
   push:
     branches:
-      - '**'
+      - main
   pull_request:
+  workflow_dispatch:
+
+# One run per commit: a branch is tested through its pull request, whose event tests the merge with main.
+# A newer commit on a pull request cancels the run of the previous one. Every other run (main, by hand) has
+# its own group, so it is never cancelled or replaced.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
