@@ -1,0 +1,5739 @@
+{
+  "format": 1,
+  "tool": {
+    "name": "vscode-theme-audit",
+    "version": "0.2.2"
+  },
+  "vscode": {
+    "version": "1.147.0",
+    "commit": "8a14f0cc1b08d531eb83255ea3764ae22aa932b5"
+  },
+  "strict": true,
+  "minimumDeltaE2000": 7,
+  "warnings": [],
+  "themes": [
+    {
+      "label": "Oracle Light",
+      "file": "test/data/oracle-extension/themes/light.json",
+      "uiTheme": "vs",
+      "warnings": [
+        "test/data/oracle-extension/themes/light.json: \"button.background\" is not a hexadecimal color (\"blue\"): VS Code shows #FF0000"
+      ],
+      "summary": {
+        "checks": 226,
+        "failed": 221,
+        "missing": 0,
+        "information": 0,
+        "pairs": 0,
+        "confused": 0,
+        "ignored": 0
+      },
+      "checks": [
+        {
+          "label": "Editor: text / background",
+          "value": 3.377482834884066,
+          "minimum": 7,
+          "status": "fail",
+          "colors": [
+            "#79898B",
+            "#FDF6E3"
+          ]
+        },
+        {
+          "label": "Editor: text / current line",
+          "value": 3.377482834884066,
+          "minimum": 7,
+          "status": "fail",
+          "colors": [
+            "#79898B",
+            "#FDF6E3"
+          ]
+        },
+        {
+          "label": "Editor: selection visible on the background",
+          "value": null,
+          "minimum": 1.35,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selected text",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: text / inactive selection",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selection distinct from the current line",
+          "value": null,
+          "minimum": 1.2,
+          "status": "missing"
+        },
+        {
+          "label": "Find: text / current match",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Find: border of the current match",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Find: text / other matches",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Occurrences: border",
+          "value": null,
+          "minimum": 2,
+          "status": "missing"
+        },
+        {
+          "label": "Line numbers",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Active line number",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Cursor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorError.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorWarning.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorInfo.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.addedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.modifiedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.deletedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 1",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 2",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 3",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Focus indicator",
+          "value": 6.183249180005153,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0B5CAD",
+            "#FDF6E3"
+          ]
+        },
+        {
+          "label": "Terminal: text / background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selection visible",
+          "value": null,
+          "minimum": 1.35,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selected text",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: selection visible",
+          "value": null,
+          "minimum": 1.35,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "sideBar.foreground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.activeSelectionForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.inactiveSelectionForeground / list.inactiveSelectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.hoverForeground / list.hoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.highlightForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "sideBarSectionHeader.foreground / sideBarSectionHeader.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.foreground / activityBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.inactiveForeground / activityBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "activityBarBadge.foreground / activityBarBadge.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "badge.foreground / badge.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.foreground / statusBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.debuggingForeground / statusBar.debuggingBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.remoteForeground / statusBarItem.remoteBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.activeForeground / titleBar.activeBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.inactiveForeground / titleBar.inactiveBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "tab.activeForeground / tab.activeBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "tab.inactiveForeground / tab.inactiveBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "tab.unfocusedActiveForeground / tab.unfocusedActiveBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.activeForeground / panel.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.inactiveForeground / panel.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.hoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryHoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "input.foreground / input.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "input.placeholderForeground / input.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "dropdown.foreground / dropdown.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorWidget.foreground / editorWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.foreground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.selectedForeground / editorSuggestWidget.selectedBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.highlightForeground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorHoverWidget.foreground / editorHoverWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "notifications.foreground / notifications.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "quickInput.foreground / quickInput.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "quickInputList.focusForeground / quickInputList.focusBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "menu.foreground / menu.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "menu.selectionForeground / menu.selectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewResult.selectionForeground / peekViewResult.selectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewTitleLabel.foreground / peekViewTitle.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "breadcrumb.foreground / breadcrumb.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "textLink.foreground / editor.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "textPreformat.foreground / textCodeBlock.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "inputValidation.errorForeground / inputValidation.errorBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "descriptionForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.ignoredResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "list.errorForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.warningForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "settings.headerForeground / editor.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "keybindingLabel.foreground / keybindingLabel.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Status bar button / status bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.avatarBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.editedFileForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesAddedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesRemovedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.checkpointSeparator",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconPassed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconFailed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconErrored",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconQueued",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconSkipped",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconUnset",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.runAction",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground1",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground2",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground3",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground4",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground5",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverAdditionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverDeletionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.unhandledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.handledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: multiDiffEditor.headerBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.classForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.constructorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorMemberForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.eventForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.fieldForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.functionForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.interfaceForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.methodForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.variableForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: slash command / its background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: avatar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.editedFileForeground / side bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesAddedForeground / side bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesRemovedForeground / side bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Inline chat: text",
+          "value": 10.193238983595664,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#2E3440",
+            "#EEE8D5"
+          ]
+        },
+        {
+          "label": "Inline chat: placeholder",
+          "value": 2.855612159237626,
+          "minimum": 4.5,
+          "status": "fail",
+          "colors": [
+            "#96999F",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconPassed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconFailed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconErrored / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconQueued / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconSkipped / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconUnset / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.runAction / editor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: text / cell",
+          "value": 3.1922694710034847,
+          "minimum": 7,
+          "status": "fail",
+          "colors": [
+            "#77888A",
+            "#F4EEDC"
+          ]
+        },
+        {
+          "label": "Notebook: token keyword / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token function / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token string / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token number / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token class / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token comment / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token variable / cell",
+          "value": 3.1922694710034847,
+          "minimum": 4.5,
+          "status": "fail",
+          "colors": [
+            "#77888A",
+            "#F4EEDC"
+          ]
+        },
+        {
+          "label": "Notebook: border of the focused cell",
+          "value": 6.183249180005153,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0B5CAD",
+            "#FDF6E3"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: unhandled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: handled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Multi-diff: text / header",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 1",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 2",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 3",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 4",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 5",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverAdditionsForeground / hover",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverDeletionsForeground / hover",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text (inactive window)",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: panel text",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: input",
+          "value": 12.489605928903325,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#2E3440",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Agent sessions: placeholder",
+          "value": 2.855612159237626,
+          "minimum": 4.5,
+          "status": "fail",
+          "colors": [
+            "#96999F",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Agent sessions: badges",
+          "value": 4.51056103668712,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#007ACC"
+          ]
+        },
+        {
+          "label": "Token: comment",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: keyword",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: function",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: string",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: number",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: class",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: variable",
+          "value": 3.377482834884066,
+          "minimum": 4.5,
+          "status": "fail",
+          "colors": [
+            "#79898B",
+            "#FDF6E3"
+          ]
+        },
+        {
+          "label": "Token: operator",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: punctuation",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: tag",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: attribute",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: regex",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: JSON key",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: invalid",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.readonly",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: parameter",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: function",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: method",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: class",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enum",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: interface",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: namespace",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: typeParameter",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enumMember",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: property",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.defaultLibrary",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: keyword",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: comment.documentation",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): comment in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): invalid code underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated code struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): link underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown heading in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown bold in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown italic in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated semantic token struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        }
+      ],
+      "distinctions": [],
+      "achromatopsia": []
+    },
+    {
+      "label": "Oracle Dark",
+      "file": "test/data/oracle-extension/themes/dark.json",
+      "uiTheme": "vs-dark",
+      "warnings": [],
+      "summary": {
+        "checks": 228,
+        "failed": 216,
+        "missing": 0,
+        "information": 0,
+        "pairs": 0,
+        "confused": 0,
+        "ignored": 0
+      },
+      "checks": [
+        {
+          "label": "Editor: text / background",
+          "value": 11.793500514656984,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#D8DEE9",
+            "#1B2230"
+          ]
+        },
+        {
+          "label": "Editor: text / current line",
+          "value": 11.793500514656984,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#D8DEE9",
+            "#1B2230"
+          ]
+        },
+        {
+          "label": "Editor: selection visible on the background",
+          "value": 1.9482343024576143,
+          "minimum": 1.35,
+          "status": "pass",
+          "colors": [
+            "#3C5260",
+            "#1B2230"
+          ]
+        },
+        {
+          "label": "Editor: selected text",
+          "value": 6.053430277754574,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#D8DEE9",
+            "#3C5260"
+          ]
+        },
+        {
+          "label": "Editor: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: text / inactive selection",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selection distinct from the current line",
+          "value": 1.9482343024576143,
+          "minimum": 1.2,
+          "status": "pass",
+          "colors": [
+            "#3C5260",
+            "#1B2230"
+          ]
+        },
+        {
+          "label": "Find: text / current match",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Find: border of the current match",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Find: text / other matches",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Occurrences: border",
+          "value": null,
+          "minimum": 2,
+          "status": "missing"
+        },
+        {
+          "label": "Line numbers",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Active line number",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Cursor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorError.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorWarning.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorInfo.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.addedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.modifiedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.deletedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 1",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 2",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 3",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Focus indicator",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: text / background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selection visible",
+          "value": null,
+          "minimum": 1.35,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selected text",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal ANSI Blue",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: selection visible",
+          "value": null,
+          "minimum": 1.35,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "sideBar.foreground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.activeSelectionForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.inactiveSelectionForeground / list.inactiveSelectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.hoverForeground / list.hoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.highlightForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "sideBarSectionHeader.foreground / sideBarSectionHeader.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.foreground / activityBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.inactiveForeground / activityBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "activityBarBadge.foreground / activityBarBadge.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "badge.foreground / badge.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.foreground / statusBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.debuggingForeground / statusBar.debuggingBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.remoteForeground / statusBarItem.remoteBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.activeForeground / titleBar.activeBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.inactiveForeground / titleBar.inactiveBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "tab.activeForeground / tab.activeBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "tab.inactiveForeground / tab.inactiveBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "tab.unfocusedActiveForeground / tab.unfocusedActiveBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.activeForeground / panel.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.inactiveForeground / panel.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.hoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryHoverBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "input.foreground / input.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "input.placeholderForeground / input.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "dropdown.foreground / dropdown.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorWidget.foreground / editorWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.foreground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.selectedForeground / editorSuggestWidget.selectedBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.highlightForeground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "editorHoverWidget.foreground / editorHoverWidget.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "notifications.foreground / notifications.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "quickInput.foreground / quickInput.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "quickInputList.focusForeground / quickInputList.focusBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "menu.foreground / menu.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "menu.selectionForeground / menu.selectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewResult.selectionForeground / peekViewResult.selectionBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewTitleLabel.foreground / peekViewTitle.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "breadcrumb.foreground / breadcrumb.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "textLink.foreground / editor.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "textPreformat.foreground / textCodeBlock.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "inputValidation.errorForeground / inputValidation.errorBackground",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "descriptionForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.ignoredResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "list.errorForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "list.warningForeground / sideBar.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "settings.headerForeground / editor.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "keybindingLabel.foreground / keybindingLabel.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Status bar button / status bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.avatarBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.editedFileForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesAddedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesRemovedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.checkpointSeparator",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconPassed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconFailed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconErrored",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconQueued",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconSkipped",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconUnset",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.runAction",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground1",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground2",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground3",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground4",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground5",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverAdditionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverDeletionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.unhandledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.handledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: multiDiffEditor.headerBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.classForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.constructorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorMemberForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.eventForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.fieldForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.functionForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.interfaceForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.methodForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.variableForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: slash command / its background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: avatar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.editedFileForeground / side bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesAddedForeground / side bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesRemovedForeground / side bar",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Inline chat: text",
+          "value": 8.958039205055364,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#CCCCCC",
+            "#232A38"
+          ]
+        },
+        {
+          "label": "Inline chat: placeholder",
+          "value": 3.2399585265804984,
+          "minimum": 4.5,
+          "status": "fail",
+          "colors": [
+            "#7B7F86",
+            "#2A3140"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconPassed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconFailed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconErrored / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconQueued / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconSkipped / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconUnset / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.runAction / editor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: text / cell",
+          "value": 12.77686320964086,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#D8DEE9",
+            "#151B26"
+          ]
+        },
+        {
+          "label": "Notebook: token keyword / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token function / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token string / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token number / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token class / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token comment / cell",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token variable / cell",
+          "value": 12.77686320964086,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#D8DEE9",
+            "#151B26"
+          ]
+        },
+        {
+          "label": "Notebook: border of the focused cell",
+          "value": 3.783071903469908,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#007FD4",
+            "#1B2230"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: unhandled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: handled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Multi-diff: text / header",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 1",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 2",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 3",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 4",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 5",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverAdditionsForeground / hover",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverDeletionsForeground / hover",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text (inactive window)",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: panel text",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: input",
+          "value": 8.112976537979282,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#CCCCCC",
+            "#2A3140"
+          ]
+        },
+        {
+          "label": "Agent sessions: placeholder",
+          "value": 3.2399585265804984,
+          "minimum": 4.5,
+          "status": "fail",
+          "colors": [
+            "#7B7F86",
+            "#2A3140"
+          ]
+        },
+        {
+          "label": "Agent sessions: badges",
+          "value": 2.08358405144738,
+          "minimum": 4.5,
+          "status": "fail",
+          "colors": [
+            "#FFFFFF",
+            "#8FBCBB"
+          ]
+        },
+        {
+          "label": "Token: comment",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: keyword",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: function",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: string",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: number",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: class",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: variable",
+          "value": 11.793500514656984,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#D8DEE9",
+            "#1B2230"
+          ]
+        },
+        {
+          "label": "Token: variable selected",
+          "value": 6.053430277754574,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#D8DEE9",
+            "#3C5260"
+          ]
+        },
+        {
+          "label": "Token: operator",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: punctuation",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: tag",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: attribute",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: regex",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: JSON key",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Token: invalid",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.readonly",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: parameter",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: function",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: method",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: class",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enum",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: interface",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: namespace",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: typeParameter",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enumMember",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: property",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.defaultLibrary",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: keyword",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: comment.documentation",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): comment in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): invalid code underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated code struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): link underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown heading in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown bold in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown italic in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated semantic token struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        }
+      ],
+      "distinctions": [],
+      "achromatopsia": []
+    },
+    {
+      "label": "Oracle High Contrast Dark",
+      "file": "test/data/oracle-extension/themes/hc-dark.json",
+      "uiTheme": "hc-black",
+      "warnings": [],
+      "summary": {
+        "checks": 227,
+        "failed": 221,
+        "missing": 0,
+        "information": 0,
+        "pairs": 0,
+        "confused": 0,
+        "ignored": 0
+      },
+      "checks": [
+        {
+          "label": "Editor: text / background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: text / current line",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selection visible on the background",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selected text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: text / inactive selection",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selection distinct from the current line",
+          "value": null,
+          "minimum": 1.2,
+          "status": "missing"
+        },
+        {
+          "label": "Find: text / current match",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Find: border of the current match",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Find: text / other matches",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Occurrences: border",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Line numbers",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Active line number",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Cursor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorError.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorWarning.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorInfo.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.addedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.modifiedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.deletedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 1",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 2",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 3",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Focus indicator",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: text / background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selection visible",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selected text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: selection visible",
+          "value": null,
+          "minimum": 2,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "sideBar.foreground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.activeSelectionForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.inactiveSelectionForeground / list.inactiveSelectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.hoverForeground / list.hoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.highlightForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "sideBarSectionHeader.foreground / sideBarSectionHeader.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.foreground / activityBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.inactiveForeground / activityBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "activityBarBadge.foreground / activityBarBadge.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "badge.foreground / badge.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.foreground / statusBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.debuggingForeground / statusBar.debuggingBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.remoteForeground / statusBarItem.remoteBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.activeForeground / titleBar.activeBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.inactiveForeground / titleBar.inactiveBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "tab.activeForeground / tab.activeBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "tab.inactiveForeground / tab.inactiveBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "tab.unfocusedActiveForeground / tab.unfocusedActiveBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.activeForeground / panel.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.inactiveForeground / panel.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.hoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryHoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "input.foreground / input.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "input.placeholderForeground / input.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "dropdown.foreground / dropdown.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorWidget.foreground / editorWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.foreground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.selectedForeground / editorSuggestWidget.selectedBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.highlightForeground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorHoverWidget.foreground / editorHoverWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "notifications.foreground / notifications.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "quickInput.foreground / quickInput.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "quickInputList.focusForeground / quickInputList.focusBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "menu.foreground / menu.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "menu.selectionForeground / menu.selectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewResult.selectionForeground / peekViewResult.selectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewTitleLabel.foreground / peekViewTitle.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "breadcrumb.foreground / breadcrumb.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "textLink.foreground / editor.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "textPreformat.foreground / textCodeBlock.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "inputValidation.errorForeground / inputValidation.errorBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "descriptionForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.ignoredResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "list.errorForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.warningForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "settings.headerForeground / editor.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "keybindingLabel.foreground / keybindingLabel.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Status bar button / status bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.avatarBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.editedFileForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesAddedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesRemovedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.checkpointSeparator",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconPassed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconFailed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconErrored",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconQueued",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconSkipped",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconUnset",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.runAction",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground1",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground2",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground3",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground4",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground5",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverAdditionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverDeletionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.unhandledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.handledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: multiDiffEditor.headerBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.classForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.constructorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorMemberForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.eventForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.fieldForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.functionForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.interfaceForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.methodForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.variableForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: slash command / its background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: avatar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.editedFileForeground / side bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesAddedForeground / side bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesRemovedForeground / side bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Inline chat: text",
+          "value": 18.494370409602773,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0C141F"
+          ]
+        },
+        {
+          "label": "Inline chat: placeholder",
+          "value": 10.015715656764469,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#B3B3B3",
+            "#000000"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconPassed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconFailed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconErrored / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconQueued / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconSkipped / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconUnset / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.runAction / editor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: text / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token keyword / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token function / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token string / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token number / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token class / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token comment / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token variable / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: border of the focused cell",
+          "value": 8.179138398544405,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#F38518",
+            "#000000"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: unhandled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: handled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Multi-diff: text / header",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 1",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 2",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 3",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 4",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 5",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverAdditionsForeground / hover",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverDeletionsForeground / hover",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text (inactive window)",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: panel text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: input",
+          "value": 21,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#000000"
+          ]
+        },
+        {
+          "label": "Agent sessions: placeholder",
+          "value": 10.015715656764469,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#B3B3B3",
+            "#000000"
+          ]
+        },
+        {
+          "label": "Agent sessions: badges",
+          "value": 21,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#000000"
+          ]
+        },
+        {
+          "label": "Token: comment",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: keyword",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: function",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: string",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: number",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: class",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: variable",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: operator",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: punctuation",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: tag",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: attribute",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: regex",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: JSON key",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: invalid",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.readonly",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: parameter",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: function",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: method",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: class",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enum",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: interface",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: namespace",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: typeParameter",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enumMember",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: property",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.defaultLibrary",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: keyword",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: comment.documentation",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "terminal.foreground / terminalStickyScrollHover.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): comment in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): invalid code underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated code struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): link underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown heading in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown bold in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown italic in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated semantic token struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        }
+      ],
+      "distinctions": [],
+      "achromatopsia": []
+    },
+    {
+      "label": "Oracle High Contrast Light",
+      "file": "test/data/oracle-extension/themes/hc-light.json",
+      "uiTheme": "hc-light",
+      "warnings": [],
+      "summary": {
+        "checks": 230,
+        "failed": 225,
+        "missing": 0,
+        "information": 0,
+        "pairs": 0,
+        "confused": 0,
+        "ignored": 0
+      },
+      "checks": [
+        {
+          "label": "Editor: text / background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: text / current line",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selection visible on the background",
+          "value": 1.4056609626683765,
+          "minimum": 3,
+          "status": "fail",
+          "colors": [
+            "#CFDBE7",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Editor: selected text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: text / inactive selection",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Editor: selection distinct from the current line",
+          "value": 1.4056609626683765,
+          "minimum": 1.2,
+          "status": "pass",
+          "colors": [
+            "#CFDBE7",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Find: text / current match",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Find: border of the current match",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Find: text / other matches",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Occurrences: border",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Line numbers",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Active line number",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Cursor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorError.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorWarning.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorInfo.foreground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.addedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.modifiedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Indicator editorGutter.deletedBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 1",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 2",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Bracket pair 3",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Focus indicator",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: text / background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selection visible",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: selected text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Terminal: inactive selection visible",
+          "value": null,
+          "minimum": 1.25,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: selection visible",
+          "value": null,
+          "minimum": 2,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: foreground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: infoForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: warningForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: errorForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Debug console: sourceForeground selected",
+          "value": null,
+          "minimum": 4.5,
+          "status": "missing"
+        },
+        {
+          "label": "sideBar.foreground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.activeSelectionForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.inactiveSelectionForeground / list.inactiveSelectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.hoverForeground / list.hoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.highlightForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "sideBarSectionHeader.foreground / sideBarSectionHeader.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.foreground / activityBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "activityBar.inactiveForeground / activityBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "activityBarBadge.foreground / activityBarBadge.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "badge.foreground / badge.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.foreground / statusBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBar.debuggingForeground / statusBar.debuggingBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.remoteForeground / statusBarItem.remoteBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.activeForeground / titleBar.activeBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "titleBar.inactiveForeground / titleBar.inactiveBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "tab.activeForeground / tab.activeBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "tab.inactiveForeground / tab.inactiveBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "tab.unfocusedActiveForeground / tab.unfocusedActiveBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.activeForeground / panel.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "panelTitle.inactiveForeground / panel.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.foreground / button.hoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryHoverBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "input.foreground / input.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "input.placeholderForeground / input.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "dropdown.foreground / dropdown.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorWidget.foreground / editorWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.foreground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.selectedForeground / editorSuggestWidget.selectedBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorSuggestWidget.highlightForeground / editorSuggestWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "editorHoverWidget.foreground / editorHoverWidget.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "notifications.foreground / notifications.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "quickInput.foreground / quickInput.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "quickInputList.focusForeground / quickInputList.focusBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "menu.foreground / menu.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "menu.selectionForeground / menu.selectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewResult.selectionForeground / peekViewResult.selectionBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "peekViewTitleLabel.foreground / peekViewTitle.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "breadcrumb.foreground / breadcrumb.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "textLink.foreground / editor.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "textPreformat.foreground / textCodeBlock.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "inputValidation.errorForeground / inputValidation.errorBackground",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "descriptionForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.ignoredResourceForeground / sideBar.background",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / list.activeSelectionBackground",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "list.errorForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "list.warningForeground / sideBar.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "settings.headerForeground / editor.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "keybindingLabel.foreground / keybindingLabel.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Status bar button / status bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.slashCommandForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.avatarBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.editedFileForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesAddedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.linesRemovedForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: chat.checkpointSeparator",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconPassed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconFailed",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconErrored",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconQueued",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconSkipped",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.iconUnset",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: testing.runAction",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground1",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground2",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground3",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground4",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.foreground5",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverAdditionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: scmGraph.historyItemHoverDeletionsForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.unhandledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: mergeEditor.conflict.handledFocused.border",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: multiDiffEditor.headerBackground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.classForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.constructorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.enumeratorMemberForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.eventForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.fieldForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.functionForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.interfaceForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.methodForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Required key: symbolIcon.variableForeground",
+          "value": null,
+          "minimum": 0,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: slash command / its background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: avatar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.editedFileForeground / side bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesAddedForeground / side bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Chat: chat.linesRemovedForeground / side bar",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Inline chat: text",
+          "value": 17.40432753274219,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1A1A1A",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Inline chat: placeholder",
+          "value": 6.484186114084169,
+          "minimum": 7,
+          "status": "fail",
+          "colors": [
+            "#5E5E5E",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconPassed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconFailed / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconErrored / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconQueued / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconSkipped / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.iconUnset / side bar",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Testing: testing.runAction / editor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: text / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token keyword / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token function / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token string / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token number / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token class / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token comment / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: token variable / cell",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Notebook: border of the focused cell",
+          "value": 5.471738584821819,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#006BBD",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.word.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.word.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: text / mergeEditor.conflictingLines.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: unhandled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Merge: handled conflict",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Multi-diff: text / header",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 1",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 2",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 3",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 4",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: line 5",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRemoteRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemBaseRefColor",
+          "value": null,
+          "minimum": 3,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverAdditionsForeground / hover",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverDeletionsForeground / hover",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Command center: text (inactive window)",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: panel text",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Agent sessions: input",
+          "value": 17.40432753274219,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1A1A1A",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Agent sessions: placeholder",
+          "value": 6.484186114084169,
+          "minimum": 7,
+          "status": "fail",
+          "colors": [
+            "#5E5E5E",
+            "#FFFFFF"
+          ]
+        },
+        {
+          "label": "Agent sessions: badges",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: comment",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: keyword",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: function",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: string",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: number",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: class",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: variable",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: operator",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: punctuation",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: tag",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: attribute",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: regex",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: JSON key",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Token: invalid",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.readonly",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: parameter",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: function",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: method",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: class",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enum",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: interface",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: namespace",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: typeParameter",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: enumMember",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: property",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: variable.defaultLibrary",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: keyword",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "Semantic: comment.documentation",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "terminal.foreground / terminalStickyScrollHover.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "textPreformat.foreground / textPreformat.background",
+          "value": null,
+          "minimum": 7,
+          "status": "missing"
+        },
+        {
+          "label": "debugView.exceptionLabelForeground / debugView.exceptionLabelBackground",
+          "value": 2.2173119849772704,
+          "minimum": 7,
+          "status": "fail",
+          "colors": [
+            "#1A1A1A",
+            "#A31515"
+          ]
+        },
+        {
+          "label": "statusBarItem.warningForeground / statusBarItem.warningBackground",
+          "value": 6.2418489212079535,
+          "minimum": 7,
+          "status": "fail",
+          "colors": [
+            "#FFFFFF",
+            "#895503"
+          ]
+        },
+        {
+          "label": "Style (WCAG 1.4.1): comment in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): invalid code underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated code struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): link underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown heading in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown bold in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown italic in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "fail"
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated semantic token struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "fail"
+        }
+      ],
+      "distinctions": [],
+      "achromatopsia": []
+    }
+  ],
+  "variety": [],
+  "summary": {
+    "themes": 4,
+    "themesWithFailures": 4,
+    "failures": 883,
+    "unreadable": 0
+  }
+}

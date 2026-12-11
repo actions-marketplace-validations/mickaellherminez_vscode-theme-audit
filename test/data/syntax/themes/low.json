@@ -1,0 +1,9 @@
+{
+  "type": "dark",
+  "colors": { "editor.background": "#101010", "editor.foreground": "#eeeeee" },
+  "tokenColors": [
+    { "name": "Declared functions", "scope": "meta.definition entity.name.function", "settings": { "foreground": "#555555" } },
+    { "name": "Constants", "scope": "constant.other.caps", "settings": { "foreground": "#505050" } },
+    { "name": "Parameters", "scope": "variable.parameter", "settings": { "foreground": "#555555" } }
+  ]
+}

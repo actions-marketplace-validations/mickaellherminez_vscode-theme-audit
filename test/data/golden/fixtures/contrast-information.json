@@ -1,0 +1,10 @@
+{
+  // A derived theme for general-mode review tests: no failed contrast, but dimmed text below its reference.
+  // Keep the original 365 fixture unchanged: its inactive selection has a real contrast failure since #86.
+  "include": "../../365/themes/365-01-hc-light-theme.json",
+  "name": "Contrast information only",
+  "type": "hcLight",
+  "colors": {
+    "editor.inactiveSelectionBackground": "#0F4A85"
+  }
+}

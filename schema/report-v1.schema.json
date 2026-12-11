@@ -54,6 +54,22 @@
     "colors": { "type": "array", "items": { "$ref": "#/$defs/color" }, "minItems": 2, "maxItems": 2 },
     "uiTheme": { "enum": ["vs", "vs-dark", "hc-black", "hc-light"] },
     "pair": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
+    "language": { "enum": ["typescript", "javascript", "python", "rust", "go"] },
+    "role": { "enum": ["control", "declaration", "call", "reference", "literal", "line"] },
+    "context": {
+      "type": "object",
+      "description": "A syntax context, in general mode: the language and the role of the code (docs/syntax-contexts.md).",
+      "required": ["language", "role"],
+      "additionalProperties": false,
+      "properties": { "language": { "$ref": "#/$defs/language" }, "role": { "$ref": "#/$defs/role" } }
+    },
+    "contexts": {
+      "type": "array",
+      "description": "In general mode, for two syntax categories: the two contexts that give the difference, in the same language.",
+      "items": { "$ref": "#/$defs/context" },
+      "minItems": 2,
+      "maxItems": 2
+    },
     "theme": {
       "type": "object",
       "required": ["label", "file", "uiTheme", "warnings"],
@@ -84,8 +100,8 @@
           "properties": {
             "checks": { "type": "integer", "minimum": 0 },
             "failed": { "type": "integer", "minimum": 0 },
-            "missing": { "type": "integer", "minimum": 0, "description": "Colors that VS Code does not show, outside strict mode: information." },
-            "information": { "type": "integer", "minimum": 0, "description": "Checks for information that do not pass." },
+            "missing": { "type": "integer", "minimum": 0, "description": "Outside strict mode: colors not resolved within the scope of the audit, for information." },
+            "information": { "type": "integer", "minimum": 0, "description": "Checks for information that do not pass: styles of WCAG 1.4.1, and texts that VS Code dims below their minimum." },
             "pairs": { "type": "integer", "minimum": 0 },
             "confused": { "type": "integer", "minimum": 0 },
             "ignored": { "type": "integer", "minimum": 0, "description": "Checks and pairs that would fail, but that the configuration ignores, each with its reason." }
@@ -104,7 +120,27 @@
               "pair": { "$ref": "#/$defs/pair" },
               "deltaE2000": { "type": "number" },
               "cie76": { "type": "number" },
-              "colors": { "$ref": "#/$defs/colors" }
+              "colors": { "$ref": "#/$defs/colors" },
+              "contexts": { "$ref": "#/$defs/contexts" }
+            }
+          }
+        },
+        "syntax": {
+          "type": "array",
+          "description": "In general mode: each syntax context once, with the color that VS Code shows in the editor.",
+          "items": {
+            "type": "object",
+            "required": ["category", "language", "role", "scopes", "color", "origin"],
+            "additionalProperties": false,
+            "properties": {
+              "category": { "enum": ["keyword", "function", "class", "variable", "string", "number", "comment"] },
+              "language": { "$ref": "#/$defs/language" },
+              "role": { "$ref": "#/$defs/role" },
+              "scopes": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "The TextMate scopes, outermost first." },
+              "semantic": { "type": "string", "description": "Its semantic token, type.modifier, which applies when the theme enables semantic colors." },
+              "color": { "$ref": "#/$defs/color", "description": "As the theme gives it, before a transparent color is composed." },
+              "origin": { "enum": ["tokenColors", "semanticTokenColors", "default"], "description": "The kind of rule that gives the color, or default for the text color of the editor." },
+              "selector": { "type": "string", "description": "The selector of that rule." }
             }
           }
         }
@@ -119,9 +155,10 @@
         "value": { "type": ["number", "null"], "description": "Contrast ratio or ΔE; null for a style or a missing color." },
         "minimum": { "type": ["number", "string"], "description": "The minimum value, or the style expected (italic, bold, underline, strikethrough)." },
         "status": { "enum": ["pass", "fail", "missing"], "description": "missing: a color is not there, a failure only in strict mode." },
-        "information": { "const": true, "description": "Measured for information: never a failure." },
+        "information": { "const": true, "description": "Measured for information, a style or a contrast (the minimum is then a number): never a failure." },
         "ignored": { "type": "string", "description": "Ignored by the configuration, with this reason: never a failure, still reported." },
-        "colors": { "$ref": "#/$defs/colors", "description": "The two colors measured, as shown: opaque, after composition." }
+        "colors": { "$ref": "#/$defs/colors", "description": "The two colors measured, as shown: opaque, after composition." },
+        "context": { "$ref": "#/$defs/context", "description": "In general mode, for a category of the syntax contexts: the context that gives the value, the weakest one." }
       }
     },
     "distinction": {
@@ -134,7 +171,8 @@
         "deltaE2000": { "type": "number", "description": "The smallest CIEDE2000 difference among the models of this vision." },
         "model": { "type": ["string", "null"], "description": "The simulation model that gives it; null in normal vision." },
         "cie76": { "type": "number" },
-        "colors": { "$ref": "#/$defs/colors" },
+        "colors": { "$ref": "#/$defs/colors", "description": "The two colors measured, as shown: opaque, a transparent one composed on the background where VS Code draws it." },
+        "contexts": { "$ref": "#/$defs/contexts" },
         "status": { "enum": ["pass", "fail"] },
         "ignored": { "type": "string", "description": "Ignored by the configuration, with this reason: never a failure, still reported." }
       }

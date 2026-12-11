@@ -1,0 +1,20 @@
+# vscode-theme-audit
+
+**Result: PASS. 1 theme: 0 with failures, 0 failures, 0 unreadable.**
+
+Tool version: 0&#46;2&#46;2. Colors of VS Code 1&#46;147&#46;0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5).
+Mode: general.
+
+## Themes
+
+| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 365 01&#45;January High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+
+## 365 01&#45;January High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;01&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.

@@ -152,6 +152,20 @@ describe('exceptions', () => {
     ]);
   });
 
+  test('a check whose colors differ between the modes has a name in each, and an exception for one is nothing to the other', () => {
+    const name = (list: string) => `gitDecoration.modifiedResourceForeground / list.${list}SelectionBackground`;
+    const config = { thresholds: { nonText: 6 }, ignore: [{ check: name('active'), reason: 'Strict mode' }, { check: name('inactive'), reason: 'General mode' }] };
+    for (const [strict, used, other, reason] of [[false, name('inactive'), name('active'), 'General mode'], [true, name('active'), name('inactive'), 'Strict mode']] as const) {
+      const report = audit(extension(config), { strict });
+      const ignored = report.themes.flatMap((theme) => theme.checks ?? []).filter((check) => check.ignored !== undefined);
+      assert.ok(ignored.length > 0);
+      assert.deepEqual([...new Set(ignored.map((check) => `${check.label}: ${String(check.ignored)}`))], [`${used}: ${reason}`]);
+      // In general mode, the warning gives the new label. Strict mode keeps the one of 0.2.2
+      const words = strict ? 'fix its name or remove it' : `"${used}" replaces it in general mode, with other colors: fix its name or remove it`;
+      assert.deepEqual(report.warnings.map((w) => w.replace(/^.*?: /, '')), [`the check "${other}" matches nothing: ${words}`]);
+    }
+  });
+
   test('a missing color is ignored in strict mode too', () => {
     const report = audit(extension({ ignore: [{ check: 'Required key: chat.slashCommandBackground', reason: 'No chat in this theme' }] }), { strict: true });
     const theme = dark(report);
@@ -173,6 +187,31 @@ describe('thresholds', () => {
     assert.deepEqual(theme.thresholds, { ...DEFAULT_THRESHOLDS, text: 5 });
   });
 
+  test('the icons of the Activity Bar follow the minimum of non-text elements, and the text of its badge the one of text', () => {
+    // Each mode has its own icons: those of the Modern UI in general mode, and of the classic layout in strict mode
+    const badge = 'activityBarBadge.foreground / activityBarBadge.background';
+    const labels = ['modernActivityBarItem.activeForeground / active item', 'activityBar.inactiveForeground / modernActivityBar.background', badge];
+    const classic = ['activityBar.foreground / activityBar.background', 'activityBar.inactiveForeground / activityBar.background', badge];
+    const minimums = (thresholds: Record<string, number>, strict = false) => (
+      Object.fromEntries(audit(extension({ thresholds }), { strict }).themes.map((theme) => [theme.uiTheme, (strict ? classic : labels).map((label) => theme.checks?.find((check) => check.label === label)?.minimum)]))
+    );
+    // In every theme type: the minimums of the text no longer change the icons, and the one of non-text elements does
+    assert.deepEqual(minimums({ text: 5, enhancedText: 8 }), { 'vs': [3, 3, 5], 'vs-dark': [3, 3, 5], 'hc-black': [3, 3, 8], 'hc-light': [3, 3, 8] });
+    assert.deepEqual(minimums({ nonText: 3.5 }), { 'vs': [3.5, 3.5, 4.5], 'vs-dark': [3.5, 3.5, 4.5], 'hc-black': [3.5, 3.5, 7], 'hc-light': [3.5, 3.5, 7] });
+    // Strict mode measures the icons as text
+    assert.deepEqual(minimums({ text: 5, enhancedText: 8, nonText: 3.5 }, true), { 'vs': [5, 5, 5], 'vs-dark': [5, 5, 5], 'hc-black': [8, 8, 8], 'hc-light': [8, 8, 8] });
+    // The inactive icons of Oracle Dark have 3.42:1
+    const inactive = (thresholds: Record<string, number>) => dark(audit(extension({ thresholds }))).checks?.find((check) => check.label === labels[1])?.status;
+    assert.deepEqual([inactive({ text: 5 }), inactive({ nonText: 3.5 })], ['pass', 'fail']);
+  });
+
+  test('a text that VS Code dims stays an information, with the minimum of the configuration', () => {
+    const dimmed = (enhancedText: number) => audit(extension({ thresholds: { enhancedText } })).themes
+      .flatMap((theme) => (theme.checks ?? []).filter((check) => check.information === true && typeof check.minimum === 'number').map((check) => [theme.uiTheme, check.minimum, check.status]));
+    assert.deepEqual(dimmed(8), [['hc-black', 8, 'fail'], ['hc-light', 8, 'fail'], ['hc-light', 8, 'fail']]);
+    assert.deepEqual(dimmed(2), [['hc-black', 2, 'pass'], ['hc-light', 2, 'pass'], ['hc-light', 2, 'pass']]);
+  });
+
   test('a lowered threshold gives a warning, and the pairs follow the CIEDE2000 one', () => {
     const report = audit(extension({ thresholds: { nonText: 2, deltaE2000: 0 } }));
     assert.deepEqual(report.warnings.map((w) => w.replace(/^.*?: /, '')), [
@@ -181,7 +220,7 @@ describe('thresholds', () => {
     ]);
     const theme = dark(report);
     assert.equal(theme.summary?.confused, 0);
-    assert.match(textReport(report), /achromatopsia: 0 of 21 pairs under 0 \(information\)/);
+    assert.match(textReport(report), /Achromatopsia: 0 of 21 syntax pairs under 0 \(information\)/);
   });
 });
 

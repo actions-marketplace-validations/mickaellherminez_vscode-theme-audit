@@ -4,9 +4,16 @@ name: Public action
 
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
+
+# One run per commit: a branch is tested through its pull request, whose event tests the merge with main.
+# A newer commit on a pull request cancels the run of the previous one. Every other run (main, by hand) has
+# its own group, so it is never cancelled or replaced.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -30,7 +37,7 @@ jobs:
 
       - name: Passing themes, in strict mode
         id: passing
-        uses: mickaellherminez/vscode-theme-audit@0f287bd6b42642f5c5f5d1c5e8c497630f695a57
+        uses: mickaellherminez/vscode-theme-audit@919b3e48e04b238781a98822990293addb0b1966
         with:
           path: test/data/365
           strict: 'true'
@@ -38,7 +45,7 @@ jobs:
       - name: A failure with a visible exception
         id: failing
         continue-on-error: true
-        uses: mickaellherminez/vscode-theme-audit@0f287bd6b42642f5c5f5d1c5e8c497630f695a57
+        uses: mickaellherminez/vscode-theme-audit@919b3e48e04b238781a98822990293addb0b1966
         with:
           path: test/data/oracle-extension/themes/dark.json
           config: test/data/action/config.json
@@ -46,7 +53,7 @@ jobs:
       - name: A configuration error
         id: error
         continue-on-error: true
-        uses: mickaellherminez/vscode-theme-audit@0f287bd6b42642f5c5f5d1c5e8c497630f695a57
+        uses: mickaellherminez/vscode-theme-audit@919b3e48e04b238781a98822990293addb0b1966
         with:
           path: test/data/365
           config: missing-action-config.json

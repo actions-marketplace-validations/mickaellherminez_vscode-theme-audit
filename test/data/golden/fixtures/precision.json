@@ -1,0 +1,4 @@
+{
+  "$schema": "../../../../schema/config-v1.schema.json",
+  "thresholds": { "text": 4.32, "deltaE2000": 7.37 }
+}

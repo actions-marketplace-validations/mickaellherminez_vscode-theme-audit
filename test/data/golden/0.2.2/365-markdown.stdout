@@ -1,0 +1,443 @@
+# vscode-theme-audit
+
+**Result: PASS. 48 themes: 0 with failures, 0 failures, 0 unreadable.**
+
+Tool version: 0&#46;2&#46;2. Colors of VS Code 1&#46;147&#46;0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5).
+Mode: general.
+
+## Themes
+
+| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 365 01&#45;January Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 01&#45;January High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 01&#45;January High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 01&#45;January Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 02&#45;February High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 02&#45;February High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 02&#45;February Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 02&#45;February Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 03&#45;March High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 03&#45;March High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 03&#45;March Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 03&#45;March Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 04&#45;April High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 04&#45;April High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 04&#45;April Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 04&#45;April Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 05&#45;May High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 05&#45;May High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 05&#45;May Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 05&#45;May Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 06&#45;June High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 06&#45;June High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 06&#45;June Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 06&#45;June Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 07&#45;July High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 07&#45;July High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 07&#45;July Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 07&#45;July Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 08&#45;August High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 08&#45;August High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 08&#45;August Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 08&#45;August Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 09&#45;September Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 09&#45;September Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 09&#45;September High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 09&#45;September High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 10&#45;October Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 10&#45;October Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 10&#45;October High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 10&#45;October High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 11&#45;November Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 11&#45;November Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 11&#45;November High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 11&#45;November High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+| 365 12&#45;December Light | vs | 0 | 0 | 0 | 0 | 0 |
+| 365 12&#45;December Dark | vs&#45;dark | 0 | 0 | 0 | 0 | 0 |
+| 365 12&#45;December High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+| 365 12&#45;December High Contrast Light | hc&#45;light | 0 | 0 | 0 | 0 | 0 |
+
+## 365 01&#45;January Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;01&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 01&#45;January High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;01&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 01&#45;January High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;01&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 01&#45;January Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;01&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 02&#45;February High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;02&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 02&#45;February High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;02&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 02&#45;February Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;02&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 02&#45;February Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;02&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 03&#45;March High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;03&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 03&#45;March High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;03&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 03&#45;March Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;03&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 03&#45;March Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;03&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 04&#45;April High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;04&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 04&#45;April High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;04&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 04&#45;April Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;04&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 04&#45;April Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;04&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 05&#45;May High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;05&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 05&#45;May High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;05&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 05&#45;May Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;05&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 05&#45;May Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;05&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 5 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 06&#45;June High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;06&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 06&#45;June High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;06&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 06&#45;June Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;06&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 06&#45;June Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;06&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 11 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 07&#45;July High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;07&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 07&#45;July High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;07&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 07&#45;July Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;07&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 07&#45;July Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;07&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 08&#45;August High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;08&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 08&#45;August High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;08&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 08&#45;August Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;08&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 08&#45;August Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;08&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 09&#45;September Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;09&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 09&#45;September Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;09&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 10 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 09&#45;September High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;09&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 09&#45;September High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;09&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 10&#45;October Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;10&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 10&#45;October Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;10&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 5 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 10&#45;October High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;10&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 10&#45;October High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;10&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 11&#45;November Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;11&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 11&#45;November Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;11&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 11 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 11&#45;November High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;11&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 9 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 11&#45;November High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;11&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 11 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 12&#45;December Light (vs)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;12&#45;light&#45;theme&#46;json
+
+- 291 checks: 291 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 12&#45;December Dark (vs&#45;dark)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;12&#45;dark&#45;theme&#46;json
+
+- 292 checks: 292 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 6 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 12&#45;December High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;12&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 11 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+## 365 12&#45;December High Contrast Light (hc&#45;light)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;12&#45;hc&#45;light&#45;theme&#46;json
+
+- 297 checks: 297 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 8 of 21 syntax pairs under 7 (information). Information does not count as a failure.

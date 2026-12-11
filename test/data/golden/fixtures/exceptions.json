@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../../schema/config-v1.schema.json",
+  "ignore": [
+    { "check": "Line numbers", "theme": "Oracle Dark", "reason": "A failing check, ignored in one theme." },
+    { "check": "Cursor", "reason": "A check that passes in every theme: the report says the exception can be removed." },
+    { "check": "No such check", "reason": "A label that names no check: the report says it matches nothing." },
+    { "check": "Line numbers", "theme": "Oracle Sepia", "reason": "A theme that the extension does not have." },
+    { "pair": ["function", "keyword"], "view": "normal", "theme": "Oracle Dark", "reason": "A failing pair, named in the other order, in one vision of one theme." },
+    { "pair": ["added", "modified"], "view": "tritan", "reason": "A pair that fails in tritanopia in some themes only." },
+    { "pair": ["error", "info"], "reason": "A pair that stays distinct everywhere." }
+  ]
+}

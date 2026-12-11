@@ -1,0 +1,33 @@
+{
+  "name": "365-daynight-vscode-theme-ext",
+  "displayName": "365 Day & Night – Monthly Accessible Themes",
+  "publisher": "mickaellherminez",
+  "version": "1.0.6",
+  "license": "MIT",
+  "contributes": {
+    "themes": [
+      {
+        "label": "365 01-January Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/365-01-dark-theme.json"
+      },
+      {
+        "label": "365 07-July Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/365-07-dark-theme.json"
+      }
+    ],
+    "colors": [
+      {
+        "id": "365DayNight.statusBarButton",
+        "description": "Color of the 365 Day & Night status bar button: the month arrows, the month and the variant.",
+        "defaults": {
+          "dark": "statusBar.foreground",
+          "light": "statusBar.foreground",
+          "highContrast": "statusBar.foreground",
+          "highContrastLight": "statusBar.foreground"
+        }
+      }
+    ]
+  }
+}

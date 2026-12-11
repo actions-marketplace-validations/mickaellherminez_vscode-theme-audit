@@ -1,0 +1,77 @@
+# vscode-theme-audit
+
+**Result: FAIL. 2 themes: 1 with failures, 97 failures, 0 unreadable.**
+
+Failures: 13 failed checks, 84 pair–vision results under the minimum.
+
+Tool version: 0&#46;2&#46;2. Colors of VS Code 1&#46;147&#46;0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5).
+Mode: general.
+
+## Themes
+
+| Theme | Type | Failed checks | Confused pairs | Pair–vision failures | Ignored | Unreadable |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Oracle High Contrast Dark | hc&#45;black | 13 | 21 | 84 | 0 | 0 |
+| 365 01&#45;January High Contrast | hc&#45;black | 0 | 0 | 0 | 0 | 0 |
+
+## Oracle High Contrast Dark (hc&#45;black)
+
+File: test&#47;data&#47;oracle&#45;extension&#47;themes&#47;hc&#45;dark&#46;json
+
+- 264 checks: 209 pass, 13 fail, 7 styles of WCAG 1.4.1 missing (information), 35 colors not resolved within the scope of the audit (information).
+- 37 pairs to tell apart: 15 distinct in every vision, 21 confused in at least one vision, 1 not measured because a color is missing; 84 of 144 pair–vision results under ΔE2000 7.
+- Achromatopsia: 21 of 21 syntax pairs under 7 (information). Information does not count as a failure.
+
+### Checks
+
+| Result | Check | Colors | Measured | Minimum | Reason |
+| --- | --- | --- | --- | --- | --- |
+| FAIL | Editor&#58; text &#47; inactive selection | &#35;FFFFFF on &#35;ABAC11 | 2.43 | 7 | — |
+| FAIL | Terminal ANSI Blue | &#35;6A6AF7 on &#35;000000 | 5.02 | 7 | — |
+| FAIL | Terminal ANSI BrightBlue | &#35;6D6DFF on &#35;000000 | 5.28 | 7 | — |
+| FAIL | Terminal ANSI BrightMagenta | &#35;FF00FF on &#35;000000 | 6.70 | 7 | — |
+| FAIL | Terminal ANSI BrightRed | &#35;FF0000 on &#35;000000 | 5.25 | 7 | — |
+| FAIL | Terminal ANSI Magenta | &#35;D21AD2 on &#35;000000 | 4.82 | 7 | — |
+| FAIL | Terminal ANSI Red | &#35;DB4646 on &#35;000000 | 4.98 | 7 | — |
+| FAIL | Debug console&#58; warningForeground | &#35;008000 on &#35;000000 | 4.09 | 7 | — |
+| FAIL | statusBar&#46;debuggingForeground &#47; statusBar&#46;debuggingBackground | &#35;FFFFFF on &#35;BA592C | 4.61 | 7 | — |
+| FAIL | gitDecoration&#46;deletedResourceForeground &#47; sideBar&#46;background | &#35;C74E39 on &#35;000000 | 4.58 | 7 | — |
+| FAIL | gitDecoration&#46;conflictingResourceForeground &#47; sideBar&#46;background | &#35;C74E39 on &#35;000000 | 4.58 | 7 | — |
+| FAIL | Git graph&#58; scmGraph&#46;historyItemHoverDeletionsForeground &#47; hover | &#35;C74E39 on &#35;0C141F | 4.03 | 7 | — |
+| FAIL | terminal&#46;foreground &#47; terminalStickyScrollHover&#46;background | &#35;FFFFFF on &#35;E48B39 | 2.61 | 7 | — |
+
+### Color distinctions
+
+CIEDE2000 minimum: 7. Each pair lists the visions where it falls below the minimum.
+
+| Result | Pair | Colors | Visions: ΔE2000 (model) | Reason |
+| --- | --- | --- | --- | --- |
+| CONFUSED | keyword &#47; function | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; string | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; number | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; comment | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | keyword &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; string | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; number | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; comment | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | function &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; number | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; comment | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | string &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; class | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; comment | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | number &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | class &#47; comment | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | class &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+| CONFUSED | comment &#47; variable | &#35;FFFFFF &#47; &#35;FFFFFF | normal&#58; 0&#46;0&#59; protan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; deutan&#58; 0&#46;0 &#40;Machado 2009&#41;&#59; tritan&#58; 0&#46;0 &#40;Brettel 1997&#41; | — |
+
+## 365 01&#45;January High Contrast (hc&#45;black)
+
+File: test&#47;data&#47;365&#47;themes&#47;365&#45;01&#45;hc&#45;dark&#45;theme&#46;json
+
+- 293 checks: 293 pass, 0 fail.
+- 37 pairs to tell apart: 37 distinct in every vision, 0 confused in at least one vision; 0 of 148 pair–vision results under ΔE2000 7.
+- Achromatopsia: 7 of 21 syntax pairs under 7 (information). Information does not count as a failure.

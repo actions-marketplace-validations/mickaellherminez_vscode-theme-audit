@@ -1,0 +1,25 @@
+{
+  // Transparent backgrounds in high contrast, where VS Code gives the selected text of the terminal a color of its own.
+  "name": "Surfaces High Contrast Light",
+  "type": "hcLight",
+  "colors": {
+    "editor.background": "#FFFFFF",
+    "editor.foreground": "#1A1A1A",
+    "foreground": "#1A1A1A",
+    "sideBar.background": "#0F4A8500",
+    "panel.background": "#0F4A851A",
+    "terminal.background": "#0F4A8526",
+    "terminal.selectionBackground": "#0F4A8566",
+    "selection.background": "#0F4A8540",
+    "list.activeSelectionBackground": "#0F4A8540",
+    "list.inactiveSelectionBackground": "#0F4A851A",
+    "activityBar.background": "#FFFFFF",
+    "activityBar.foreground": "#6A6A6A",
+    "activityBar.inactiveForeground": "#7D7D7D"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#3A5A3A", "fontStyle": "italic" } },
+    { "scope": "keyword", "settings": { "foreground": "#7A007A" } },
+    { "scope": "string", "settings": { "foreground": "#6B3A00" } }
+  ]
+}

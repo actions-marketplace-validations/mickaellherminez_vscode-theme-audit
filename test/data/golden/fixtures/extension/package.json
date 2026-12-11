@@ -1,0 +1,16 @@
+{
+  "name": "vscode-theme-audit-golden-extension",
+  "displayName": "vscode-theme-audit golden extension",
+  "description": "Test extension of vscode-theme-audit: a theme that can be read, one that cannot, and its own configuration.",
+  "version": "0.0.0",
+  "publisher": "vscode-theme-audit",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Golden Dark", "uiTheme": "vs-dark", "path": "./themes/dark.json" },
+      { "label": "Golden Broken", "uiTheme": "vs", "path": "./themes/broken.json" }
+    ]
+  }
+}

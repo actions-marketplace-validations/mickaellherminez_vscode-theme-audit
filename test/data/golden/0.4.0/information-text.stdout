@@ -1,0 +1,10 @@
+vscode-theme-audit 0.4.0, colors of VS Code 1.147.0
+
+365 01-January High Contrast Light (hc-light): test/data/365/themes/365-01-hc-light-theme.json
+  FAIL     Editor: text / inactive selection: #FFFFFF on #C5D6E9  1.48 < 7
+  CONFUSED number / variable (#7D3408 / #7D3408): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  295 checks: 292 pass, 1 fail, 2 texts that VS Code dims below the minimum (information)
+  37 pairs to tell apart: 36 distinct in every vision, 1 confused in at least one vision; 4 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 13 of 21 syntax pairs under 7 (information)
+
+1 theme: 1 with failures, 5 failures (1 failed check, 4 pair–vision results under the minimum)

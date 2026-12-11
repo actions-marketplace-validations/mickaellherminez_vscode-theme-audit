@@ -1,0 +1,5462 @@
+{
+  "format": 1,
+  "tool": {
+    "name": "vscode-theme-audit",
+    "version": "0.2.2"
+  },
+  "vscode": {
+    "version": "1.147.0",
+    "commit": "8a14f0cc1b08d531eb83255ea3764ae22aa932b5"
+  },
+  "strict": false,
+  "minimumDeltaE2000": 7,
+  "warnings": [],
+  "themes": [
+    {
+      "label": "365 01-January High Contrast Light",
+      "file": "test/data/365/themes/365-01-hc-light-theme.json",
+      "uiTheme": "hc-light",
+      "warnings": [],
+      "summary": {
+        "checks": 297,
+        "failed": 0,
+        "missing": 0,
+        "information": 0,
+        "pairs": 148,
+        "confused": 0,
+        "ignored": 0
+      },
+      "checks": [
+        {
+          "label": "Editor: text / background",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Editor: text / current line",
+          "value": 15.559088346125733,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEBFA"
+          ]
+        },
+        {
+          "label": "Editor: selection visible on the background",
+          "value": 7.93801603229064,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Editor: selected text",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Editor: inactive selection visible",
+          "value": 1.3100948600774553,
+          "minimum": 1.25,
+          "status": "pass",
+          "colors": [
+            "#C5D6E9",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Editor: text / inactive selection",
+          "value": 12.715390671955788,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C5D6E9"
+          ]
+        },
+        {
+          "label": "Editor: selection distinct from the current line",
+          "value": 7.414189253843442,
+          "minimum": 1.2,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#DDEBFA"
+          ]
+        },
+        {
+          "label": "Find: text / current match",
+          "value": 14.127201193155194,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#FFD9A8"
+          ]
+        },
+        {
+          "label": "Find: border of the current match",
+          "value": 8.54457637841791,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#004778",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Find: text / other matches",
+          "value": 16.15950464766152,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#FFEBCC"
+          ]
+        },
+        {
+          "label": "Occurrences: border",
+          "value": 7.93801603229064,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Line numbers",
+          "value": 9.39968272488919,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Active line number",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Cursor",
+          "value": 8.54457637841791,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#004778",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Indicator editorError.foreground",
+          "value": 10.16455736515562,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Indicator editorWarning.foreground",
+          "value": 7.720900283664097,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#783A01",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Indicator editorInfo.foreground",
+          "value": 7.93801603229064,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Indicator editorGutter.addedBackground",
+          "value": 7.945360262547143,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Indicator editorGutter.modifiedBackground",
+          "value": 7.93801603229064,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Indicator editorGutter.deletedBackground",
+          "value": 10.16455736515562,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Bracket pair 1",
+          "value": 11.279538533929529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Bracket pair 2",
+          "value": 7.7222044770047145,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Bracket pair 3",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Focus indicator",
+          "value": 8.54457637841791,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#004778",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal: text / background",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal: selection visible",
+          "value": 7.93801603229064,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal: selected text",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Terminal: inactive selection visible",
+          "value": 1.3100948600774553,
+          "minimum": 1.25,
+          "status": "pass",
+          "colors": [
+            "#C5D6E9",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI Black",
+          "value": 16.637263472547048,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1A0F08",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI Blue",
+          "value": 7.93801603229064,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightBlack",
+          "value": 12.463865696565218,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#3B2718",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightBlue",
+          "value": 8.374443496053239,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1D3F98",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightCyan",
+          "value": 7.408992288210119,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0B5566",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightGreen",
+          "value": 7.124747143080443,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1B5C26",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightMagenta",
+          "value": 7.2815204693141915,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#86198F",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightRed",
+          "value": 8.313867232023467,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#8A1A0A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightWhite",
+          "value": 7.740915281672673,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#5E4632",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI BrightYellow",
+          "value": 7.1268731712046405,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#6B4A00",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI Cyan",
+          "value": 7.202421478709677,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#015863",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI Green",
+          "value": 7.395304012546068,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0B5A2A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI Magenta",
+          "value": 8.055049061682933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#7A1F7A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI Red",
+          "value": 8.207498043738108,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#8F0F24",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI White",
+          "value": 9.417625625540735,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4F3A2A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Terminal ANSI Yellow",
+          "value": 8.061178190342806,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#5E4400",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Debug console: selection visible",
+          "value": 2.0668385787793464,
+          "minimum": 2,
+          "status": "pass",
+          "colors": [
+            "#84ADDB",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Debug console: foreground",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Debug console: foreground selected",
+          "value": 8.05983018424417,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#84ADDB"
+          ]
+        },
+        {
+          "label": "Debug console: infoForeground",
+          "value": 9.953582862102856,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0B3B6E",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Debug console: infoForeground selected",
+          "value": 4.815849173853403,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#0B3B6E",
+            "#84ADDB"
+          ]
+        },
+        {
+          "label": "Debug console: warningForeground",
+          "value": 9.548861537776808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#523900",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Debug console: warningForeground selected",
+          "value": 4.62003256365394,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#523900",
+            "#84ADDB"
+          ]
+        },
+        {
+          "label": "Debug console: errorForeground",
+          "value": 9.770654497546468,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#7A0C1F",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Debug console: errorForeground selected",
+          "value": 4.727342811317619,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#7A0C1F",
+            "#84ADDB"
+          ]
+        },
+        {
+          "label": "Debug console: sourceForeground",
+          "value": 12.458678876384461,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Debug console: sourceForeground selected",
+          "value": 6.0278915849066586,
+          "minimum": 4.5,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#84ADDB"
+          ]
+        },
+        {
+          "label": "sideBar.foreground / sideBar.background",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "list.activeSelectionForeground / list.activeSelectionBackground",
+          "value": 12.52307829439062,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "list.inactiveSelectionForeground / list.inactiveSelectionBackground",
+          "value": 13.80403813786529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#D1DEED"
+          ]
+        },
+        {
+          "label": "list.hoverForeground / list.hoverBackground",
+          "value": 13.80403813786529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#D1DEED"
+          ]
+        },
+        {
+          "label": "list.highlightForeground / sideBar.background",
+          "value": 7.92239412432455,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#004778",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "sideBarSectionHeader.foreground / sideBarSectionHeader.background",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "activityBar.foreground / activityBar.background",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "activityBar.inactiveForeground / activityBar.background",
+          "value": 8.715235008990042,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "activityBarBadge.foreground / activityBarBadge.background",
+          "value": 9.666245319071614,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#004778"
+          ]
+        },
+        {
+          "label": "badge.foreground / badge.background",
+          "value": 9.666245319071614,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#004778"
+          ]
+        },
+        {
+          "label": "statusBar.foreground / statusBar.background",
+          "value": 13.197899643141097,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#1F3148"
+          ]
+        },
+        {
+          "label": "statusBar.debuggingForeground / statusBar.debuggingBackground",
+          "value": 11.498885456690445,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#77061B"
+          ]
+        },
+        {
+          "label": "statusBarItem.remoteForeground / statusBarItem.remoteBackground",
+          "value": 12.621841576781472,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#00355C"
+          ]
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentBackground",
+          "value": 12.621841576781472,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#00355C"
+          ]
+        },
+        {
+          "label": "statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground",
+          "value": 15.789807430433424,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#012441"
+          ]
+        },
+        {
+          "label": "titleBar.activeForeground / titleBar.activeBackground",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "titleBar.inactiveForeground / titleBar.inactiveBackground",
+          "value": 11.5514871604893,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "tab.activeForeground / tab.activeBackground",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "tab.inactiveForeground / tab.inactiveBackground",
+          "value": 11.5514871604893,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "tab.unfocusedActiveForeground / tab.unfocusedActiveBackground",
+          "value": 12.458678876384461,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "panelTitle.activeForeground / panel.background",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "panelTitle.inactiveForeground / panel.background",
+          "value": 12.458678876384461,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "button.foreground / button.background",
+          "value": 9.666245319071614,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#004778"
+          ]
+        },
+        {
+          "label": "button.foreground / button.hoverBackground",
+          "value": 12.621841576781472,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#00355C"
+          ]
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryBackground",
+          "value": 13.80403813786529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#D1DEED"
+          ]
+        },
+        {
+          "label": "button.secondaryForeground / button.secondaryHoverBackground",
+          "value": 11.911737068173839,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C2CFDE"
+          ]
+        },
+        {
+          "label": "input.foreground / input.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "input.placeholderForeground / input.background",
+          "value": 9.595990255499185,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "dropdown.foreground / dropdown.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "editorWidget.foreground / editorWidget.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "editorSuggestWidget.foreground / editorSuggestWidget.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "editorSuggestWidget.selectedForeground / editorSuggestWidget.selectedBackground",
+          "value": 12.52307829439062,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "editorSuggestWidget.highlightForeground / editorSuggestWidget.background",
+          "value": 8.723025453567463,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#004778",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "editorHoverWidget.foreground / editorHoverWidget.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "notifications.foreground / notifications.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "quickInput.foreground / quickInput.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "quickInputList.focusForeground / quickInputList.focusBackground",
+          "value": 12.52307829439062,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "menu.foreground / menu.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "menu.selectionForeground / menu.selectionBackground",
+          "value": 12.52307829439062,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "peekViewResult.selectionForeground / peekViewResult.selectionBackground",
+          "value": 12.52307829439062,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "peekViewTitleLabel.foreground / peekViewTitle.background",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "breadcrumb.foreground / breadcrumb.background",
+          "value": 12.458678876384461,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "textLink.foreground / editor.background",
+          "value": 8.309214872815913,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#00497A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "textPreformat.foreground / textCodeBlock.background",
+          "value": 14.626484775727679,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#02261B",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "inputValidation.errorForeground / inputValidation.errorBackground",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "descriptionForeground / sideBar.background",
+          "value": 11.5514871604893,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / sideBar.background",
+          "value": 7.360001103373323,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / sideBar.background",
+          "value": 7.366810555832402,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / sideBar.background",
+          "value": 9.424414503388054,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / sideBar.background",
+          "value": 7.366810555832402,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / sideBar.background",
+          "value": 7.158694864767761,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#783A01",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "gitDecoration.ignoredResourceForeground / sideBar.background",
+          "value": 8.715235008990042,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "gitDecoration.modifiedResourceForeground / list.activeSelectionBackground",
+          "value": 5.967475114853409,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "gitDecoration.addedResourceForeground / list.activeSelectionBackground",
+          "value": 5.972996206158234,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "gitDecoration.deletedResourceForeground / list.activeSelectionBackground",
+          "value": 7.641297634487472,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "gitDecoration.untrackedResourceForeground / list.activeSelectionBackground",
+          "value": 5.972996206158234,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "gitDecoration.conflictingResourceForeground / list.activeSelectionBackground",
+          "value": 5.804256393487614,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#783A01",
+            "#C7D4E3"
+          ]
+        },
+        {
+          "label": "list.errorForeground / sideBar.background",
+          "value": 9.424414503388054,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "list.warningForeground / sideBar.background",
+          "value": 7.158694864767761,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#783A01",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "settings.headerForeground / editor.background",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "keybindingLabel.foreground / keybindingLabel.background",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Chat: slash command / its background",
+          "value": 9.666245319071614,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#004778"
+          ]
+        },
+        {
+          "label": "Chat: avatar",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Chat: chat.editedFileForeground / side bar",
+          "value": 7.360001103373323,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Chat: chat.linesAddedForeground / side bar",
+          "value": 7.366810555832402,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Chat: chat.linesRemovedForeground / side bar",
+          "value": 9.424414503388054,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Inline chat: text",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Inline chat: placeholder",
+          "value": 9.595990255499185,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconPassed / side bar",
+          "value": 7.366810555832402,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconFailed / side bar",
+          "value": 9.424414503388054,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconErrored / side bar",
+          "value": 9.424414503388054,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconQueued / side bar",
+          "value": 7.158694864767761,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#783A01",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconSkipped / side bar",
+          "value": 8.715235008990042,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Testing: testing.iconUnset / side bar",
+          "value": 8.715235008990042,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Testing: testing.runAction / editor",
+          "value": 7.945360262547143,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: text / cell",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: token keyword / cell",
+          "value": 11.279538533929529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: token function / cell",
+          "value": 7.7222044770047145,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: token string / cell",
+          "value": 14.327267182610353,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#02261B",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: token number / cell",
+          "value": 7.843487780811258,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: token class / cell",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: token comment / cell",
+          "value": 7.958420280211325,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#494949",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: token variable / cell",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Notebook: border of the focused cell",
+          "value": 8.54457637841791,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#004778",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.background",
+          "value": 13.166840087656606,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#CCDAE0"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.change.word.background",
+          "value": 10.090286851345951,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#B0C1C1"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.background",
+          "value": 12.427038912712622,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#D7CFDC"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.changeBase.word.background",
+          "value": 8.90826104002025,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#C6ABB9"
+          ]
+        },
+        {
+          "label": "Merge: text / mergeEditor.conflictingLines.background",
+          "value": 11.966867311367027,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#D2CDCB"
+          ]
+        },
+        {
+          "label": "Merge: unhandled conflict",
+          "value": 7.720900283664097,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#783A01",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Merge: handled conflict",
+          "value": 12.458678876384461,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Multi-diff: text / header",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.arrayForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.arrayForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.booleanForeground / side bar",
+          "value": 7.272356025263367,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.booleanForeground / suggestions",
+          "value": 8.007294981829192,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.classForeground / side bar",
+          "value": 8.861352599346299,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.classForeground / suggestions",
+          "value": 9.756874382177273,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.colorForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.colorForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.constantForeground / side bar",
+          "value": 7.272356025263367,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.constantForeground / suggestions",
+          "value": 8.007294981829192,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.constructorForeground / side bar",
+          "value": 7.1599040919080075,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.constructorForeground / suggestions",
+          "value": 7.883478738712745,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.enumeratorForeground / side bar",
+          "value": 8.861352599346299,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.enumeratorForeground / suggestions",
+          "value": 9.756874382177273,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.enumeratorMemberForeground / side bar",
+          "value": 7.272356025263367,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.enumeratorMemberForeground / suggestions",
+          "value": 8.007294981829192,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.eventForeground / side bar",
+          "value": 8.861352599346299,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.eventForeground / suggestions",
+          "value": 9.756874382177273,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.fieldForeground / side bar",
+          "value": 10.508271789138243,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.fieldForeground / suggestions",
+          "value": 11.570230015219408,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.fileForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.fileForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.folderForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.folderForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.functionForeground / side bar",
+          "value": 7.1599040919080075,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.functionForeground / suggestions",
+          "value": 7.883478738712745,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.interfaceForeground / side bar",
+          "value": 8.861352599346299,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.interfaceForeground / suggestions",
+          "value": 9.756874382177273,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.keyForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.keyForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.keywordForeground / side bar",
+          "value": 10.45820715372217,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.keywordForeground / suggestions",
+          "value": 11.515105884533066,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.methodForeground / side bar",
+          "value": 7.1599040919080075,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.methodForeground / suggestions",
+          "value": 7.883478738712745,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.moduleForeground / side bar",
+          "value": 10.508271789138243,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.moduleForeground / suggestions",
+          "value": 11.570230015219408,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.namespaceForeground / side bar",
+          "value": 10.508271789138243,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.namespaceForeground / suggestions",
+          "value": 11.570230015219408,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.nullForeground / side bar",
+          "value": 7.272356025263367,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.nullForeground / suggestions",
+          "value": 8.007294981829192,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.numberForeground / side bar",
+          "value": 7.272356025263367,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.numberForeground / suggestions",
+          "value": 8.007294981829192,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.objectForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.objectForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.operatorForeground / side bar",
+          "value": 10.45820715372217,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.operatorForeground / suggestions",
+          "value": 11.515105884533066,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.packageForeground / side bar",
+          "value": 10.508271789138243,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.packageForeground / suggestions",
+          "value": 11.570230015219408,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.propertyForeground / side bar",
+          "value": 10.508271789138243,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.propertyForeground / suggestions",
+          "value": 11.570230015219408,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.referenceForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.referenceForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.snippetForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.snippetForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.stringForeground / side bar",
+          "value": 13.284012257393705,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#02261B",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.stringForeground / suggestions",
+          "value": 14.626484775727679,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#02261B",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.structForeground / side bar",
+          "value": 8.861352599346299,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.structForeground / suggestions",
+          "value": 9.756874382177273,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.textForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.textForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.typeParameterForeground / side bar",
+          "value": 8.861352599346299,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.typeParameterForeground / suggestions",
+          "value": 9.756874382177273,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.unitForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.unitForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.variableForeground / side bar",
+          "value": 15.445371499736808,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Symbol: symbolIcon.variableForeground / suggestions",
+          "value": 17.00626939504812,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Git graph: line 1",
+          "value": 10.45820715372217,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: line 2",
+          "value": 7.1599040919080075,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: line 3",
+          "value": 13.284012257393705,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#02261B",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: line 4",
+          "value": 7.272356025263367,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: line 5",
+          "value": 8.861352599346299,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRefColor",
+          "value": 7.360001103373323,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#0F4A85",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemRemoteRefColor",
+          "value": 10.508271789138243,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemBaseRefColor",
+          "value": 7.158694864767761,
+          "minimum": 3,
+          "status": "pass",
+          "colors": [
+            "#783A01",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverAdditionsForeground / hover",
+          "value": 8.11129501785728,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#2D5133",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Git graph: scmGraph.historyItemHoverDeletionsForeground / hover",
+          "value": 10.376838908533015,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Command center: text",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Command center: text (inactive window)",
+          "value": 11.5514871604893,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1C2D3C",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Agent sessions: panel text",
+          "value": 15.445371499736808,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#DDEAF9"
+          ]
+        },
+        {
+          "label": "Agent sessions: input",
+          "value": 17.00626939504812,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Agent sessions: placeholder",
+          "value": 9.595990255499185,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#304050",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "Agent sessions: badges",
+          "value": 9.666245319071614,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#004778"
+          ]
+        },
+        {
+          "label": "Token: comment",
+          "value": 7.958420280211325,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#494949",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: comment selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: keyword",
+          "value": 11.279538533929529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: keyword selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: function",
+          "value": 7.7222044770047145,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: function selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: string",
+          "value": 14.327267182610353,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#02261B",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: string selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: number",
+          "value": 7.843487780811258,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: number selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: class",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: class selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: variable",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: variable selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: operator",
+          "value": 11.279538533929529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: operator selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: punctuation",
+          "value": 12.492298286951751,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#182D3F",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: punctuation selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: tag",
+          "value": 11.279538533929529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: tag selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: attribute",
+          "value": 7.843487780811258,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: attribute selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: regex",
+          "value": 7.975933354289742,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#8C006B",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: regex selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: JSON key",
+          "value": 7.7222044770047145,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: JSON key selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Token: invalid",
+          "value": 10.16455736515562,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#77061B",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Token: invalid selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: class",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: class selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: comment.documentation",
+          "value": 7.958420280211325,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#494949",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: comment.documentation selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: enum",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: enum selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: enumMember",
+          "value": 7.843487780811258,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: enumMember selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: function",
+          "value": 7.7222044770047145,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: function selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: interface",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: interface selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: keyword",
+          "value": 11.279538533929529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#00345C",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: keyword selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: method",
+          "value": 7.7222044770047145,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#075265",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: method selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: namespace",
+          "value": 11.333534976729167,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: namespace selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: parameter",
+          "value": 16.6583679632061,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: parameter selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: property",
+          "value": 11.333534976729167,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#1F3446",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: property selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: typeParameter",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: typeParameter selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: variable.defaultLibrary",
+          "value": 9.557275605454933,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#4B2390",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: variable.defaultLibrary selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "Semantic: variable.readonly",
+          "value": 7.843487780811258,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#7D3408",
+            "#E8F2FE"
+          ]
+        },
+        {
+          "label": "Semantic: variable.readonly selected",
+          "value": 8.98006020622079,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#0F4A85"
+          ]
+        },
+        {
+          "label": "terminal.foreground / terminalStickyScrollHover.background",
+          "value": 13.80403813786529,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#0A121A",
+            "#D1DEED"
+          ]
+        },
+        {
+          "label": "textPreformat.foreground / textPreformat.background",
+          "value": 14.626484775727679,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#02261B",
+            "#ECF4FF"
+          ]
+        },
+        {
+          "label": "debugView.exceptionLabelForeground / debugView.exceptionLabelBackground",
+          "value": 11.498885456690445,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#77061B"
+          ]
+        },
+        {
+          "label": "statusBarItem.warningForeground / statusBarItem.warningBackground",
+          "value": 8.734443104106871,
+          "minimum": 7,
+          "status": "pass",
+          "colors": [
+            "#FFFFFF",
+            "#783A01"
+          ]
+        },
+        {
+          "label": "Style (WCAG 1.4.1): comment in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "pass",
+          "information": true
+        },
+        {
+          "label": "Style (WCAG 1.4.1): invalid code underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "pass",
+          "information": true
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated code struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "pass",
+          "information": true
+        },
+        {
+          "label": "Style (WCAG 1.4.1): link underlined",
+          "value": null,
+          "minimum": "underline",
+          "status": "pass",
+          "information": true
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown heading in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "pass",
+          "information": true
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown bold in bold",
+          "value": null,
+          "minimum": "bold",
+          "status": "pass",
+          "information": true
+        },
+        {
+          "label": "Style (WCAG 1.4.1): Markdown italic in italic",
+          "value": null,
+          "minimum": "italic",
+          "status": "pass",
+          "information": true
+        },
+        {
+          "label": "Style (WCAG 1.4.1): deprecated semantic token struck through",
+          "value": null,
+          "minimum": "strikethrough",
+          "status": "pass",
+          "information": true
+        }
+      ],
+      "distinctions": [
+        {
+          "view": "normal",
+          "pair": [
+            "keyword",
+            "function"
+          ],
+          "deltaE2000": 14.955203853991412,
+          "model": null,
+          "cie76": 21.71263275438341,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "keyword",
+            "variable"
+          ],
+          "deltaE2000": 15.817503258046262,
+          "model": null,
+          "cie76": 27.203446852860434,
+          "colors": [
+            "#00345C",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "function",
+            "comment"
+          ],
+          "deltaE2000": 16.454386948639346,
+          "model": null,
+          "cie76": 21.605336726968655,
+          "colors": [
+            "#075265",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "keyword",
+            "class"
+          ],
+          "deltaE2000": 17.142407038480666,
+          "model": null,
+          "cie76": 48.884547024710045,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "string",
+            "variable"
+          ],
+          "deltaE2000": 17.66593621112689,
+          "model": null,
+          "cie76": 19.92378960429518,
+          "colors": [
+            "#02261B",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "comment",
+            "variable"
+          ],
+          "deltaE2000": 18.38863569705137,
+          "model": null,
+          "cie76": 26.60404380987432,
+          "colors": [
+            "#494949",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "keyword",
+            "comment"
+          ],
+          "deltaE2000": 18.858953037429252,
+          "model": null,
+          "cie76": 30.0501289918494,
+          "colors": [
+            "#00345C",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "string",
+            "comment"
+          ],
+          "deltaE2000": 20.53591518525468,
+          "model": null,
+          "cie76": 24.9801261942808,
+          "colors": [
+            "#02261B",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "function",
+            "string"
+          ],
+          "deltaE2000": 20.72229188792067,
+          "model": null,
+          "cie76": 28.44083825951618,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "class",
+            "variable"
+          ],
+          "deltaE2000": 21.453400208765213,
+          "model": null,
+          "cie76": 67.58653801902074,
+          "colors": [
+            "#4B2390",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "function",
+            "class"
+          ],
+          "deltaE2000": 21.83485895906143,
+          "model": null,
+          "cie76": 67.58253756501331,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "function",
+            "variable"
+          ],
+          "deltaE2000": 22.440946516198128,
+          "model": null,
+          "cie76": 31.464860037802758,
+          "colors": [
+            "#075265",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "number",
+            "comment"
+          ],
+          "deltaE2000": 23.987023164164462,
+          "model": null,
+          "cie76": 49.19926749044086,
+          "colors": [
+            "#7D3408",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "keyword",
+            "string"
+          ],
+          "deltaE2000": 25.623323229776048,
+          "model": null,
+          "cie76": 37.57184582276853,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "class",
+            "comment"
+          ],
+          "deltaE2000": 27.327025959806235,
+          "model": null,
+          "cie76": 68.77887246481572,
+          "colors": [
+            "#4B2390",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "number",
+            "variable"
+          ],
+          "deltaE2000": 34.009220016079766,
+          "model": null,
+          "cie76": 60.62621321745203,
+          "colors": [
+            "#7D3408",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "string",
+            "class"
+          ],
+          "deltaE2000": 35.99506132261346,
+          "model": null,
+          "cie76": 83.48329220309398,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "string",
+            "number"
+          ],
+          "deltaE2000": 38.98747290883053,
+          "model": null,
+          "cie76": 61.07856945243357,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "function",
+            "number"
+          ],
+          "deltaE2000": 39.22038932015059,
+          "model": null,
+          "cie76": 70.7828761326488,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "keyword",
+            "number"
+          ],
+          "deltaE2000": 39.691657024655385,
+          "model": null,
+          "cie76": 73.93626355872529,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "number",
+            "class"
+          ],
+          "deltaE2000": 43.126837971300034,
+          "model": null,
+          "cie76": 93.75576555488595,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 1",
+            "Git graph 2"
+          ],
+          "deltaE2000": 14.955203853991412,
+          "model": null,
+          "cie76": 21.71263275438341,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 1",
+            "Git graph 5"
+          ],
+          "deltaE2000": 17.142407038480666,
+          "model": null,
+          "cie76": 48.884547024710045,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "error",
+            "warning"
+          ],
+          "deltaE2000": 20.21120382975109,
+          "model": null,
+          "cie76": 30.226607079874427,
+          "colors": [
+            "#77061B",
+            "#783A01"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 2",
+            "Git graph 3"
+          ],
+          "deltaE2000": 20.72229188792067,
+          "model": null,
+          "cie76": 28.44083825951618,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 2",
+            "Git graph 5"
+          ],
+          "deltaE2000": 21.83485895906143,
+          "model": null,
+          "cie76": 67.58253756501331,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 1",
+            "Git graph 3"
+          ],
+          "deltaE2000": 25.623323229776048,
+          "model": null,
+          "cie76": 37.57184582276853,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "added",
+            "modified"
+          ],
+          "deltaE2000": 35.71825138105239,
+          "model": null,
+          "cie76": 57.86510600302425,
+          "colors": [
+            "#2D5133",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 3",
+            "Git graph 5"
+          ],
+          "deltaE2000": 35.99506132261346,
+          "model": null,
+          "cie76": 83.48329220309398,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "error",
+            "info"
+          ],
+          "deltaE2000": 38.56214168444752,
+          "model": null,
+          "cie76": 72.44659505146647,
+          "colors": [
+            "#77061B",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "modified",
+            "deleted"
+          ],
+          "deltaE2000": 38.56214168444752,
+          "model": null,
+          "cie76": 72.44659505146647,
+          "colors": [
+            "#0F4A85",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 3",
+            "Git graph 4"
+          ],
+          "deltaE2000": 38.98747290883053,
+          "model": null,
+          "cie76": 61.07856945243357,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 2",
+            "Git graph 4"
+          ],
+          "deltaE2000": 39.22038932015059,
+          "model": null,
+          "cie76": 70.7828761326488,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 1",
+            "Git graph 4"
+          ],
+          "deltaE2000": 39.691657024655385,
+          "model": null,
+          "cie76": 73.93626355872529,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "Git graph 4",
+            "Git graph 5"
+          ],
+          "deltaE2000": 43.126837971300034,
+          "model": null,
+          "cie76": 93.75576555488595,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "added",
+            "deleted"
+          ],
+          "deltaE2000": 47.39403040510809,
+          "model": null,
+          "cie76": 66.37575678347002,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "normal",
+          "pair": [
+            "test passed",
+            "test failed"
+          ],
+          "deltaE2000": 47.39403040510809,
+          "model": null,
+          "cie76": 66.37575678347002,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "keyword",
+            "class"
+          ],
+          "deltaE2000": 7.963272662777678,
+          "model": "Machado 2009",
+          "cie76": 28.679549680261182,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "keyword",
+            "function"
+          ],
+          "deltaE2000": 10.40738706720058,
+          "model": "Machado 2009",
+          "cie76": 16.47251000828891,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "function",
+            "comment"
+          ],
+          "deltaE2000": 11.030891739011624,
+          "model": "Brettel 1997",
+          "cie76": 14.48547231877846,
+          "colors": [
+            "#075265",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "string",
+            "variable"
+          ],
+          "deltaE2000": 11.68711202003913,
+          "model": "Machado 2009",
+          "cie76": 14.023272360342695,
+          "colors": [
+            "#02261B",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "string",
+            "comment"
+          ],
+          "deltaE2000": 13.30409154209094,
+          "model": "Brettel 1997",
+          "cie76": 18.22025148502799,
+          "colors": [
+            "#02261B",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "function",
+            "class"
+          ],
+          "deltaE2000": 13.525809838568412,
+          "model": "Machado 2009",
+          "cie76": 40.60447749799807,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "keyword",
+            "variable"
+          ],
+          "deltaE2000": 16.206478870227617,
+          "model": "Brettel 1997",
+          "cie76": 27.41452222328004,
+          "colors": [
+            "#00345C",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "string",
+            "number"
+          ],
+          "deltaE2000": 16.311635585759493,
+          "model": "Viénot 1999",
+          "cie76": 28.29342201671825,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "keyword",
+            "comment"
+          ],
+          "deltaE2000": 17.766036419777144,
+          "model": "Machado 2009",
+          "cie76": 27.565817261603122,
+          "colors": [
+            "#00345C",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "comment",
+            "variable"
+          ],
+          "deltaE2000": 18.09639466389431,
+          "model": "Machado 2009",
+          "cie76": 26.16510486052047,
+          "colors": [
+            "#494949",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "number",
+            "comment"
+          ],
+          "deltaE2000": 18.932854577577334,
+          "model": "Brettel 1997",
+          "cie76": 32.47579534802446,
+          "colors": [
+            "#7D3408",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "function",
+            "variable"
+          ],
+          "deltaE2000": 20.169838310911416,
+          "model": "Brettel 1997",
+          "cie76": 29.30161353483278,
+          "colors": [
+            "#075265",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "function",
+            "string"
+          ],
+          "deltaE2000": 21.82646225862656,
+          "model": "Brettel 1997",
+          "cie76": 28.18868031346158,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "class",
+            "variable"
+          ],
+          "deltaE2000": 22.40081638078113,
+          "model": "Brettel 1997",
+          "cie76": 58.95856965086492,
+          "colors": [
+            "#4B2390",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "keyword",
+            "string"
+          ],
+          "deltaE2000": 23.930698330982963,
+          "model": "Machado 2009",
+          "cie76": 33.771108451907985,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "class",
+            "comment"
+          ],
+          "deltaE2000": 24.602242319426576,
+          "model": "Machado 2009",
+          "cie76": 54.02941524928517,
+          "colors": [
+            "#4B2390",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "number",
+            "variable"
+          ],
+          "deltaE2000": 28.770478485656614,
+          "model": "Brettel 1997",
+          "cie76": 43.885476665093975,
+          "colors": [
+            "#7D3408",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "function",
+            "number"
+          ],
+          "deltaE2000": 31.688723595049915,
+          "model": "Brettel 1997",
+          "cie76": 46.93554938704105,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "string",
+            "class"
+          ],
+          "deltaE2000": 33.08270435721978,
+          "model": "Machado 2009",
+          "cie76": 61.58761034191379,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "keyword",
+            "number"
+          ],
+          "deltaE2000": 39.267140719291206,
+          "model": "Brettel 1997",
+          "cie76": 60.71575770006236,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "number",
+            "class"
+          ],
+          "deltaE2000": 50.705719412899505,
+          "model": "Machado 2009",
+          "cie76": 89.38339960431392,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 5"
+          ],
+          "deltaE2000": 7.963272662777678,
+          "model": "Machado 2009",
+          "cie76": 28.679549680261182,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 2"
+          ],
+          "deltaE2000": 10.40738706720058,
+          "model": "Machado 2009",
+          "cie76": 16.47251000828891,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "added",
+            "deleted"
+          ],
+          "deltaE2000": 11.433090633128575,
+          "model": "Machado 2009",
+          "cie76": 16.055327229381255,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "test passed",
+            "test failed"
+          ],
+          "deltaE2000": 11.433090633128575,
+          "model": "Machado 2009",
+          "cie76": 16.055327229381255,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 5"
+          ],
+          "deltaE2000": 13.525809838568412,
+          "model": "Machado 2009",
+          "cie76": 40.60447749799807,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "error",
+            "warning"
+          ],
+          "deltaE2000": 14.943793345900003,
+          "model": "Machado 2009",
+          "cie76": 28.604486901710594,
+          "colors": [
+            "#77061B",
+            "#783A01"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 3",
+            "Git graph 4"
+          ],
+          "deltaE2000": 16.311635585759493,
+          "model": "Viénot 1999",
+          "cie76": 28.29342201671825,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 3"
+          ],
+          "deltaE2000": 21.82646225862656,
+          "model": "Brettel 1997",
+          "cie76": 28.18868031346158,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 3"
+          ],
+          "deltaE2000": 23.930698330982963,
+          "model": "Machado 2009",
+          "cie76": 33.771108451907985,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "error",
+            "info"
+          ],
+          "deltaE2000": 31.37562794404081,
+          "model": "Brettel 1997",
+          "cie76": 49.25819289816622,
+          "colors": [
+            "#77061B",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "modified",
+            "deleted"
+          ],
+          "deltaE2000": 31.37562794404081,
+          "model": "Brettel 1997",
+          "cie76": 49.25819289816622,
+          "colors": [
+            "#0F4A85",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 4"
+          ],
+          "deltaE2000": 31.688723595049915,
+          "model": "Brettel 1997",
+          "cie76": 46.93554938704105,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 3",
+            "Git graph 5"
+          ],
+          "deltaE2000": 33.08270435721978,
+          "model": "Machado 2009",
+          "cie76": 61.58761034191379,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "added",
+            "modified"
+          ],
+          "deltaE2000": 34.67674223238859,
+          "model": "Machado 2009",
+          "cie76": 52.34434336057755,
+          "colors": [
+            "#2D5133",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 4"
+          ],
+          "deltaE2000": 39.267140719291206,
+          "model": "Brettel 1997",
+          "cie76": 60.71575770006236,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "protan",
+          "pair": [
+            "Git graph 4",
+            "Git graph 5"
+          ],
+          "deltaE2000": 50.705719412899505,
+          "model": "Machado 2009",
+          "cie76": 89.38339960431392,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "keyword",
+            "class"
+          ],
+          "deltaE2000": 7.680112251956357,
+          "model": "Machado 2009",
+          "cie76": 25.139928505939903,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "string",
+            "variable"
+          ],
+          "deltaE2000": 8.917948802714715,
+          "model": "Machado 2009",
+          "cie76": 10.906920241947672,
+          "colors": [
+            "#02261B",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "keyword",
+            "function"
+          ],
+          "deltaE2000": 9.002220567195035,
+          "model": "Brettel 1997",
+          "cie76": 14.86985076269249,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "function",
+            "class"
+          ],
+          "deltaE2000": 9.695567702987779,
+          "model": "Brettel 1997",
+          "cie76": 30.97490846524213,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "function",
+            "comment"
+          ],
+          "deltaE2000": 13.057434075276289,
+          "model": "Brettel 1997",
+          "cie76": 18.296252697452758,
+          "colors": [
+            "#075265",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "string",
+            "comment"
+          ],
+          "deltaE2000": 13.696612133851623,
+          "model": "Machado 2009",
+          "cie76": 19.3924064355975,
+          "colors": [
+            "#02261B",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "keyword",
+            "variable"
+          ],
+          "deltaE2000": 15.988682116944553,
+          "model": "Machado 2009",
+          "cie76": 28.089365561657118,
+          "colors": [
+            "#00345C",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "comment",
+            "variable"
+          ],
+          "deltaE2000": 18.4798510426951,
+          "model": "Machado 2009",
+          "cie76": 26.730665740003584,
+          "colors": [
+            "#494949",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "function",
+            "variable"
+          ],
+          "deltaE2000": 19.032373387769155,
+          "model": "Machado 2009",
+          "cie76": 28.464937582768716,
+          "colors": [
+            "#075265",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "keyword",
+            "comment"
+          ],
+          "deltaE2000": 19.283174222639758,
+          "model": "Brettel 1997",
+          "cie76": 30.810746991481096,
+          "colors": [
+            "#00345C",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "function",
+            "string"
+          ],
+          "deltaE2000": 20.591728692989065,
+          "model": "Brettel 1997",
+          "cie76": 28.10502075205926,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "keyword",
+            "string"
+          ],
+          "deltaE2000": 21.235196361446686,
+          "model": "Brettel 1997",
+          "cie76": 32.50303335519079,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "number",
+            "comment"
+          ],
+          "deltaE2000": 21.34830291344587,
+          "model": "Machado 2009",
+          "cie76": 40.601427344405764,
+          "colors": [
+            "#7D3408",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "class",
+            "variable"
+          ],
+          "deltaE2000": 22.959805541086283,
+          "model": "Machado 2009",
+          "cie76": 52.34231942527465,
+          "colors": [
+            "#4B2390",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "class",
+            "comment"
+          ],
+          "deltaE2000": 23.49651294694354,
+          "model": "Brettel 1997",
+          "cie76": 48.94444974221376,
+          "colors": [
+            "#4B2390",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "string",
+            "number"
+          ],
+          "deltaE2000": 24.872668153322625,
+          "model": "Brettel 1997",
+          "cie76": 44.59960409815205,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "string",
+            "class"
+          ],
+          "deltaE2000": 29.037708842552536,
+          "model": "Brettel 1997",
+          "cie76": 54.07663816026924,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "number",
+            "variable"
+          ],
+          "deltaE2000": 34.10385874251754,
+          "model": "Brettel 1997",
+          "cie76": 55.36852993890105,
+          "colors": [
+            "#7D3408",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "function",
+            "number"
+          ],
+          "deltaE2000": 36.896606941434605,
+          "model": "Brettel 1997",
+          "cie76": 59.734205329103055,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "keyword",
+            "number"
+          ],
+          "deltaE2000": 43.44158619112666,
+          "model": "Brettel 1997",
+          "cie76": 71.42416420082135,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "number",
+            "class"
+          ],
+          "deltaE2000": 50.35199501530589,
+          "model": "Brettel 1997",
+          "cie76": 89.82583898421137,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "error",
+            "warning"
+          ],
+          "deltaE2000": 7.620538691136858,
+          "model": "Viénot 1999",
+          "cie76": 15.94697679683521,
+          "colors": [
+            "#77061B",
+            "#783A01"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 5"
+          ],
+          "deltaE2000": 7.680112251956357,
+          "model": "Machado 2009",
+          "cie76": 25.139928505939903,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "added",
+            "deleted"
+          ],
+          "deltaE2000": 7.98181544516087,
+          "model": "Machado 2009",
+          "cie76": 14.522895259433382,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "test passed",
+            "test failed"
+          ],
+          "deltaE2000": 7.98181544516087,
+          "model": "Machado 2009",
+          "cie76": 14.522895259433382,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 2"
+          ],
+          "deltaE2000": 9.002220567195035,
+          "model": "Brettel 1997",
+          "cie76": 14.86985076269249,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 5"
+          ],
+          "deltaE2000": 9.695567702987779,
+          "model": "Brettel 1997",
+          "cie76": 30.97490846524213,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 3"
+          ],
+          "deltaE2000": 20.591728692989065,
+          "model": "Brettel 1997",
+          "cie76": 28.10502075205926,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 3"
+          ],
+          "deltaE2000": 21.235196361446686,
+          "model": "Brettel 1997",
+          "cie76": 32.50303335519079,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 3",
+            "Git graph 4"
+          ],
+          "deltaE2000": 24.872668153322625,
+          "model": "Brettel 1997",
+          "cie76": 44.59960409815205,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 3",
+            "Git graph 5"
+          ],
+          "deltaE2000": 29.037708842552536,
+          "model": "Brettel 1997",
+          "cie76": 54.07663816026924,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "added",
+            "modified"
+          ],
+          "deltaE2000": 32.65856267090229,
+          "model": "Brettel 1997",
+          "cie76": 51.315347058980336,
+          "colors": [
+            "#2D5133",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 4"
+          ],
+          "deltaE2000": 36.896606941434605,
+          "model": "Brettel 1997",
+          "cie76": 59.734205329103055,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "error",
+            "info"
+          ],
+          "deltaE2000": 40.83316379181774,
+          "model": "Brettel 1997",
+          "cie76": 65.59889069826284,
+          "colors": [
+            "#77061B",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "modified",
+            "deleted"
+          ],
+          "deltaE2000": 40.83316379181774,
+          "model": "Brettel 1997",
+          "cie76": 65.59889069826284,
+          "colors": [
+            "#0F4A85",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 4"
+          ],
+          "deltaE2000": 43.44158619112666,
+          "model": "Brettel 1997",
+          "cie76": 71.42416420082135,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "deutan",
+          "pair": [
+            "Git graph 4",
+            "Git graph 5"
+          ],
+          "deltaE2000": 50.35199501530589,
+          "model": "Brettel 1997",
+          "cie76": 89.82583898421137,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "string",
+            "variable"
+          ],
+          "deltaE2000": 7.437205164041133,
+          "model": "Brettel 1997",
+          "cie76": 9.80645587101451,
+          "colors": [
+            "#02261B",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "keyword",
+            "string"
+          ],
+          "deltaE2000": 7.612403984073392,
+          "model": "Brettel 1997",
+          "cie76": 11.519600362972067,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "class",
+            "comment"
+          ],
+          "deltaE2000": 7.691667894444154,
+          "model": "Brettel 1997",
+          "cie76": 8.39467752692078,
+          "colors": [
+            "#4B2390",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "keyword",
+            "function"
+          ],
+          "deltaE2000": 8.029986139125198,
+          "model": "Brettel 1997",
+          "cie76": 11.024311712144847,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "keyword",
+            "class"
+          ],
+          "deltaE2000": 8.650607561621527,
+          "model": "Brettel 1997",
+          "cie76": 11.810068026067976,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "string",
+            "class"
+          ],
+          "deltaE2000": 9.832284916984904,
+          "model": "Brettel 1997",
+          "cie76": 13.7735206122734,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "function",
+            "class"
+          ],
+          "deltaE2000": 11.49826316699457,
+          "model": "Brettel 1997",
+          "cie76": 16.229458466535913,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "class",
+            "variable"
+          ],
+          "deltaE2000": 13.734272912460607,
+          "model": "Brettel 1997",
+          "cie76": 20.663392188656967,
+          "colors": [
+            "#4B2390",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "keyword",
+            "variable"
+          ],
+          "deltaE2000": 14.685058404160142,
+          "model": "Brettel 1997",
+          "cie76": 21.226862554752206,
+          "colors": [
+            "#00345C",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "function",
+            "string"
+          ],
+          "deltaE2000": 15.268331635691483,
+          "model": "Brettel 1997",
+          "cie76": 22.15991188148541,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "keyword",
+            "comment"
+          ],
+          "deltaE2000": 15.941958962911038,
+          "model": "Brettel 1997",
+          "cie76": 19.946594449904495,
+          "colors": [
+            "#00345C",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "string",
+            "comment"
+          ],
+          "deltaE2000": 16.485157551676107,
+          "model": "Brettel 1997",
+          "cie76": 21.169352432243237,
+          "colors": [
+            "#02261B",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "function",
+            "comment"
+          ],
+          "deltaE2000": 16.57377981781099,
+          "model": "Brettel 1997",
+          "cie76": 21.556716523504118,
+          "colors": [
+            "#075265",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "comment",
+            "variable"
+          ],
+          "deltaE2000": 18.040533981232144,
+          "model": "Brettel 1997",
+          "cie76": 26.075197017579693,
+          "colors": [
+            "#494949",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "function",
+            "variable"
+          ],
+          "deltaE2000": 22.006064770991998,
+          "model": "Brettel 1997",
+          "cie76": 31.816173280122335,
+          "colors": [
+            "#075265",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "number",
+            "comment"
+          ],
+          "deltaE2000": 23.239343591702184,
+          "model": "Brettel 1997",
+          "cie76": 37.2423070952048,
+          "colors": [
+            "#7D3408",
+            "#494949"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "number",
+            "class"
+          ],
+          "deltaE2000": 29.873301617824332,
+          "model": "Brettel 1997",
+          "cie76": 42.886947983056174,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "number",
+            "variable"
+          ],
+          "deltaE2000": 31.326510162238897,
+          "model": "Brettel 1997",
+          "cie76": 48.359576686449536,
+          "colors": [
+            "#7D3408",
+            "#0A121A"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "string",
+            "number"
+          ],
+          "deltaE2000": 36.95692700509215,
+          "model": "Brettel 1997",
+          "cie76": 50.258237267339624,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "keyword",
+            "number"
+          ],
+          "deltaE2000": 41.532043205775565,
+          "model": "Brettel 1997",
+          "cie76": 53.38352482877952,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "function",
+            "number"
+          ],
+          "deltaE2000": 44.795621167022624,
+          "model": "Brettel 1997",
+          "cie76": 56.55356235933575,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 3"
+          ],
+          "deltaE2000": 7.612403984073392,
+          "model": "Brettel 1997",
+          "cie76": 11.519600362972067,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "added",
+            "modified"
+          ],
+          "deltaE2000": 7.648519523266506,
+          "model": "Brettel 1997",
+          "cie76": 12.33385758546506,
+          "colors": [
+            "#2D5133",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 2"
+          ],
+          "deltaE2000": 8.029986139125198,
+          "model": "Brettel 1997",
+          "cie76": 11.024311712144847,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "error",
+            "warning"
+          ],
+          "deltaE2000": 8.263385006376245,
+          "model": "Brettel 1997",
+          "cie76": 17.80200615699238,
+          "colors": [
+            "#77061B",
+            "#783A01"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 5"
+          ],
+          "deltaE2000": 8.650607561621527,
+          "model": "Brettel 1997",
+          "cie76": 11.810068026067976,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 3",
+            "Git graph 5"
+          ],
+          "deltaE2000": 9.832284916984904,
+          "model": "Brettel 1997",
+          "cie76": 13.7735206122734,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 5"
+          ],
+          "deltaE2000": 11.49826316699457,
+          "model": "Brettel 1997",
+          "cie76": 16.229458466535913,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 3"
+          ],
+          "deltaE2000": 15.268331635691483,
+          "model": "Brettel 1997",
+          "cie76": 22.15991188148541,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 4",
+            "Git graph 5"
+          ],
+          "deltaE2000": 29.873301617824332,
+          "model": "Brettel 1997",
+          "cie76": 42.886947983056174,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "added",
+            "deleted"
+          ],
+          "deltaE2000": 36.03145181837744,
+          "model": "Brettel 1997",
+          "cie76": 58.331166314552114,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "test passed",
+            "test failed"
+          ],
+          "deltaE2000": 36.03145181837744,
+          "model": "Brettel 1997",
+          "cie76": 58.331166314552114,
+          "colors": [
+            "#2D5133",
+            "#77061B"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 3",
+            "Git graph 4"
+          ],
+          "deltaE2000": 36.95692700509215,
+          "model": "Brettel 1997",
+          "cie76": 50.258237267339624,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 1",
+            "Git graph 4"
+          ],
+          "deltaE2000": 41.532043205775565,
+          "model": "Brettel 1997",
+          "cie76": 53.38352482877952,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "Git graph 2",
+            "Git graph 4"
+          ],
+          "deltaE2000": 44.795621167022624,
+          "model": "Brettel 1997",
+          "cie76": 56.55356235933575,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "error",
+            "info"
+          ],
+          "deltaE2000": 48.0973430394816,
+          "model": "Brettel 1997",
+          "cie76": 69.23142775250226,
+          "colors": [
+            "#77061B",
+            "#0F4A85"
+          ],
+          "status": "pass"
+        },
+        {
+          "view": "tritan",
+          "pair": [
+            "modified",
+            "deleted"
+          ],
+          "deltaE2000": 48.0973430394816,
+          "model": "Brettel 1997",
+          "cie76": 69.23142775250226,
+          "colors": [
+            "#0F4A85",
+            "#77061B"
+          ],
+          "status": "pass"
+        }
+      ],
+      "achromatopsia": [
+        {
+          "pair": [
+            "number",
+            "comment"
+          ],
+          "deltaE2000": 0.3390168798660537,
+          "cie76": 0.4318053405787898,
+          "colors": [
+            "#7D3408",
+            "#494949"
+          ]
+        },
+        {
+          "pair": [
+            "function",
+            "number"
+          ],
+          "deltaE2000": 0.3400187400413868,
+          "cie76": 0.4308253340861004,
+          "colors": [
+            "#075265",
+            "#7D3408"
+          ]
+        },
+        {
+          "pair": [
+            "function",
+            "comment"
+          ],
+          "deltaE2000": 0.6790305402552069,
+          "cie76": 0.8626306746648902,
+          "colors": [
+            "#075265",
+            "#494949"
+          ]
+        },
+        {
+          "pair": [
+            "keyword",
+            "class"
+          ],
+          "deltaE2000": 3.565305455674843,
+          "cie76": 4.9749336519340135,
+          "colors": [
+            "#00345C",
+            "#4B2390"
+          ]
+        },
+        {
+          "pair": [
+            "class",
+            "comment"
+          ],
+          "deltaE2000": 3.995428823338541,
+          "cie76": 5.263404385269211,
+          "colors": [
+            "#4B2390",
+            "#494949"
+          ]
+        },
+        {
+          "pair": [
+            "number",
+            "class"
+          ],
+          "deltaE2000": 4.3340746087432045,
+          "cie76": 5.695209725848001,
+          "colors": [
+            "#7D3408",
+            "#4B2390"
+          ]
+        },
+        {
+          "pair": [
+            "string",
+            "variable"
+          ],
+          "deltaE2000": 4.445708540024568,
+          "cie76": 7.186724810441869,
+          "colors": [
+            "#02261B",
+            "#0A121A"
+          ]
+        },
+        {
+          "pair": [
+            "function",
+            "class"
+          ],
+          "deltaE2000": 4.673656471624489,
+          "cie76": 6.126035059934101,
+          "colors": [
+            "#075265",
+            "#4B2390"
+          ]
+        },
+        {
+          "pair": [
+            "keyword",
+            "string"
+          ],
+          "deltaE2000": 5.700209314926271,
+          "cie76": 8.537747082994095,
+          "colors": [
+            "#00345C",
+            "#02261B"
+          ]
+        },
+        {
+          "pair": [
+            "keyword",
+            "comment"
+          ],
+          "deltaE2000": 7.554149702652957,
+          "cie76": 10.238338037203224,
+          "colors": [
+            "#00345C",
+            "#494949"
+          ]
+        },
+        {
+          "pair": [
+            "keyword",
+            "number"
+          ],
+          "deltaE2000": 7.891909493903644,
+          "cie76": 10.670143377782015,
+          "colors": [
+            "#00345C",
+            "#7D3408"
+          ]
+        },
+        {
+          "pair": [
+            "keyword",
+            "function"
+          ],
+          "deltaE2000": 8.230550550813573,
+          "cie76": 11.100968711868115,
+          "colors": [
+            "#00345C",
+            "#075265"
+          ]
+        },
+        {
+          "pair": [
+            "string",
+            "class"
+          ],
+          "deltaE2000": 9.254379634286769,
+          "cie76": 13.512680734928107,
+          "colors": [
+            "#02261B",
+            "#4B2390"
+          ]
+        },
+        {
+          "pair": [
+            "keyword",
+            "variable"
+          ],
+          "deltaE2000": 10.130999511844413,
+          "cie76": 15.724471880267991,
+          "colors": [
+            "#00345C",
+            "#0A121A"
+          ]
+        },
+        {
+          "pair": [
+            "string",
+            "comment"
+          ],
+          "deltaE2000": 13.220391054856153,
+          "cie76": 18.77608512019732,
+          "colors": [
+            "#02261B",
+            "#494949"
+          ]
+        },
+        {
+          "pair": [
+            "string",
+            "number"
+          ],
+          "deltaE2000": 13.555705590323859,
+          "cie76": 19.20789046077611,
+          "colors": [
+            "#02261B",
+            "#7D3408"
+          ]
+        },
+        {
+          "pair": [
+            "class",
+            "variable"
+          ],
+          "deltaE2000": 13.667289758700964,
+          "cie76": 20.699405529537998,
+          "colors": [
+            "#4B2390",
+            "#0A121A"
+          ]
+        },
+        {
+          "pair": [
+            "function",
+            "string"
+          ],
+          "deltaE2000": 13.89181380383024,
+          "cie76": 19.63871579486221,
+          "colors": [
+            "#075265",
+            "#02261B"
+          ]
+        },
+        {
+          "pair": [
+            "comment",
+            "variable"
+          ],
+          "deltaE2000": 17.60544861721534,
+          "cie76": 25.962809913100184,
+          "colors": [
+            "#494949",
+            "#0A121A"
+          ]
+        },
+        {
+          "pair": [
+            "number",
+            "variable"
+          ],
+          "deltaE2000": 17.93802157421367,
+          "cie76": 26.39461525356915,
+          "colors": [
+            "#7D3408",
+            "#0A121A"
+          ]
+        },
+        {
+          "pair": [
+            "function",
+            "variable"
+          ],
+          "deltaE2000": 18.271320700123688,
+          "cie76": 26.825440587549192,
+          "colors": [
+            "#075265",
+            "#0A121A"
+          ]
+        }
+      ]
+    }
+  ],
+  "variety": [],
+  "summary": {
+    "themes": 1,
+    "themesWithFailures": 0,
+    "failures": 0,
+    "unreadable": 0
+  }
+}

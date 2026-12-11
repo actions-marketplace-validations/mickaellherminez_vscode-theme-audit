@@ -1,0 +1,18 @@
+{
+  "name": "vscode-theme-audit-golden-modern-ui",
+  "displayName": "vscode-theme-audit golden Modern UI",
+  "description": "Test extension of vscode-theme-audit: four themes, one per type, where the Modern UI of VS Code shows other colors than the classic layout.",
+  "version": "0.0.0",
+  "publisher": "vscode-theme-audit",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Modern UI Dark", "uiTheme": "vs-dark", "path": "./themes/dark.json" },
+      { "label": "Modern UI Light", "uiTheme": "vs", "path": "./themes/light.json" },
+      { "label": "Modern UI High Contrast Dark", "uiTheme": "hc-black", "path": "./themes/hc-dark.json" },
+      { "label": "Modern UI High Contrast Light", "uiTheme": "hc-light", "path": "./themes/hc-light.json" }
+    ]
+  }
+}

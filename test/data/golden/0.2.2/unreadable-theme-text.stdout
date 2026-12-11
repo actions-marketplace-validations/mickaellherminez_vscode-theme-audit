@@ -1,0 +1,33 @@
+vscode-theme-audit 0.2.2, colors of VS Code 1.147.0
+
+Golden Dark (vs-dark): test/data/golden/fixtures/extension/themes/dark.json
+  configuration: test/data/golden/fixtures/extension/.vscode-theme-audit.json
+  IGNORED  Line numbers: #5A5A5A on #1E1E1E  2.42 < 4.5  (ignored: The line numbers of this test theme are dim on purpose.)
+  FAIL     activityBar.inactiveForeground / activityBar.background: #858585 on #333333  3.42 < 4.5
+  FAIL     statusBar.debuggingForeground / statusBar.debuggingBackground: #FFFFFF on #CC6633  3.81 < 4.5
+  FAIL     titleBar.inactiveForeground / titleBar.inactiveBackground: #8E8E8E on #303030  4.03 < 4.5
+  FAIL     input.placeholderForeground / input.background: #848484 on #3C3C3C  2.95 < 4.5
+  FAIL     gitDecoration.deletedResourceForeground / sideBar.background: #C74E39 on #252526  3.34 < 4.5
+  FAIL     gitDecoration.deletedResourceForeground / list.activeSelectionBackground: #C74E39 on #04395E  2.61 < 3
+  FAIL     Inline chat: placeholder: #848484 on #3C3C3C  2.95 < 4.5
+  FAIL     Git graph: line 3: #994F00 on #252526  2.53 < 3
+  FAIL     Git graph: scmGraph.historyItemHoverDeletionsForeground / hover: #C74E39 on #252526  3.34 < 4.5
+  FAIL     Command center: text (inactive window): #8E8E8E on #303030  4.03 < 4.5
+  FAIL     Agent sessions: placeholder: #848484 on #3C3C3C  2.95 < 4.5
+  FAIL     Token: comment selected: #6A9955 on #264F78  2.55 < 3
+  FAIL     Token: keyword selected: #569CD6 on #264F78  2.88 < 3
+  FAIL     Token: operator selected: #569CD6 on #264F78  2.88 < 3
+  CONFUSED function / number (#D4D4D4 / #D4D4D4): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / class (#D4D4D4 / #D4D4D4): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / variable (#D4D4D4 / #D4D4D4): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / class (#D4D4D4 / #D4D4D4): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / variable (#D4D4D4 / #D4D4D4): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED class / variable (#D4D4D4 / #D4D4D4): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  263 checks: 228 pass, 14 fail, 1 ignored by the configuration, 6 styles of WCAG 1.4.1 missing (information), 14 colors not resolved within the scope of the audit (information)
+  37 pairs to tell apart: 31 distinct in every vision, 6 confused in at least one vision; 24 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 9 of 21 syntax pairs under 7 (information)
+
+Golden Broken (vs): test/data/golden/fixtures/extension/themes/broken.json
+  ERROR    VS Code cannot parse this JSON: PropertyNameExpected at 5:1, ValueExpected at 5:1, CloseBraceExpected at 5:1, CloseBraceExpected at 5:1
+
+2 themes: 1 with failures, 38 failures (14 failed checks, 24 pair–vision results under the minimum), 1 unreadable

@@ -2,6 +2,18 @@
 
 This is the protocol for [#19](https://github.com/mickaellherminez/vscode-theme-audit/issues/19), not a report of completed research. Status on November 25, 2026: recruitment. Invitations have been sent; no participant feedback has been collected yet. The pilot asks whether the audit is correct, understandable and useful before deciding whether to pursue scores, rankings or badges.
 
+## Report-version transition — December 10, 2026
+
+The protocol now prepares reports with **0.4.0 once npm serves it**. In general mode, 0.4.0 measures the text on an inactive editor selection of high contrast themes with `editor.selectionForeground`, the color that VS Code draws there ([#86](https://github.com/mickaellherminez/vscode-theme-audit/issues/86)); its other measures are those of 0.3.0. Publication is a separate step; check [npm availability](https://www.npmjs.com/package/vscode-theme-audit/v/0.4.0) before running the commands below. Until then, keep using [the published 0.3.0 protocol](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.3.0/docs/pilot.md) for deliveries.
+
+Keep reports already produced with 0.2.2 or 0.3.0 under their version; do not overwrite or relabel them. The rules of the transition below still apply.
+
+## Report-version transition — December 6, 2026
+
+From this date, the protocol prepared reports with **0.3.0 once npm served it**. This changes the Modern UI surfaces and syntax contexts measured in general mode, and clarifies the maintainer review. Publication is a separate step; check [npm availability](https://www.npmjs.com/package/vscode-theme-audit/v/0.3.0) before running the commands below. Until then, keep using [the published 0.2.2 protocol](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/pilot.md) for deliveries.
+
+Keep reports already produced with 0.2.2 under that version; do not overwrite or relabel them. Record the version an author actually reviewed. If a new report is agreed, retain its version and date separately, and explain the version change when aggregating feedback. A new tool version does not establish consent to send another report.
+
 ## If you were invited
 
 - You receive only the report of your own theme, through a private channel you choose.
@@ -35,7 +47,7 @@ The invitation sent to theme maintainers; only the theme name changed between in
 
 ## Prepare a reproducible report
 
-Use **vscode-theme-audit 0.2.0**, whose engine follows VS Code **1.147.0**, with Node.js 22.18 or later. Start in general mode: do not pass `--strict`, which applies the rules of 365 Day & Night. Record any discovered configuration; a configured report is not the default audit. Do not change thresholds or exceptions silently between participants.
+Once npm serves it, use **vscode-theme-audit 0.4.0**, as published, whose engine follows VS Code **1.147.0**, with Node.js 22.18 or later. Start in general mode: do not pass `--strict`, which applies the rules of 365 Day & Night. Record any discovered configuration; a configured report is not the default audit. Do not change thresholds or exceptions silently between participants.
 
 The frozen corpus contains 20 extensions and 178 declared themes. Run it as a technical baseline using the versions and SHA-256 values in [the corpus list](../test/corpus/extensions.json). It is a historical snapshot, not evidence of current theme quality or author feedback. Confirm the input version with each participant and audit it again if they choose a different version.
 
@@ -47,7 +59,7 @@ Keep one private record per audited input:
 | Tool | Exact audit package version, npm package integrity or source commit, and the report's VS Code version/commit |
 | Environment | Date, operating system, Node.js/npm versions and complete command |
 | Configuration | General/strict mode, configuration contents and SHA-256 or absence, effective thresholds and exceptions |
-| Output | JSON, Markdown, standard error, exit codes and report SHA-256 values |
+| Output | JSON, [maintainer review](maintainer-review.md), standard error, exit codes and report SHA-256 values |
 | Review | Private participant id, consent, report revision and dates of delivery and response |
 
 Run from a private working folder. This Bash example accepts an agreed extension folder, theme file or `.vsix`; replace the placeholder input. An Open VSX input must include its version, such as `open-vsx:publisher.name@1.2.3`.
@@ -55,16 +67,16 @@ Run from a private working folder. This Bash example accepts an agreed extension
 ```sh
 input='/path/to/theme.vsix'
 json_exit=0
-npx --yes vscode-theme-audit@0.2.0 "$input" --format json > report.json 2> report-json.stderr || json_exit=$?
-markdown_exit=0
-npx --yes vscode-theme-audit@0.2.0 "$input" --format markdown > report.md 2> report-markdown.stderr || markdown_exit=$?
+npx --yes vscode-theme-audit@0.4.0 "$input" --format json > report.json 2> report-json.stderr || json_exit=$?
+review_exit=0
+npx --yes vscode-theme-audit@0.4.0 "$input" --profile maintainer > review.md 2> review.stderr || review_exit=$?
 printf '%s\n' "$json_exit" > report-json.exit
-printf '%s\n' "$markdown_exit" > report-markdown.exit
+printf '%s\n' "$review_exit" > review.exit
 ```
 
 If an agreed configuration is required, add `--config /path/to/config.json` to both commands and retain that file. See [configuration](../README.md#configuration) for discovery and exceptions.
 
-Exit `0` means the checks pass; `1` means an audit finding; `2` means an input, configuration or usage error. Inspect standard error and require a valid JSON report before treating a nonzero `npx` result as an audit finding. Resolve execution errors before asking an author to assess results. The JSON retains every result; Markdown can truncate details at 60,000 UTF-8 bytes and says when it does. See [report format](report-format.md) and [check definitions and limits](checks.md).
+Exit `0` means the checks pass; `1` means an audit finding, with complete reports; `2` means an input, configuration or usage error. Inspect standard error and require a valid JSON report before treating a nonzero `npx` result as an audit finding. Resolve execution errors before asking an author to assess results. The JSON retains every result, and the maintainer review is never truncated. The review leaves out the folders of the computer, but it is not a check for confidential information: read it before sharing it. See [the maintainer review](maintainer-review.md), [report format](report-format.md) and [check definitions and limits](checks.md).
 
 Give the author the input/version, mode and configuration with both reports. Explain the difference between WCAG contrast requirements, project thresholds, simulated vision and observed rendering. Ask them to point to concrete examples; an author's disagreement is feedback to investigate, not automatically a confirmed engine defect.
 

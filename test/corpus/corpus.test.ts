@@ -10,15 +10,22 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { after, test } from 'node:test';
 
+import { auditWithDetails } from '../../src/audit.ts';
+import { extensionColors } from '../../src/colors.ts';
 import { packageVersion } from '../../src/main.ts';
 import { auditInputs, auditPaths } from '../../src/report.ts';
 import type { Report } from '../../src/report.ts';
+import { extensionThemes, loadThemeSources } from '../../src/theme.ts';
+import { VSCODE_COLORS } from '../../src/vscode-colors.ts';
+import { verifyDetails } from '../details.ts';
+import type { Seen } from '../details.ts';
 import { schemaErrors, validateReport } from '../report-schema.ts';
 import { extensionResult, extractVsix, readExpected, readList, sha256, vsixPath } from './corpus.ts';
 
 const { extensions } = readList();
 const expected = readExpected();
 const version = packageVersion();
+const seen: Seen = new Map();
 
 const temp = mkdtempSync(join(tmpdir(), 'vscode-theme-audit-corpus-'));
 after(() => { rmSync(temp, { recursive: true, force: true }); });
@@ -40,12 +47,25 @@ for (const extension of extensions) {
       assert.ok(validateReport(report), schemaErrors());
       assert.deepEqual(extensionResult(extension, report), expected.find((e) => e.id === extension.id));
     }
+    // The details of each result (src/details.ts): each step that its colors are said to take is taken again
+    const registry = { ...VSCODE_COLORS, ...extensionColors(folder).colors };
+    for (const { path, uiTheme } of extensionThemes(folder).themes) {
+      const { theme, sources } = loadThemeSources(path);
+      for (const strict of [false, true]) verifyDetails({ theme, uiTheme, strict, registry, files: true, ...auditWithDetails(theme, uiTheme, { strict, registry }, sources) }, seen);
+    }
     // The .vsix itself, without extracting it first: the same themes and warnings, named inside the .vsix
     const report = await auditInputs([basename(vsix)], { version, cwd: dirname(vsix) });
     assert.ok(validateReport(report), schemaErrors());
     assert.deepEqual(extensionResult(extension, inside(report, `${basename(vsix)}/extension/`)), expected.find((e) => e.id === extension.id));
   });
 }
+
+test('the details reach every kind of color source on real themes, except the values that VS Code replaces', (t) => {
+  for (const kind of ['key: theme', 'key: default', 'key: derived', 'key: none', 'key: unset', 'key: included file', 'token', 'token: no rule', 'semantic', 'fallback: vscode', 'fallback: audit', 'composed', 'terminal']) {
+    assert.ok((seen.get(kind) ?? 0) > 0, `${kind} was not reached`);
+  }
+  t.diagnostic([...seen].sort().map(([kind, count]) => `${kind} ${String(count)}`).join(', '));
+});
 
 /** A report of a .vsix with the paths of its extension folder, as for the extracted folder. */
 function inside(report: Report, prefix: string): Report {

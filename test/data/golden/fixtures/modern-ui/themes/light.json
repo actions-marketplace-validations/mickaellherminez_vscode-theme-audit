@@ -1,0 +1,42 @@
+{
+  // Transparent backgrounds and texts, and no key of the Modern UI: VS Code derives its colors from the other keys.
+  "name": "Modern UI Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#FAF7F0",
+    "editor.foreground": "#2F2C26",
+    "foreground": "#4A4F57",
+    // The default of the strip of tabs is this background, and the one of an active tab is the text of a selected file
+    "editorGroupHeader.tabsBackground": "#CFC4A8CC",
+    "list.inactiveSelectionForeground": "#8A5A2B",
+    "list.inactiveSelectionBackground": "#E6DCC6",
+    "tab.activeForeground": "#1F1D18",
+    "tab.activeBackground": "#FFFFFF",
+    "tab.inactiveForeground": "#6B6455CC",
+    "tab.inactiveBackground": "#F4EFE3",
+    "tab.unfocusedActiveForeground": "#9A927F",
+    // A panel that shows the editor behind it
+    "panel.background": "#E9E2D200",
+    "panelTitle.activeForeground": "#A09884",
+    "panelTitle.inactiveForeground": "#6E6758",
+    // No background for the active icon in the classic layout: the Modern UI takes the one of its tabs
+    "activityBar.background": "#E4DAC480",
+    "activityBar.foreground": "#B3A67F",
+    "activityBar.inactiveForeground": "#8F8468",
+    "modernTab.activeBackground": "#B9A87680",
+    "sideBar.background": "#D8CFB880",
+    "sideBar.foreground": "#7A7059",
+    "sideBarSectionHeader.background": "#FFFFFF",
+    "sideBarSectionHeader.foreground": "#6F6752",
+    "selection.background": "#C9B07A99",
+    "titleBar.activeBackground": "#DCD2BACC",
+    "titleBar.activeForeground": "#2F2A20",
+    "commandCenter.foreground": "#2F2A20E6",
+    "commandCenter.inactiveForeground": "#A89F8A"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#6E6E5E", "fontStyle": "italic" } },
+    { "scope": "keyword", "settings": { "foreground": "#7A3E9D" } },
+    { "scope": "string", "settings": { "foreground": "#3C6E47" } }
+  ]
+}

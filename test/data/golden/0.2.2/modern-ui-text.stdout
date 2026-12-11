@@ -1,0 +1,248 @@
+vscode-theme-audit 0.2.2, colors of VS Code 1.147.0
+
+Modern UI Dark (vs-dark): test/data/golden/fixtures/modern-ui/themes/dark.json
+  FAIL     Line numbers: #858585 on #1F2430  4.21 < 4.5
+  FAIL     Debug console: infoForeground selected: #59A4F9 on #384163  3.85 < 4.5
+  FAIL     Debug console: warningForeground selected: #CCA700 on #384163  4.32 < 4.5
+  FAIL     Debug console: errorForeground selected: #F48771 on #384163  4.06 < 4.5
+  FAIL     list.highlightForeground / sideBar.background: #2AAAFF on #4A556B  2.96 < 4.5
+  FAIL     activityBar.inactiveForeground / activityBar.background: #7C879C on #8C97AD  1.23 < 4.5
+  FAIL     statusBar.debuggingForeground / statusBar.debuggingBackground: #FFFFFF on #CC6633  3.81 < 4.5
+  FAIL     tab.unfocusedActiveForeground / tab.unfocusedActiveBackground: #6B7484 on #2A3040  2.79 < 4.5
+  FAIL     input.placeholderForeground / input.background: #72767E on #3C3C3C  2.42 < 4.5
+  FAIL     descriptionForeground / sideBar.background: #8B95A7 on #4A556B  2.48 < 4.5
+  FAIL     gitDecoration.modifiedResourceForeground / sideBar.background: #E2C08D on #4A556B  4.34 < 4.5
+  FAIL     gitDecoration.addedResourceForeground / sideBar.background: #81B88B on #4A556B  3.27 < 4.5
+  FAIL     gitDecoration.deletedResourceForeground / sideBar.background: #C74E39 on #4A556B  1.63 < 4.5
+  FAIL     gitDecoration.untrackedResourceForeground / sideBar.background: #73C991 on #4A556B  3.74 < 4.5
+  FAIL     gitDecoration.conflictingResourceForeground / sideBar.background: #E4676B on #4A556B  2.30 < 4.5
+  FAIL     gitDecoration.ignoredResourceForeground / sideBar.background: #8C8C8C on #4A556B  2.23 < 3
+  FAIL     gitDecoration.deletedResourceForeground / list.activeSelectionBackground: #C74E39 on #04395E  2.61 < 3
+  FAIL     list.errorForeground / sideBar.background: #F88070 on #4A556B  2.97 < 4.5
+  FAIL     list.warningForeground / sideBar.background: #CCA700 on #4A556B  3.24 < 4.5
+  FAIL     Chat: chat.editedFileForeground / side bar: #E2C08D on #4A556B  4.34 < 4.5
+  FAIL     Chat: chat.linesAddedForeground / side bar: #54B054 on #4A556B  2.75 < 4.5
+  FAIL     Chat: chat.linesRemovedForeground / side bar: #FC6A6A on #4A556B  2.64 < 4.5
+  FAIL     Inline chat: placeholder: #72767E on #3C3C3C  2.42 < 4.5
+  FAIL     Testing: testing.iconFailed / side bar: #F88070 on #4A556B  2.97 < 3
+  FAIL     Testing: testing.iconErrored / side bar: #F88070 on #4A556B  2.97 < 3
+  FAIL     Testing: testing.iconSkipped / side bar: #848484 on #4A556B  2.00 < 3
+  FAIL     Testing: testing.iconUnset / side bar: #848484 on #4A556B  2.00 < 3
+  FAIL     Notebook: token keyword / cell: #C792EA on #4A556B  3.11 < 4.5
+  FAIL     Notebook: token comment / cell: #8792A8 on #4A556B  2.39 < 4.5
+  FAIL     Symbol: symbolIcon.constructorForeground / side bar: #B180D7 on #4A556B  2.48 < 3
+  FAIL     Symbol: symbolIcon.functionForeground / side bar: #B180D7 on #4A556B  2.48 < 3
+  FAIL     Symbol: symbolIcon.methodForeground / side bar: #B180D7 on #4A556B  2.48 < 3
+  FAIL     Git graph: line 2: #DC267F on #4A556B  1.65 < 3
+  FAIL     Git graph: line 3: #994F00 on #4A556B  1.24 < 3
+  FAIL     Git graph: line 4: #40B0A6 on #4A556B  2.85 < 3
+  FAIL     Git graph: line 5: #B66DFF on #4A556B  2.36 < 3
+  FAIL     Git graph: scmGraph.historyItemRefColor: #59A4F9 on #4A556B  2.89 < 3
+  FAIL     Git graph: scmGraph.historyItemRemoteRefColor: #B180D7 on #4A556B  2.48 < 3
+  FAIL     Git graph: scmGraph.historyItemBaseRefColor: #EA5C00 on #4A556B  2.15 < 3
+  FAIL     Git graph: scmGraph.historyItemHoverDeletionsForeground / hover: #C74E39 on #252526  3.34 < 4.5
+  FAIL     Command center: text (inactive window): #5A6478 on #333B4D  1.88 < 4.5
+  FAIL     Agent sessions: placeholder: #72767E on #3C3C3C  2.42 < 4.5
+  FAIL     Token: comment selected: #8792A8 on #264F78  2.71 < 3
+  CONFUSED function / number (#DCE2EC / #DCE2EC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / class (#DCE2EC / #DCE2EC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / variable (#DCE2EC / #DCE2EC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / class (#DCE2EC / #DCE2EC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / variable (#DCE2EC / #DCE2EC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED class / variable (#DCE2EC / #DCE2EC): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  263 checks: 207 pass, 43 fail, 6 styles of WCAG 1.4.1 missing (information), 7 colors not resolved within the scope of the audit (information)
+  37 pairs to tell apart: 31 distinct in every vision, 6 confused in at least one vision; 24 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 11 of 21 syntax pairs under 7 (information)
+
+Modern UI Light (vs): test/data/golden/fixtures/modern-ui/themes/light.json
+  FAIL     Editor: inactive selection visible: #D3E6F8 on #FAF7F0  1.19 < 1.25
+  FAIL     Indicator editorWarning.foreground: #BF8803 on #FAF7F0  2.91 < 3
+  FAIL     Bracket pair 2: #319331 on #FAF7F0  3.67 < 4.5
+  FAIL     Debug console: infoForeground selected: #0063D3 on #D6C49D  3.29 < 4.5
+  FAIL     Debug console: warningForeground: #BF8803 on #FAF7F0  2.91 < 4.5
+  FAIL     Debug console: warningForeground selected: #BF8803 on #D6C49D  1.82 < 4.5
+  FAIL     Debug console: errorForeground selected: #A1260D on #D6C49D  4.37 < 4.5
+  FAIL     sideBar.foreground / sideBar.background: #7A7059 on #E9E3D4  3.82 < 4.5
+  FAIL     list.inactiveSelectionForeground / list.inactiveSelectionBackground: #8A5A2B on #E6DCC6  4.31 < 4.5
+  FAIL     list.highlightForeground / sideBar.background: #0066BF on #E9E3D4  4.49 < 4.5
+  FAIL     activityBar.foreground / activityBar.background: #B3A67F on #EFE8DA  1.98 < 4.5
+  FAIL     activityBar.inactiveForeground / activityBar.background: #8F8468 on #EFE8DA  3.04 < 4.5
+  FAIL     statusBar.debuggingForeground / statusBar.debuggingBackground: #FFFFFF on #CC6633  3.81 < 4.5
+  FAIL     statusBarItem.prominentForeground / statusBarItem.prominentBackground: #FFFFFF on #7D7B78  4.22 < 4.5
+  FAIL     statusBarItem.prominentForeground / statusBarItem.prominentHoverBackground: #FFFFFF on #DCD9D3  1.41 < 4.5
+  FAIL     titleBar.inactiveForeground / titleBar.inactiveBackground: #7B7569 on #ECE5D6  3.65 < 4.5
+  FAIL     tab.inactiveForeground / tab.inactiveBackground: #868071 on #F4EFE3  3.43 < 4.5
+  FAIL     tab.unfocusedActiveForeground / tab.unfocusedActiveBackground: #9A927F on #FFFFFF  3.09 < 4.5
+  FAIL     panelTitle.activeForeground / panel.background: #A09884 on #FAF7F0  2.68 < 4.5
+  FAIL     input.placeholderForeground / input.background: #A4A7AB on #FFFFFF  2.42 < 4.5
+  FAIL     peekViewResult.selectionForeground / peekViewResult.selectionBackground: #6C6C6C on #D2E4F3  4.03 < 4.5
+  FAIL     descriptionForeground / sideBar.background: #717171 on #E9E3D4  3.81 < 4.5
+  FAIL     gitDecoration.addedResourceForeground / sideBar.background: #587C0C on #E9E3D4  3.81 < 4.5
+  FAIL     gitDecoration.ignoredResourceForeground / sideBar.background: #8E8E90 on #E9E3D4  2.55 < 3
+  FAIL     gitDecoration.modifiedResourceForeground / list.activeSelectionBackground: #895503 on #0060C0  1.02 < 3
+  FAIL     gitDecoration.addedResourceForeground / list.activeSelectionBackground: #587C0C on #0060C0  1.25 < 3
+  FAIL     gitDecoration.deletedResourceForeground / list.activeSelectionBackground: #AD0707 on #0060C0  1.22 < 3
+  FAIL     gitDecoration.untrackedResourceForeground / list.activeSelectionBackground: #007100 on #0060C0  1.02 < 3
+  FAIL     gitDecoration.conflictingResourceForeground / list.activeSelectionBackground: #AD0707 on #0060C0  1.22 < 3
+  FAIL     Chat: chat.linesAddedForeground / side bar: #107C10 on #E9E3D4  4.19 < 4.5
+  FAIL     Inline chat: placeholder: #A4A7AB on #FFFFFF  2.42 < 4.5
+  FAIL     Testing: testing.iconPassed / side bar: #73C991 on #E9E3D4  1.56 < 3
+  FAIL     Testing: testing.iconSkipped / side bar: #848484 on #E9E3D4  2.92 < 3
+  FAIL     Testing: testing.iconUnset / side bar: #848484 on #E9E3D4  2.92 < 3
+  FAIL     Testing: testing.runAction / editor: #73C991 on #FAF7F0  1.87 < 3
+  FAIL     Notebook: token comment / cell: #6E6E5E on #E9E3D4  4.05 < 4.5
+  FAIL     Merge: unhandled conflict: #FFA600 on #FAF7F0  1.83 < 3
+  FAIL     Merge: handled conflict: #CCCCCA on #FAF7F0  1.50 < 3
+  FAIL     Symbol: symbolIcon.classForeground / side bar: #D67E00 on #E9E3D4  2.40 < 3
+  FAIL     Symbol: symbolIcon.classForeground / suggestions: #D67E00 on #F3F3F3  2.77 < 3
+  FAIL     Symbol: symbolIcon.enumeratorForeground / side bar: #D67E00 on #E9E3D4  2.40 < 3
+  FAIL     Symbol: symbolIcon.enumeratorForeground / suggestions: #D67E00 on #F3F3F3  2.77 < 3
+  FAIL     Symbol: symbolIcon.eventForeground / side bar: #D67E00 on #E9E3D4  2.40 < 3
+  FAIL     Symbol: symbolIcon.eventForeground / suggestions: #D67E00 on #F3F3F3  2.77 < 3
+  FAIL     Git graph: line 1: #FFB000 on #E9E3D4  1.43 < 3
+  FAIL     Git graph: line 4: #40B0A6 on #E9E3D4  2.06 < 3
+  FAIL     Git graph: line 5: #B66DFF on #E9E3D4  2.48 < 3
+  FAIL     Git graph: scmGraph.historyItemBaseRefColor: #EA5C00 on #E9E3D4  2.72 < 3
+  FAIL     Git graph: scmGraph.historyItemHoverAdditionsForeground / hover: #587C0C on #F3F3F3  4.40 < 4.5
+  FAIL     Command center: text (inactive window): #A89F8A on #ECE5D6  2.10 < 4.5
+  FAIL     Agent sessions: placeholder: #A4A7AB on #FFFFFF  2.42 < 4.5
+  CONFUSED function / number (#2F2C26 / #2F2C26): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / class (#2F2C26 / #2F2C26): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / variable (#2F2C26 / #2F2C26): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / class (#2F2C26 / #2F2C26): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / variable (#2F2C26 / #2F2C26): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED class / variable (#2F2C26 / #2F2C26): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / comment (#3C6E47 / #6E6E5E): ΔE2000 under 7: deutan 5.9 (Brettel 1997)
+  CONFUSED added / modified (#48985D / #2090D3): ΔE2000 under 7: tritan 6.9 (Brettel 1997)
+  262 checks: 201 pass, 51 fail, 6 styles of WCAG 1.4.1 missing (information), 4 colors not resolved within the scope of the audit (information)
+  37 pairs to tell apart: 29 distinct in every vision, 8 confused in at least one vision; 26 of 148 pair–vision results under ΔE2000 7
+  Achromatopsia: 8 of 21 syntax pairs under 7 (information)
+
+Modern UI High Contrast Dark (hc-black): test/data/golden/fixtures/modern-ui/themes/hc-dark.json
+  FAIL     Editor: text / inactive selection: #FFFFFF on #ABAC11  2.43 < 7
+  FAIL     Terminal ANSI Blue: #7979F8 on #12161C  5.10 < 7
+  FAIL     Terminal ANSI BrightBlue: #6D6DFF on #12161C  4.56 < 7
+  FAIL     Terminal ANSI BrightMagenta: #FF00FF on #12161C  5.79 < 7
+  FAIL     Terminal ANSI BrightRed: #FF0000 on #12161C  4.54 < 7
+  FAIL     Terminal ANSI Magenta: #D731D7 on #12161C  4.59 < 7
+  FAIL     Terminal ANSI Red: #DF5959 on #12161C  4.93 < 7
+  FAIL     Debug console: infoForeground selected: #FFA500 on #2A5DB0  3.23 < 4.5
+  FAIL     Debug console: warningForeground: #008000 on #12161C  3.53 < 7
+  FAIL     Debug console: warningForeground selected: #008000 on #2A5DB0  1.24 < 4.5
+  FAIL     Debug console: errorForeground selected: #F48771 on #2A5DB0  2.60 < 4.5
+  FAIL     Debug console: sourceForeground selected: #FFA500 on #2A5DB0  3.23 < 4.5
+  FAIL     list.highlightForeground / sideBar.background: #F38518 on #26303D  5.20 < 7
+  FAIL     activityBar.inactiveForeground / activityBar.background: #4A5F7C on #000000  3.22 < 7
+  FAIL     statusBar.debuggingForeground / statusBar.debuggingBackground: #FFFFFF on #BA592C  4.61 < 7
+  FAIL     tab.unfocusedActiveForeground / tab.unfocusedActiveBackground: #8A8A8A on #000000  6.08 < 7
+  FAIL     panelTitle.activeForeground / panel.background: #7C7C7C on #12161C  4.35 < 7
+  FAIL     input.placeholderForeground / input.background: #B37400 on #000000  5.41 < 7
+  FAIL     breadcrumb.foreground / breadcrumb.background: #CC8400 on #000000  6.87 < 7
+  FAIL     descriptionForeground / sideBar.background: #BE8212 on #26303D  4.06 < 7
+  FAIL     gitDecoration.deletedResourceForeground / sideBar.background: #C74E39 on #26303D  2.91 < 7
+  FAIL     gitDecoration.untrackedResourceForeground / sideBar.background: #73C991 on #26303D  6.67 < 7
+  FAIL     gitDecoration.conflictingResourceForeground / sideBar.background: #C74E39 on #26303D  2.91 < 7
+  FAIL     Chat: chat.linesAddedForeground / side bar: #54B054 on #26303D  4.91 < 7
+  FAIL     Chat: chat.linesRemovedForeground / side bar: #F48771 on #26303D  5.44 < 7
+  FAIL     Inline chat: placeholder: #B37400 on #000000  5.41 < 7
+  FAIL     Git graph: line 2: #DC267F on #26303D  2.94 < 3
+  FAIL     Git graph: line 3: #994F00 on #26303D  2.21 < 3
+  FAIL     Git graph: scmGraph.historyItemHoverDeletionsForeground / hover: #C74E39 on #0C141F  4.03 < 7
+  FAIL     Agent sessions: placeholder: #B37400 on #000000  5.41 < 7
+  FAIL     terminal.foreground / terminalStickyScrollHover.background: #FFFFFF on #E48B39  2.61 < 7
+  CONFUSED keyword / function (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / string (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / number (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / string (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / number (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / number (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / class (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED class / variable (#FFFFFF / #FFFFFF): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  264 checks: 199 pass, 31 fail, 6 styles of WCAG 1.4.1 missing (information), 28 colors not resolved within the scope of the audit (information)
+  37 pairs to tell apart: 21 distinct in every vision, 15 confused in at least one vision, 1 not measured because a color is missing; 60 of 144 pair–vision results under ΔE2000 7
+  Achromatopsia: 15 of 21 syntax pairs under 7 (information)
+
+Modern UI High Contrast Light (hc-light): test/data/golden/fixtures/modern-ui/themes/hc-light.json
+  FAIL     Active line number: #006BBD on #FFFFFF  5.47 < 7
+  FAIL     Bracket pair 2: #319331 on #FFFFFF  3.93 < 7
+  FAIL     Terminal ANSI BrightCyan: #037A98 on #FFFFFF  4.95 < 7
+  FAIL     Terminal ANSI BrightGreen: #008800 on #FFFFFF  4.64 < 7
+  FAIL     Terminal ANSI BrightMagenta: #BC05BC on #FFFFFF  5.40 < 7
+  FAIL     Terminal ANSI BrightRed: #CD3131 on #FFFFFF  5.15 < 7
+  FAIL     Terminal ANSI BrightWhite: #6B6B6B on #FFFFFF  5.33 < 7
+  FAIL     Terminal ANSI BrightYellow: #757900 on #FFFFFF  4.68 < 7
+  FAIL     Terminal ANSI Cyan: #037A98 on #FFFFFF  4.95 < 7
+  FAIL     Terminal ANSI Green: #136C13 on #FFFFFF  6.60 < 7
+  FAIL     Terminal ANSI Magenta: #BC05BC on #FFFFFF  5.40 < 7
+  FAIL     Terminal ANSI Red: #CD3131 on #FFFFFF  5.15 < 7
+  FAIL     Terminal ANSI Yellow: #777A00 on #FFFFFF  4.60 < 7
+  FAIL     Debug console: selection visible: #9CC0F0 on #FFFFFF  1.87 < 2
+  FAIL     Debug console: warningForeground: #895503 on #FFFFFF  6.24 < 7
+  FAIL     Debug console: warningForeground selected: #895503 on #9CC0F0  3.33 < 4.5
+  FAIL     Debug console: errorForeground: #B5200D on #FFFFFF  6.61 < 7
+  FAIL     Debug console: errorForeground selected: #B5200D on #9CC0F0  3.53 < 4.5
+  FAIL     list.highlightForeground / sideBar.background: #006BBD on #D0D8E4  3.81 < 7
+  FAIL     statusBar.debuggingForeground / statusBar.debuggingBackground: #FFFFFF on #B5200D  6.61 < 7
+  FAIL     statusBarItem.prominentForeground / statusBarItem.prominentBackground: #000000 on #7F7F7F  5.24 < 7
+  FAIL     tab.unfocusedActiveForeground / tab.unfocusedActiveBackground: #767676 on #FFFFFF  4.54 < 7
+  FAIL     panelTitle.activeForeground / panel.background: #8A8A8A on #FFFFFF  3.45 < 7
+  FAIL     panelTitle.inactiveForeground / panel.background: #5A5A5A on #FFFFFF  6.90 < 7
+  FAIL     input.placeholderForeground / input.background: #4C4CFF on #FFFFFF  5.55 < 7
+  FAIL     editorSuggestWidget.highlightForeground / editorSuggestWidget.background: #006BBD on #FFFFFF  5.47 < 7
+  FAIL     breadcrumb.foreground / breadcrumb.background: #3333FF on #FFFFFF  6.87 < 7
+  FAIL     textPreformat.foreground / textCodeBlock.background: #FFFFFF on #F2F2F2  1.12 < 7
+  FAIL     descriptionForeground / sideBar.background: #3E40F7 on #D0D8E4  4.46 < 7
+  FAIL     gitDecoration.modifiedResourceForeground / sideBar.background: #895503 on #D0D8E4  4.35 < 7
+  FAIL     gitDecoration.addedResourceForeground / sideBar.background: #374E06 on #D0D8E4  6.49 < 7
+  FAIL     gitDecoration.deletedResourceForeground / sideBar.background: #AD0707 on #D0D8E4  5.20 < 7
+  FAIL     gitDecoration.untrackedResourceForeground / sideBar.background: #007100 on #D0D8E4  4.35 < 7
+  FAIL     gitDecoration.conflictingResourceForeground / sideBar.background: #AD0707 on #D0D8E4  5.20 < 7
+  FAIL     gitDecoration.ignoredResourceForeground / sideBar.background: #8E8E90 on #D0D8E4  2.28 < 3
+  FAIL     Chat: chat.editedFileForeground / side bar: #895503 on #D0D8E4  4.35 < 7
+  FAIL     Chat: chat.linesAddedForeground / side bar: #107C10 on #D0D8E4  3.74 < 7
+  FAIL     Chat: chat.linesRemovedForeground / side bar: #B5200D on #D0D8E4  4.60 < 7
+  FAIL     Inline chat: placeholder: #4C4CFF on #FFFFFF  5.55 < 7
+  FAIL     Testing: testing.iconSkipped / side bar: #848484 on #D0D8E4  2.60 < 3
+  FAIL     Testing: testing.iconUnset / side bar: #848484 on #D0D8E4  2.60 < 3
+  FAIL     Merge: unhandled conflict: #FFA600 on #FFFFFF  1.96 < 3
+  FAIL     Merge: handled conflict: #CDCDCD on #FFFFFF  1.59 < 3
+  FAIL     Symbol: symbolIcon.classForeground / side bar: #D67E00 on #D0D8E4  2.14 < 3
+  FAIL     Symbol: symbolIcon.enumeratorForeground / side bar: #D67E00 on #D0D8E4  2.14 < 3
+  FAIL     Symbol: symbolIcon.eventForeground / side bar: #D67E00 on #D0D8E4  2.14 < 3
+  FAIL     Git graph: line 1: #FFB000 on #D0D8E4  1.28 < 3
+  FAIL     Git graph: line 4: #40B0A6 on #D0D8E4  1.83 < 3
+  FAIL     Git graph: line 5: #B66DFF on #D0D8E4  2.21 < 3
+  FAIL     Git graph: scmGraph.historyItemBaseRefColor: #EA5C00 on #D0D8E4  2.43 < 3
+  FAIL     Agent sessions: placeholder: #4C4CFF on #FFFFFF  5.55 < 7
+  FAIL     terminal.foreground / terminalStickyScrollHover.background: #292929 on #0F4A85  1.62 < 7
+  FAIL     debugView.exceptionLabelForeground / debugView.exceptionLabelBackground: #0000FF on #A31515  1.09 < 7
+  FAIL     statusBarItem.warningForeground / statusBarItem.warningBackground: #FFFFFF on #895503  6.24 < 7
+  CONFUSED keyword / function (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / string (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / number (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / class (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED keyword / variable (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / string (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / number (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / class (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED function / variable (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / number (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / class (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED string / variable (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / class (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED number / variable (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED class / variable (#000000 / #000000): ΔE2000 under 7: normal 0.0, protan 0.0 (Machado 2009), deutan 0.0 (Machado 2009), tritan 0.0 (Brettel 1997)
+  CONFUSED error / warning (#B5200D / #895503): ΔE2000 under 7: protan 6.6 (Machado 2009), deutan 0.8 (Viénot 1999)
+  CONFUSED added / modified (#48985D / #2090D3): ΔE2000 under 7: tritan 6.9 (Brettel 1997)
+  268 checks: 186 pass, 54 fail, 6 styles of WCAG 1.4.1 missing (information), 22 colors not resolved within the scope of the audit (information)
+  37 pairs to tell apart: 19 distinct in every vision, 17 confused in at least one vision, 1 not measured because a color is missing; 63 of 144 pair–vision results under ΔE2000 7
+  Achromatopsia: 15 of 21 syntax pairs under 7 (information)
+
+4 themes: 4 with failures, 352 failures (179 failed checks, 173 pair–vision results under the minimum)

@@ -1374,96 +1374,13 @@ var require_yauzl = __commonJS({
 });
 
 // package.json
-var package_default = {
-  name: "vscode-theme-audit",
-  version: "0.2.0",
-  description: "Accessibility audit for VS Code color themes: WCAG contrast and color blindness simulations, for theme authors and CI.",
-  keywords: [
-    "vscode",
-    "vscodium",
-    "open-vsx",
-    "theme",
-    "color-theme",
-    "vscode-theme",
-    "accessibility",
-    "a11y",
-    "wcag",
-    "contrast",
-    "color-blindness",
-    "colorblind",
-    "cli",
-    "ci"
-  ],
-  license: "MIT",
-  author: "Micka\xEBl Lherminez (https://mickaellherminez.net)",
-  repository: {
-    type: "git",
-    url: "git+https://github.com/mickaellherminez/vscode-theme-audit.git"
-  },
-  bugs: {
-    url: "https://github.com/mickaellherminez/vscode-theme-audit/issues"
-  },
-  homepage: "https://github.com/mickaellherminez/vscode-theme-audit#readme",
-  type: "module",
-  bin: {
-    "vscode-theme-audit": "dist/cli.js"
-  },
-  exports: "./dist/index.js",
-  types: "./dist/index.d.ts",
-  files: [
-    "dist",
-    "schema",
-    "CHANGELOG.md",
-    "THIRD-PARTY-NOTICES.md"
-  ],
-  engines: {
-    node: ">=22.18"
-  },
-  publishConfig: {
-    access: "public",
-    provenance: true
-  },
-  scripts: {
-    build: "tsc -p tsconfig.build.json",
-    typecheck: "tsc --noEmit",
-    lint: "eslint .",
-    test: 'node --test "test/*.test.ts"',
-    corpus: "node scripts/corpus.ts",
-    "test:corpus": 'node scripts/corpus.ts && node --test "test/corpus/*.test.ts"',
-    check: 'npm run lint && npm run typecheck && npm test && npm run build && node --test "test/package/*.test.ts" && npm run check:action && npm run test:action',
-    "test:package": 'npm run build && node --test "test/package/*.test.ts"',
-    "build:action": "node scripts/action.ts",
-    "check:action": "node scripts/action.ts --check",
-    "test:action": 'node --test "test/action-package/*.test.ts"'
-  },
-  devDependencies: {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^22.20.5",
-    "@types/yauzl": "^2.10.3",
-    ajv: "^8.20.0",
-    esbuild: "0.28.2",
-    eslint: "^10.15.0",
-    typescript: "~6.0.3",
-    "typescript-eslint": "^8.73.0",
-    "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.3.2"
-  },
-  dependencies: {
-    "jsonc-parser": "^3.3.1",
-    yauzl: "^3.4.0"
-  }
-};
+var package_default = { version: "0.4.0" };
 
 // action/run.ts
-var import_node_crypto2 = require("node:crypto");
+var import_node_crypto3 = require("node:crypto");
 var import_node_fs5 = require("node:fs");
 var import_node_os2 = require("node:os");
 var import_node_path6 = require("node:path");
-
-// src/report.ts
-var import_node_fs4 = require("node:fs");
-var import_node_os = require("node:os");
-var import_node_path5 = require("node:path");
 
 // src/color.ts
 var HEX = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -1513,14 +1430,14 @@ var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
 
 // node_modules/jsonc-parser/lib/esm/impl/scanner.js
-function createScanner(text2, ignoreTrivia = false) {
-  const len = text2.length;
+function createScanner(text, ignoreTrivia = false) {
+  const len = text.length;
   let pos = 0, value = "", tokenOffset = 0, token = 16, lineNumber = 0, lineStartOffset = 0, tokenLineStartOffset = 0, prevTokenLineStartOffset = 0, scanError = 0;
-  function scanHexDigits(count, exact) {
+  function scanHexDigits(count2, exact) {
     let digits = 0;
     let value2 = 0;
-    while (digits < count || !exact) {
-      let ch = text2.charCodeAt(pos);
+    while (digits < count2 || !exact) {
+      let ch = text.charCodeAt(pos);
       if (ch >= 48 && ch <= 57) {
         value2 = value2 * 16 + ch - 48;
       } else if (ch >= 65 && ch <= 70) {
@@ -1533,7 +1450,7 @@ function createScanner(text2, ignoreTrivia = false) {
       pos++;
       digits++;
     }
-    if (digits < count) {
+    if (digits < count2) {
       value2 = -1;
     }
     return value2;
@@ -1547,35 +1464,35 @@ function createScanner(text2, ignoreTrivia = false) {
   }
   function scanNumber() {
     let start = pos;
-    if (text2.charCodeAt(pos) === 48) {
+    if (text.charCodeAt(pos) === 48) {
       pos++;
     } else {
       pos++;
-      while (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+      while (pos < text.length && isDigit(text.charCodeAt(pos))) {
         pos++;
       }
     }
-    if (pos < text2.length && text2.charCodeAt(pos) === 46) {
+    if (pos < text.length && text.charCodeAt(pos) === 46) {
       pos++;
-      if (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+      if (pos < text.length && isDigit(text.charCodeAt(pos))) {
         pos++;
-        while (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+        while (pos < text.length && isDigit(text.charCodeAt(pos))) {
           pos++;
         }
       } else {
         scanError = 3;
-        return text2.substring(start, pos);
+        return text.substring(start, pos);
       }
     }
     let end = pos;
-    if (pos < text2.length && (text2.charCodeAt(pos) === 69 || text2.charCodeAt(pos) === 101)) {
+    if (pos < text.length && (text.charCodeAt(pos) === 69 || text.charCodeAt(pos) === 101)) {
       pos++;
-      if (pos < text2.length && text2.charCodeAt(pos) === 43 || text2.charCodeAt(pos) === 45) {
+      if (pos < text.length && text.charCodeAt(pos) === 43 || text.charCodeAt(pos) === 45) {
         pos++;
       }
-      if (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+      if (pos < text.length && isDigit(text.charCodeAt(pos))) {
         pos++;
-        while (pos < text2.length && isDigit(text2.charCodeAt(pos))) {
+        while (pos < text.length && isDigit(text.charCodeAt(pos))) {
           pos++;
         }
         end = pos;
@@ -1583,30 +1500,30 @@ function createScanner(text2, ignoreTrivia = false) {
         scanError = 3;
       }
     }
-    return text2.substring(start, end);
+    return text.substring(start, end);
   }
   function scanString() {
     let result = "", start = pos;
     while (true) {
       if (pos >= len) {
-        result += text2.substring(start, pos);
+        result += text.substring(start, pos);
         scanError = 2;
         break;
       }
-      const ch = text2.charCodeAt(pos);
+      const ch = text.charCodeAt(pos);
       if (ch === 34) {
-        result += text2.substring(start, pos);
+        result += text.substring(start, pos);
         pos++;
         break;
       }
       if (ch === 92) {
-        result += text2.substring(start, pos);
+        result += text.substring(start, pos);
         pos++;
         if (pos >= len) {
           scanError = 2;
           break;
         }
-        const ch2 = text2.charCodeAt(pos++);
+        const ch2 = text.charCodeAt(pos++);
         switch (ch2) {
           case 34:
             result += '"';
@@ -1648,7 +1565,7 @@ function createScanner(text2, ignoreTrivia = false) {
       }
       if (ch >= 0 && ch <= 31) {
         if (isLineBreak(ch)) {
-          result += text2.substring(start, pos);
+          result += text.substring(start, pos);
           scanError = 2;
           break;
         } else {
@@ -1669,19 +1586,19 @@ function createScanner(text2, ignoreTrivia = false) {
       tokenOffset = len;
       return token = 17;
     }
-    let code = text2.charCodeAt(pos);
+    let code = text.charCodeAt(pos);
     if (isWhiteSpace(code)) {
       do {
         pos++;
         value += String.fromCharCode(code);
-        code = text2.charCodeAt(pos);
+        code = text.charCodeAt(pos);
       } while (isWhiteSpace(code));
       return token = 15;
     }
     if (isLineBreak(code)) {
       pos++;
       value += String.fromCharCode(code);
-      if (code === 13 && text2.charCodeAt(pos) === 10) {
+      if (code === 13 && text.charCodeAt(pos) === 10) {
         pos++;
         value += "\n";
       }
@@ -1717,31 +1634,31 @@ function createScanner(text2, ignoreTrivia = false) {
       // comments
       case 47:
         const start = pos - 1;
-        if (text2.charCodeAt(pos + 1) === 47) {
+        if (text.charCodeAt(pos + 1) === 47) {
           pos += 2;
           while (pos < len) {
-            if (isLineBreak(text2.charCodeAt(pos))) {
+            if (isLineBreak(text.charCodeAt(pos))) {
               break;
             }
             pos++;
           }
-          value = text2.substring(start, pos);
+          value = text.substring(start, pos);
           return token = 12;
         }
-        if (text2.charCodeAt(pos + 1) === 42) {
+        if (text.charCodeAt(pos + 1) === 42) {
           pos += 2;
           const safeLength = len - 1;
           let commentClosed = false;
           while (pos < safeLength) {
-            const ch = text2.charCodeAt(pos);
-            if (ch === 42 && text2.charCodeAt(pos + 1) === 47) {
+            const ch = text.charCodeAt(pos);
+            if (ch === 42 && text.charCodeAt(pos + 1) === 47) {
               pos += 2;
               commentClosed = true;
               break;
             }
             pos++;
             if (isLineBreak(ch)) {
-              if (ch === 13 && text2.charCodeAt(pos) === 10) {
+              if (ch === 13 && text.charCodeAt(pos) === 10) {
                 pos++;
               }
               lineNumber++;
@@ -1752,7 +1669,7 @@ function createScanner(text2, ignoreTrivia = false) {
             pos++;
             scanError = 1;
           }
-          value = text2.substring(start, pos);
+          value = text.substring(start, pos);
           return token = 13;
         }
         value += String.fromCharCode(code);
@@ -1762,7 +1679,7 @@ function createScanner(text2, ignoreTrivia = false) {
       case 45:
         value += String.fromCharCode(code);
         pos++;
-        if (pos === len || !isDigit(text2.charCodeAt(pos))) {
+        if (pos === len || !isDigit(text.charCodeAt(pos))) {
           return token = 16;
         }
       // found a minus, followed by a number so
@@ -1784,10 +1701,10 @@ function createScanner(text2, ignoreTrivia = false) {
       default:
         while (pos < len && isUnknownContentCharacter(code)) {
           pos++;
-          code = text2.charCodeAt(pos);
+          code = text.charCodeAt(pos);
         }
         if (tokenOffset !== pos) {
-          value = text2.substring(tokenOffset, pos);
+          value = text.substring(tokenOffset, pos);
           switch (value) {
             case "true":
               return token = 8;
@@ -1970,7 +1887,7 @@ var ParseOptions;
     allowTrailingComma: false
   };
 })(ParseOptions || (ParseOptions = {}));
-function parse2(text2, errors = [], options2 = ParseOptions.DEFAULT) {
+function parse2(text, errors = [], options2 = ParseOptions.DEFAULT) {
   let currentProperty = null;
   let currentParent = [];
   const previousParents = [];
@@ -2010,11 +1927,11 @@ function parse2(text2, errors = [], options2 = ParseOptions.DEFAULT) {
       errors.push({ error, offset, length });
     }
   };
-  visit(text2, visitor, options2);
+  visit(text, visitor, options2);
   return currentParent[0];
 }
-function visit(text2, visitor, options2 = ParseOptions.DEFAULT) {
-  const _scanner = createScanner(text2, false);
+function visit(text, visitor, options2 = ParseOptions.DEFAULT) {
+  const _scanner = createScanner(text, false);
   const _jsonPath = [];
   let suppressedCallbacks = 0;
   function toNoArgVisit(visitFunction) {
@@ -2453,21 +2370,21 @@ var SETTING_COLORS = {
 function isObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-function position(text2, offset) {
-  const before = text2.slice(0, offset).split("\n");
+function position(text, offset) {
+  const before = text.slice(0, offset).split("\n");
   return `${String(before.length)}:${String((before.at(-1)?.length ?? 0) + 1)}`;
 }
 function readJsonc(file) {
-  let text2;
+  let text;
   try {
-    text2 = (0, import_node_fs.readFileSync)(file, "utf8");
+    text = (0, import_node_fs.readFileSync)(file, "utf8");
   } catch (error) {
     throw new ThemeError(file, `cannot be read (${error.message})`);
   }
   const errors = [];
-  const value = parse3(text2, errors, { allowTrailingComma: true, disallowComments: false });
+  const value = parse3(text, errors, { allowTrailingComma: true, disallowComments: false });
   if (errors.length > 0) {
-    const list = errors.map((e) => `${printParseErrorCode(e.error)} at ${position(text2, e.offset)}`).join(", ");
+    const list = errors.map((e) => `${printParseErrorCode(e.error)} at ${position(text, e.offset)}`).join(", ");
     throw new ThemeError(file, `VS Code cannot parse this JSON: ${list}`);
   }
   return value;
@@ -2483,10 +2400,16 @@ function readColor(value, file, key, warnings) {
   }
   return color;
 }
-function convertSettings(rules, file, theme) {
+function setColor(theme, sources, colorId, value, file, key) {
+  const color = readColor(value, file, key, theme.warnings);
+  theme.colors[colorId] = color;
+  sources.colors.set(colorId, { file: theme.files.indexOf(file), ...color === value ? {} : { written: value } });
+}
+function convertSettings(rules, file, theme, sources) {
   for (const rule of rules) {
     if (!isObject(rule)) continue;
     theme.tokenColors.push(rule);
+    sources.tokenColors.push(theme.files.indexOf(file));
     if (rule.scope) continue;
     if (!isObject(rule.settings)) {
       rule.settings = {};
@@ -2496,7 +2419,7 @@ function convertSettings(rules, file, theme) {
     for (const key of Object.keys(settings)) {
       const value = settings[key];
       if (typeof value === "string") {
-        for (const colorId of SETTING_COLORS[key] ?? []) theme.colors[colorId] = readColor(value, file, key, theme.warnings);
+        for (const colorId of SETTING_COLORS[key] ?? []) setColor(theme, sources, colorId, value, file, key);
       }
       if (key !== "foreground" && key !== "background" && key !== "fontStyle") Reflect.deleteProperty(settings, key);
     }
@@ -2543,7 +2466,7 @@ function onDisk(file) {
   }
   return { path, renamed };
 }
-function load(requested, theme, chain) {
+function load(requested, theme, sources, chain) {
   const { path: file, renamed } = onDisk(requested);
   if (renamed.length > 0) {
     theme.warnings.push({ file: requested, message: `${renamed.join(", ")} on disk: VS Code finds this file on macOS and Windows, but not on Linux, where file names do not ignore case` });
@@ -2555,9 +2478,9 @@ function load(requested, theme, chain) {
   theme.files.push(file);
   const content = readJsonc(file);
   if (!isObject(content)) throw new ThemeError(file, "VS Code expects an object in a JSON theme file");
-  if (typeof content.include === "string") load((0, import_node_path.resolve)((0, import_node_path.dirname)(file), content.include), theme, [...chain, file]);
+  if (typeof content.include === "string") load((0, import_node_path.resolve)((0, import_node_path.dirname)(file), content.include), theme, sources, [...chain, file]);
   if (Array.isArray(content.settings)) {
-    convertSettings(content.settings, file, theme);
+    convertSettings(content.settings, file, theme, sources);
     return;
   }
   theme.semanticHighlighting ||= Boolean(content.semanticHighlighting);
@@ -2567,8 +2490,9 @@ function load(requested, theme, chain) {
     for (const [key, value] of Object.entries(colors)) {
       if (value === DEFAULT_COLOR) {
         Reflect.deleteProperty(theme.colors, key);
+        sources.colors.delete(key);
       } else if (typeof value === "string") {
-        theme.colors[key] = readColor(value, file, key, theme.warnings);
+        setColor(theme, sources, key, value, file, key);
       } else {
         const kind = value === null ? "null" : Array.isArray(value) ? "an array" : typeof value === "object" ? "an object" : `a ${typeof value}`;
         theme.warnings.push({ file, message: `"${key}" is ${kind}, not a color: VS Code ignores it` });
@@ -2577,7 +2501,9 @@ function load(requested, theme, chain) {
   }
   const tokenColors2 = content.tokenColors;
   if (Array.isArray(tokenColors2)) {
-    theme.tokenColors.push(...tokenColors2.filter(isObject));
+    const rules = tokenColors2.filter(isObject);
+    theme.tokenColors.push(...rules);
+    sources.tokenColors.push(...rules.map(() => theme.files.indexOf(file)));
   } else if (typeof tokenColors2 === "string") {
     throw new ThemeError(file, `'tokenColors' points to a TextMate theme file (${tokenColors2}), which is not supported yet`);
   } else if (tokenColors2) {
@@ -2590,10 +2516,28 @@ function load(requested, theme, chain) {
     }
   }
 }
-function loadTheme(file) {
+function loadThemeSources(file) {
   const theme = { files: [], colors: {}, tokenColors: [], semanticTokenColors: [], semanticHighlighting: false, warnings: [] };
-  load((0, import_node_path.resolve)(file), theme, []);
-  return theme;
+  const sources = { colors: /* @__PURE__ */ new Map(), tokenColors: [] };
+  load((0, import_node_path.resolve)(file), theme, sources, []);
+  return { theme, sources };
+}
+function extensionIdentity(folder) {
+  const manifest = readJsonc((0, import_node_path.resolve)(folder, "package.json"));
+  if (!isObject(manifest)) return void 0;
+  const identity = {};
+  for (const key of ["publisher", "name", "version"]) {
+    const value = manifest[key];
+    if (typeof value === "string" && value !== "") identity[key] = value;
+  }
+  return Object.keys(identity).length > 0 ? identity : void 0;
+}
+function injectedGrammars(folder, roots) {
+  const manifest = readJsonc((0, import_node_path.resolve)(folder, "package.json"));
+  const contributes = isObject(manifest) && isObject(manifest.contributes) ? manifest.contributes : {};
+  const grammars = Array.isArray(contributes.grammars) ? contributes.grammars : [];
+  const targets = grammars.flatMap((grammar) => isObject(grammar) && Array.isArray(grammar.injectTo) ? grammar.injectTo : []);
+  return roots.filter((root) => targets.includes(root));
 }
 function extensionThemes(folder) {
   const manifestFile = (0, import_node_path.resolve)(folder, "package.json");
@@ -3992,6 +3936,251 @@ function extensionColors(folder) {
   return { colors, warnings };
 }
 
+// src/contexts.ts
+var MAIN_ROLES = { keyword: "control", function: "declaration", class: "declaration", variable: "reference", string: "literal", number: "literal", comment: "line" };
+var ROWS = [
+  ["keyword", "control", "typescript", "source.ts keyword.control.conditional.ts"],
+  // if
+  ["keyword", "control", "typescript", "source.ts meta.block.ts keyword.control.loop.ts"],
+  // for
+  ["keyword", "control", "typescript", "source.ts meta.function.ts meta.block.ts keyword.control.flow.ts"],
+  // return
+  ["keyword", "control", "javascript", "source.js keyword.control.conditional.js"],
+  // if
+  ["keyword", "control", "javascript", "source.js meta.block.js keyword.control.loop.js"],
+  // for
+  ["keyword", "control", "javascript", "source.js meta.function.js meta.block.js keyword.control.flow.js"],
+  // return
+  ["keyword", "control", "python", "source.python keyword.control.flow.python"],
+  // if, for, return
+  ["keyword", "control", "rust", "source.rust keyword.control.rust"],
+  // if, for, return
+  ["keyword", "control", "go", "source.go keyword.control.go"],
+  // if, for, return
+  ["keyword", "declaration", "typescript", "source.ts meta.var.expr.ts storage.type.ts"],
+  // const, let
+  ["keyword", "declaration", "typescript", "source.ts meta.function.ts storage.type.function.ts"],
+  // function
+  ["keyword", "declaration", "typescript", "source.ts meta.class.ts storage.type.class.ts"],
+  // class
+  ["keyword", "declaration", "javascript", "source.js meta.var.expr.js storage.type.js"],
+  // const, let
+  ["keyword", "declaration", "javascript", "source.js meta.function.js storage.type.function.js"],
+  // function
+  ["keyword", "declaration", "javascript", "source.js meta.class.js storage.type.class.js"],
+  // class
+  ["keyword", "declaration", "python", "source.python meta.function.python storage.type.function.python"],
+  // def
+  ["keyword", "declaration", "python", "source.python meta.class.python storage.type.class.python"],
+  // class
+  ["keyword", "declaration", "rust", "source.rust keyword.other.rust storage.type.rust"],
+  // let
+  ["keyword", "declaration", "rust", "source.rust storage.type.rust"],
+  // const
+  ["keyword", "declaration", "rust", "source.rust meta.function.definition.rust keyword.other.fn.rust"],
+  // fn
+  ["keyword", "declaration", "rust", "source.rust keyword.declaration.struct.rust storage.type.rust"],
+  // struct
+  ["keyword", "declaration", "go", "source.go keyword.var.go"],
+  // var
+  ["keyword", "declaration", "go", "source.go keyword.const.go"],
+  // const
+  ["keyword", "declaration", "go", "source.go keyword.function.go"],
+  // func
+  ["keyword", "declaration", "go", "source.go keyword.type.go"],
+  // type
+  ["function", "declaration", "typescript", "source.ts meta.function.ts meta.definition.function.ts entity.name.function.ts", "function.declaration"],
+  // scale
+  ["function", "declaration", "typescript", "source.ts meta.class.ts meta.method.declaration.ts meta.definition.method.ts entity.name.function.ts", "method.declaration"],
+  // area
+  ["function", "declaration", "javascript", "source.js meta.function.js meta.definition.function.js entity.name.function.js", "function.declaration"],
+  // scale
+  ["function", "declaration", "javascript", "source.js meta.class.js meta.method.declaration.js meta.definition.method.js entity.name.function.js", "method.declaration"],
+  // area
+  ["function", "declaration", "python", "source.python meta.function.python entity.name.function.python"],
+  // scale, area
+  ["function", "declaration", "rust", "source.rust meta.function.definition.rust entity.name.function.rust"],
+  // scale, area
+  ["function", "declaration", "go", "source.go entity.name.function.go"],
+  // scale, Area
+  ["function", "call", "typescript", "source.ts meta.block.ts meta.function-call.ts entity.name.function.ts", "function"],
+  // scale
+  ["function", "call", "typescript", "source.ts meta.function-call.ts entity.name.function.ts", "method"],
+  // area
+  ["function", "call", "javascript", "source.js meta.block.js meta.function-call.js entity.name.function.js", "function"],
+  // scale
+  ["function", "call", "javascript", "source.js meta.function-call.js entity.name.function.js", "method"],
+  // area
+  ["function", "call", "python", "source.python meta.function-call.python meta.function-call.generic.python"],
+  // scale
+  ["function", "call", "python", "source.python meta.member.access.python meta.function-call.python meta.function-call.generic.python"],
+  // area
+  ["function", "call", "rust", "source.rust meta.function.call.rust entity.name.function.rust"],
+  // scale, area
+  ["function", "call", "go", "source.go entity.name.function.support.go"],
+  // scale, Area
+  ["class", "declaration", "typescript", "source.ts meta.class.ts entity.name.type.class.ts", "class.declaration"],
+  // Circle
+  ["class", "declaration", "javascript", "source.js meta.class.js entity.name.type.class.js", "class.declaration"],
+  // Circle
+  ["class", "declaration", "python", "source.python meta.class.python entity.name.type.class.python"],
+  // Circle
+  ["class", "declaration", "rust", "source.rust entity.name.type.struct.rust"],
+  // Circle
+  ["class", "declaration", "go", "source.go entity.name.type.go"],
+  // Circle
+  ["class", "reference", "typescript", "source.ts meta.function.ts meta.parameters.ts meta.type.annotation.ts entity.name.type.ts", "class"],
+  // Circle
+  ["class", "reference", "typescript", "source.ts meta.class.ts entity.other.inherited-class.ts", "class"],
+  // Shape
+  ["class", "reference", "javascript", "source.js meta.class.js entity.other.inherited-class.js", "class"],
+  // Shape
+  ["class", "reference", "python", "source.python meta.class.python meta.class.inheritance.python entity.other.inherited-class.python"],
+  // Shape
+  ["class", "reference", "rust", "source.rust meta.function.definition.rust entity.name.type.rust"],
+  // Circle
+  ["class", "reference", "go", "source.go entity.name.type.go"],
+  // Circle
+  ["variable", "reference", "typescript", "source.ts meta.block.ts variable.other.readwrite.ts", "variable"],
+  // total
+  ["variable", "reference", "typescript", "source.ts meta.block.ts variable.other.readwrite.ts", "variable.readonly"],
+  // limit
+  ["variable", "reference", "typescript", "source.ts meta.function.ts meta.block.ts variable.other.readwrite.ts", "parameter"],
+  // value
+  ["variable", "reference", "javascript", "source.js meta.block.js variable.other.readwrite.js", "variable"],
+  // total
+  ["variable", "reference", "javascript", "source.js meta.block.js variable.other.readwrite.js", "variable.readonly"],
+  // limit
+  ["variable", "reference", "javascript", "source.js meta.function.js meta.block.js variable.other.readwrite.js", "parameter"],
+  // value
+  ["variable", "reference", "python", "source.python"],
+  // total, value
+  ["variable", "reference", "rust", "source.rust variable.other.rust"],
+  // total, value
+  ["variable", "reference", "go", "source.go variable.other.go"],
+  // total, value
+  ["variable", "declaration", "typescript", "source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.readwrite.ts", "variable.declaration"],
+  // total
+  ["variable", "declaration", "typescript", "source.ts meta.var.expr.ts meta.var-single-variable.expr.ts meta.definition.variable.ts variable.other.constant.ts", "variable.declaration.readonly"],
+  // limit
+  ["variable", "declaration", "typescript", "source.ts meta.function.ts meta.parameters.ts variable.parameter.ts", "parameter.declaration"],
+  // value
+  ["variable", "declaration", "javascript", "source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.readwrite.js", "variable.declaration"],
+  // total
+  ["variable", "declaration", "javascript", "source.js meta.var.expr.js meta.var-single-variable.expr.js meta.definition.variable.js variable.other.constant.js", "variable.declaration.readonly"],
+  // limit
+  ["variable", "declaration", "javascript", "source.js meta.function.js meta.parameters.js variable.parameter.js", "parameter.declaration"],
+  // value
+  ["variable", "declaration", "python", "source.python"],
+  // total
+  ["variable", "declaration", "python", "source.python constant.other.caps.python"],
+  // LIMIT
+  ["variable", "declaration", "python", "source.python meta.function.python meta.function.parameters.python variable.parameter.function.language.python"],
+  // value
+  ["variable", "declaration", "rust", "source.rust variable.other.rust"],
+  // total
+  ["variable", "declaration", "rust", "source.rust constant.other.caps.rust"],
+  // LIMIT
+  ["variable", "declaration", "rust", "source.rust meta.function.definition.rust variable.other.rust"],
+  // value
+  ["variable", "declaration", "go", "source.go variable.other.assignment.go"],
+  // total
+  ["variable", "declaration", "go", "source.go variable.other.constant.go"],
+  // limit
+  ["variable", "declaration", "go", "source.go variable.parameter.go"],
+  // value
+  ["string", "literal", "typescript", "source.ts meta.block.ts string.quoted.single.ts"],
+  // small
+  ["string", "literal", "javascript", "source.js meta.block.js string.quoted.single.js"],
+  // small
+  ["string", "literal", "python", "source.python string.quoted.single.python"],
+  // large
+  ["string", "literal", "rust", "source.rust string.quoted.double.rust"],
+  // b
+  ["string", "literal", "go", "source.go string.quoted.double.go"],
+  // small
+  ["number", "literal", "typescript", "source.ts meta.var.expr.ts constant.numeric.decimal.ts"],
+  // 42
+  ["number", "literal", "javascript", "source.js meta.var.expr.js constant.numeric.decimal.js"],
+  // 42
+  ["number", "literal", "python", "source.python constant.numeric.dec.python"],
+  // 42
+  ["number", "literal", "rust", "source.rust constant.numeric.decimal.rust"],
+  // 42
+  ["number", "literal", "go", "source.go constant.numeric.decimal.go"],
+  // 42
+  ["comment", "line", "typescript", "source.ts comment.line.double-slash.ts"],
+  // A
+  ["comment", "line", "javascript", "source.js comment.line.double-slash.js"],
+  // A
+  ["comment", "line", "python", "source.python comment.line.number-sign.python"],
+  // A
+  ["comment", "line", "rust", "source.rust comment.line.double-slash.rust"],
+  // A
+  ["comment", "line", "go", "source.go comment.line.double-slash.go"]
+  // A
+];
+var SYNTAX_CONTEXTS = ROWS.map(([category, role, language, scopes, semantic]) => {
+  const [type, ...modifiers] = semantic?.split(".") ?? [];
+  return { category, role, language, scopes: scopes.split(" "), ...type === void 0 ? {} : { semantic: { type, modifiers } } };
+});
+
+// src/details.ts
+function either(first, second, by = "audit") {
+  return first.color === void 0 ? { color: second.color, source: { kind: "fallback", missing: first, used: second, by } } : first;
+}
+function compose(color, on) {
+  if (color.color === void 0) return color;
+  if (on.color === void 0) return { color: void 0, source: { kind: "composed", color, on } };
+  const opaque2 = parse(color.color).alpha >= 1;
+  return { color: over(color.color, on.color), source: opaque2 ? color.source : { kind: "composed", color, on } };
+}
+function dim(color, on, percent) {
+  const source = { kind: "dimmed", color, on, percent };
+  if (color.color === void 0 || on.color === void 0) return { color: void 0, source };
+  const { rgb, alpha } = parse(color.color);
+  const under = parse(on.color).rgb;
+  const whole = 255 * 100;
+  const part = Math.round(alpha * 255) * percent;
+  const channels = rgb.map((v, i) => Math.floor((Math.round(v * 255) * part + Math.round((under[i] ?? 0) * 255) * (whole - part)) / whole + 0.5));
+  return { color: `#${channels.map((v) => v.toString(16).padStart(2, "0")).join("")}`.toUpperCase(), source };
+}
+var UNDOCUMENTED = { policy: "project", undocumented: true };
+var MINIMUMS = {
+  text: { value: 4.5, criterion: "1.4.3", policy: "wcag", reason: "text" },
+  textHighContrast: { value: 7, criterion: "1.4.6", policy: "project", reason: "the audit asks for enhanced contrast for the text of high contrast themes" },
+  textDimmed: { value: 7, criterion: "1.4.6", policy: "information", reason: "VS Code draws this text partly transparent in high contrast themes: at 50%, no text reaches this value, and at 60%, no dark text does" },
+  textStrict: { value: 7, criterion: "1.4.6", policy: "strict", reason: "strict mode asks for enhanced contrast for the main text" },
+  consoleSelectedText: { value: 4.5, criterion: "1.4.3", policy: "project", reason: "the debug console keeps its colors on the selection: asking for 7 on both backgrounds would make some of them almost black" },
+  nonText: { value: 3, criterion: "1.4.11", policy: "wcag", reason: "indicator, border, icon or line" },
+  selectionVisible: { value: 1.35, ...UNDOCUMENTED, reason: "a selection must show on its background" },
+  selectionVisibleHighContrast: { value: 3, ...UNDOCUMENTED, reason: "a selection must show on its background, more in a high contrast theme" },
+  consoleSelectionVisibleHighContrast: { value: 2, ...UNDOCUMENTED, reason: "the selection of the debug console must show on its background, more in a high contrast theme" },
+  inactiveSelectionVisible: { value: 1.25, ...UNDOCUMENTED, reason: "an inactive selection must show on its background" },
+  selectionOnLine: { value: 1.2, ...UNDOCUMENTED, reason: "a selection must show on the current line" },
+  occurrences: { value: 2, ...UNDOCUMENTED, reason: "the border of the other occurrences must show" },
+  occurrencesHighContrast: { value: 3, ...UNDOCUMENTED, reason: "the border of the other occurrences must show, more in a high contrast theme" },
+  ansiBlack: { value: 3, ...UNDOCUMENTED, reason: "the black colors of the terminal, lower than for another text" },
+  syntaxSelected: { value: 3, ...UNDOCUMENTED, reason: "a syntax color on the selection, lower than for another text" },
+  gitIgnored: { value: 3, ...UNDOCUMENTED, reason: "the name of a file that Git ignores, lower than for another text" },
+  gitSelected: { value: 3, ...UNDOCUMENTED, reason: "a selected file keeps the color of its Git state, which must stay visible on the selection" },
+  buttonDifference: { value: 15, policy: "strict", undocumented: true, reason: "the status bar button of 365 Day & Night must differ from the text of the status bar" },
+  editorBackground: { value: null, policy: "project", reason: "every check needs the background of the editor" },
+  requiredKey: { value: null, policy: "strict", reason: "a recent surface whose default in VS Code ignores the theme" },
+  requiredSemantic: { value: null, policy: "strict", reason: "a semantic rule that every theme must set" }
+};
+function styleMinimum(style, strict) {
+  return {
+    value: style,
+    criterion: "1.4.1",
+    policy: strict ? "strict" : "information",
+    reason: strict ? "strict mode asks for a style where the color carries a meaning" : "a style would carry the meaning without the color; VS Code or the syntax may already show it"
+  };
+}
+function differenceMinimum(value, information = false) {
+  return { value, policy: information ? "information" : "project", reason: "an empirical rule, calibrated on the themes of 365 Day & Night, not the result of a perception study" };
+}
+
 // src/simulation.ts
 var MACHADO = {
   protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-3882e-6, -0.048116, 1.051998]],
@@ -4143,6 +4332,133 @@ function deltaE2000(a, b, simulation = null) {
   return ciede2000(lab(a, simulation), lab(b, simulation));
 }
 
+// src/presentation.ts
+var MAX_DECIMALS = 6;
+function formatMeasure(value, minimum, decimals) {
+  const below = value < minimum;
+  for (let digits = decimals; digits <= MAX_DECIMALS; digits++) {
+    const shown = value.toFixed(digits);
+    if (Number(shown) < minimum === below) return shown;
+  }
+  return String(value);
+}
+function wouldFail(check, strict) {
+  return check.information !== true && (check.status === "fail" || strict && check.status === "missing");
+}
+function checkCounts(checks2, strict) {
+  const counts = { total: checks2.length, passed: 0, failed: 0, notSet: 0, ignored: 0, information: 0, dimmed: 0, notShown: 0 };
+  for (const check of checks2) {
+    if (check.status === "pass") counts.passed++;
+    else if (check.information === true) {
+      counts.information++;
+      if (typeof check.minimum === "number") counts.dimmed++;
+    } else if (check.status === "missing" && !strict) counts.notShown++;
+    else if (check.ignored !== void 0) counts.ignored++;
+    else {
+      counts.failed++;
+      if (check.status === "missing") counts.notSet++;
+    }
+  }
+  return counts;
+}
+function pairCounts(distinctions2, pairs) {
+  const measured = /* @__PURE__ */ new Set();
+  const confused = /* @__PURE__ */ new Set();
+  const ignored = /* @__PURE__ */ new Set();
+  let under = 0;
+  let ignoredResults = 0;
+  for (const result of distinctions2) {
+    const key = result.pair.join("\n");
+    measured.add(key);
+    if (result.status !== "fail") continue;
+    if (result.ignored === void 0) {
+      under++;
+      confused.add(key);
+    } else {
+      ignoredResults++;
+      ignored.add(key);
+    }
+  }
+  for (const key of confused) ignored.delete(key);
+  return {
+    pairs,
+    distinct: measured.size - confused.size - ignored.size,
+    confused: confused.size,
+    ignored: ignored.size,
+    notMeasured: pairs - measured.size,
+    results: distinctions2.length,
+    under,
+    ignoredResults
+  };
+}
+function pairGroups(distinctions2) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const result of distinctions2) {
+    if (result.status !== "fail") continue;
+    const key = JSON.stringify([result.pair, result.ignored !== void 0]);
+    const group = groups.get(key);
+    if (group) group.push(result);
+    else groups.set(key, [result]);
+  }
+  return [...groups.values()];
+}
+var count = (n, one, many = `${one}s`) => `${String(n)} ${n === 1 ? one : many}`;
+function checkSummary(counts) {
+  const notSet = counts.notSet > 0 ? ` (${count(counts.notSet, "color")} that the theme does not set)` : "";
+  const parts = [`${String(counts.passed)} pass`, `${String(counts.failed)} fail${notSet}`];
+  if (counts.ignored > 0) parts.push(`${String(counts.ignored)} ignored by the configuration`);
+  if (counts.information > counts.dimmed) parts.push(`${count(counts.information - counts.dimmed, "style")} of WCAG 1.4.1 missing (information)`);
+  if (counts.dimmed > 0) parts.push(`${count(counts.dimmed, "text")} that VS Code dims below the minimum (information)`);
+  if (counts.notShown > 0) parts.push(`${count(counts.notShown, "color")} not resolved within the scope of the audit (information)`);
+  return `${count(counts.total, "check")}: ${parts.join(", ")}`;
+}
+function pairSummary(counts, minimum) {
+  const parts = [];
+  if (counts.pairs > counts.notMeasured) {
+    parts.push(`${String(counts.distinct)} distinct in every vision`, `${String(counts.confused)} confused in at least one vision`);
+  }
+  if (counts.ignored > 0) parts.push(`${String(counts.ignored)} ignored by the configuration`);
+  if (counts.notMeasured > 0) parts.push(`${String(counts.notMeasured)} not measured because a color is missing`);
+  let text = `${count(counts.pairs, "pair")} to tell apart: ${parts.join(", ")}`;
+  if (counts.results > 0) {
+    text += `; ${String(counts.under)} of ${count(counts.results, "pair\u2013vision result")} under \u0394E2000 ${String(minimum)}`;
+    if (counts.ignoredResults > 0) text += ` (${String(counts.ignoredResults)} more ignored)`;
+  }
+  return text;
+}
+function achromatopsiaSummary(achromatopsia, minimum) {
+  if (achromatopsia.length === 0) return "Achromatopsia: no syntax pair measured (information)";
+  const under = achromatopsia.filter((pair) => pair.deltaE2000 < minimum).length;
+  return `Achromatopsia: ${String(under)} of ${count(achromatopsia.length, "syntax pair")} under ${String(minimum)} (information)`;
+}
+function failureParts(report) {
+  let failed = 0;
+  let under = 0;
+  for (const theme of report.themes) {
+    failed += theme.summary?.failed ?? 0;
+    under += theme.summary?.confused ?? 0;
+  }
+  const variety = report.variety.reduce((sum, result) => sum + result.failures.length, 0);
+  const parts = [];
+  if (failed > 0) parts.push(count(failed, "failed check"));
+  if (under > 0) parts.push(`${count(under, "pair\u2013vision result")} under the minimum`);
+  if (variety > 0) parts.push(`${count(variety, "variety failure")} between themes, not counted in the themes with failures`);
+  return parts;
+}
+function markdownText(value) {
+  return Array.from(value, (character) => {
+    const code = character.codePointAt(0) ?? 0;
+    if (character === "\n" || character === "\r" || character === "\u2028" || character === "\u2029") return " \u21B5 ";
+    if (character === "	") return " ";
+    if (code < 32 || code === 127) return "\uFFFD";
+    if (character === "@") return "&#64;\u200B";
+    if (code >= 33 && code <= 47 || code >= 58 && code <= 64 || code >= 91 && code <= 96 || code >= 123 && code <= 126) {
+      return `&#${String(code)};`;
+    }
+    return character;
+  }).join("");
+}
+
 // src/textmate.ts
 var FontStyle = { NotSet: -1, None: 0, Italic: 1, Bold: 2, Underline: 4, Strikethrough: 8 };
 var VALID_HEX = /^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -4209,20 +4525,28 @@ var TrieRule = class _TrieRule {
   fontStyle;
   foreground;
   background;
-  constructor(scopeDepth, parentScopes, fontStyle, foreground, background) {
+  setBy;
+  constructor(scopeDepth, parentScopes, fontStyle, foreground, background, setBy) {
     this.scopeDepth = scopeDepth;
     this.parentScopes = parentScopes ?? [];
     this.fontStyle = fontStyle;
     this.foreground = foreground;
     this.background = background;
+    this.setBy = setBy;
   }
   clone() {
-    return new _TrieRule(this.scopeDepth, this.parentScopes, this.fontStyle, this.foreground, this.background);
+    return new _TrieRule(this.scopeDepth, this.parentScopes, this.fontStyle, this.foreground, this.background, { ...this.setBy });
   }
-  acceptOverwrite(scopeDepth, fontStyle, foreground, background) {
+  acceptOverwrite(scopeDepth, fontStyle, foreground, background, rule) {
     if (this.scopeDepth <= scopeDepth) this.scopeDepth = scopeDepth;
-    if (fontStyle !== FontStyle.NotSet) this.fontStyle = fontStyle;
-    if (foreground !== null) this.foreground = foreground;
+    if (fontStyle !== FontStyle.NotSet) {
+      this.fontStyle = fontStyle;
+      this.setBy.fontStyle = rule;
+    }
+    if (foreground !== null) {
+      this.foreground = foreground;
+      this.setBy.foreground = rule;
+    }
     if (background !== null) this.background = background;
   }
 };
@@ -4261,27 +4585,27 @@ var TrieElement = class _TrieElement {
     }
     return [...this.rulesWithParentScopes, this.mainRule].sort(bySpecificity);
   }
-  insert(scopeDepth, scope, parentScopes, fontStyle, foreground, background) {
+  insert(scopeDepth, scope, parentScopes, fontStyle, foreground, background, rule) {
     if (scope === "") {
-      this.insertHere(scopeDepth, parentScopes, fontStyle, foreground, background);
+      this.insertHere(scopeDepth, parentScopes, fontStyle, foreground, background, rule);
       return;
     }
     const [head, tail] = split(scope);
     let child = this.children.get(head);
     if (!child) {
-      child = new _TrieElement(this.mainRule.clone(), this.rulesWithParentScopes.map((rule) => rule.clone()));
+      child = new _TrieElement(this.mainRule.clone(), this.rulesWithParentScopes.map((rule2) => rule2.clone()));
       this.children.set(head, child);
     }
-    child.insert(scopeDepth + 1, tail, parentScopes, fontStyle, foreground, background);
+    child.insert(scopeDepth + 1, tail, parentScopes, fontStyle, foreground, background, rule);
   }
-  insertHere(scopeDepth, parentScopes, fontStyle, foreground, background) {
+  insertHere(scopeDepth, parentScopes, fontStyle, foreground, background, rule) {
     if (parentScopes === null) {
-      this.mainRule.acceptOverwrite(scopeDepth, fontStyle, foreground, background);
+      this.mainRule.acceptOverwrite(scopeDepth, fontStyle, foreground, background, rule);
       return;
     }
-    const existing = this.rulesWithParentScopes.find((rule) => strArrCmp(rule.parentScopes, parentScopes) === 0);
+    const existing = this.rulesWithParentScopes.find((rule2) => strArrCmp(rule2.parentScopes, parentScopes) === 0);
     if (existing) {
-      existing.acceptOverwrite(scopeDepth, fontStyle, foreground, background);
+      existing.acceptOverwrite(scopeDepth, fontStyle, foreground, background, rule);
       return;
     }
     this.rulesWithParentScopes.push(new TrieRule(
@@ -4289,7 +4613,11 @@ var TrieElement = class _TrieElement {
       parentScopes,
       fontStyle === FontStyle.NotSet ? this.mainRule.fontStyle : fontStyle,
       foreground ?? this.mainRule.foreground,
-      background ?? this.mainRule.background
+      background ?? this.mainRule.background,
+      {
+        fontStyle: fontStyle === FontStyle.NotSet ? this.mainRule.setBy.fontStyle : rule,
+        foreground: foreground === null ? this.mainRule.setBy.foreground : rule
+      }
     ));
   }
 };
@@ -4316,9 +4644,17 @@ function matchesParentScopes(parents, parentScopes) {
   }
   return true;
 }
+var trace;
+function traceStyle(theme, path) {
+  return trace(theme, path);
+}
 var TextMateTheme = class {
   defaults;
   root;
+  defaultRules = { foreground: null, fontStyle: null };
+  static {
+    trace = (theme, path) => theme.trace(path);
+  }
   constructor(rules) {
     const parsed = parseRules(rules).sort((a, b) => strcmp(a.scope, b.scope) || strArrCmp(a.parentScopes, b.parentScopes) || a.index - b.index);
     let fontStyle = FontStyle.None;
@@ -4327,35 +4663,55 @@ var TextMateTheme = class {
     while (parsed.length > 0 && parsed[0]?.scope === "") {
       const incoming = parsed.shift();
       if (!incoming) break;
-      if (incoming.fontStyle !== FontStyle.NotSet) fontStyle = incoming.fontStyle;
-      if (incoming.foreground !== null) foreground = incoming.foreground;
+      if (incoming.fontStyle !== FontStyle.NotSet) {
+        fontStyle = incoming.fontStyle;
+        this.defaultRules.fontStyle = incoming;
+      }
+      if (incoming.foreground !== null) {
+        foreground = incoming.foreground;
+        this.defaultRules.foreground = incoming;
+      }
       if (incoming.background !== null) background = incoming.background;
     }
     this.defaults = { fontStyle, foreground: foreground.toUpperCase(), background: background.toUpperCase() };
-    this.root = new TrieElement(new TrieRule(0, null, FontStyle.NotSet, null, null));
+    this.root = new TrieElement(new TrieRule(0, null, FontStyle.NotSet, null, null, { foreground: null, fontStyle: null }));
     for (const rule of parsed) {
-      this.root.insert(0, rule.scope, rule.parentScopes, rule.fontStyle, rule.foreground?.toUpperCase() ?? null, rule.background?.toUpperCase() ?? null);
+      this.root.insert(0, rule.scope, rule.parentScopes, rule.fontStyle, rule.foreground?.toUpperCase() ?? null, rule.background?.toUpperCase() ?? null, rule);
     }
   }
   /** Style of the last scope of a path (outermost first), or null when no rule matches its parents. */
   match(path) {
     const scopeName = path.at(-1);
     if (scopeName === void 0) return { ...this.defaults };
-    const parents = path.slice(0, -1).reverse();
-    const rule = this.root.match(scopeName).find((candidate) => matchesParentScopes(parents, candidate.parentScopes));
+    const rule = this.find(scopeName, path);
     return rule ? { fontStyle: rule.fontStyle, foreground: rule.foreground, background: rule.background } : null;
+  }
+  find(scopeName, path) {
+    const parents = path.slice(0, -1).reverse();
+    return this.root.match(scopeName).find((candidate) => matchesParentScopes(parents, candidate.parentScopes));
   }
   /**
    * Style of a token with this scope path (outermost first), as vscode-textmate computes it while it tokenizes:
    * from the defaults, each scope of the path sets what its style sets and keeps the rest from its parent.
    */
   resolve(path) {
-    const result = { ...this.defaults };
+    const { fontStyle, foreground, background } = this.trace(path);
+    return { fontStyle, foreground, background };
+  }
+  trace(path) {
+    const result = { ...this.defaults, setBy: { ...this.defaultRules } };
     for (let i = 1; i <= path.length; i++) {
-      const style = this.match(path.slice(0, i));
+      const scopes = path.slice(0, i);
+      const style = this.find(scopes.at(-1) ?? "", scopes);
       if (!style) continue;
-      if (style.fontStyle !== FontStyle.NotSet) result.fontStyle = style.fontStyle;
-      if (style.foreground !== null) result.foreground = style.foreground;
+      if (style.fontStyle !== FontStyle.NotSet) {
+        result.fontStyle = style.fontStyle;
+        result.setBy.fontStyle = style.setBy.fontStyle;
+      }
+      if (style.foreground !== null) {
+        result.foreground = style.foreground;
+        result.setBy.foreground = style.setBy.foreground;
+      }
       if (style.background !== null) result.background = style.background;
     }
     return result;
@@ -4395,6 +4751,27 @@ function normalizeColor(value) {
   if (!/^[0-9A-F]+$/.test(digits)) return void 0;
   return "#" + (digits.length <= 4 ? digits.replace(/./g, "$&$&") : digits);
 }
+function workbenchColor(value) {
+  const { rgb, alpha } = parse(value);
+  const a = Math.round(alpha * 255);
+  return a === 255 ? toHex(rgb) : toHex(rgb) + a.toString(16).padStart(2, "0").toUpperCase();
+}
+function hasScope(rule) {
+  return Boolean(rule.scope) && Boolean(rule.settings);
+}
+function ruleFinder(theme, sources) {
+  const indexes = theme.tokenColors.flatMap((rule, index) => hasScope(rule) ? [index] : []);
+  return (rule) => {
+    const index = rule === null ? void 0 : indexes[rule.index - 1];
+    if (rule === null || index === void 0) return void 0;
+    return tokenRule(theme, index, [...(rule.parentScopes ?? []).toReversed(), rule.scope].join(" "), sources);
+  };
+}
+function tokenRule(theme, index, selector, sources) {
+  const name = theme.tokenColors[index]?.name;
+  const file = sources?.tokenColors[index];
+  return { index, selector, ...typeof name === "string" && name !== "" ? { name } : {}, ...file === void 0 ? {} : { file } };
+}
 function textMateRules(theme, type) {
   const colors = new WorkbenchColors(theme, type);
   const rules = [{
@@ -4404,7 +4781,7 @@ function textMateRules(theme, type) {
     }
   }];
   const add = (rule) => {
-    if (!rule.scope || !rule.settings) return;
+    if (!hasScope(rule)) return;
     rules.push({
       scope: rule.scope,
       settings: {
@@ -4418,35 +4795,338 @@ function textMateRules(theme, type) {
   if (!theme.tokenColors.some((rule) => rule.scope === "token.info-token" && rule.settings)) DEFAULT_TOKEN_RULES[type].forEach(add);
   return rules;
 }
-var TokenColors = class {
-  type;
-  textMate;
-  constructor(theme, uiTheme) {
-    this.type = THEME_TYPES[uiTheme];
-    this.textMate = new TextMateTheme(textMateRules(theme, this.type));
+
+// src/semantic.ts
+function parseClassifier(text, defaultLanguage) {
+  let end = text.length;
+  let language = defaultLanguage;
+  const modifiers = [];
+  for (let i = end - 1; i >= 0; i--) {
+    const ch = text[i];
+    if (ch === ":" || ch === ".") {
+      const segment = text.slice(i + 1, end);
+      end = i;
+      if (ch === ":") language = segment;
+      else modifiers.push(segment);
+    }
   }
-  /** Whether a rule of the theme sets the color of this scope, rather than the editor color (no parent scopes). */
-  colors(scope) {
-    return (this.textMate.match([scope])?.foreground ?? null) !== null;
+  return { type: text.slice(0, end), modifiers, language };
+}
+var scopesOf = (...scopes) => scopes.map((scope) => scope.split(" "));
+function languageDefaults(language, ext, defaultLibrary = ext) {
+  const scopes = {
+    "property": `variable.other.property.${ext}`,
+    "property.readonly": `variable.other.constant.property.${ext}`,
+    "variable": `variable.other.readwrite.${ext}`,
+    "variable.readonly": `variable.other.constant.object.${ext}`,
+    "function": `entity.name.function.${ext}`,
+    "namespace": `entity.name.type.module.${ext}`,
+    "variable.defaultLibrary": `support.variable.${defaultLibrary}`,
+    "function.defaultLibrary": `support.function.${defaultLibrary}`
+  };
+  return Object.entries(scopes).map(([selector, scope]) => ({ selector, language, scopes: scopesOf(scope) }));
+}
+var VSCODE_REGISTRY = {
+  superTypes: { member: "method" },
+  defaults: [
+    ...Object.entries({
+      "comment": ["comment"],
+      "string": ["string"],
+      "keyword": ["keyword.control"],
+      "number": ["constant.numeric"],
+      "regexp": ["constant.regexp"],
+      "operator": ["keyword.operator"],
+      "namespace": ["entity.name.namespace"],
+      "type": ["entity.name.type", "support.type"],
+      "struct": ["entity.name.type.struct"],
+      "class": ["entity.name.type.class", "support.class"],
+      "interface": ["entity.name.type.interface"],
+      "enum": ["entity.name.type.enum"],
+      "typeParameter": ["entity.name.type.parameter"],
+      "function": ["entity.name.function", "support.function"],
+      "member": [],
+      "method": ["entity.name.function.member", "support.function"],
+      "macro": ["entity.name.function.preprocessor"],
+      "variable": ["variable.other.readwrite", "entity.name.variable"],
+      "parameter": ["variable.parameter"],
+      "property": ["variable.other.property"],
+      "enumMember": ["variable.other.enummember"],
+      "event": ["variable.other.event"],
+      "decorator": ["entity.name.decorator", "entity.name.function"],
+      "label": [],
+      "variable.readonly": ["variable.other.constant"],
+      "property.readonly": ["variable.other.constant.property"],
+      "type.defaultLibrary": ["support.type"],
+      "class.defaultLibrary": ["support.class"],
+      "interface.defaultLibrary": ["support.class"],
+      "variable.defaultLibrary": ["support.variable", "support.other.variable"],
+      "variable.defaultLibrary.readonly": ["support.constant"],
+      "property.defaultLibrary": ["support.variable.property"],
+      "property.defaultLibrary.readonly": ["support.constant.property"],
+      "function.defaultLibrary": ["support.function"],
+      "member.defaultLibrary": ["support.function"]
+    }).map(([selector, scopes]) => ({ selector, scopes: scopesOf(...scopes) })),
+    ...languageDefaults("javascript", "js"),
+    ...languageDefaults("javascriptreact", "jsx", "js"),
+    ...languageDefaults("typescript", "ts"),
+    ...languageDefaults("typescriptreact", "tsx")
+  ]
+};
+var TokenSelector = class {
+  selector;
+  superTypes;
+  constructor(text, language, registry = VSCODE_REGISTRY) {
+    this.selector = parseClassifier(text, language);
+    this.superTypes = registry.superTypes;
   }
-  /** Style of a token, from its scopes, outermost first: ['source.ts', 'meta.block.ts', 'keyword.control.ts']. */
-  style(scopes) {
-    const { fontStyle, foreground, background } = this.textMate.resolve(scopes);
-    const has = (flag) => fontStyle !== FontStyle.NotSet && (fontStyle & flag) !== 0;
-    return {
-      foreground,
-      background,
-      italic: has(FontStyle.Italic),
-      bold: has(FontStyle.Bold),
-      underline: has(FontStyle.Underline),
-      strikethrough: has(FontStyle.Strikethrough)
+  /** The score of the selector for a token, higher when more specific, or -1 when it does not match. */
+  match(type, modifiers, language) {
+    const { selector } = this;
+    if (!selector.type) return -1;
+    let score = 0;
+    if (selector.language !== void 0) {
+      if (selector.language !== language) return -1;
+      score += 10;
+    }
+    if (selector.type !== "*") {
+      const hierarchy = [type];
+      for (let t = this.superTypes[type]; t !== void 0 && !hierarchy.includes(t); t = this.superTypes[t]) hierarchy.push(t);
+      const level = hierarchy.indexOf(selector.type);
+      if (level === -1) return -1;
+      score += 100 - level;
+    }
+    if (!selector.modifiers.every((modifier) => modifiers.includes(modifier))) return -1;
+    return score + selector.modifiers.length * 100;
+  }
+};
+function nameMatcher(identifiers, scopes) {
+  if (scopes.length < identifiers.length) return -1;
+  let score;
+  const every = identifiers.every((identifier) => {
+    for (let i = scopes.length - 1; i >= 0; i--) {
+      const scope = scopes[i] ?? "";
+      if (scope && (scope === identifier || scope.startsWith(identifier) && scope[identifier.length] === ".")) {
+        score = (i + 1) * 65536 + identifier.length;
+        return true;
+      }
+    }
+    return false;
+  });
+  return every && score !== void 0 ? score : -1;
+}
+function scopeMatchers(selector) {
+  const tokens = selector.match(/[LR]:|[\w.:][\w.:-]*|[,|\-()]/g) ?? [];
+  let position2 = 0;
+  const current = () => tokens[position2];
+  const next = () => {
+    position2++;
+  };
+  const isIdentifier = (value) => value !== void 0 && /[\w.:]/.test(value);
+  const results = [];
+  function parseOperand() {
+    if (current() === "-") {
+      next();
+      const negated = parseOperand();
+      return negated && ((scopes) => negated(scopes) < 0 ? 0 : -1);
+    }
+    if (current() === "(") {
+      next();
+      const inner = parseInnerExpression();
+      if (current() === ")") next();
+      return inner;
+    }
+    const identifiers = [];
+    for (let token = current(); isIdentifier(token); token = current()) {
+      identifiers.push(token);
+      next();
+    }
+    if (identifiers.length > 0) {
+      return (scopes) => nameMatcher(identifiers, scopes);
+    }
+    return void 0;
+  }
+  function parseConjunction() {
+    const matchers = [];
+    for (let matcher = parseOperand(); matcher; matcher = parseOperand()) matchers.push(matcher);
+    if (matchers.length === 0) return void 0;
+    return (scopes) => {
+      let min = matchers[0]?.(scopes) ?? -1;
+      for (let i = 1; min >= 0 && i < matchers.length; i++) min = Math.min(min, matchers[i]?.(scopes) ?? -1);
+      return min;
     };
+  }
+  function parseInnerExpression() {
+    const matchers = [];
+    let matcher = parseConjunction();
+    while (matcher) {
+      matchers.push(matcher);
+      if (current() !== "|" && current() !== ",") break;
+      do
+        next();
+      while (current() === "|" || current() === ",");
+      matcher = parseConjunction();
+    }
+    if (matchers.length === 0) return void 0;
+    return (scopes) => Math.max(...matchers.map((m) => m(scopes)));
+  }
+  for (let token = current(); token !== void 0; token = current()) {
+    if (token.length === 2 && token[1] === ":") next();
+    const matcher = parseConjunction();
+    if (matcher) results.push(matcher);
+    if (current() !== ",") break;
+    next();
+  }
+  return results;
+}
+function ruleMatcher(rule) {
+  if (!rule.scope || !rule.settings) return () => -1;
+  const selectors = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+  const matchers = selectors.flatMap((selector) => scopeMatchers(String(selector)));
+  if (matchers.length === 0) return () => -1;
+  return (scopes) => Math.max(...matchers.map((m) => m(scopes)));
+}
+function bestSelector(rule, scopes) {
+  const selectors = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+  const parts = [];
+  for (const text of selectors) {
+    const scope = String(text);
+    let start = 0;
+    let depth = 0;
+    for (let i = 0; i < scope.length; i++) {
+      if (scope[i] === "(") depth++;
+      else if (scope[i] === ")" && depth > 0) depth--;
+      else if (scope[i] === "," && depth === 0) {
+        parts.push(scope.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    parts.push(scope.slice(start).trim());
+  }
+  let best = { selector: "", score: -1 };
+  for (const selector of parts) {
+    const score = Math.max(-1, ...scopeMatchers(selector).map((m) => m(scopes)));
+    if (score >= best.score) best = { selector, score };
+  }
+  return best.selector;
+}
+var FLAGS = ["bold", "italic", "underline", "strikethrough"];
+function fromSettings(foreground, fontStyle, flags = {}) {
+  const style = {};
+  if (foreground !== void 0) style.foreground = workbenchColor(readColor(foreground, "", "", []));
+  if (fontStyle !== void 0) {
+    const found = String(fontStyle).match(/italic|bold|underline|strikethrough/g) ?? [];
+    for (const flag of FLAGS) style[flag] = found.includes(flag);
+  } else {
+    for (const flag of FLAGS) if (flags[flag] !== void 0) style[flag] = Boolean(flags[flag]);
+  }
+  return style;
+}
+var SemanticTokenColors = class {
+  /** Whether VS Code shows semantic colors with this theme (`semanticHighlighting`, the default setting). */
+  enabled;
+  rules = [];
+  defaults;
+  textMate;
+  /** The colors VS Code can give a token; a probed color outside of them is lost (getTokenColorIndex). */
+  colorIndex;
+  constructor(theme, uiTheme, registry = VSCODE_REGISTRY) {
+    this.enabled = theme.semanticHighlighting;
+    for (const { selector, style } of theme.semanticTokenColors) {
+      let parsed;
+      if (typeof style === "string") parsed = fromSettings(style, void 0);
+      else if (isSemanticStyleObject(style)) {
+        const foreground = typeof style.foreground === "string" ? style.foreground : void 0;
+        parsed = fromSettings(foreground, style.fontStyle, style);
+      }
+      if (parsed) this.rules.push({ selector: new TokenSelector(selector, void 0, registry), text: selector, style: parsed });
+    }
+    this.defaults = registry.defaults.map(({ selector, language, scopes }) => ({ selector: new TokenSelector(selector, language, registry), scopes }));
+    this.textMate = theme.tokenColors.map((rule) => ({ rule, match: ruleMatcher(rule) }));
+    this.colorIndex = /* @__PURE__ */ new Set();
+    for (const { settings } of textMateRules(theme, THEME_TYPES[uiTheme])) {
+      for (const color of [settings?.foreground, settings?.background]) if (typeof color === "string") this.colorIndex.add(color);
+    }
+    for (const { style } of this.rules) if (style.foreground) this.colorIndex.add(style.foreground);
+  }
+  /**
+   * The style of the first probed scope path that a TextMate rule of the theme matches, the best score winning for
+   * the color and for the font style separately (resolveScopes of colorThemeData.ts).
+   */
+  resolveScopes(probes) {
+    return this.resolve(probes)?.style;
+  }
+  resolve(probes) {
+    for (const scopes of probes) {
+      let foreground;
+      let fontStyle;
+      let foregroundScore = -1;
+      let fontStyleScore = -1;
+      let origin;
+      for (const [index, { rule, match }] of this.textMate.entries()) {
+        const score = match(scopes);
+        if (score < 0) continue;
+        const settings = rule.settings ?? {};
+        if (score >= foregroundScore && settings.foreground && typeof settings.foreground === "string") {
+          foreground = settings.foreground;
+          foregroundScore = score;
+          origin = { kind: "token", rule: index, selector: bestSelector(rule, scopes), scopes };
+        }
+        if (score >= fontStyleScore && typeof settings.fontStyle === "string") {
+          fontStyle = settings.fontStyle;
+          fontStyleScore = score;
+        }
+      }
+      if (foreground !== void 0 || fontStyle !== void 0) return { style: fromSettings(foreground, fontStyle), ...origin ? { origin } : {} };
+    }
+    return void 0;
+  }
+  /**
+   * The style that VS Code gives a semantic token (getTokenStyle of colorThemeData.ts), or undefined when semantic
+   * highlighting is off or nothing applies: the token then keeps its TextMate style.
+   */
+  style(type, modifiers = [], language = "") {
+    return this.traced(type, modifiers, language)?.style;
+  }
+  /** style(), with the rule that gives its color, if it has one. */
+  traced(type, modifiers = [], language = "") {
+    if (!this.enabled) return void 0;
+    const result = {};
+    let origin;
+    const score = { foreground: -1, bold: -1, italic: -1, underline: -1, strikethrough: -1 };
+    const apply2 = (matchScore, style, from) => {
+      if (style.foreground && score.foreground <= matchScore) {
+        score.foreground = matchScore;
+        result.foreground = style.foreground;
+        origin = from;
+      }
+      for (const flag of FLAGS) {
+        if (style[flag] !== void 0 && score[flag] <= matchScore) {
+          score[flag] = matchScore;
+          result[flag] = style[flag];
+        }
+      }
+    };
+    for (const rule of this.rules) {
+      const matchScore = rule.selector.match(type, modifiers, language);
+      if (matchScore >= 0) apply2(matchScore, rule.style, { kind: "semantic", selector: rule.text });
+    }
+    for (const key of Object.keys(score)) if (score[key] !== -1) score[key] = Number.MAX_VALUE;
+    for (const rule of this.defaults) {
+      const matchScore = rule.selector.match(type, modifiers, language);
+      if (matchScore < 0) continue;
+      const resolved = this.resolve(rule.scopes);
+      if (resolved) apply2(matchScore, resolved.style, resolved.origin);
+    }
+    const foreground = result.foreground === void 0 ? void 0 : normalizeColor(result.foreground);
+    if (foreground === void 0 || !this.colorIndex.has(foreground)) delete result.foreground;
+    else result.foreground = foreground;
+    if (Object.keys(result).length === 0) return void 0;
+    return { style: result, ...result.foreground !== void 0 && origin ? { foreground: origin } : {} };
   }
 };
 
 // src/audit.ts
 var MIN_DELTA_E_2000 = 7;
-var MIN_BUTTON_DELTA_E = 15;
 var TERMINAL_MINIMUM_CONTRAST = 4.5;
 function xtermLuminance(r, g, b) {
   const channel = (v) => {
@@ -4522,6 +5202,7 @@ var REQUIRED_STYLES = [
   ["Markdown bold in bold", "markup.bold", "bold"],
   ["Markdown italic in italic", "markup.italic", "italic"]
 ];
+var FONT_STYLES = { italic: FontStyle.Italic, bold: FontStyle.Bold, underline: FontStyle.Underline, strikethrough: FontStyle.Strikethrough };
 var ALERT_KEYS = {
   "error": "editorError.foreground",
   "warning": "editorWarning.foreground",
@@ -4537,6 +5218,9 @@ var DISTINCT_ALERTS = [
   ["added", "modified"],
   ["modified", "deleted"]
 ];
+var GRAPH_LINES = [1, 2, 3, 4, 5].map((i) => `Git graph ${String(i)}`);
+var ALERT_PAIRS = [...DISTINCT_ALERTS, ["test passed", "test failed"], ...combinations(GRAPH_LINES)];
+var DISTINCT_PAIRS = [...combinations(DISTINCT_TOKENS), ...ALERT_PAIRS];
 var SEMANTIC_ROLES = [
   "variable.readonly",
   "parameter",
@@ -4603,28 +5287,57 @@ var STATUS_BAR_BUTTON = "365DayNight.statusBarButton";
 var VIEW_FALLBACKS = {
   "terminal.background": "panel.background",
   "notebook.cellEditorBackground": "editor.background",
-  "notebook.editorBackground": "editor.background"
+  "notebook.editorBackground": "editor.background",
+  "surface.foreground": "foreground",
+  "editorGroupHeader.connectedTabsBackground": "editor.background"
 };
 var Colors = class {
   strict;
   theme;
   workbench;
-  constructor(theme, uiTheme, strict, registry) {
+  sources;
+  traced = /* @__PURE__ */ new Map();
+  constructor(theme, uiTheme, strict, registry, sources) {
     this.theme = theme;
     this.strict = strict;
     this.workbench = new WorkbenchColors(theme, uiTheme, registry);
+    this.sources = sources;
   }
   /** The color of a key, or the fallback when it has none. */
   get(key, fallback) {
-    const color = this.strict ? this.theme.colors[key] : this.workbench.get(key).color;
-    return color ?? fallback;
+    const color = this.strict ? this.set(key) ?? { color: void 0, source: { kind: "key", key, origin: "unset" } } : this.known(key);
+    return fallback === void 0 ? color : either(color, fallback);
   }
   /** The color that VS Code shows for a key, from the theme or derived from it, with the fallbacks of the views. */
   shown(key) {
-    const color = this.strict ? this.theme.colors[key] ?? this.workbench.get(key).color : this.workbench.get(key).color;
-    if (color !== void 0) return color;
+    const color = (this.strict ? this.set(key) : void 0) ?? this.known(key);
     const fallback = VIEW_FALLBACKS[key];
-    return fallback === void 0 ? void 0 : this.shown(fallback);
+    return color.color !== void 0 || fallback === void 0 ? color : either(color, this.shown(fallback), "vscode");
+  }
+  /** The color that the theme sets, as it writes it. */
+  set(key) {
+    const color = this.theme.colors[key];
+    return color === void 0 ? void 0 : { color, source: { kind: "key", key, origin: "theme", ...this.sources?.colors.get(key) } };
+  }
+  /** The color of the theme, or the default of VS Code or of the extension with the keys that it reads. */
+  known(key) {
+    const found = this.traced.get(key);
+    if (found) return found;
+    const { color, origin, from } = this.workbench.get(key);
+    const contributed = origin !== "theme" && this.workbench.registry[key] !== VSCODE_COLORS[key];
+    const traced = {
+      color,
+      source: {
+        kind: "key",
+        key,
+        origin,
+        ...origin === "theme" ? this.sources?.colors.get(key) : {},
+        ...contributed ? { contributed } : {},
+        ...from.length > 0 ? { reads: from.map((name) => this.known(name)) } : {}
+      }
+    };
+    this.traced.set(key, traced);
+    return traced;
   }
   /** Keys with a prefix: those that the theme sets in strict mode, otherwise also those that VS Code knows. */
   keys(prefix, registry) {
@@ -4636,86 +5349,198 @@ var Colors = class {
   }
 };
 function tokenColors(theme, uiTheme, strict = false) {
-  const tokens = new TokenColors(theme, uiTheme);
   const found = /* @__PURE__ */ new Map();
-  for (const [label, scope] of Object.entries(TOKEN_PROBES)) {
-    if (!strict || tokens.colors(scope)) found.set(label, tokens.style([scope]).foreground);
-  }
-  const editor = theme.colors["editor.foreground"];
-  if (strict && !found.has("variable") && editor !== void 0) found.set("variable", editor);
+  for (const [label, { color }] of syntaxColors(theme, uiTheme, strict).tokens) if (color !== void 0) found.set(label, color);
   return found;
+}
+function syntaxColors(theme, uiTheme, strict, sources) {
+  const textMate = new TextMateTheme(textMateRules(theme, THEME_TYPES[uiTheme]));
+  const find = ruleFinder(theme, sources);
+  const editor = new Colors(theme, uiTheme, strict, VSCODE_COLORS, sources);
+  const tokens = /* @__PURE__ */ new Map();
+  const textColor = (scope) => either({ color: void 0, source: { kind: "token", scope } }, editor.shown("editor.foreground"), "vscode").source;
+  for (const [label, scope] of Object.entries(TOKEN_PROBES)) {
+    const { foreground, setBy } = traceStyle(textMate, [scope]);
+    const rule = find(setBy.foreground);
+    const uncolored = { color: void 0, source: { kind: "token", scope } };
+    if (strict && (setBy.foreground === null || setBy.foreground.scope === "")) tokens.set(label, uncolored);
+    else if (rule) tokens.set(label, { color: foreground, source: { kind: "token", scope, rule } });
+    else tokens.set(label, { color: foreground, source: textColor(scope) });
+  }
+  const variable = tokens.get("variable");
+  if (strict && variable && variable.color === void 0) {
+    tokens.delete("variable");
+    tokens.set("variable", either(variable, editor.get("editor.foreground")));
+  }
+  const contexts = [];
+  const semantic = strict ? void 0 : new SemanticTokenColors(theme, uiTheme);
+  const rules = semanticColors(theme);
+  for (const context of semantic ? SYNTAX_CONTEXTS : []) {
+    const scope = context.scopes.join(" ");
+    const { foreground, setBy } = traceStyle(textMate, context.scopes);
+    const rule = find(setBy.foreground);
+    let color = { color: foreground, source: rule ? { kind: "token", scope, rule } : textColor(scope) };
+    const traced = context.semantic && semantic?.traced(context.semantic.type, context.semantic.modifiers, context.language);
+    const origin = traced ? traced.foreground : void 0;
+    if (traced && traced.style.foreground !== void 0 && origin) {
+      color = {
+        color: traced.style.foreground,
+        source: origin.kind === "token" ? { kind: "token", scope: origin.scopes.join(" "), rule: tokenRule(theme, origin.rule, origin.selector, sources) } : rules.get(origin.selector)?.source ?? { kind: "semantic", selector: origin.selector }
+      };
+    }
+    contexts.push({ context, color });
+  }
+  return {
+    tokens,
+    style: (scope) => {
+      const { fontStyle, setBy } = traceStyle(textMate, [scope]);
+      return { fontStyle, rule: find(setBy.fontStyle) };
+    },
+    contexts
+  };
+}
+var contextName = ({ language, role }) => ({ language, role });
+var sameCode = (a, b) => a.scopes.join(" ") === b.scopes.join(" ") && JSON.stringify(a.semantic) === JSON.stringify(b.semantic);
+function syntaxField(contexts) {
+  return contexts.map(({ context: { category, language, role, scopes, semantic }, color: { color, source } }) => ({
+    category,
+    language,
+    role,
+    scopes: [...scopes],
+    ...semantic ? { semantic: [semantic.type, ...semantic.modifiers].join(".") } : {},
+    color: color.toUpperCase(),
+    ...source.kind === "semantic" ? { origin: "semanticTokenColors", selector: source.selector } : source.kind === "token" && source.rule ? { origin: "tokenColors", selector: source.rule.selector } : { origin: "default" }
+  }));
 }
 function semanticColors(theme) {
   const found = /* @__PURE__ */ new Map();
   for (const { selector, style, file } of theme.semanticTokenColors) {
     found.delete(selector);
-    if (typeof style === "string") found.set(selector, readColor(style, file, selector, []));
-    else if (typeof style === "object" && style !== null) {
-      const foreground = style.foreground;
-      found.set(selector, typeof foreground === "string" ? readColor(foreground, file, selector, []) : void 0);
-    }
+    if (typeof style !== "string" && (typeof style !== "object" || style === null)) continue;
+    const written = typeof style === "string" ? style : style.foreground;
+    const color = typeof written === "string" ? readColor(written, file, selector, []) : void 0;
+    const index = theme.files.indexOf(file);
+    found.set(selector, {
+      color,
+      source: { kind: "semantic", selector, ...index < 0 ? {} : { file: index }, ...typeof written === "string" && written !== color ? { written } : {} }
+    });
   }
   return found;
 }
-function auditTheme(theme, uiTheme, options2 = {}) {
+function separate(entries) {
+  return [entries.map((entry) => entry.result), entries.map((entry) => entry.details)];
+}
+function auditWithDetails(theme, uiTheme, options2 = {}, sources) {
   const strict = options2.strict === true;
   const registry = options2.registry ?? VSCODE_COLORS;
-  const tokens = tokenColors(theme, uiTheme, strict);
+  const syntax = syntaxColors(theme, uiTheme, strict, sources);
+  const colors = new Colors(theme, uiTheme, strict, registry, sources);
+  const distinct = distinctColors(colors, syntax.tokens, syntax.contexts);
+  const syntaxPairs = strict ? (models) => closest(distinct.syntax, combinations([...distinct.syntax.keys()]), models) : (models) => contextPairs(distinct.syntax, syntax.contexts, models);
+  const [checkResults, checkDetails] = separate(checks(theme, uiTheme, colors, registry, syntax));
+  const [distinctionResults, distinctionDetails] = separate(distinctions(syntaxPairs, distinct.alerts));
+  const [achromatopsia, achromatopsiaDetails] = separate(syntaxPairs({ "": ACHROMATOPSIA }));
   return {
-    checks: checks(theme, uiTheme, strict, registry, tokens),
-    distinctions: distinctions(theme, uiTheme, strict, registry, tokens),
-    achromatopsia: closest(distinctTokens(tokens), combinations(DISTINCT_TOKENS.filter((t) => tokens.has(t))), { "": ACHROMATOPSIA }).map(({ pair, deltaE2000: deltaE20002, cie76, colors }) => ({ pair, deltaE2000: deltaE20002, cie76, colors }))
+    audit: {
+      checks: checkResults,
+      distinctions: distinctionResults,
+      achromatopsia: achromatopsia.map(({ pair, deltaE2000: deltaE20002, cie76, colors: measured, contexts }) => ({ pair, deltaE2000: deltaE20002, cie76, colors: measured, ...contexts ? { contexts } : {} })),
+      ...strict ? {} : { syntax: syntaxField(syntax.contexts) }
+    },
+    details: {
+      checks: checkDetails,
+      distinctions: distinctionDetails,
+      achromatopsia: achromatopsiaDetails.map((details) => ({ ...details, minimum: differenceMinimum(MIN_DELTA_E_2000, true) })),
+      ...strict ? {} : { otherRoles: otherRoles(distinct.syntax, syntax.contexts) }
+    }
   };
 }
-function checks(theme, uiTheme, strict, registry, tokens) {
+function checks(theme, uiTheme, colors, registry, syntax) {
+  const { strict } = colors;
+  const { tokens } = syntax;
   const hc = uiTheme === "hc-black" || uiTheme === "hc-light";
   const light = uiTheme === "vs" || uiTheme === "hc-light";
-  const colors = new Colors(theme, uiTheme, strict, registry);
   const g = (key, fallback) => colors.get(key, fallback);
   const r = (key) => colors.shown(key);
+  const firstOf = (key, other) => {
+    const color = g(key);
+    return color.color === void 0 ? either(color, g(other)) : color;
+  };
   const bg = g("editor.background");
   const rows = [];
-  if (bg === void 0) return [{ label: "editor.background", value: null, minimum: 0, status: "missing" }];
-  const chk = (label, fg, back, minimum, aaOnly = false) => {
-    if (hc && minimum === 4.5 && !aaOnly) minimum = 7;
-    if (fg === void 0 || back === void 0) {
-      rows.push({ label, value: null, minimum, status: "missing" });
+  let area = "editor";
+  if (bg.color === void 0) {
+    return [{
+      result: { label: "editor.background", value: null, minimum: 0, status: "missing" },
+      details: { area, measure: "presence", minimum: MINIMUMS.editorBackground, key: "editor.background" }
+    }];
+  }
+  const chk = (label, fg, back, rule) => {
+    const minimum = hc && rule === MINIMUMS.text ? MINIMUMS.textHighContrast : rule;
+    const information = minimum.policy === "information" ? { information: true } : {};
+    if (fg.color === void 0 || back.color === void 0) {
+      rows.push({ result: { label, value: null, minimum: minimum.value, status: "missing", ...information }, details: { area, measure: "contrast", minimum, colors: [fg, back] } });
       return;
     }
-    const opaqueBack = back.length === 7 ? back : over(back, bg);
-    const opaqueFg = fg.length === 7 ? fg : over(fg, opaqueBack);
-    const ratio = contrast(opaqueFg, opaqueBack);
-    rows.push({ label, value: ratio, minimum, status: ratio >= minimum ? "pass" : "fail", colors: [opaqueFg.toUpperCase(), opaqueBack.toUpperCase()] });
+    const under = opaque(back, bg);
+    const top = opaque(fg, under);
+    const ratio = contrast(top.color, under.color);
+    rows.push({
+      result: { label, value: ratio, minimum: minimum.value, status: ratio >= minimum.value ? "pass" : "fail", colors: [top.color.toUpperCase(), under.color.toUpperCase()], ...information },
+      details: { area, measure: "contrast", minimum, colors: [top, under] }
+    });
   };
-  const onBg = (color) => color === void 0 ? void 0 : over(color, bg);
-  const text2 = hc ? 7 : 4.5;
-  const main = strict ? 7 : 4.5;
+  const onBg = (color) => compose(color, bg);
+  const behind = (color) => strict ? color : onBg(color);
+  const token = (label) => tokens.get(label) ?? { color: void 0, source: { kind: "token", scope: TOKEN_PROBES[label] ?? label } };
+  const syntaxCheck = (label, category, back, rule) => {
+    const own = syntax.contexts.filter(({ context }) => context.category === category);
+    if (own.length === 0 || back.color === void 0) {
+      chk(label, token(category), back, rule);
+      return;
+    }
+    const under = opaque(back, bg);
+    const measured = own.map(({ context, color }) => ({ context, color, value: contrast(opaque(color, under).color, under.color) }));
+    const lowest = measured.reduce((low, next) => next.value < low.value ? next : low);
+    chk(label, lowest.color, back, rule);
+    const row = rows.at(-1);
+    if (row?.details.measure !== "contrast") return;
+    row.result.context = contextName(lowest.context);
+    row.details.contexts = measured.map(({ context, value }) => ({ context, value }));
+  };
+  const { text: aa, nonText } = MINIMUMS;
+  const text = hc ? MINIMUMS.textHighContrast : aa;
+  const main = hc ? MINIMUMS.textHighContrast : strict ? MINIMUMS.textStrict : aa;
   const sel = g("editor.selectionBackground");
-  const tbg = g("terminal.background", strict ? g("panel.background") : r("terminal.background"));
+  const tbg = strict ? g("terminal.background", g("panel.background")) : behind(r("terminal.background"));
   const tsel = g("terminal.selectionBackground");
   const wsel = g("selection.background");
-  const onTerminal = (color) => color !== void 0 && tbg !== void 0 ? over(color, tbg) : void 0;
-  const terminalText = (color) => {
-    if (strict || color === void 0 || tbg === void 0) return color;
-    const opaqueBack = tbg.length === 7 ? tbg : over(tbg, bg);
-    return terminalColor(color.length === 7 ? color : over(color, opaqueBack), opaqueBack);
+  const onTerminal = (color) => compose(color, tbg);
+  const terminalText = (color, on) => {
+    if (strict || color.color === void 0 || on.color === void 0) return color;
+    const under = opaque(on, bg);
+    const top = opaque(color, under);
+    const adjusted = terminalColor(top.color, under.color);
+    return adjusted === top.color ? top : { color: adjusted, source: { kind: "terminal", color: top, on: under, minimum: TERMINAL_MINIMUM_CONTRAST } };
   };
   chk("Editor: text / background", g("editor.foreground"), bg, main);
   chk("Editor: text / current line", g("editor.foreground"), g("editor.lineHighlightBackground", bg), main);
-  chk("Editor: selection visible on the background", onBg(sel), bg, hc ? 3 : 1.35);
-  chk("Editor: selected text", hc ? g("editor.selectionForeground") : g("editor.foreground"), sel, hc ? 7 : 4.5);
+  chk("Editor: selection visible on the background", onBg(sel), bg, hc ? MINIMUMS.selectionVisibleHighContrast : MINIMUMS.selectionVisible);
+  chk("Editor: selected text", hc ? g("editor.selectionForeground") : g("editor.foreground"), sel, aa);
   const isel = g("editor.inactiveSelectionBackground");
-  chk("Editor: inactive selection visible", onBg(isel), bg, 1.25);
-  chk("Editor: text / inactive selection", g("editor.foreground"), isel, 4.5);
-  const line = over(g("editor.lineHighlightBackground", bg) ?? bg, bg);
-  chk("Editor: selection distinct from the current line", onBg(sel), line, 1.2);
-  chk("Find: text / current match", g("editor.foreground"), g("editor.findMatchBackground"), 4.5);
-  chk("Find: border of the current match", g("editor.findMatchBorder"), bg, 3);
-  chk("Find: text / other matches", g("editor.foreground"), g("editor.findMatchHighlightBackground"), 4.5);
-  chk("Occurrences: border", g("editor.selectionHighlightBorder") ?? g("editor.wordHighlightBorder"), bg, hc ? 3 : 2);
-  chk("Line numbers", g("editorLineNumber.foreground"), bg, 4.5);
-  chk("Active line number", g("editorLineNumber.activeForeground"), bg, text2);
-  chk("Cursor", g("editorCursor.foreground"), bg, 3);
+  chk("Editor: inactive selection visible", onBg(isel), bg, MINIMUMS.inactiveSelectionVisible);
+  chk("Editor: text / inactive selection", hc && !strict ? g("editor.selectionForeground") : g("editor.foreground"), isel, aa);
+  const line = onBg(g("editor.lineHighlightBackground", bg));
+  chk("Editor: selection distinct from the current line", onBg(sel), line, MINIMUMS.selectionOnLine);
+  const found = (key) => strict ? g("editor.foreground") : firstOf(key, "editor.foreground");
+  chk("Find: text / current match", found("editor.findMatchForeground"), g("editor.findMatchBackground"), aa);
+  chk("Find: border of the current match", g("editor.findMatchBorder"), bg, nonText);
+  chk("Find: text / other matches", found("editor.findMatchHighlightForeground"), g("editor.findMatchHighlightBackground"), aa);
+  chk("Occurrences: border", firstOf("editor.selectionHighlightBorder", "editor.wordHighlightBorder"), bg, hc ? MINIMUMS.occurrencesHighContrast : MINIMUMS.occurrences);
+  const gutter = strict ? bg : behind(g("editorGutter.background"));
+  chk("Line numbers", g("editorLineNumber.foreground"), gutter, aa);
+  chk("Active line number", g("editorLineNumber.activeForeground"), gutter, text);
+  chk("Cursor", g("editorCursor.foreground"), bg, nonText);
   for (const key of [
     "editorError.foreground",
     "editorWarning.foreground",
@@ -4724,127 +5549,151 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     "editorGutter.modifiedBackground",
     "editorGutter.deletedBackground"
   ]) {
-    chk(`Indicator ${key}`, g(key), bg, 3);
+    chk(`Indicator ${key}`, g(key), key.startsWith("editorGutter.") ? gutter : bg, nonText);
   }
-  for (const i of [1, 2, 3]) chk(`Bracket pair ${String(i)}`, g(`editorBracketHighlight.foreground${String(i)}`), bg, text2);
-  chk("Focus indicator", g("focusBorder"), bg, 3);
-  chk("Terminal: text / background", terminalText(g("terminal.foreground")), tbg, main);
-  chk("Terminal: selection visible", onTerminal(tsel), tbg, hc ? 3 : 1.35);
-  chk("Terminal: selected text", g("terminal.selectionForeground") ?? g("terminal.foreground"), onTerminal(tsel), hc ? 7 : 4.5);
+  for (const i of [1, 2, 3]) chk(`Bracket pair ${String(i)}`, g(`editorBracketHighlight.foreground${String(i)}`), bg, text);
+  chk("Focus indicator", g("focusBorder"), bg, nonText);
+  area = "terminal";
+  chk("Terminal: text / background", terminalText(g("terminal.foreground"), tbg), tbg, main);
+  chk("Terminal: selection visible", onTerminal(tsel), tbg, hc ? MINIMUMS.selectionVisibleHighContrast : MINIMUMS.selectionVisible);
+  chk("Terminal: selected text", terminalText(firstOf("terminal.selectionForeground", "terminal.foreground"), onTerminal(tsel)), onTerminal(tsel), aa);
   const tisel = g("terminal.inactiveSelectionBackground");
-  chk("Terminal: inactive selection visible", onTerminal(tisel), tbg, 1.25);
+  chk("Terminal: inactive selection visible", onTerminal(tisel), tbg, MINIMUMS.inactiveSelectionVisible);
   for (const key of colors.keys("terminal.ansi", registry)) {
     const name = key.slice("terminal.ansi".length);
     if (light && !hc && (name === "White" || name === "BrightWhite") || !light && name === "Black") continue;
-    chk(`Terminal ANSI ${name}`, terminalText(g(key)), tbg, name.endsWith("Black") ? 3 : text2);
+    chk(`Terminal ANSI ${name}`, terminalText(g(key), tbg), tbg, name.endsWith("Black") ? MINIMUMS.ansiBlack : text);
   }
-  chk("Debug console: selection visible", onTerminal(wsel), tbg, hc ? 2 : 1.35);
+  area = "debug";
+  const dbg = strict ? tbg : behind(g("panel.background"));
+  const onConsole = compose(wsel, dbg);
+  chk("Debug console: selection visible", onConsole, dbg, hc ? MINIMUMS.consoleSelectionVisibleHighContrast : MINIMUMS.selectionVisible);
   for (const key of [
-    "terminal.foreground",
+    strict ? "terminal.foreground" : "surface.foreground",
     "debugConsole.infoForeground",
     "debugConsole.warningForeground",
     "debugConsole.errorForeground",
     "debugConsole.sourceForeground"
   ]) {
     const name = key.split(".").at(-1) ?? key;
-    chk(`Debug console: ${name}`, g(key), tbg, text2);
-    chk(`Debug console: ${name} selected`, g(key), onTerminal(wsel), 4.5, true);
+    const color = strict ? g(key) : r(key);
+    chk(`Debug console: ${name}`, color, dbg, text);
+    chk(`Debug console: ${name} selected`, color, onConsole, hc ? MINIMUMS.consoleSelectedText : aa);
   }
-  const side = g("sideBar.background", bg);
+  area = "workbench";
+  const side = behind(g("sideBar.background", bg));
+  const gitSelection = strict ? "list.activeSelectionBackground" : "list.inactiveSelectionBackground";
   const pairs = [
     ["sideBar.foreground", "sideBar.background", main],
-    ["list.activeSelectionForeground", "list.activeSelectionBackground", text2],
-    ["list.inactiveSelectionForeground", "list.inactiveSelectionBackground", text2],
-    ["list.hoverForeground", "list.hoverBackground", text2],
-    ["list.highlightForeground", "sideBar.background", 4.5],
-    ["sideBarSectionHeader.foreground", "sideBarSectionHeader.background", text2],
-    ["activityBar.foreground", "activityBar.background", text2],
-    ["activityBar.inactiveForeground", "activityBar.background", 4.5],
-    ["activityBarBadge.foreground", "activityBarBadge.background", 4.5],
-    ["badge.foreground", "badge.background", 4.5],
-    ["statusBar.foreground", "statusBar.background", text2],
-    ["statusBar.debuggingForeground", "statusBar.debuggingBackground", 4.5],
-    ["statusBarItem.remoteForeground", "statusBarItem.remoteBackground", 4.5],
-    ["statusBarItem.prominentForeground", "statusBarItem.prominentBackground", 4.5],
-    ["statusBarItem.prominentForeground", "statusBarItem.prominentHoverBackground", 4.5],
-    ["titleBar.activeForeground", "titleBar.activeBackground", text2],
-    ["titleBar.inactiveForeground", "titleBar.inactiveBackground", 4.5],
-    ["tab.activeForeground", "tab.activeBackground", text2],
-    ["tab.inactiveForeground", "tab.inactiveBackground", 4.5],
-    ["tab.unfocusedActiveForeground", "tab.unfocusedActiveBackground", 4.5],
-    ["panelTitle.activeForeground", "panel.background", text2],
-    ["panelTitle.inactiveForeground", "panel.background", 4.5],
-    ["button.foreground", "button.background", 4.5],
-    ["button.foreground", "button.hoverBackground", 4.5],
-    ["button.secondaryForeground", "button.secondaryBackground", 4.5],
-    ["button.secondaryForeground", "button.secondaryHoverBackground", 4.5],
-    ["input.foreground", "input.background", text2],
-    ["input.placeholderForeground", "input.background", 4.5],
-    ["dropdown.foreground", "dropdown.background", text2],
-    ["editorWidget.foreground", "editorWidget.background", text2],
-    ["editorSuggestWidget.foreground", "editorSuggestWidget.background", text2],
-    ["editorSuggestWidget.selectedForeground", "editorSuggestWidget.selectedBackground", text2],
-    ["editorSuggestWidget.highlightForeground", "editorSuggestWidget.background", 4.5],
-    ["editorHoverWidget.foreground", "editorHoverWidget.background", text2],
-    ["notifications.foreground", "notifications.background", text2],
-    ["quickInput.foreground", "quickInput.background", text2],
-    ["quickInputList.focusForeground", "quickInputList.focusBackground", text2],
-    ["menu.foreground", "menu.background", text2],
-    ["menu.selectionForeground", "menu.selectionBackground", text2],
-    ["peekViewResult.selectionForeground", "peekViewResult.selectionBackground", text2],
-    ["peekViewTitleLabel.foreground", "peekViewTitle.background", text2],
-    ["breadcrumb.foreground", "breadcrumb.background", 4.5],
-    ["textLink.foreground", "editor.background", 4.5],
-    ["textPreformat.foreground", "textCodeBlock.background", 4.5],
-    ["inputValidation.errorForeground", "inputValidation.errorBackground", 4.5],
-    ["descriptionForeground", "sideBar.background", 4.5],
-    ["gitDecoration.modifiedResourceForeground", "sideBar.background", 4.5],
-    ["gitDecoration.addedResourceForeground", "sideBar.background", 4.5],
-    ["gitDecoration.deletedResourceForeground", "sideBar.background", 4.5],
-    ["gitDecoration.untrackedResourceForeground", "sideBar.background", 4.5],
-    ["gitDecoration.conflictingResourceForeground", "sideBar.background", 4.5],
-    ["gitDecoration.ignoredResourceForeground", "sideBar.background", 3],
-    // A selected file keeps the color of its Git state: it must stay visible on the selection
-    ["gitDecoration.modifiedResourceForeground", "list.activeSelectionBackground", 3],
-    ["gitDecoration.addedResourceForeground", "list.activeSelectionBackground", 3],
-    ["gitDecoration.deletedResourceForeground", "list.activeSelectionBackground", 3],
-    ["gitDecoration.untrackedResourceForeground", "list.activeSelectionBackground", 3],
-    ["gitDecoration.conflictingResourceForeground", "list.activeSelectionBackground", 3],
-    ["list.errorForeground", "sideBar.background", 4.5],
-    ["list.warningForeground", "sideBar.background", 4.5],
-    ["settings.headerForeground", "editor.background", text2],
-    ["keybindingLabel.foreground", "keybindingLabel.background", text2]
+    ["list.activeSelectionForeground", "list.activeSelectionBackground", text],
+    ["list.inactiveSelectionForeground", "list.inactiveSelectionBackground", text],
+    ["list.hoverForeground", "list.hoverBackground", text],
+    ["list.highlightForeground", "sideBar.background", aa],
+    ["sideBarSectionHeader.foreground", "sideBarSectionHeader.background", text],
+    ["activityBar.foreground", "activityBar.background", text],
+    ["activityBar.inactiveForeground", "activityBar.background", aa],
+    ["activityBarBadge.foreground", "activityBarBadge.background", aa],
+    ["badge.foreground", "badge.background", aa],
+    ["statusBar.foreground", "statusBar.background", text],
+    ["statusBar.debuggingForeground", "statusBar.debuggingBackground", aa],
+    ["statusBarItem.remoteForeground", "statusBarItem.remoteBackground", aa],
+    ["statusBarItem.prominentForeground", "statusBarItem.prominentBackground", aa],
+    ["statusBarItem.prominentForeground", "statusBarItem.prominentHoverBackground", aa],
+    ["titleBar.activeForeground", "titleBar.activeBackground", text],
+    ["titleBar.inactiveForeground", "titleBar.inactiveBackground", aa],
+    ["tab.activeForeground", "tab.activeBackground", text],
+    ["tab.inactiveForeground", "tab.inactiveBackground", aa],
+    ["tab.unfocusedActiveForeground", "tab.unfocusedActiveBackground", aa],
+    ["panelTitle.activeForeground", "panel.background", text],
+    ["panelTitle.inactiveForeground", "panel.background", aa],
+    ["button.foreground", "button.background", aa],
+    ["button.foreground", "button.hoverBackground", aa],
+    ["button.secondaryForeground", "button.secondaryBackground", aa],
+    ["button.secondaryForeground", "button.secondaryHoverBackground", aa],
+    ["input.foreground", "input.background", text],
+    ["input.placeholderForeground", "input.background", aa],
+    ["dropdown.foreground", "dropdown.background", text],
+    ["editorWidget.foreground", "editorWidget.background", text],
+    ["editorSuggestWidget.foreground", "editorSuggestWidget.background", text],
+    ["editorSuggestWidget.selectedForeground", "editorSuggestWidget.selectedBackground", text],
+    ["editorSuggestWidget.highlightForeground", "editorSuggestWidget.background", aa],
+    ["editorHoverWidget.foreground", "editorHoverWidget.background", text],
+    ["notifications.foreground", "notifications.background", text],
+    ["quickInput.foreground", "quickInput.background", text],
+    ["quickInputList.focusForeground", "quickInputList.focusBackground", text],
+    ["menu.foreground", "menu.background", text],
+    ["menu.selectionForeground", "menu.selectionBackground", text],
+    ["peekViewResult.selectionForeground", "peekViewResult.selectionBackground", text],
+    ["peekViewTitleLabel.foreground", "peekViewTitle.background", text],
+    ["breadcrumb.foreground", "breadcrumb.background", aa],
+    ["textLink.foreground", "editor.background", aa],
+    ["textPreformat.foreground", "textCodeBlock.background", aa],
+    ["inputValidation.errorForeground", "inputValidation.errorBackground", aa],
+    ["descriptionForeground", "sideBar.background", aa],
+    ["gitDecoration.modifiedResourceForeground", "sideBar.background", aa],
+    ["gitDecoration.addedResourceForeground", "sideBar.background", aa],
+    ["gitDecoration.deletedResourceForeground", "sideBar.background", aa],
+    ["gitDecoration.untrackedResourceForeground", "sideBar.background", aa],
+    ["gitDecoration.conflictingResourceForeground", "sideBar.background", aa],
+    ["gitDecoration.ignoredResourceForeground", "sideBar.background", MINIMUMS.gitIgnored],
+    ["gitDecoration.modifiedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.addedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.deletedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.untrackedResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["gitDecoration.conflictingResourceForeground", gitSelection, MINIMUMS.gitSelected],
+    ["list.errorForeground", "sideBar.background", aa],
+    ["list.warningForeground", "sideBar.background", aa],
+    ["settings.headerForeground", "editor.background", text],
+    ["keybindingLabel.foreground", "keybindingLabel.background", text]
   ];
+  const modern = strict ? void 0 : modernUI(r, bg, hc);
   for (const [fgKey, bgKey, minimum] of pairs) {
-    let back = g(bgKey);
-    if (back !== void 0 && back.length === 9) back = over(back, bgKey.startsWith("list") ? side ?? bg : bg);
-    chk(`${fgKey} / ${bgKey}`, g(fgKey), back, minimum);
+    area = fgKey.startsWith("gitDecoration.") ? "git" : "workbench";
+    const label = `${fgKey} / ${bgKey}`;
+    const replaced = modern?.get(label);
+    if (replaced !== void 0) {
+      if (replaced !== null) chk(...replaced);
+      continue;
+    }
+    const back = g(bgKey);
+    chk(label, g(fgKey), back.color?.length === 9 ? compose(back, bgKey.startsWith("list") ? side : bg) : back, minimum);
   }
+  area = "workbench";
   if (strict) {
     const button = g(STATUS_BAR_BUTTON);
-    chk("Status bar button / status bar", button, g("statusBar.background"), text2);
+    chk("Status bar button / status bar", button, g("statusBar.background"), text);
     const barText = g("statusBar.foreground");
-    if (button !== void 0 && barText !== void 0) {
-      const distance = deltaE(button, barText);
+    if (button.color !== void 0 && barText.color !== void 0) {
+      const distance = deltaE(button.color, barText.color);
+      const minimum = MINIMUMS.buttonDifference;
       rows.push({
-        label: "Status bar button distinct from the status bar text",
-        value: distance,
-        minimum: MIN_BUTTON_DELTA_E,
-        status: distance >= MIN_BUTTON_DELTA_E ? "pass" : "fail",
-        colors: [button.toUpperCase(), barText.toUpperCase()]
+        result: {
+          label: "Status bar button distinct from the status bar text",
+          value: distance,
+          minimum: minimum.value,
+          status: distance >= minimum.value ? "pass" : "fail",
+          colors: [button.color.toUpperCase(), barText.color.toUpperCase()]
+        },
+        details: { area, measure: "difference", metric: "CIE76", minimum, colors: [button, barText] }
       });
     }
     for (const key of PRIORITY_KEYS) {
-      if (theme.colors[key] === void 0) rows.push({ label: `Required key: ${key}`, value: null, minimum: 0, status: "missing" });
+      if (theme.colors[key] !== void 0) continue;
+      rows.push({
+        result: { label: `Required key: ${key}`, value: null, minimum: 0, status: "missing" },
+        details: { area, measure: "presence", minimum: MINIMUMS.requiredKey, key }
+      });
     }
   }
-  chk("Chat: slash command / its background", g("chat.slashCommandForeground"), g("chat.slashCommandBackground"), 4.5);
-  chk("Chat: avatar", g("chat.avatarForeground"), g("chat.avatarBackground"), text2);
+  area = "chat";
+  chk("Chat: slash command / its background", g("chat.slashCommandForeground"), g("chat.slashCommandBackground"), aa);
+  chk("Chat: avatar", g("chat.avatarForeground"), g("chat.avatarBackground"), text);
   for (const key of ["chat.editedFileForeground", "chat.linesAddedForeground", "chat.linesRemovedForeground"]) {
-    chk(`Chat: ${key} / side bar`, g(key), side, 4.5);
+    chk(`Chat: ${key} / side bar`, g(key), side, aa);
   }
-  chk("Inline chat: text", r("inlineChat.foreground"), r("inlineChat.background"), text2);
-  chk("Inline chat: placeholder", r("inlineChatInput.placeholderForeground"), r("inlineChatInput.background"), 4.5);
+  chk("Inline chat: text", r("inlineChat.foreground"), r("inlineChat.background"), text);
+  chk("Inline chat: placeholder", r("inlineChatInput.placeholderForeground"), r("inlineChatInput.background"), aa);
+  area = "testing";
   for (const key of [
     "testing.iconPassed",
     "testing.iconFailed",
@@ -4853,13 +5702,15 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     "testing.iconSkipped",
     "testing.iconUnset"
   ]) {
-    chk(`Testing: ${key} / side bar`, g(key), side, 3);
+    chk(`Testing: ${key} / side bar`, g(key), side, nonText);
   }
-  chk("Testing: testing.runAction / editor", g("testing.runAction"), bg, 3);
+  chk("Testing: testing.runAction / editor", g("testing.runAction"), gutter, nonText);
+  area = "notebook";
   const cell = r("notebook.cellEditorBackground");
   chk("Notebook: text / cell", g("editor.foreground"), cell, main);
-  for (const label of DISTINCT_TOKENS) chk(`Notebook: token ${label} / cell`, tokens.get(label), cell, text2);
-  chk("Notebook: border of the focused cell", r("notebook.focusedCellBorder"), r("notebook.editorBackground"), 3);
+  for (const label of DISTINCT_TOKENS) syntaxCheck(`Notebook: token ${label} / cell`, label, cell, text);
+  chk("Notebook: border of the focused cell", r("notebook.focusedCellBorder"), r("notebook.editorBackground"), nonText);
+  area = "git";
   for (const key of [
     "mergeEditor.change.background",
     "mergeEditor.change.word.background",
@@ -4867,116 +5718,244 @@ function checks(theme, uiTheme, strict, registry, tokens) {
     "mergeEditor.changeBase.word.background",
     "mergeEditor.conflictingLines.background"
   ]) {
-    chk(`Merge: text / ${key}`, g("editor.foreground"), onBg(g(key)), text2);
+    chk(`Merge: text / ${key}`, g("editor.foreground"), onBg(g(key)), text);
   }
-  chk("Merge: unhandled conflict", g("mergeEditor.conflict.unhandledFocused.border"), bg, 3);
-  chk("Merge: handled conflict", g("mergeEditor.conflict.handledFocused.border"), bg, 3);
-  chk("Multi-diff: text / header", g("foreground"), g("multiDiffEditor.headerBackground"), text2);
+  chk("Merge: unhandled conflict", g("mergeEditor.conflict.unhandledFocused.border"), bg, nonText);
+  chk("Merge: handled conflict", g("mergeEditor.conflict.handledFocused.border"), bg, nonText);
+  chk("Multi-diff: text / header", g("foreground"), g("multiDiffEditor.headerBackground"), text);
+  area = "workbench";
   for (const key of colors.keys("symbolIcon.", registry)) {
-    chk(`Symbol: ${key} / side bar`, g(key), side, 3);
-    chk(`Symbol: ${key} / suggestions`, g(key), g("editorSuggestWidget.background"), 3);
+    chk(`Symbol: ${key} / side bar`, g(key), side, nonText);
+    chk(`Symbol: ${key} / suggestions`, g(key), g("editorSuggestWidget.background"), nonText);
   }
-  for (const i of [1, 2, 3, 4, 5]) chk(`Git graph: line ${String(i)}`, g(`scmGraph.foreground${String(i)}`), side, 3);
+  area = "git";
+  for (const i of [1, 2, 3, 4, 5]) chk(`Git graph: line ${String(i)}`, g(`scmGraph.foreground${String(i)}`), side, nonText);
   for (const key of ["scmGraph.historyItemRefColor", "scmGraph.historyItemRemoteRefColor", "scmGraph.historyItemBaseRefColor"]) {
-    chk(`Git graph: ${key}`, g(key), side, 3);
+    chk(`Git graph: ${key}`, g(key), side, nonText);
   }
   for (const key of ["scmGraph.historyItemHoverAdditionsForeground", "scmGraph.historyItemHoverDeletionsForeground"]) {
-    chk(`Git graph: ${key} / hover`, g(key), g("editorHoverWidget.background"), 4.5);
+    chk(`Git graph: ${key} / hover`, g(key), g("editorHoverWidget.background"), aa);
   }
-  chk("Command center: text", r("commandCenter.foreground"), g("titleBar.activeBackground"), text2);
-  chk("Command center: text (inactive window)", r("commandCenter.inactiveForeground"), g("titleBar.inactiveBackground"), 4.5);
-  chk("Agent sessions: panel text", r("agentsPanel.foreground"), r("agentsPanel.background"), text2);
-  chk("Agent sessions: input", r("agentsChatInput.foreground"), r("agentsChatInput.background"), text2);
-  chk("Agent sessions: placeholder", r("agentsChatInput.placeholderForeground"), r("agentsChatInput.background"), 4.5);
-  chk("Agent sessions: badges", r("agentsBadge.foreground"), r("agentsBadge.background"), 4.5);
+  area = "workbench";
+  if (strict) {
+    chk("Command center: text", r("commandCenter.foreground"), g("titleBar.activeBackground"), text);
+    chk("Command center: text (inactive window)", r("commandCenter.inactiveForeground"), g("titleBar.inactiveBackground"), aa);
+  } else {
+    const title = behind(g("titleBar.activeBackground"));
+    chk("Command center: text", dim(r("commandCenter.foreground"), title, 60), title, hc && light ? MINIMUMS.textDimmed : text);
+  }
+  area = "chat";
+  chk("Agent sessions: panel text", r("agentsPanel.foreground"), r("agentsPanel.background"), text);
+  chk("Agent sessions: input", r("agentsChatInput.foreground"), r("agentsChatInput.background"), text);
+  chk("Agent sessions: placeholder", r("agentsChatInput.placeholderForeground"), r("agentsChatInput.background"), aa);
+  chk("Agent sessions: badges", r("agentsBadge.foreground"), r("agentsBadge.background"), aa);
+  area = "syntax";
+  const selected = hc ? MINIMUMS.textHighContrast : MINIMUMS.syntaxSelected;
   for (const label of Object.keys(TOKEN_PROBES)) {
-    const color = tokens.get(label);
-    chk(`Token: ${label}`, color, bg, text2);
-    if (sel !== void 0 && color !== void 0) {
-      chk(`Token: ${label} selected`, hc ? g("editor.selectionForeground") : color, sel, hc ? 7 : 3);
+    syntaxCheck(`Token: ${label}`, label, bg, text);
+    if (sel.color !== void 0 && token(label).color !== void 0) {
+      if (hc) chk(`Token: ${label} selected`, g("editor.selectionForeground"), sel, selected);
+      else syntaxCheck(`Token: ${label} selected`, label, sel, selected);
     }
   }
   const semantic = semanticColors(theme);
   if (strict) {
     for (const key of SEMANTIC_ROLES) {
-      if (!semantic.has(key)) rows.push({ label: `Semantic: ${key}`, value: null, minimum: text2, status: "missing" });
+      if (semantic.has(key)) continue;
+      rows.push({
+        result: { label: `Semantic: ${key}`, value: null, minimum: text.value, status: "missing" },
+        details: { area, measure: "presence", minimum: MINIMUMS.requiredSemantic, selector: key }
+      });
     }
   }
   if (strict || theme.semanticHighlighting) {
     for (const [key, color] of [...semantic].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
-      if (color === void 0) continue;
-      chk(`Semantic: ${key}`, color, bg, text2);
-      if (sel !== void 0) chk(`Semantic: ${key} selected`, hc ? g("editor.selectionForeground") : color, sel, hc ? 7 : 3);
+      if (color.color === void 0) continue;
+      chk(`Semantic: ${key}`, color, bg, text);
+      if (sel.color !== void 0) chk(`Semantic: ${key} selected`, hc ? g("editor.selectionForeground") : color, sel, selected);
     }
   }
   if (hc) {
     const shownOr = (key, useDefault) => strict && !useDefault ? g(key) : r(key);
-    const hcPairs = [["terminal.foreground", false, "terminalStickyScrollHover.background"]];
+    const hcPairs = [["terminal.foreground", false, "terminalStickyScrollHover.background", "terminal"]];
     if (light) {
       hcPairs.push(
-        ["textPreformat.foreground", false, "textPreformat.background"],
-        ["debugView.exceptionLabelForeground", true, "debugView.exceptionLabelBackground"],
-        ["statusBarItem.warningForeground", true, "statusBarItem.warningBackground"]
+        ["textPreformat.foreground", false, "textPreformat.background", "workbench"],
+        ["debugView.exceptionLabelForeground", true, "debugView.exceptionLabelBackground", "debug"],
+        ["statusBarItem.warningForeground", true, "statusBarItem.warningBackground", "workbench"]
       );
     }
-    for (const [fgKey, fgDefault, bgKey] of hcPairs) chk(`${fgKey} / ${bgKey}`, shownOr(fgKey, fgDefault), shownOr(bgKey, true), text2);
+    for (const [fgKey, fgDefault, bgKey, shownIn] of hcPairs) {
+      area = shownIn;
+      chk(`${fgKey} / ${bgKey}`, shownOr(fgKey, fgDefault), shownOr(bgKey, true), text);
+    }
   }
-  rows.push(...styleChecks(theme, uiTheme, strict).map((check) => strict ? check : { ...check, information: true }));
+  rows.push(...styleChecks(theme, syntax, strict));
   return rows;
 }
-function styleChecks(theme, uiTheme, strict) {
-  const tokens = new TokenColors(theme, uiTheme);
-  const rows = REQUIRED_STYLES.map(([label, scope, style]) => ({
-    label: `Style (WCAG 1.4.1): ${label}`,
-    value: null,
-    minimum: style,
-    status: tokens.style([scope])[style] ? "pass" : "fail"
-  }));
+function modernUI(r, bg, hc) {
+  const { text, textDimmed, nonText } = MINIMUMS;
+  const on = (key, under = bg) => compose(r(key), under);
+  const check = (top, under, back, minimum) => [`${top} / ${under}`, r(top), back, minimum];
+  const tabs = "editorGroupHeader.connectedTabsBackground";
+  const strip = on(tabs);
+  const bar = on("modernActivityBar.background");
+  const item = r("activityBar.activeBackground").color === void 0 ? "modernActivityBarItem.activeBackground" : "activityBar.activeBackground";
+  const icon = "modernActivityBarItem.activeForeground";
+  return /* @__PURE__ */ new Map([
+    ["tab.activeForeground / tab.activeBackground", check("modernEditorTab.activeForeground", "editor.background", bg, text)],
+    // tabs.css draws the inactive tabs with the text color at 50%. The default style gives them their own color back, but
+    // not in high contrast: no color can then reach 7:1
+    ["tab.inactiveForeground / tab.inactiveBackground", hc ? [`foreground (dimmed) / ${tabs}`, dim(r("foreground"), strip, 50), strip, textDimmed] : check("tab.inactiveForeground", tabs, strip, text)],
+    // The active tab has the same colors in a group without the focus
+    ["tab.unfocusedActiveForeground / tab.unfocusedActiveBackground", null],
+    ["panelTitle.activeForeground / panel.background", check("modernTab.activeForeground", "panel.background", on("panel.background"), text)],
+    ["panelTitle.inactiveForeground / panel.background", check("panelTitle.inactiveForeground", tabs, strip, text)],
+    // The icons of the Activity Bar: 3:1, also in high contrast. Its badge shows text
+    ["activityBar.foreground / activityBar.background", [`${icon} / active item`, r(icon), hc ? bar : on(item, bar), nonText]],
+    ["activityBar.inactiveForeground / activityBar.background", check("activityBar.inactiveForeground", "modernActivityBar.background", bar, nonText)],
+    ["sideBarSectionHeader.foreground / sideBarSectionHeader.background", check("sideBarSectionHeader.foreground", "sideBar.background", on("sideBar.background"), text)]
+  ]);
+}
+var GIT_STATES = ["modified", "added", "deleted", "untracked", "conflicting"];
+var RENAMED_CHECKS = new Map([
+  ...GIT_STATES.map((state) => `gitDecoration.${state}ResourceForeground / list.`).map((start) => [`${start}activeSelectionBackground`, [`${start}inactiveSelectionBackground`]]),
+  ["tab.activeForeground / tab.activeBackground", ["modernEditorTab.activeForeground / editor.background"]],
+  ["tab.inactiveForeground / tab.inactiveBackground", [
+    "tab.inactiveForeground / editorGroupHeader.connectedTabsBackground",
+    "foreground (dimmed) / editorGroupHeader.connectedTabsBackground"
+  ]],
+  ["panelTitle.activeForeground / panel.background", ["modernTab.activeForeground / panel.background"]],
+  ["panelTitle.inactiveForeground / panel.background", ["panelTitle.inactiveForeground / editorGroupHeader.connectedTabsBackground"]],
+  ["activityBar.foreground / activityBar.background", ["modernActivityBarItem.activeForeground / active item"]],
+  ["activityBar.inactiveForeground / activityBar.background", ["activityBar.inactiveForeground / modernActivityBar.background"]],
+  ["sideBarSectionHeader.foreground / sideBarSectionHeader.background", ["sideBarSectionHeader.foreground / sideBar.background"]]
+]);
+function opaque(color, on) {
+  const result = color.color?.length === 7 ? color : compose(color, on);
+  if (result.color === void 0) throw new Error("a color to measure is missing");
+  return { color: result.color, source: result.source };
+}
+function styleChecks(theme, syntax, strict) {
+  const row = (label, style, present, details) => ({
+    result: { label: `Style (WCAG 1.4.1): ${label}`, value: null, minimum: style, status: present ? "pass" : "fail", ...strict ? {} : { information: true } },
+    details: { area: "syntax", measure: "style", minimum: styleMinimum(style, strict), ...details }
+  });
+  const rows = REQUIRED_STYLES.map(([label, scope, style]) => {
+    const { fontStyle, rule } = syntax.style(scope);
+    const present = fontStyle !== FontStyle.NotSet && (fontStyle & FONT_STYLES[style]) !== 0;
+    return row(label, style, present, { scope, ...rule ? { rule } : {} });
+  });
   if (strict || theme.semanticHighlighting) {
     let deprecated;
     for (const rule of theme.semanticTokenColors) if (rule.selector === "*.deprecated") deprecated = rule.style;
     const style = typeof deprecated === "object" && deprecated !== null ? deprecated : void 0;
     const present = style !== void 0 && (style.strikethrough === true || typeof style.fontStyle === "string" && style.fontStyle.split(/\s+/).includes("strikethrough"));
-    rows.push({ label: "Style (WCAG 1.4.1): deprecated semantic token struck through", value: null, minimum: "strikethrough", status: present ? "pass" : "fail" });
+    rows.push(row("deprecated semantic token struck through", "strikethrough", present, { selector: "*.deprecated" }));
   }
   return rows;
 }
 function combinations(items) {
   return items.flatMap((a, i) => items.slice(i + 1).map((b) => [a, b]));
 }
-function distinctTokens(tokens) {
-  return new Map(DISTINCT_TOKENS.filter((t) => tokens.has(t)).map((t) => [t, tokens.get(t)]));
+var SYNTAX_BACKGROUNDS = ["editor.background"];
+var GUTTER_BACKGROUNDS = ["editorGutter.background"];
+var TEST_BACKGROUNDS = ["sideBar.background", "panel.background", "editorGutter.background"];
+var DISTINCTION_PLACES = {
+  ...Object.fromEntries(["error", "warning", "info"].map((name) => [name, { area: "editor", backgrounds: SYNTAX_BACKGROUNDS }])),
+  ...Object.fromEntries(["added", "modified", "deleted"].map((name) => [name, { area: "editor", backgrounds: GUTTER_BACKGROUNDS }])),
+  ...Object.fromEntries(["test passed", "test failed"].map((name) => [name, { area: "testing", backgrounds: TEST_BACKGROUNDS }])),
+  ...Object.fromEntries(GRAPH_LINES.map((name) => [name, { area: "git", backgrounds: ["sideBar.background"] }]))
+};
+var SYNTAX_PLACES = { area: "syntax", backgrounds: SYNTAX_BACKGROUNDS };
+function shownOn(color, background, editor) {
+  if (color.color === void 0 || parse(color.color).alpha >= 1) return color;
+  return compose(color, background.color === void 0 || parse(background.color).alpha >= 1 ? background : compose(background, editor));
 }
-function closest(colors, pairs, models) {
-  const result = [];
-  for (const [a, b] of pairs) {
-    const ca = colors.get(a);
-    const cb = colors.get(b);
-    if (ca === void 0 || cb === void 0) continue;
-    let best;
-    for (const [model, simulation] of Object.entries(models)) {
-      const delta = deltaE2000(ca, cb, simulation);
-      if (best === void 0 || delta < best.delta) best = { model, simulation, delta };
-    }
-    if (best) result.push({ pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(ca, cb, best.simulation), colors: [ca.toUpperCase(), cb.toUpperCase()] });
-  }
-  return result.sort((x, y) => x.deltaE2000 - y.deltaE2000);
-}
-function distinctions(theme, uiTheme, strict, registry, tokens) {
-  const colors = new Colors(theme, uiTheme, strict, registry);
-  const syntax = distinctTokens(tokens);
+function distinctColors(colors, tokens, contexts) {
+  const editor = colors.shown("editor.background");
+  const shown = (color, places) => ({ ...places, colors: places.backgrounds.map((key) => shownOn(color, colors.shown(key), editor)) });
+  const syntax = contexts.length > 0 ? new Map(contexts.map(({ color }, i) => [String(i), shown(color, SYNTAX_PLACES)])) : new Map(DISTINCT_TOKENS.flatMap((name) => {
+    const color = tokens.get(name);
+    return color?.color === void 0 ? [] : [[name, shown(color, SYNTAX_PLACES)]];
+  }));
   const alerts = new Map(Object.entries(ALERT_KEYS).map(([name, key]) => [name, colors.get(key)]));
   alerts.set("test passed", colors.get("testing.iconPassed"));
   alerts.set("test failed", colors.get("testing.iconFailed"));
-  const graph = [1, 2, 3, 4, 5].map((i) => `Git graph ${String(i)}`);
-  graph.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
-  const alertPairs = [...DISTINCT_ALERTS, ["test passed", "test failed"], ...combinations(graph)];
-  const result = [];
-  for (const [view, models] of Object.entries(VIEWS)) {
-    const found = [...closest(syntax, combinations([...syntax.keys()]), models), ...closest(alerts, alertPairs, models)];
-    for (const entry of found) result.push({ view, ...entry, status: entry.deltaE2000 >= MIN_DELTA_E_2000 ? "pass" : "fail" });
+  GRAPH_LINES.forEach((name, i) => alerts.set(name, colors.get(`scmGraph.foreground${String(i + 1)}`)));
+  return { syntax, alerts: new Map([...alerts].map(([name, color]) => [name, shown(color, DISTINCTION_PLACES[name] ?? SYNTAX_PLACES)])) };
+}
+function closest(colors, pairs, models) {
+  const found = [];
+  for (const [a, b] of pairs) {
+    const shownA = colors.get(a);
+    const shownB = colors.get(b);
+    if (!shownA || !shownB) continue;
+    let best;
+    for (const [i, tracedA] of shownA.colors.entries()) {
+      const tracedB = shownB.colors[i];
+      if (tracedA.color === void 0 || tracedB?.color === void 0) continue;
+      for (const [model, simulation] of Object.entries(models)) {
+        const delta = deltaE2000(tracedA.color, tracedB.color, simulation);
+        if (best === void 0 || delta < best.delta) best = { model, simulation, delta, ca: tracedA.color, cb: tracedB.color, traced: [tracedA, tracedB] };
+      }
+    }
+    if (!best) continue;
+    found.push({
+      result: { pair: [a, b], deltaE2000: best.delta, model: best.model || null, cie76: deltaE(best.ca, best.cb, best.simulation), colors: [best.ca.toUpperCase(), best.cb.toUpperCase()] },
+      details: { area: shownA.area, metric: "CIEDE2000", minimum: differenceMinimum(MIN_DELTA_E_2000), colors: best.traced, places: shownA.backgrounds }
+    });
   }
-  return result;
+  return found.sort((x, y) => x.result.deltaE2000 - y.result.deltaE2000);
+}
+function samePlace(contexts, [a, b], role) {
+  const of = (category) => contexts.flatMap(({ context }, i) => context.category === category && role(context) ? [i] : []);
+  return of(a).flatMap((i) => of(b).flatMap((j) => {
+    const [x, y] = [contexts[i]?.context, contexts[j]?.context];
+    return x && y && x.language === y.language && !sameCode(x, y) ? [[String(i), String(j)]] : [];
+  }));
+}
+var isMain = (context) => context.role === MAIN_ROLES[context.category];
+function contextAt(contexts, key) {
+  const found = contexts[Number(key)];
+  if (!found) throw new Error(`no syntax context ${key}`);
+  return found.context;
+}
+function contextPairs(shown, contexts, models) {
+  const found = [];
+  const of = (key) => contextAt(contexts, key);
+  for (const pair of combinations(DISTINCT_TOKENS)) {
+    const measured = closest(shown, samePlace(contexts, pair, isMain), models);
+    const [best] = measured;
+    if (!best) continue;
+    found.push({
+      result: { ...best.result, pair: [...pair], contexts: [contextName(of(best.result.pair[0])), contextName(of(best.result.pair[1]))] },
+      details: { ...best.details, contexts: measured.map(({ result }) => ({ contexts: [of(result.pair[0]), of(result.pair[1])], value: result.deltaE2000, colors: result.colors })) }
+    });
+  }
+  return found.sort((x, y) => x.result.deltaE2000 - y.result.deltaE2000);
+}
+function otherRoles(shown, contexts) {
+  const models = Object.fromEntries(Object.entries(VIEWS).flatMap(([view, simulations]) => Object.entries(simulations).map(([model, simulation]) => [`${view} ${model}`, simulation])));
+  const colorsOf = (pair) => pair.map((key) => shown.get(key)?.colors[0]?.color).join(" ");
+  const found = [];
+  for (const pair of combinations(DISTINCT_TOKENS)) {
+    const compared = new Set(samePlace(contexts, pair, isMain).map(colorsOf));
+    const others = samePlace(contexts, pair, () => true).filter((keys) => !keys.every((key) => isMain(contextAt(contexts, key))) && !compared.has(colorsOf(keys)));
+    for (const { result } of closest(shown, others, models)) {
+      found.push({ pair: [...pair], contexts: [contextAt(contexts, result.pair[0]), contextAt(contexts, result.pair[1])], value: result.deltaE2000, colors: result.colors });
+    }
+  }
+  return found;
+}
+function distinctions(syntaxPairs, alerts) {
+  const found = [];
+  for (const [view, models] of Object.entries(VIEWS)) {
+    for (const { result, details } of [...syntaxPairs(models), ...closest(alerts, ALERT_PAIRS, models)]) {
+      found.push({ result: { view, ...result, status: result.deltaE2000 >= MIN_DELTA_E_2000 ? "pass" : "fail" }, details });
+    }
+  }
+  return found;
 }
 function isFailure(check, strict = false) {
   if ("information" in check || check.ignored !== void 0) return false;
@@ -5057,7 +6036,9 @@ function varietyFailures(variety) {
   const failures = [];
   for (const { measure, threshold, pairs } of variety.measures) {
     if (threshold === null) continue;
-    for (const { themes, deltaE: d } of pairs) if (d < threshold) failures.push(`${measure}: ${themes.join(" / ")} ${d.toFixed(1)} < ${String(threshold)}`);
+    for (const { themes, deltaE: d } of pairs) {
+      if (d < threshold) failures.push(`${measure}: ${themes.join(" / ")} ${formatMeasure(d, threshold, 1)} < ${String(threshold)}`);
+    }
   }
   for (const [key, families] of Object.entries(variety.families)) {
     const counts = /* @__PURE__ */ new Map();
@@ -5067,6 +6048,12 @@ function varietyFailures(variety) {
   for (const name of variety.missing) failures.push(`${name}: a color or a syntax role that the variety needs is missing`);
   return failures;
 }
+
+// src/report.ts
+var import_node_crypto2 = require("node:crypto");
+var import_node_fs4 = require("node:fs");
+var import_node_os = require("node:os");
+var import_node_path5 = require("node:path");
 
 // src/config.ts
 var import_node_fs2 = require("node:fs");
@@ -5184,6 +6171,37 @@ function exceptionName(exception) {
   return exception.theme === void 0 ? what : `${what} of the theme "${exception.theme}"`;
 }
 
+// src/paths.ts
+function slashes(path) {
+  const result = path.replaceAll("\\", "/");
+  let end = result.length;
+  while (end > 1 && result[end - 1] === "/") end--;
+  return result.slice(0, end);
+}
+var baseName = (path) => slashes(path).split("/").at(-1) ?? path;
+var isOutside = (path) => /^(?:\.\.(?:\/|$)|\/|[A-Za-z]:(?:\/|$))/.test(slashes(path));
+function insideOrName(path, folder) {
+  const file = slashes(path);
+  if (folder !== void 0 && file.startsWith(`${slashes(folder)}/`)) return file.slice(slashes(folder).length + 1);
+  return isOutside(file) ? baseName(file) : file;
+}
+var UNTIL_END = String.raw`(?:(?!: |' ?|["\n\r]| -> |\)).)`;
+var PATHS = [
+  // C:\folder\file, \\server\folder\file, /folder/file, at the start, or after a space, a quote or a parenthesis: not `4.5 / 1`, `https://` or `</b>`
+  new RegExp(String.raw`(?<![\w.:/\\<])(?:[A-Za-z]:[\\/]|\\\\(?=[\w?.])|/(?=[^\s/]))${UNTIL_END}+`, "g"),
+  // ../folder/file
+  new RegExp(String.raw`(?<![\w./\\])\.\.[\\/]${UNTIL_END}+`, "g")
+];
+function withoutFolders(message, folder, files = []) {
+  let result = message;
+  for (const file of [...files].sort((a, b) => b.length - a.length)) if (file.length > 1) result = result.replaceAll(file, insideOrName(file, folder));
+  for (const start of /* @__PURE__ */ new Set([folder, slashes(folder)])) {
+    for (const separator of ["/", "\\"]) if (start.length > 1) result = result.replaceAll(`${start}${separator}`, "");
+  }
+  for (const path of PATHS) result = result.replace(path, (found) => baseName(found));
+  return result;
+}
+
 // src/open-vsx.ts
 var import_node_crypto = require("node:crypto");
 var import_promises = require("node:timers/promises");
@@ -5290,7 +6308,7 @@ async function extractVsix(file, target, limits = VSIX_LIMITS) {
   }
   let entries = 0;
   let bytes = 0;
-  const count = (size) => {
+  const count2 = (size) => {
     bytes += size;
     if (bytes > limits.bytes) throw new ThemeError(file, `its files take more than ${String(limits.bytes / 1024 / 1024)} MB`);
   };
@@ -5301,7 +6319,7 @@ async function extractVsix(file, target, limits = VSIX_LIMITS) {
       zip.on("entry", (entry) => {
         const extract = async () => {
           if (++entries > limits.entries) throw new ThemeError(file, `it has more than ${String(limits.entries)} entries`);
-          await extractEntry(zip, entry, target, file, count);
+          await extractEntry(zip, entry, target, file, count2);
         };
         extract().then(() => {
           zip.readEntry();
@@ -5316,7 +6334,7 @@ async function extractVsix(file, target, limits = VSIX_LIMITS) {
     zip.close();
   }
 }
-async function extractEntry(zip, entry, target, file, count) {
+async function extractEntry(zip, entry, target, file, count2) {
   if (!entry.fileName.startsWith("extension")) return;
   const name = entry.fileName.slice("extension".length);
   const path = (0, import_node_path4.join)(target, name);
@@ -5326,7 +6344,7 @@ async function extractEntry(zip, entry, target, file, count) {
     (0, import_node_fs3.mkdirSync)(path, { recursive: true });
     return;
   }
-  count(entry.uncompressedSize);
+  count2(entry.uncompressedSize);
   (0, import_node_fs3.mkdirSync)((0, import_node_path4.dirname)(path), { recursive: true });
   let read = 0;
   const counter = new import_node_stream.Transform({
@@ -5371,7 +6389,17 @@ function folderTargets(folder, show, warnings) {
   const { colors, warnings: colorWarnings } = extensionColors(folder);
   warnings.push(...[...manifestWarnings, ...colorWarnings].map((w) => warningText(w, show)));
   const registry = { ...VSCODE_COLORS, ...colors };
-  return themes.map((theme) => ({ label: theme.label, file: theme.path, uiTheme: theme.uiTheme, registry, warnings: [] }));
+  const extension = extensionIdentity(folder);
+  const injected = injectedGrammars(folder, [...new Set(SYNTAX_CONTEXTS.map(({ scopes }) => scopes[0] ?? ""))]);
+  return themes.map((theme) => ({
+    label: theme.label,
+    file: theme.path,
+    uiTheme: theme.uiTheme,
+    registry,
+    warnings: [],
+    ...extension ? { extension } : {},
+    ...injected.length > 0 ? { injected } : {}
+  }));
 }
 function fileTarget(file, show, warnings) {
   for (let folder = (0, import_node_path5.dirname)(file); ; folder = (0, import_node_path5.dirname)(folder)) {
@@ -5418,6 +6446,14 @@ function isVsixFile(path) {
   return (0, import_node_path5.extname)(path).toLowerCase() === ".vsix" && (0, import_node_fs4.existsSync)(path) && (0, import_node_fs4.statSync)(path).isFile();
 }
 async function auditInputs(inputs, options2) {
+  return (await auditInputsWithDetails(inputs, options2)).report;
+}
+async function fileSha256(path) {
+  const hash = (0, import_node_crypto2.createHash)("sha256");
+  for await (const chunk of (0, import_node_fs4.createReadStream)(path)) hash.update(chunk);
+  return hash.digest("hex");
+}
+async function auditInputsWithDetails(inputs, options2) {
   const cwd = options2.cwd ?? process.cwd();
   const show = relativeDisplay(cwd);
   const temp = (0, import_node_fs4.mkdtempSync)((0, import_node_path5.join)((0, import_node_os.tmpdir)(), "vscode-theme-audit-"));
@@ -5431,13 +6467,16 @@ async function auditInputs(inputs, options2) {
         const file = `${folder}.vsix`;
         (0, import_node_fs4.writeFileSync)(file, data);
         await extractVsix(file, folder);
-        entries.push({ path: folder, show: vsixDisplay(folder, `${openVsxLabel(ref, version)}/extension`, show) });
+        const name = openVsxLabel(ref, version);
+        const origin = { kind: "open-vsx", name, ...options2.fingerprint === true ? { sha256: await fileSha256(file) } : {} };
+        entries.push({ path: folder, show: vsixDisplay(folder, `${name}/extension`, show), input: origin });
         continue;
       }
       const path = (0, import_node_path5.resolve)(cwd, input);
       if (isVsixFile(path)) {
         await extractVsix(path, folder);
-        entries.push({ path: folder, show: vsixDisplay(folder, `${show(path)}/extension`, show) });
+        const origin = { kind: "vsix", name: show(path), ...options2.fingerprint === true ? { sha256: await fileSha256(path) } : {} };
+        entries.push({ path: folder, show: vsixDisplay(folder, `${show(path)}/extension`, show), input: origin });
         continue;
       }
       entries.push({ path, show });
@@ -5452,9 +6491,11 @@ function auditEntries(entries, options2, cwd) {
   const warnings = [];
   const themes = [];
   const variety = [];
+  const details = { inputs: [], themes: [] };
   const configs = /* @__PURE__ */ new Map();
   const given = options2.config === void 0 ? void 0 : (0, import_node_path5.resolve)(cwd, options2.config);
   if (given !== void 0 && !(0, import_node_fs4.existsSync)(given)) throw new ThemeError(given, "no such configuration file");
+  if (given !== void 0) details.config = relativeDisplay(cwd)(given);
   const configFor = (path, isFolder, show) => {
     const file = given ?? findConfig(path, isFolder);
     if (file === void 0) return void 0;
@@ -5468,25 +6509,33 @@ function auditEntries(entries, options2, cwd) {
     }
     return found;
   };
-  for (const { path: absolute, show } of entries) {
+  for (const { path: absolute, show, input } of entries) {
     if (!(0, import_node_fs4.existsSync)(absolute)) throw new ThemeError(absolute, "no such file or folder");
     const isFolder = (0, import_node_fs4.statSync)(absolute).isDirectory();
     const configuration = configFor(absolute, isFolder, show);
     const targets = isFolder ? folderTargets(absolute, show, warnings) : [fileTarget(absolute, show, warnings)];
+    details.inputs.push(input ?? { kind: isFolder ? "extension folder" : "theme file", name: show(absolute) });
     const loaded = [];
     for (const target of targets) {
       const entry = { label: target.label, file: show(target.file), uiTheme: target.uiTheme, warnings: [...target.warnings] };
       themes.push(entry);
+      const known = { input: details.inputs.length - 1, ...target.extension ? { extension: target.extension } : {}, files: [], ...target.injected && !strict ? { injected: target.injected } : {} };
+      details.themes.push(known);
       let theme;
+      let sources;
       try {
-        theme = loadTheme(target.file);
+        ({ theme, sources } = loadThemeSources(target.file));
       } catch (error) {
         if (!(error instanceof ThemeError)) throw error;
         entry.error = error.message.startsWith(`${target.file}: `) ? error.message.slice(target.file.length + 2) : error.message;
+        known.error = withoutFolders(entry.error, isFolder ? absolute : (0, import_node_path5.dirname)(absolute), [error.file, target.file]);
         continue;
       }
       entry.warnings.push(...theme.warnings.map((w) => warningText(w, show)));
-      let result = auditTheme(theme, target.uiTheme, { strict, registry: target.registry });
+      const measured = auditWithDetails(theme, target.uiTheme, { strict, registry: target.registry }, sources);
+      known.files = theme.files.map(show);
+      known.audit = measured.details;
+      let result = measured.audit;
       if (configuration) {
         const { config } = configuration;
         result = applyConfig(result, config, target.label, configuration.use, strict);
@@ -5504,12 +6553,13 @@ function auditEntries(entries, options2, cwd) {
   }
   for (const { config, show, use } of configs.values()) {
     for (const exception of config.ignore) {
-      if (!use.used.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} matches nothing: fix its name or remove it`);
+      const renamed = strict || !("check" in exception) ? void 0 : RENAMED_CHECKS.get(exception.check);
+      if (!use.used.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} matches nothing: ${renamed ? `${renamed.map((label) => `"${label}"`).join(" or ")} replaces it in general mode, with other colors: ` : ""}fix its name or remove it`);
       else if (!use.needed.has(exception)) warnings.push(`${show(config.file)}: ${exceptionName(exception)} passes: the exception can be removed`);
     }
   }
   const failing = themes.filter((t) => t.summary && (t.summary.failed > 0 || t.summary.confused > 0));
-  return {
+  const report = {
     format: REPORT_FORMAT,
     tool: { name: "vscode-theme-audit", version: options2.version },
     vscode: { version: VSCODE_SOURCE.version, commit: VSCODE_SOURCE.commit },
@@ -5525,6 +6575,7 @@ function auditEntries(entries, options2, cwd) {
       unreadable: themes.filter((t) => t.error !== void 0).length
     }
   };
+  return { report, details };
 }
 function exitCode(report) {
   if (report.summary.unreadable > 0) return 2;
@@ -5534,25 +6585,6 @@ function exitCode(report) {
 // src/markdown.ts
 var MAX_BYTES = 6e4;
 var TRUNCATED = "\n**Details truncated:** this report is limited to 60,000 UTF-8 bytes. The totals above cover the complete audit. Use `--json` or `--format json` for every result.\n";
-function text(value) {
-  return Array.from(value, (character) => {
-    const code = character.codePointAt(0) ?? 0;
-    if (character === "\n" || character === "\r" || character === "\u2028" || character === "\u2029") return " \u21B5 ";
-    if (character === "	") return " ";
-    if (code < 32 || code === 127) return "\uFFFD";
-    if (character === "@") return "&#64;\u200B";
-    if (code >= 33 && code <= 47 || code >= 58 && code <= 64 || code >= 91 && code <= 96 || code >= 123 && code <= 126) {
-      return `&#${String(code)};`;
-    }
-    return character;
-  }).join("");
-}
-function measured(value, digits) {
-  return value === null ? "\u2014" : value.toFixed(digits);
-}
-function wouldFail(check, strict) {
-  return check.information !== true && (check.status === "fail" || strict && check.status === "missing");
-}
 function* checkLines(checks2, strict) {
   const failures = checks2.filter((check) => wouldFail(check, strict));
   if (failures.length === 0) return;
@@ -5563,19 +6595,12 @@ function* checkLines(checks2, strict) {
   yield "| --- | --- | --- | --- | --- | --- |";
   for (const check of failures) {
     const status = check.ignored === void 0 ? check.status === "missing" ? "MISSING" : "FAIL" : "IGNORED";
-    yield `| ${status} | ${text(check.label)} | ${text(check.colors?.join(" on ") ?? "\u2014")} | ${measured(check.value, 2)} | ${text(String(check.minimum))} | ${check.ignored === void 0 ? "\u2014" : text(check.ignored)} |`;
+    yield `| ${status} | ${markdownText(check.label)} | ${markdownText(check.colors?.join(" on ") ?? "\u2014")} | ${check.value === null || typeof check.minimum !== "number" ? "\u2014" : formatMeasure(check.value, check.minimum, 2)} | ${markdownText(String(check.minimum))} | ${check.ignored === void 0 ? "\u2014" : markdownText(check.ignored)} |`;
   }
 }
 function* pairLines(pairs, minimum) {
-  const groups = /* @__PURE__ */ new Map();
-  for (const pair of pairs) {
-    if (pair.status !== "fail") continue;
-    const key = JSON.stringify([pair.pair, pair.ignored !== void 0]);
-    const group = groups.get(key);
-    if (group) group.push(pair);
-    else groups.set(key, [pair]);
-  }
-  if (groups.size === 0) return;
+  const groups = pairGroups(pairs);
+  if (groups.length === 0) return;
   yield "";
   yield "### Color distinctions";
   yield "";
@@ -5583,24 +6608,24 @@ function* pairLines(pairs, minimum) {
   yield "";
   yield "| Result | Pair | Colors | Visions: \u0394E2000 (model) | Reason |";
   yield "| --- | --- | --- | --- | --- |";
-  for (const group of groups.values()) {
+  for (const group of groups) {
     const first = group[0];
     if (!first) continue;
     const status = first.ignored === void 0 ? "CONFUSED" : "IGNORED";
-    const visions = group.map((pair) => `${pair.view}: ${measured(pair.deltaE2000, 1)}${pair.model ? ` (${pair.model})` : ""}`).join("; ");
+    const visions = group.map((pair) => `${pair.view}: ${formatMeasure(pair.deltaE2000, minimum, 1)}${pair.model ? ` (${pair.model})` : ""}`).join("; ");
     const reasons = [...new Set(group.flatMap((pair) => pair.ignored === void 0 ? [] : [pair.ignored]))];
-    yield `| ${status} | ${text(first.pair.join(" / "))} | ${text(first.colors.join(" / "))} | ${text(visions)} | ${reasons.length === 0 ? "\u2014" : text(reasons.join("; "))} |`;
+    yield `| ${status} | ${markdownText(first.pair.join(" / "))} | ${markdownText(first.colors.join(" / "))} | ${markdownText(visions)} | ${reasons.length === 0 ? "\u2014" : markdownText(reasons.join("; "))} |`;
   }
 }
 function* themeLines(theme, report) {
   yield "";
-  yield `## ${text(theme.label)} (${text(theme.uiTheme)})`;
+  yield `## ${markdownText(theme.label)} (${markdownText(theme.uiTheme)})`;
   yield "";
-  yield `File: ${text(theme.file)}`;
-  for (const warning of theme.warnings) yield `- **WARNING:** ${text(warning)}`;
+  yield `File: ${markdownText(theme.file)}`;
+  for (const warning of theme.warnings) yield `- **WARNING:** ${markdownText(warning)}`;
   if (theme.config !== void 0) {
     yield "";
-    yield `Configuration: ${text(theme.config)}`;
+    yield `Configuration: ${markdownText(theme.config)}`;
     if (theme.thresholds) {
       const limits = theme.thresholds;
       yield `Thresholds: text ${String(limits.text)}, enhanced text ${String(limits.enhancedText)}, non-text ${String(limits.nonText)}, \u0394E2000 ${String(limits.deltaE2000)}.`;
@@ -5608,16 +6633,16 @@ function* themeLines(theme, report) {
   }
   if (theme.error !== void 0) {
     yield "";
-    yield `**ERROR:** ${text(theme.error)}`;
+    yield `**ERROR:** ${markdownText(theme.error)}`;
     return;
   }
   const { summary, checks: checks2 = [], distinctions: distinctions2 = [], achromatopsia = [] } = theme;
   if (!summary) return;
-  yield "";
-  yield `${String(summary.checks)} checks: ${String(summary.failed)} failed. ${String(summary.pairs)} color pairs across visions: ${String(summary.confused)} confused. ${String(summary.ignored)} ignored by the configuration.`;
   const minimum = theme.thresholds?.deltaE2000 ?? report.minimumDeltaE2000;
-  const grays = achromatopsia.filter((pair) => pair.deltaE2000 < minimum).length;
-  yield `Information: ${String(summary.missing)} colors that VS Code does not show; ${String(summary.information)} missing styles of WCAG 1.4.1; achromatopsia ${String(grays)} of ${String(achromatopsia.length)} pairs under ${String(minimum)}. Information does not count as a failure.`;
+  yield "";
+  yield `- ${checkSummary(checkCounts(checks2, report.strict))}.`;
+  yield `- ${pairSummary(pairCounts(distinctions2, DISTINCT_PAIRS.length), minimum)}.`;
+  yield `- ${achromatopsiaSummary(achromatopsia, minimum)}. Information does not count as a failure.`;
   yield* checkLines(checks2, report.strict);
   yield* pairLines(distinctions2, minimum);
 }
@@ -5627,32 +6652,38 @@ function* reportLines(report) {
   yield "# vscode-theme-audit";
   yield "";
   yield `**Result: ${status}. ${String(themes)} theme${themes === 1 ? "" : "s"}: ${String(themesWithFailures)} with failures, ${String(failures)} failure${failures === 1 ? "" : "s"}, ${String(unreadable)} unreadable.**`;
+  const parts = failureParts(report);
+  if (parts.length > 0) {
+    yield "";
+    yield `Failures: ${parts.join(", ")}.`;
+  }
   yield "";
-  yield `Tool version: ${text(report.tool.version)}. Colors of VS Code ${text(report.vscode.version)} (${text(report.vscode.commit)}).`;
+  yield `Tool version: ${markdownText(report.tool.version)}. Colors of VS Code ${markdownText(report.vscode.version)} (${markdownText(report.vscode.commit)}).`;
   yield report.strict ? "Mode: strict (rules of 365 Day & Night)." : "Mode: general.";
   if (report.warnings.length > 0) {
     yield "";
     yield "## Warnings";
     yield "";
-    for (const warning of report.warnings) yield `- **WARNING:** ${text(warning)}`;
+    for (const warning of report.warnings) yield `- **WARNING:** ${markdownText(warning)}`;
   }
   yield "";
   yield "## Themes";
   yield "";
-  yield "| Theme | Type | Failed checks | Confused pairs | Ignored | Unreadable |";
-  yield "| --- | --- | ---: | ---: | ---: | ---: |";
+  yield "| Theme | Type | Failed checks | Confused pairs | Pair\u2013vision failures | Ignored | Unreadable |";
+  yield "| --- | --- | ---: | ---: | ---: | ---: | ---: |";
   for (const theme of report.themes) {
     const summary = theme.summary;
-    yield `| ${text(theme.label)} | ${text(theme.uiTheme)} | ${summary ? String(summary.failed) : "\u2014"} | ${summary ? String(summary.confused) : "\u2014"} | ${summary ? String(summary.ignored) : "\u2014"} | ${theme.error === void 0 ? "0" : "1"} |`;
+    const pairs = summary ? String(pairCounts(theme.distinctions ?? [], DISTINCT_PAIRS.length).confused) : "\u2014";
+    yield `| ${markdownText(theme.label)} | ${markdownText(theme.uiTheme)} | ${summary ? String(summary.failed) : "\u2014"} | ${pairs} | ${summary ? String(summary.confused) : "\u2014"} | ${summary ? String(summary.ignored) : "\u2014"} | ${theme.error === void 0 ? "0" : "1"} |`;
   }
   for (const theme of report.themes) yield* themeLines(theme, report);
   for (const variety of report.variety) {
     yield "";
-    yield `## Variety: ${text(variety.folder)} (${text(variety.uiTheme)})`;
+    yield `## Variety: ${markdownText(variety.folder)} (${markdownText(variety.uiTheme)})`;
     yield "";
-    yield `${String(variety.themes.length)} themes compared. ${String(variety.failures.length)} variety failures.`;
+    yield `${String(variety.themes.length)} themes compared. ${String(variety.failures.length)} variety failures, counted in the failures of the report but not in the themes with failures.`;
     if (variety.failures.length === 0) yield "Every pair of themes stays distinct.";
-    for (const failure of variety.failures) yield `- **FAIL:** ${text(failure)}`;
+    for (const failure of variety.failures) yield `- **FAIL:** ${markdownText(failure)}`;
   }
 }
 function markdownReport(report) {
@@ -5670,8 +6701,8 @@ function markdownReport(report) {
 
 // action/run.ts
 var consoleOutput = {
-  out: (text2) => process.stdout.write(text2),
-  err: (text2) => process.stderr.write(text2)
+  out: (text) => process.stdout.write(text),
+  err: (text) => process.stderr.write(text)
 };
 function publishReport(markdown, code, env) {
   const folder = (0, import_node_fs5.mkdtempSync)((0, import_node_path6.join)(env.RUNNER_TEMP ?? (0, import_node_os2.tmpdir)(), "vscode-theme-audit-action-"));
@@ -5681,7 +6712,7 @@ function publishReport(markdown, code, env) {
   if (summaryFile !== void 0 && summaryFile !== "") (0, import_node_fs5.appendFileSync)(summaryFile, markdown);
   const outputs = env.GITHUB_OUTPUT;
   if (outputs !== void 0 && outputs !== "") {
-    const delimiter = `vscode_theme_audit_${(0, import_node_crypto2.randomUUID)()}`;
+    const delimiter = `vscode_theme_audit_${(0, import_node_crypto3.randomUUID)()}`;
     (0, import_node_fs5.appendFileSync)(outputs, `report-path<<${delimiter}
 ${file}
 ${delimiter}
@@ -5690,7 +6721,7 @@ exit-code=${String(code)}
   }
 }
 function errorReport(message) {
-  const text2 = message.slice(0, 4e3).replace(/[&<>@]/g, (character) => {
+  const text = message.slice(0, 4e3).replace(/[&<>@]/g, (character) => {
     switch (character) {
       case "&":
         return "&amp;";
@@ -5706,7 +6737,7 @@ function errorReport(message) {
 
 **ERROR:** The audit could not complete.
 
-<pre>${text2}${message.length > 4e3 ? "\n[Error message shortened.]" : ""}</pre>
+<pre>${text}${message.length > 4e3 ? "\n[Error message shortened.]" : ""}</pre>
 `;
 }
 async function runAction(options2) {

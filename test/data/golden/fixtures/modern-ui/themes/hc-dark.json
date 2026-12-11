@@ -1,0 +1,38 @@
+{
+  // High contrast: the inactive tabs have the text color at 50%, and the active icon has no background of its own. On the
+  // screen, VS Code 1.147.0 shows this inactive tab in #805300 on #000000, and this Command Center in #DF9999 on #B00000.
+  "name": "Modern UI High Contrast Dark",
+  "type": "hcDark",
+  "colors": {
+    "editor.background": "#000000",
+    "editor.foreground": "#FFFFFF",
+    "foreground": "#FFA500",
+    "modernEditorTab.activeForeground": "#6F87A8",
+    "tab.activeForeground": "#00FF00",
+    "tab.inactiveForeground": "#FF0000",
+    "tab.unfocusedActiveForeground": "#8A8A8A",
+    "panel.background": "#12161C",
+    "modernTab.activeForeground": "#D0D8E4",
+    "panelTitle.activeForeground": "#7C7C7C",
+    "editorGroupHeader.connectedTabsBackground": "#000000",
+    "panelTitle.inactiveForeground": "#E0A060",
+    "modernActivityBar.background": "#101820",
+    "modernActivityBarItem.activeForeground": "#5F7EA8",
+    "modernActivityBarItem.activeBackground": "#8A1C1C",
+    "activityBar.activeBackground": "#1D4ED8",
+    "activityBar.foreground": "#00FF00",
+    "activityBar.inactiveForeground": "#4A5F7C",
+    "sideBar.background": "#26303D",
+    "sideBarSectionHeader.background": "#000000",
+    "sideBarSectionHeader.foreground": "#9AA8BA",
+    "surface.foreground": "#8494AA",
+    "selection.background": "#2A5DB0",
+    "titleBar.activeBackground": "#B00000",
+    "titleBar.activeForeground": "#FFFFFF",
+    "commandCenter.foreground": "#FFFFFF",
+    "commandCenter.background": "#1D4ED8"
+  },
+  "tokenColors": [
+    { "scope": "comment", "settings": { "foreground": "#A8C0A8", "fontStyle": "italic" } }
+  ]
+}

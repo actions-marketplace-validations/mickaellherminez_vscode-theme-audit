@@ -20,7 +20,9 @@ copyFileSync(join(root, 'action/dist/LICENSES.txt'), join(temp, 'LICENSES.txt'))
 cpSync(join(root, 'test/data/365'), join(temp, 'themes with spaces'), { recursive: true });
 cpSync(join(root, 'test/data/oracle-extension'), join(temp, 'oracle'), { recursive: true });
 copyFileSync(join(root, 'test/data/action/config.json'), join(temp, 'config.json'));
-const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string };
+const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+  version: string; description: string; homepage: string; scripts: Record<string, string>;
+};
 
 function run(name: string, inputs: Record<string, string>) {
   const folder = join(temp, name);
@@ -79,6 +81,15 @@ test('the shipped action reports fatal input errors in the summary', () => {
   const result = run('error', { INPUT_PATH: 'themes with spaces', INPUT_CONFIG: 'missing.json' });
   assert.equal(result.status, 2, result.stderr);
   assert.match(result.markdown, /missing\.json/);
+});
+
+test('the shipped action embeds the package version and no other field of package.json', () => {
+  // A Dependabot update of a development dependency changes package.json, and must not change the shipped action
+  const bundle = readFileSync(artifact, 'utf8');
+  assert.ok(bundle.includes(JSON.stringify(manifest.version)));
+  for (const text of ['devDependencies', 'scripts', manifest.description, manifest.homepage, ...Object.values(manifest.scripts)]) {
+    assert.ok(!bundle.includes(text), `Embedded from package.json: ${text}`);
+  }
 });
 
 test('the action includes the license notices of its bundled dependencies and ported code', () => {

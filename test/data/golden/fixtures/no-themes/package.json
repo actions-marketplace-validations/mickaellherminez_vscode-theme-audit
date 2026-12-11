@@ -1,0 +1,8 @@
+{
+  "name": "vscode-theme-audit-golden-no-themes",
+  "version": "0.0.0",
+  "publisher": "vscode-theme-audit",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "contributes": {}
+}

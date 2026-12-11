@@ -1,0 +1,536 @@
+# Accessibility review: `vscode-theme-audit.vscode-theme-audit-golden-surfaces 0.0.0`
+
+This review is designed to help the maintainers of these themes explore opportunities to improve accessibility while preserving the visual identity of each theme.
+
+It highlights what already works well, measured contrast results, color distinctions that may deserve attention, and the sources of the colors involved.
+
+The findings are based on automated measurements and simulations. They are intended to support informed design decisions, not to judge the themes or certify their accessibility. They ask for no change.
+
+- **Extension:** `vscode-theme-audit.vscode-theme-audit-golden-surfaces 0.0.0`.
+- **Source:** the extension folder `surfaces`.
+- **Audited with:** vscode-theme-audit `0.2.2` and the colors of VS Code `1.147.0`, in strict mode, without configuration.
+
+| | Theme | Type | File | Contrast ratios below the minimum | Color pairs below the minimum |
+| ---: | --- | --- | --- | ---: | ---: |
+| 1 | [Surfaces Dark](#theme-1) | dark | `themes/dark.json` | 19 of 57 | 2 of 9 |
+| 2 | [Surfaces Light](#theme-2) | light | `themes/light.json` | 16 of 49 | 0 of 6 |
+| 3 | [Surfaces High Contrast Dark](#theme-3) | high contrast dark | `themes/hc-dark.json` | 4 of 25 | 2 of 6 |
+| 4 | [Surfaces High Contrast Light](#theme-4) | high contrast light | `themes/hc-light.json` | 6 of 25 | 1 of 6 |
+
+Both columns count the measured ones only. Each theme has its own section below. The sections after them apply to every theme: [understanding the findings](#understanding), [methodology and limitations](#methodology), [technical audit result](#technical), [how to reproduce this review](#reproduce).
+
+<a id="theme-1"></a>
+
+## 1. Surfaces Dark (dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 162 | 38 at or above the applied minimum<br>19 below it<br>105 not measured: the theme does not set a color |
+| Styles (strict mode) | 8 | 1 set by the theme<br>7 not set |
+| Required keys and rules (strict mode) | 55 | 55 not set by the theme<br>(only the missing ones are listed) |
+| Color pairs | 37 | 7 at or above 7 in every vision<br>2 below it in at least one<br>28 not measured, because a color is missing |
+| Pair × vision results | 36 | 34 at or above 7<br>2 below it |
+| Syntax pairs under simulated achromatopsia (information) | 6 | 5 at or above 7<br>1 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 8 | 1 | 0 | 15 |
+| Syntax | 5 | 1 | 0 | 8 |
+| Terminal | 2 | 2 | 0 | 0 |
+| Debug | 6 | 5 | 0 | 0 |
+| Interface | 3 | 2 | 0 | 48 |
+| Git | 5 | 5 | 0 | 19 |
+| Tests | 1 | 0 | 0 | 6 |
+| Chat | 2 | 3 | 0 | 6 |
+| Notebooks | 6 | 0 | 0 | 3 |
+
+### What already works well
+
+- **Editor text:** 11.31:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 14.55:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Line numbers:** 5.44:1, for a minimum of 4.5:1 (WCAG 1.4.3).
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+19 of the 57 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
+
+#### Theme-defined colors (16)
+
+The theme defines both colors.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `Find: text / current match`<br>Editor: **1.16:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#D6DCEB` `editor.foreground` (set by the theme)<br>`#F2C94C` `editor.findMatchBackground` (set by the theme) |
+| `Terminal: selected text`<br>Terminal: **1.60:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#6524E9` `terminal.selectionForeground` (set by the theme)<br>`#65116E` `terminal.selectionBackground` (set by the theme) |
+| `Terminal: inactive selection visible`<br>Terminal: **1.20:1**, minimum 1.25:1<br>project rule | `#3A1140` `terminal.inactiveSelectionBackground` (set by the theme)<br>`#0E1119` `terminal.background` (set by the theme) |
+| `Debug console: infoForeground`<br>Debug: **4.03:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#4B6FD0` `debugConsole.infoForeground` (set by the theme)<br>`#0E1119` `terminal.background` (set by the theme) |
+| `Debug console: infoForeground selected`<br>Debug: **2.32:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#4B6FD0` `debugConsole.infoForeground` (set by the theme)<br>`#343B5D` `selection.background` (set by the theme), transparent (`#6C7BC466`) over `#0E1119` (`terminal.background`) |
+| `Debug console: warningForeground selected`<br>Debug: **3.44:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#B58A2A` `debugConsole.warningForeground` (set by the theme)<br>`#343B5D` `selection.background` (set by the theme), transparent (`#6C7BC466`) over `#0E1119` (`terminal.background`) |
+| `Debug console: errorForeground selected`<br>Debug: **3.21:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#D96A63` `debugConsole.errorForeground` (set by the theme)<br>`#343B5D` `selection.background` (set by the theme), transparent (`#6C7BC466`) over `#0E1119` (`terminal.background`) |
+| `Debug console: sourceForeground selected`<br>Debug: **3.76:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#8F98AB` `debugConsole.sourceForeground` (set by the theme)<br>`#343B5D` `selection.background` (set by the theme), transparent (`#6C7BC466`) over `#0E1119` (`terminal.background`) |
+| `activityBar.foreground / activityBar.background`<br>Interface: **4.10:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#8A93A8` `activityBar.foreground` (set by the theme)<br>`#2B3346` `activityBar.background` (set by the theme) |
+| `activityBar.inactiveForeground / activityBar.background`<br>Interface: **3.42:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#7C859B` `activityBar.inactiveForeground` (set by the theme)<br>`#2B3346` `activityBar.background` (set by the theme) |
+| `gitDecoration.modifiedResourceForeground / list.activeSelectionBackground`<br>Git: **2.41:1**, minimum 3:1<br>project rule | `#D9B26A` `gitDecoration.modifiedResourceForeground` (set by the theme)<br>`#7A5AE0` `list.activeSelectionBackground` (set by the theme) |
+| `gitDecoration.addedResourceForeground / list.activeSelectionBackground`<br>Git: **2.23:1**, minimum 3:1<br>project rule | `#79C08A` `gitDecoration.addedResourceForeground` (set by the theme)<br>`#7A5AE0` `list.activeSelectionBackground` (set by the theme) |
+| `gitDecoration.deletedResourceForeground / list.activeSelectionBackground`<br>Git: **1.65:1**, minimum 3:1<br>project rule | `#E07A74` `gitDecoration.deletedResourceForeground` (set by the theme)<br>`#7A5AE0` `list.activeSelectionBackground` (set by the theme) |
+| `gitDecoration.untrackedResourceForeground / list.activeSelectionBackground`<br>Git: **2.37:1**, minimum 3:1<br>project rule | `#69C7A8` `gitDecoration.untrackedResourceForeground` (set by the theme)<br>`#7A5AE0` `list.activeSelectionBackground` (set by the theme) |
+| `gitDecoration.conflictingResourceForeground / list.activeSelectionBackground`<br>Git: **2.23:1**, minimum 3:1<br>project rule | `#D79BE6` `gitDecoration.conflictingResourceForeground` (set by the theme)<br>`#7A5AE0` `list.activeSelectionBackground` (set by the theme) |
+| `Token: comment`<br>Syntax: **4.49:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#7F8AA3` rule `comment` of `tokenColors`<br>`#1D2433` `editor.background` (set by the theme) |
+
+**Suggested next step:** consider the lightness of the two colors together. A contrast ratio grows when the lighter color gets lighter, or the darker one darker. These colors are set in `colors` and `tokenColors`.
+
+#### Theme colors combined with defaults (3)
+
+Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `Inline chat: placeholder`<br>Chat: **1.94:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#626771` `inlineChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (set by the theme))), transparent (`#8791A680`) over `#3C3C3C` (`inlineChatInput.background`)<br>`#3C3C3C` `inlineChatInput.background` (VS Code default, which reads `input.background` (VS Code default)) |
+| `Agent sessions: input`<br>Chat: **3.48:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#8791A6` `agentsChatInput.foreground` (VS Code default, which reads `input.foreground` (VS Code default, which reads `foreground` (set by the theme)))<br>`#3C3C3C` `agentsChatInput.background` (VS Code default, which reads `input.background` (VS Code default)) |
+| `Agent sessions: placeholder`<br>Chat: **1.94:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#626771` `agentsChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (set by the theme))), transparent (`#8791A680`) over `#3C3C3C` (`agentsChatInput.background`)<br>`#3C3C3C` `agentsChatInput.background` (VS Code default, which reads `input.background` (VS Code default)) |
+
+**Suggested next step:** check whether each default suits the theme color that it is shown with. A value in the `colors` of the theme would be used instead of a default.
+
+#### Before changing a color
+
+Several of these measures use the same key or rule. Changing it may affect all of them, as well as every other place that uses it, and may not be enough for any of them.
+
+- `terminal.background` (set by the theme): background in 2 measures.
+- `debugConsole.infoForeground` (set by the theme): text or element in 2 measures.
+- `selection.background` (set by the theme): background in 4 measures.
+- `activityBar.background` (set by the theme): background in 2 measures.
+- `list.activeSelectionBackground` (set by the theme): background in 5 measures.
+- `foreground` (set by the theme): text or element in 3 measures (always through another key).
+- `input.background` (VS Code default): background in 3 measures (always through another key).
+
+**Suggested next step:** before changing a shared key or rule, look at the other places that use it. Then check the result in VS Code, in each state of the interface concerned.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+28 pairs could not be measured, because one of the two colors is missing. Nothing is known about them.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 9 | 9 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 9 | 9 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 9 | 8 | 1 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 9 | 8 | 1 | 0 |
+
+2 pairs are below 7 in at least one vision.
+
+The smallest difference of each pair in each vision, with the simulation model that gives it. Those below 7 are in bold.
+
+| Pair and colors | Normal vision | Protanopia | Deuteranopia | Tritanopia |
+| --- | --- | --- | --- | --- |
+| `added / modified`<br>`#4F9A66` `editorGutter.addedBackground` (set by the theme)<br>`#3E93B8` `editorGutter.modifiedBackground` (set by the theme) | 33.5 | 34.2<br>Brettel 1997 | 32.2<br>Brettel 1997 | **5.1**<br>Brettel 1997 |
+| `added / deleted`<br>`#4F9A66` `editorGutter.addedBackground` (set by the theme)<br>`#D0605E` `editorGutter.deletedBackground` (set by the theme) | 56.2 | 11.8<br>Machado 2009 | **4.9**<br>Brettel 1997 | 44.7<br>Brettel 1997 |
+
+**Suggested next step:** decide which of these color distinctions matter for the design. Where one does, check whether something else already conveys the same information, such as a style, an icon, a position or the syntax itself, and look at the result in VS Code.
+
+### Additional observations
+
+- **Styles that strict mode expects, not set by the theme (7):** `Style (WCAG 1.4.1): invalid code underlined`, `Style (WCAG 1.4.1): deprecated code struck through`, `Style (WCAG 1.4.1): link underlined`, `Style (WCAG 1.4.1): Markdown heading in bold`, `Style (WCAG 1.4.1): Markdown bold in bold`, `Style (WCAG 1.4.1): Markdown italic in italic`, `Style (WCAG 1.4.1): deprecated semantic token struck through`. WCAG 1.4.1 asks that color is not the only way to convey information. It requires none of these styles: the syntax, or VS Code itself, may already convey it. Strict mode counts them by a rule of its own.
+- **Keys that the theme does not set (134):** `365DayNight.statusBarButton`, `activityBarBadge.background`, `activityBarBadge.foreground`, `agentsPanel.foreground`, `badge.background`, `badge.foreground`, `breadcrumb.background`, `breadcrumb.foreground`, `button.background`, `button.foreground`, `button.hoverBackground`, `button.secondaryBackground`, `button.secondaryForeground`, `button.secondaryHoverBackground`, `chat.avatarBackground`, `chat.avatarForeground`, `chat.checkpointSeparator`, `chat.editedFileForeground`, `chat.linesAddedForeground`, `chat.linesRemovedForeground`, `chat.slashCommandBackground`, `chat.slashCommandForeground`, `descriptionForeground`, `dropdown.background`, `dropdown.foreground`, `editor.findMatchBorder`, `editor.inactiveSelectionBackground`, `editor.selectionBackground`, `editor.selectionHighlightBorder`, `editor.wordHighlightBorder`, `editorBracketHighlight.foreground1`, `editorBracketHighlight.foreground2`, `editorBracketHighlight.foreground3`, `editorCursor.foreground`, `editorError.foreground`, `editorHoverWidget.background`, `editorHoverWidget.foreground`, `editorInfo.foreground`, `editorSuggestWidget.background`, `editorSuggestWidget.foreground`, `editorSuggestWidget.highlightForeground`, `editorSuggestWidget.selectedBackground`, `editorSuggestWidget.selectedForeground`, `editorWarning.foreground`, `editorWidget.background`, `editorWidget.foreground`, `focusBorder`, `gitDecoration.ignoredResourceForeground`, `input.background`, `input.foreground`, `input.placeholderForeground`, `inputValidation.errorBackground`, `inputValidation.errorForeground`, `keybindingLabel.background`, `keybindingLabel.foreground`, `list.errorForeground`, `list.highlightForeground`, `list.warningForeground`, `menu.background`, `menu.foreground`, `menu.selectionBackground`, `menu.selectionForeground`, `mergeEditor.change.background`, `mergeEditor.change.word.background`, `mergeEditor.changeBase.background`, `mergeEditor.changeBase.word.background`, `mergeEditor.conflict.handledFocused.border`, `mergeEditor.conflict.unhandledFocused.border`, `mergeEditor.conflictingLines.background`, `multiDiffEditor.headerBackground`, `notifications.background`, `notifications.foreground`, `panelTitle.activeForeground`, `panelTitle.inactiveForeground`, `peekViewResult.selectionBackground`, `peekViewResult.selectionForeground`, `peekViewTitle.background`, `peekViewTitleLabel.foreground`, `quickInput.background`, `quickInput.foreground`, `quickInputList.focusBackground`, `quickInputList.focusForeground`, `scmGraph.foreground1`, `scmGraph.foreground2`, `scmGraph.foreground3`, `scmGraph.foreground4`, `scmGraph.foreground5`, `scmGraph.historyItemBaseRefColor`, `scmGraph.historyItemHoverAdditionsForeground`, `scmGraph.historyItemHoverDeletionsForeground`, `scmGraph.historyItemRefColor`, `scmGraph.historyItemRemoteRefColor`, `settings.headerForeground`, `sideBar.foreground`, `sideBarSectionHeader.background`, `sideBarSectionHeader.foreground`, `statusBar.background`, `statusBar.debuggingBackground`, `statusBar.debuggingForeground`, `statusBar.foreground`, `statusBarItem.prominentBackground`, `statusBarItem.prominentForeground`, `statusBarItem.prominentHoverBackground`, `statusBarItem.remoteBackground`, `statusBarItem.remoteForeground`, `symbolIcon.classForeground`, `symbolIcon.constructorForeground`, `symbolIcon.enumeratorForeground`, `symbolIcon.enumeratorMemberForeground`, `symbolIcon.eventForeground`, `symbolIcon.fieldForeground`, `symbolIcon.functionForeground`, `symbolIcon.interfaceForeground`, `symbolIcon.methodForeground`, `symbolIcon.variableForeground`, `tab.activeBackground`, `tab.activeForeground`, `tab.inactiveBackground`, `tab.inactiveForeground`, `tab.unfocusedActiveBackground`, `tab.unfocusedActiveForeground`, `testing.iconErrored`, `testing.iconFailed`, `testing.iconPassed`, `testing.iconQueued`, `testing.iconSkipped`, `testing.iconUnset`, `textCodeBlock.background`, `textLink.foreground`, `textPreformat.foreground`, `titleBar.activeBackground`, `titleBar.activeForeground`, `titleBar.inactiveBackground`, `titleBar.inactiveForeground`. Strict mode counts the colors set by the theme, not VS Code defaults. Some checks accept another key instead.
+- **Scopes that no rule of `tokenColors` colors (8):** `constant.numeric`, `entity.name.class`, `entity.name.function`, `entity.name.tag`, `entity.other.attribute-name`, `invalid`, `punctuation`, `support.type.property-name.json`.
+- **Rules of `semanticTokenColors` not set by the theme (14):** `class`, `comment.documentation`, `enum`, `enumMember`, `function`, `interface`, `keyword`, `method`, `namespace`, `parameter`, `property`, `typeParameter`, `variable.defaultLibrary`, `variable.readonly`.
+- **Syntax color distinctions below 7 under simulated achromatopsia (1):** `string / variable` 4.3. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-2"></a>
+
+## 2. Surfaces Light (light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 162 | 33 at or above the applied minimum<br>16 below it<br>113 not measured: the theme does not set a color |
+| Styles (strict mode) | 8 | 1 set by the theme<br>7 not set |
+| Required keys and rules (strict mode) | 56 | 56 not set by the theme<br>(only the missing ones are listed) |
+| Color pairs | 37 | 6 at or above 7 in every vision<br>0 below it in at least one<br>31 not measured, because a color is missing |
+| Pair × vision results | 24 | 24 at or above 7<br>0 below it |
+| Syntax pairs under simulated achromatopsia (information) | 6 | 4 at or above 7<br>2 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 4 | 0 | 0 | 20 |
+| Syntax | 6 | 0 | 0 | 8 |
+| Terminal | 3 | 1 | 0 | 0 |
+| Debug | 5 | 4 | 0 | 2 |
+| Interface | 1 | 4 | 0 | 48 |
+| Git | 5 | 5 | 0 | 19 |
+| Tests | 0 | 0 | 0 | 7 |
+| Chat | 3 | 2 | 0 | 6 |
+| Notebooks | 6 | 0 | 0 | 3 |
+
+### What already works well
+
+- **Editor text:** 13.32:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+- **Terminal text:** 11.47:1, for a minimum of 7:1 (WCAG 1.4.6, strict mode rule).
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+16 of the 49 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
+
+#### Theme-defined colors (13)
+
+The theme defines both colors.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `Debug console: foreground selected`<br>Debug: **1.29:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#2B2B33` `terminal.foreground` (set by the theme)<br>`#263B6D` `selection.background` (set by the theme), transparent (`#3F6FD64D`) over `#1B244014` (`terminal.background`) |
+| `Debug console: warningForeground selected`<br>Debug: **1.57:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#7A5200` `debugConsole.warningForeground` (set by the theme)<br>`#263B6D` `selection.background` (set by the theme), transparent (`#3F6FD64D`) over `#1B244014` (`terminal.background`) |
+| `Debug console: errorForeground selected`<br>Debug: **1.45:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#A3211C` `debugConsole.errorForeground` (set by the theme)<br>`#263B6D` `selection.background` (set by the theme), transparent (`#3F6FD64D`) over `#1B244014` (`terminal.background`) |
+| `Debug console: sourceForeground selected`<br>Debug: **1.25:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#4A4A57` `debugConsole.sourceForeground` (set by the theme)<br>`#263B6D` `selection.background` (set by the theme), transparent (`#3F6FD64D`) over `#1B244014` (`terminal.background`) |
+| `list.activeSelectionForeground / list.activeSelectionBackground`<br>Interface: **1.18:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#1B2440` `list.activeSelectionForeground` (set by the theme)<br>`#0D162B` `list.activeSelectionBackground` (set by the theme), transparent (`#3F6FD633`) over `#00000000` (`sideBar.background`) |
+| `list.inactiveSelectionForeground / list.inactiveSelectionBackground`<br>Interface: **1.27:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#1B2440` `list.inactiveSelectionForeground` (set by the theme)<br>`#080D1A` `list.inactiveSelectionBackground` (set by the theme), transparent (`#3F6FD61F`) over `#00000000` (`sideBar.background`) |
+| `list.hoverForeground / list.hoverBackground`<br>Interface: **1.30:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#1B2440` `list.hoverForeground` (set by the theme)<br>`#050911` `list.hoverBackground` (set by the theme), transparent (`#3F6FD614`) over `#00000000` (`sideBar.background`) |
+| `activityBar.inactiveForeground / activityBar.background`<br>Interface: **3.24:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#8A8A96` `activityBar.inactiveForeground` (set by the theme)<br>`#FAF9F5` `activityBar.background` (set by the theme), transparent (`#00000000`) over `#FAF9F5` (`editor.background`) |
+| `gitDecoration.modifiedResourceForeground / list.activeSelectionBackground`<br>Git: **2.60:1**, minimum 3:1<br>project rule | `#7A5200` `gitDecoration.modifiedResourceForeground` (set by the theme)<br>`#0D162B` `list.activeSelectionBackground` (set by the theme), transparent (`#3F6FD633`) over `#00000000` (`sideBar.background`) |
+| `gitDecoration.addedResourceForeground / list.activeSelectionBackground`<br>Git: **2.78:1**, minimum 3:1<br>project rule | `#2F6B1E` `gitDecoration.addedResourceForeground` (set by the theme)<br>`#0D162B` `list.activeSelectionBackground` (set by the theme), transparent (`#3F6FD633`) over `#00000000` (`sideBar.background`) |
+| `gitDecoration.deletedResourceForeground / list.activeSelectionBackground`<br>Git: **2.39:1**, minimum 3:1<br>project rule | `#A3211C` `gitDecoration.deletedResourceForeground` (set by the theme)<br>`#0D162B` `list.activeSelectionBackground` (set by the theme), transparent (`#3F6FD633`) over `#00000000` (`sideBar.background`) |
+| `gitDecoration.untrackedResourceForeground / list.activeSelectionBackground`<br>Git: **2.57:1**, minimum 3:1<br>project rule | `#14663F` `gitDecoration.untrackedResourceForeground` (set by the theme)<br>`#0D162B` `list.activeSelectionBackground` (set by the theme), transparent (`#3F6FD633`) over `#00000000` (`sideBar.background`) |
+| `gitDecoration.conflictingResourceForeground / list.activeSelectionBackground`<br>Git: **2.52:1**, minimum 3:1<br>project rule | `#8A2E9B` `gitDecoration.conflictingResourceForeground` (set by the theme)<br>`#0D162B` `list.activeSelectionBackground` (set by the theme), transparent (`#3F6FD633`) over `#00000000` (`sideBar.background`) |
+
+**Suggested next step:** consider the lightness of the two colors together. A contrast ratio grows when the lighter color gets lighter, or the darker one darker. These colors are set in `colors`.
+
+#### Theme colors combined with defaults (3)
+
+Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `Terminal: selected text`<br>Terminal: **1.29:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#2B2B33` `terminal.selectionForeground` (not set by the theme), so the audit reads `terminal.foreground` (set by the theme)<br>`#263B6D` `terminal.selectionBackground` (set by the theme), transparent (`#3F6FD64D`) over `#1B244014` (`terminal.background`) |
+| `Inline chat: placeholder`<br>Chat: **2.73:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#9C9CA1` `inlineChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (set by the theme))), transparent (`#3A3A4480`) over `#FFFFFF` (`inlineChatInput.background`)<br>`#FFFFFF` `inlineChatInput.background` (VS Code default, which reads `input.background` (VS Code default)) |
+| `Agent sessions: placeholder`<br>Chat: **2.73:1**, minimum 4.5:1<br>WCAG 1.4.3 | `#9C9CA1` `agentsChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (set by the theme))), transparent (`#3A3A4480`) over `#FFFFFF` (`agentsChatInput.background`)<br>`#FFFFFF` `agentsChatInput.background` (VS Code default, which reads `input.background` (VS Code default)) |
+
+**Suggested next step:** check whether each default suits the theme color that it is shown with. A value in the `colors` of the theme would be used instead of a default.
+
+#### Before changing a color
+
+Several of these measures use the same key or rule. Changing it may affect all of them, as well as every other place that uses it, and may not be enough for any of them.
+
+- `terminal.foreground` (set by the theme): text or element in 2 measures (1 of them through another key).
+- `selection.background` (set by the theme): background in 4 measures.
+- `list.activeSelectionBackground` (set by the theme): background in 6 measures.
+- `foreground` (set by the theme): text or element in 2 measures (always through another key).
+- `input.background` (VS Code default): background in 2 measures (always through another key).
+
+These checks measure the same two colors, but not all from the same sources, so a change for one may leave the others as they are:
+
+- `#2B2B33` on `#263B6D`: `Terminal: selected text`, `Debug console: foreground selected`.
+
+**Suggested next step:** before changing a shared key or rule, look at the other places that use it. Then check the result in VS Code, in each state of the interface concerned.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+31 pairs could not be measured, because one of the two colors is missing. Nothing is known about them.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 6 | 6 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 6 | 6 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 6 | 6 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 6 | 6 | 0 | 0 |
+
+No measured pair is below 7.
+
+### Additional observations
+
+- **Styles that strict mode expects, not set by the theme (7):** `Style (WCAG 1.4.1): invalid code underlined`, `Style (WCAG 1.4.1): deprecated code struck through`, `Style (WCAG 1.4.1): link underlined`, `Style (WCAG 1.4.1): Markdown heading in bold`, `Style (WCAG 1.4.1): Markdown bold in bold`, `Style (WCAG 1.4.1): Markdown italic in italic`, `Style (WCAG 1.4.1): deprecated semantic token struck through`. WCAG 1.4.1 asks that color is not the only way to convey information. It requires none of these styles: the syntax, or VS Code itself, may already convey it. Strict mode counts them by a rule of its own.
+- **Keys that the theme does not set (141):** `365DayNight.statusBarButton`, `activityBarBadge.background`, `activityBarBadge.foreground`, `agentsPanel.foreground`, `badge.background`, `badge.foreground`, `breadcrumb.background`, `breadcrumb.foreground`, `button.background`, `button.foreground`, `button.hoverBackground`, `button.secondaryBackground`, `button.secondaryForeground`, `button.secondaryHoverBackground`, `chat.avatarBackground`, `chat.avatarForeground`, `chat.checkpointSeparator`, `chat.editedFileForeground`, `chat.linesAddedForeground`, `chat.linesRemovedForeground`, `chat.slashCommandBackground`, `chat.slashCommandForeground`, `debugConsole.infoForeground`, `descriptionForeground`, `dropdown.background`, `dropdown.foreground`, `editor.findMatchBorder`, `editor.inactiveSelectionBackground`, `editor.selectionBackground`, `editor.selectionHighlightBorder`, `editor.wordHighlightBorder`, `editorBracketHighlight.foreground1`, `editorBracketHighlight.foreground2`, `editorBracketHighlight.foreground3`, `editorCursor.foreground`, `editorError.foreground`, `editorGutter.addedBackground`, `editorGutter.deletedBackground`, `editorGutter.modifiedBackground`, `editorHoverWidget.background`, `editorHoverWidget.foreground`, `editorInfo.foreground`, `editorLineNumber.activeForeground`, `editorLineNumber.foreground`, `editorSuggestWidget.background`, `editorSuggestWidget.foreground`, `editorSuggestWidget.highlightForeground`, `editorSuggestWidget.selectedBackground`, `editorSuggestWidget.selectedForeground`, `editorWarning.foreground`, `editorWidget.background`, `editorWidget.foreground`, `focusBorder`, `gitDecoration.ignoredResourceForeground`, `input.background`, `input.foreground`, `input.placeholderForeground`, `inputValidation.errorBackground`, `inputValidation.errorForeground`, `keybindingLabel.background`, `keybindingLabel.foreground`, `list.errorForeground`, `list.highlightForeground`, `list.warningForeground`, `menu.background`, `menu.foreground`, `menu.selectionBackground`, `menu.selectionForeground`, `mergeEditor.change.background`, `mergeEditor.change.word.background`, `mergeEditor.changeBase.background`, `mergeEditor.changeBase.word.background`, `mergeEditor.conflict.handledFocused.border`, `mergeEditor.conflict.unhandledFocused.border`, `mergeEditor.conflictingLines.background`, `multiDiffEditor.headerBackground`, `notifications.background`, `notifications.foreground`, `panelTitle.activeForeground`, `panelTitle.inactiveForeground`, `peekViewResult.selectionBackground`, `peekViewResult.selectionForeground`, `peekViewTitle.background`, `peekViewTitleLabel.foreground`, `quickInput.background`, `quickInput.foreground`, `quickInputList.focusBackground`, `quickInputList.focusForeground`, `scmGraph.foreground1`, `scmGraph.foreground2`, `scmGraph.foreground3`, `scmGraph.foreground4`, `scmGraph.foreground5`, `scmGraph.historyItemBaseRefColor`, `scmGraph.historyItemHoverAdditionsForeground`, `scmGraph.historyItemHoverDeletionsForeground`, `scmGraph.historyItemRefColor`, `scmGraph.historyItemRemoteRefColor`, `settings.headerForeground`, `sideBar.foreground`, `sideBarSectionHeader.background`, `sideBarSectionHeader.foreground`, `statusBar.background`, `statusBar.debuggingBackground`, `statusBar.debuggingForeground`, `statusBar.foreground`, `statusBarItem.prominentBackground`, `statusBarItem.prominentForeground`, `statusBarItem.prominentHoverBackground`, `statusBarItem.remoteBackground`, `statusBarItem.remoteForeground`, `symbolIcon.classForeground`, `symbolIcon.constructorForeground`, `symbolIcon.enumeratorForeground`, `symbolIcon.enumeratorMemberForeground`, `symbolIcon.eventForeground`, `symbolIcon.fieldForeground`, `symbolIcon.functionForeground`, `symbolIcon.interfaceForeground`, `symbolIcon.methodForeground`, `symbolIcon.variableForeground`, `tab.activeBackground`, `tab.activeForeground`, `tab.inactiveBackground`, `tab.inactiveForeground`, `tab.unfocusedActiveBackground`, `tab.unfocusedActiveForeground`, `testing.iconErrored`, `testing.iconFailed`, `testing.iconPassed`, `testing.iconQueued`, `testing.iconSkipped`, `testing.iconUnset`, `testing.runAction`, `textCodeBlock.background`, `textLink.foreground`, `textPreformat.foreground`, `titleBar.activeBackground`, `titleBar.activeForeground`, `titleBar.inactiveBackground`, `titleBar.inactiveForeground`. Strict mode counts the colors set by the theme, not VS Code defaults. Some checks accept another key instead.
+- **Scopes that no rule of `tokenColors` colors (8):** `constant.numeric`, `entity.name.class`, `entity.name.function`, `entity.name.tag`, `entity.other.attribute-name`, `invalid`, `punctuation`, `support.type.property-name.json`.
+- **Rules of `semanticTokenColors` not set by the theme (14):** `class`, `comment.documentation`, `enum`, `enumMember`, `function`, `interface`, `keyword`, `method`, `namespace`, `parameter`, `property`, `typeParameter`, `variable.defaultLibrary`, `variable.readonly`.
+- **Syntax color distinctions below 7 under simulated achromatopsia (2):** `keyword / string` 3.9, `string / comment` 5.2. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-3"></a>
+
+## 3. Surfaces High Contrast Dark (high contrast dark)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 163 | 21 at or above the applied minimum<br>4 below it<br>138 not measured: the theme does not set a color |
+| Styles (strict mode) | 8 | 1 set by the theme<br>7 not set |
+| Required keys and rules (strict mode) | 56 | 56 not set by the theme<br>(only the missing ones are listed) |
+| Color pairs | 37 | 4 at or above 7 in every vision<br>2 below it in at least one<br>31 not measured, because a color is missing |
+| Pair × vision results | 24 | 22 at or above 7<br>2 below it |
+| Syntax pairs under simulated achromatopsia (information) | 6 | 3 at or above 7<br>3 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 3 | 0 | 0 | 21 |
+| Syntax | 6 | 0 | 0 | 8 |
+| Terminal | 0 | 2 | 0 | 3 |
+| Debug | 1 | 0 | 0 | 10 |
+| Interface | 0 | 2 | 0 | 51 |
+| Git | 0 | 0 | 0 | 29 |
+| Tests | 0 | 0 | 0 | 7 |
+| Chat | 5 | 0 | 0 | 6 |
+| Notebooks | 6 | 0 | 0 | 3 |
+
+### What already works well
+
+- **Editor text:** 21.00:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+- **Line numbers:** 8.03:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+4 of the 25 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
+
+#### Theme-defined colors (3)
+
+The theme defines both colors.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `Terminal: selected text`<br>Terminal: **1.60:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#6524E9` `terminal.selectionForeground` (set by the theme)<br>`#65116E` `terminal.selectionBackground` (set by the theme) |
+| `activityBar.foreground / activityBar.background`<br>Interface: **6.25:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#8C8C8C` `activityBar.foreground` (set by the theme)<br>`#000000` `activityBar.background` (set by the theme) |
+| `activityBar.inactiveForeground / activityBar.background`<br>Interface: **4.62:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#767676` `activityBar.inactiveForeground` (set by the theme)<br>`#000000` `activityBar.background` (set by the theme) |
+
+**Suggested next step:** consider the lightness of the two colors together. A contrast ratio grows when the lighter color gets lighter, or the darker one darker. These colors are set in `colors`.
+
+#### Theme colors combined with defaults (1)
+
+Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `Terminal: selection visible`<br>Terminal: **1.56:1**, minimum 3:1<br>project rule | `#65116E` `terminal.selectionBackground` (set by the theme)<br>`#14182B` `terminal.background` (not set by the theme), so the audit reads `panel.background` (set by the theme) |
+
+**Suggested next step:** check whether each default suits the theme color that it is shown with. A value in the `colors` of the theme would be used instead of a default.
+
+#### Before changing a color
+
+Several of these measures use the same key or rule. Changing it may affect all of them, as well as every other place that uses it, and may not be enough for any of them.
+
+- `terminal.selectionBackground` (set by the theme): text or element in 1 measure, background in 1 measure.
+- `activityBar.background` (set by the theme): background in 2 measures.
+
+**Suggested next step:** before changing a shared key or rule, look at the other places that use it. Then check the result in VS Code, in each state of the interface concerned.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+31 pairs could not be measured, because one of the two colors is missing. Nothing is known about them.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 6 | 6 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 6 | 5 | 1 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 6 | 6 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 6 | 5 | 1 | 0 |
+
+2 pairs are below 7 in at least one vision.
+
+The smallest difference of each pair in each vision, with the simulation model that gives it. Those below 7 are in bold.
+
+| Pair and colors | Normal vision | Protanopia | Deuteranopia | Tritanopia |
+| --- | --- | --- | --- | --- |
+| `string / comment`<br>`#FFD28A` rule `string` of `tokenColors`<br>`#9FD89F` rule `comment` of `tokenColors` | 26.8 | **5.3**<br>Brettel 1997 | 10.4<br>Machado 2009 | 35.0<br>Brettel 1997 |
+| `keyword / string`<br>`#FFB3FF` rule `keyword` of `tokenColors`<br>`#FFD28A` rule `string` of `tokenColors` | 47.0 | 43.4<br>Machado 2009 | 39.9<br>Brettel 1997 | **2.5**<br>Brettel 1997 |
+
+**Suggested next step:** decide which of these color distinctions matter for the design. Where one does, check whether something else already conveys the same information, such as a style, an icon, a position or the syntax itself, and look at the result in VS Code.
+
+### Additional observations
+
+- **Styles that strict mode expects, not set by the theme (7):** `Style (WCAG 1.4.1): invalid code underlined`, `Style (WCAG 1.4.1): deprecated code struck through`, `Style (WCAG 1.4.1): link underlined`, `Style (WCAG 1.4.1): Markdown heading in bold`, `Style (WCAG 1.4.1): Markdown bold in bold`, `Style (WCAG 1.4.1): Markdown italic in italic`, `Style (WCAG 1.4.1): deprecated semantic token struck through`. WCAG 1.4.1 asks that color is not the only way to convey information. It requires none of these styles: the syntax, or VS Code itself, may already convey it. Strict mode counts them by a rule of its own.
+- **Keys that the theme does not set (159):** `365DayNight.statusBarButton`, `activityBarBadge.background`, `activityBarBadge.foreground`, `agentsPanel.foreground`, `badge.background`, `badge.foreground`, `breadcrumb.background`, `breadcrumb.foreground`, `button.background`, `button.foreground`, `button.hoverBackground`, `button.secondaryBackground`, `button.secondaryForeground`, `button.secondaryHoverBackground`, `chat.avatarBackground`, `chat.avatarForeground`, `chat.checkpointSeparator`, `chat.editedFileForeground`, `chat.linesAddedForeground`, `chat.linesRemovedForeground`, `chat.slashCommandBackground`, `chat.slashCommandForeground`, `commandCenter.inactiveForeground`, `debugConsole.errorForeground`, `debugConsole.infoForeground`, `debugConsole.sourceForeground`, `debugConsole.warningForeground`, `descriptionForeground`, `dropdown.background`, `dropdown.foreground`, `editor.findMatchBackground`, `editor.findMatchBorder`, `editor.findMatchHighlightBackground`, `editor.inactiveSelectionBackground`, `editor.selectionBackground`, `editor.selectionForeground`, `editor.selectionHighlightBorder`, `editor.wordHighlightBorder`, `editorBracketHighlight.foreground1`, `editorBracketHighlight.foreground2`, `editorBracketHighlight.foreground3`, `editorCursor.foreground`, `editorError.foreground`, `editorGutter.addedBackground`, `editorGutter.deletedBackground`, `editorGutter.modifiedBackground`, `editorHoverWidget.background`, `editorHoverWidget.foreground`, `editorInfo.foreground`, `editorLineNumber.activeForeground`, `editorSuggestWidget.background`, `editorSuggestWidget.foreground`, `editorSuggestWidget.highlightForeground`, `editorSuggestWidget.selectedBackground`, `editorSuggestWidget.selectedForeground`, `editorWarning.foreground`, `editorWidget.background`, `editorWidget.foreground`, `focusBorder`, `gitDecoration.addedResourceForeground`, `gitDecoration.conflictingResourceForeground`, `gitDecoration.deletedResourceForeground`, `gitDecoration.ignoredResourceForeground`, `gitDecoration.modifiedResourceForeground`, `gitDecoration.untrackedResourceForeground`, `input.background`, `input.foreground`, `input.placeholderForeground`, `inputValidation.errorBackground`, `inputValidation.errorForeground`, `keybindingLabel.background`, `keybindingLabel.foreground`, `list.activeSelectionForeground`, `list.errorForeground`, `list.highlightForeground`, `list.hoverBackground`, `list.hoverForeground`, `list.inactiveSelectionForeground`, `list.warningForeground`, `menu.background`, `menu.foreground`, `menu.selectionBackground`, `menu.selectionForeground`, `mergeEditor.change.background`, `mergeEditor.change.word.background`, `mergeEditor.changeBase.background`, `mergeEditor.changeBase.word.background`, `mergeEditor.conflict.handledFocused.border`, `mergeEditor.conflict.unhandledFocused.border`, `mergeEditor.conflictingLines.background`, `multiDiffEditor.headerBackground`, `notifications.background`, `notifications.foreground`, `panelTitle.activeForeground`, `panelTitle.inactiveForeground`, `peekViewResult.selectionBackground`, `peekViewResult.selectionForeground`, `peekViewTitle.background`, `peekViewTitleLabel.foreground`, `quickInput.background`, `quickInput.foreground`, `quickInputList.focusBackground`, `quickInputList.focusForeground`, `scmGraph.foreground1`, `scmGraph.foreground2`, `scmGraph.foreground3`, `scmGraph.foreground4`, `scmGraph.foreground5`, `scmGraph.historyItemBaseRefColor`, `scmGraph.historyItemHoverAdditionsForeground`, `scmGraph.historyItemHoverDeletionsForeground`, `scmGraph.historyItemRefColor`, `scmGraph.historyItemRemoteRefColor`, `settings.headerForeground`, `sideBar.background`, `sideBar.foreground`, `sideBarSectionHeader.background`, `sideBarSectionHeader.foreground`, `statusBar.background`, `statusBar.debuggingBackground`, `statusBar.debuggingForeground`, `statusBar.foreground`, `statusBarItem.prominentBackground`, `statusBarItem.prominentForeground`, `statusBarItem.prominentHoverBackground`, `statusBarItem.remoteBackground`, `statusBarItem.remoteForeground`, `symbolIcon.classForeground`, `symbolIcon.constructorForeground`, `symbolIcon.enumeratorForeground`, `symbolIcon.enumeratorMemberForeground`, `symbolIcon.eventForeground`, `symbolIcon.fieldForeground`, `symbolIcon.functionForeground`, `symbolIcon.interfaceForeground`, `symbolIcon.methodForeground`, `symbolIcon.variableForeground`, `tab.activeBackground`, `tab.activeForeground`, `tab.inactiveBackground`, `tab.inactiveForeground`, `tab.unfocusedActiveBackground`, `tab.unfocusedActiveForeground`, `terminal.foreground`, `terminal.inactiveSelectionBackground`, `testing.iconErrored`, `testing.iconFailed`, `testing.iconPassed`, `testing.iconQueued`, `testing.iconSkipped`, `testing.iconUnset`, `testing.runAction`, `textCodeBlock.background`, `textLink.foreground`, `textPreformat.foreground`, `titleBar.activeBackground`, `titleBar.activeForeground`, `titleBar.inactiveBackground`, `titleBar.inactiveForeground`. Strict mode counts the colors set by the theme, not VS Code defaults. Some checks accept another key instead.
+- **Scopes that no rule of `tokenColors` colors (8):** `constant.numeric`, `entity.name.class`, `entity.name.function`, `entity.name.tag`, `entity.other.attribute-name`, `invalid`, `punctuation`, `support.type.property-name.json`.
+- **Rules of `semanticTokenColors` not set by the theme (14):** `class`, `comment.documentation`, `enum`, `enumMember`, `function`, `interface`, `keyword`, `method`, `namespace`, `parameter`, `property`, `typeParameter`, `variable.defaultLibrary`, `variable.readonly`.
+- **Syntax color distinctions below 7 under simulated achromatopsia (3):** `keyword / comment` 0.7, `keyword / string` 2.8, `string / comment` 3.6. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="theme-4"></a>
+
+## 4. Surfaces High Contrast Light (high contrast light)
+
+### At a glance
+
+| Kind of result | Total | Of which |
+| --- | ---: | --- |
+| Contrast ratios | 166 | 19 at or above the applied minimum<br>6 below it<br>141 not measured: the theme does not set a color |
+| Styles (strict mode) | 8 | 1 set by the theme<br>7 not set |
+| Required keys and rules (strict mode) | 56 | 56 not set by the theme<br>(only the missing ones are listed) |
+| Color pairs | 37 | 5 at or above 7 in every vision<br>1 below it in at least one<br>31 not measured, because a color is missing |
+| Pair × vision results | 24 | 23 at or above 7<br>1 below it |
+| Syntax pairs under simulated achromatopsia (information) | 6 | 3 at or above 7<br>3 below it |
+
+Contrast ratios by area:
+
+| Area | At or above | Below | Below, ignored | Not measured |
+| --- | ---: | ---: | ---: | ---: |
+| Editor | 2 | 0 | 0 | 22 |
+| Syntax | 6 | 0 | 0 | 8 |
+| Terminal | 1 | 0 | 0 | 4 |
+| Debug | 1 | 1 | 0 | 10 |
+| Interface | 0 | 3 | 0 | 52 |
+| Git | 0 | 0 | 0 | 29 |
+| Tests | 0 | 0 | 0 | 7 |
+| Chat | 3 | 2 | 0 | 6 |
+| Notebooks | 6 | 0 | 0 | 3 |
+
+### What already works well
+
+- **Editor text:** 17.40:1, for a minimum of 7:1 (WCAG 1.4.6, project choice).
+
+These results reach the minimums applied by the audit. They do not mean that the theme conforms to WCAG as a whole.
+
+### Contrast opportunities
+
+6 of the 25 measured contrast ratios are below the applied minimum. They are grouped by where their two colors come from.
+
+#### Theme-defined colors (2)
+
+The theme defines both colors.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `activityBar.foreground / activityBar.background`<br>Interface: **5.41:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#6A6A6A` `activityBar.foreground` (set by the theme)<br>`#FFFFFF` `activityBar.background` (set by the theme) |
+| `activityBar.inactiveForeground / activityBar.background`<br>Interface: **4.12:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#7D7D7D` `activityBar.inactiveForeground` (set by the theme)<br>`#FFFFFF` `activityBar.background` (set by the theme) |
+
+**Suggested next step:** consider the lightness of the two colors together. A contrast ratio grows when the lighter color gets lighter, or the darker one darker. These colors are set in `colors`.
+
+#### Theme colors combined with defaults (3)
+
+Both the theme and defaults contribute to these measures. For example, a theme color is shown with a default, or a default reads a theme color or is composed over one.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `Inline chat: placeholder`<br>Chat: **6.48:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#5E5E5E` `inlineChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (set by the theme))), transparent (`#1A1A1AB3`) over `#FFFFFF` (`inlineChatInput.background`)<br>`#FFFFFF` `inlineChatInput.background` (VS Code default, which reads `input.background` (VS Code default)) |
+| `Agent sessions: placeholder`<br>Chat: **6.48:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#5E5E5E` `agentsChatInput.placeholderForeground` (VS Code default, which reads `input.placeholderForeground` (VS Code default, which reads `foreground` (set by the theme))), transparent (`#1A1A1AB3`) over `#FFFFFF` (`agentsChatInput.background`)<br>`#FFFFFF` `agentsChatInput.background` (VS Code default, which reads `input.background` (VS Code default)) |
+| `debugView.exceptionLabelForeground / debugView.exceptionLabelBackground`<br>Debug: **2.22:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#1A1A1A` `debugView.exceptionLabelForeground` (VS Code default, which reads `foreground` (set by the theme))<br>`#A31515` `debugView.exceptionLabelBackground` (VS Code default) |
+
+**Suggested next step:** check whether each default suits the theme color that it is shown with. A value in the `colors` of the theme would be used instead of a default.
+
+#### Default-provided colors (1)
+
+The theme defines neither color: defaults of VS Code, or of the extension, provide both. These measures describe what VS Code shows with the theme.
+
+| Check and measure | Text or element, then what is behind it |
+| --- | --- |
+| `statusBarItem.warningForeground / statusBarItem.warningBackground`<br>Interface: **6.24:1**, minimum 7:1<br>WCAG 1.4.6, project choice | `#FFFFFF` `statusBarItem.warningForeground` (VS Code default)<br>`#895503` `statusBarItem.warningBackground` (VS Code default) |
+
+**Suggested next step:** decide whether the theme is meant to cover these parts of the interface. A value in the `colors` of the theme would be used instead of a default.
+
+#### Before changing a color
+
+Several of these measures use the same key or rule. Changing it may affect all of them, as well as every other place that uses it, and may not be enough for any of them.
+
+- `activityBar.background` (set by the theme): background in 2 measures.
+- `foreground` (set by the theme): text or element in 3 measures (always through another key).
+- `input.background` (VS Code default): background in 2 measures (always through another key).
+
+**Suggested next step:** before changing a shared key or rule, look at the other places that use it. Then check the result in VS Code, in each state of the interface concerned.
+
+### Color distinction observations
+
+The audit compares 37 pairs of colors, and applies a minimum CIEDE2000 difference of 7. This threshold is defined by this project: WCAG does not require syntax colors to differ from each other. A simulation is a calculation: it does not show that a person confuses two colors.
+
+31 pairs could not be measured, because one of the two colors is missing. Nothing is known about them.
+
+| Vision | Simulation models compared | Measured pairs | At or above 7 | Below | Below, ignored |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Normal vision | none | 6 | 6 | 0 | 0 |
+| Protanopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 6 | 6 | 0 | 0 |
+| Deuteranopia, simulated | Machado 2009, Brettel 1997, Viénot 1999 | 6 | 6 | 0 | 0 |
+| Tritanopia, simulated | Brettel 1997 | 6 | 5 | 1 | 0 |
+
+1 pair is below 7 in at least one vision.
+
+The smallest difference of each pair in each vision, with the simulation model that gives it. Those below 7 are in bold.
+
+| Pair and colors | Normal vision | Protanopia | Deuteranopia | Tritanopia |
+| --- | --- | --- | --- | --- |
+| `keyword / string`<br>`#7A007A` rule `keyword` of `tokenColors`<br>`#6B3A00` rule `string` of `tokenColors` | 45.0 | 47.4<br>Machado 2009 | 42.2<br>Brettel 1997 | **3.1**<br>Brettel 1997 |
+
+**Suggested next step:** decide which of these color distinctions matter for the design. Where one does, check whether something else already conveys the same information, such as a style, an icon, a position or the syntax itself, and look at the result in VS Code.
+
+### Additional observations
+
+- **Styles that strict mode expects, not set by the theme (7):** `Style (WCAG 1.4.1): invalid code underlined`, `Style (WCAG 1.4.1): deprecated code struck through`, `Style (WCAG 1.4.1): link underlined`, `Style (WCAG 1.4.1): Markdown heading in bold`, `Style (WCAG 1.4.1): Markdown bold in bold`, `Style (WCAG 1.4.1): Markdown italic in italic`, `Style (WCAG 1.4.1): deprecated semantic token struck through`. WCAG 1.4.1 asks that color is not the only way to convey information. It requires none of these styles: the syntax, or VS Code itself, may already convey it. Strict mode counts them by a rule of its own.
+- **Keys that the theme does not set (159):** `365DayNight.statusBarButton`, `activityBarBadge.background`, `activityBarBadge.foreground`, `agentsPanel.foreground`, `badge.background`, `badge.foreground`, `breadcrumb.background`, `breadcrumb.foreground`, `button.background`, `button.foreground`, `button.hoverBackground`, `button.secondaryBackground`, `button.secondaryForeground`, `button.secondaryHoverBackground`, `chat.avatarBackground`, `chat.avatarForeground`, `chat.checkpointSeparator`, `chat.editedFileForeground`, `chat.linesAddedForeground`, `chat.linesRemovedForeground`, `chat.slashCommandBackground`, `chat.slashCommandForeground`, `debugConsole.errorForeground`, `debugConsole.infoForeground`, `debugConsole.sourceForeground`, `debugConsole.warningForeground`, `descriptionForeground`, `dropdown.background`, `dropdown.foreground`, `editor.findMatchBackground`, `editor.findMatchBorder`, `editor.findMatchHighlightBackground`, `editor.inactiveSelectionBackground`, `editor.selectionBackground`, `editor.selectionForeground`, `editor.selectionHighlightBorder`, `editor.wordHighlightBorder`, `editorBracketHighlight.foreground1`, `editorBracketHighlight.foreground2`, `editorBracketHighlight.foreground3`, `editorCursor.foreground`, `editorError.foreground`, `editorGutter.addedBackground`, `editorGutter.deletedBackground`, `editorGutter.modifiedBackground`, `editorHoverWidget.background`, `editorHoverWidget.foreground`, `editorInfo.foreground`, `editorLineNumber.activeForeground`, `editorLineNumber.foreground`, `editorSuggestWidget.background`, `editorSuggestWidget.foreground`, `editorSuggestWidget.highlightForeground`, `editorSuggestWidget.selectedBackground`, `editorSuggestWidget.selectedForeground`, `editorWarning.foreground`, `editorWidget.background`, `editorWidget.foreground`, `focusBorder`, `gitDecoration.addedResourceForeground`, `gitDecoration.conflictingResourceForeground`, `gitDecoration.deletedResourceForeground`, `gitDecoration.ignoredResourceForeground`, `gitDecoration.modifiedResourceForeground`, `gitDecoration.untrackedResourceForeground`, `input.background`, `input.foreground`, `input.placeholderForeground`, `inputValidation.errorBackground`, `inputValidation.errorForeground`, `keybindingLabel.background`, `keybindingLabel.foreground`, `list.activeSelectionForeground`, `list.errorForeground`, `list.highlightForeground`, `list.hoverBackground`, `list.hoverForeground`, `list.inactiveSelectionForeground`, `list.warningForeground`, `menu.background`, `menu.foreground`, `menu.selectionBackground`, `menu.selectionForeground`, `mergeEditor.change.background`, `mergeEditor.change.word.background`, `mergeEditor.changeBase.background`, `mergeEditor.changeBase.word.background`, `mergeEditor.conflict.handledFocused.border`, `mergeEditor.conflict.unhandledFocused.border`, `mergeEditor.conflictingLines.background`, `multiDiffEditor.headerBackground`, `notifications.background`, `notifications.foreground`, `panelTitle.activeForeground`, `panelTitle.inactiveForeground`, `peekViewResult.selectionBackground`, `peekViewResult.selectionForeground`, `peekViewTitle.background`, `peekViewTitleLabel.foreground`, `quickInput.background`, `quickInput.foreground`, `quickInputList.focusBackground`, `quickInputList.focusForeground`, `scmGraph.foreground1`, `scmGraph.foreground2`, `scmGraph.foreground3`, `scmGraph.foreground4`, `scmGraph.foreground5`, `scmGraph.historyItemBaseRefColor`, `scmGraph.historyItemHoverAdditionsForeground`, `scmGraph.historyItemHoverDeletionsForeground`, `scmGraph.historyItemRefColor`, `scmGraph.historyItemRemoteRefColor`, `settings.headerForeground`, `sideBar.foreground`, `sideBarSectionHeader.background`, `sideBarSectionHeader.foreground`, `statusBar.background`, `statusBar.debuggingBackground`, `statusBar.debuggingForeground`, `statusBar.foreground`, `statusBarItem.prominentBackground`, `statusBarItem.prominentForeground`, `statusBarItem.prominentHoverBackground`, `statusBarItem.remoteBackground`, `statusBarItem.remoteForeground`, `symbolIcon.classForeground`, `symbolIcon.constructorForeground`, `symbolIcon.enumeratorForeground`, `symbolIcon.enumeratorMemberForeground`, `symbolIcon.eventForeground`, `symbolIcon.fieldForeground`, `symbolIcon.functionForeground`, `symbolIcon.interfaceForeground`, `symbolIcon.methodForeground`, `symbolIcon.variableForeground`, `tab.activeBackground`, `tab.activeForeground`, `tab.inactiveBackground`, `tab.inactiveForeground`, `tab.unfocusedActiveBackground`, `tab.unfocusedActiveForeground`, `terminal.foreground`, `terminal.inactiveSelectionBackground`, `terminal.selectionForeground`, `testing.iconErrored`, `testing.iconFailed`, `testing.iconPassed`, `testing.iconQueued`, `testing.iconSkipped`, `testing.iconUnset`, `testing.runAction`, `textCodeBlock.background`, `textLink.foreground`, `textPreformat.foreground`, `titleBar.activeBackground`, `titleBar.activeForeground`, `titleBar.inactiveBackground`, `titleBar.inactiveForeground`. Strict mode counts the colors set by the theme, not VS Code defaults. Some checks accept another key instead.
+- **Scopes that no rule of `tokenColors` colors (8):** `constant.numeric`, `entity.name.class`, `entity.name.function`, `entity.name.tag`, `entity.other.attribute-name`, `invalid`, `punctuation`, `support.type.property-name.json`.
+- **Rules of `semanticTokenColors` not set by the theme (14):** `class`, `comment.documentation`, `enum`, `enumMember`, `function`, `interface`, `keyword`, `method`, `namespace`, `parameter`, `property`, `typeParameter`, `variable.defaultLibrary`, `variable.readonly`.
+- **Syntax color distinctions below 7 under simulated achromatopsia (3):** `keyword / string` 1.0, `string / comment` 4.1, `keyword / comment` 5.1. Only lightness is compared, which approximates vision without color. This is information only.
+
+<a id="understanding"></a>
+
+## Understanding the findings
+
+- **A measure** is a calculation on two colors: a WCAG 2 contrast ratio, from 1:1 to 21:1, or a color difference. It does not depend on the minimum that it is compared with.
+- **A WCAG reference** is the success criterion whose value the audit uses: 4.5:1 for text (1.4.3, level AA), 3:1 for indicators, borders, icons and lines (1.4.11, level AA), 7:1 for enhanced contrast (1.4.6, level AAA). Whether each criterion applies to each part of VS Code was not studied: a measure below one of these values does not establish non-conformance with WCAG.
+- **Project-defined thresholds** are not WCAG requirements. Applying 7:1 to the text of high contrast themes is a project choice. The minimums for selections and the CIEDE2000 difference of 7 are project rules, and for some of them, [no written reason was found](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
+- **A strict mode rule** comes from 365 Day & Night, the themes that this audit was first written for. Strict mode expects more than general mode, including things that only these themes need.
+- **A configured value** replaces a minimum of the audit in this review. It does not change the measure, and the minimum of the audit is shown next to it.
+- **Information** never counts in the technical result.
+
+The minimums used in the contrast opportunities, before the configuration:
+
+- **4.5:** WCAG 1.4.3 Contrast (Minimum), level AA: text.
+- **1.25:** project rule: an inactive selection must show on its background. No written reason was found for this value.
+- **3:** project rule: a selected file keeps the color of its Git state, which must stay visible on the selection. No written reason was found for this value.
+- **3:** project rule: a selection must show on its background, more in a high contrast theme. No written reason was found for this value.
+- **7:** project choice, with the value of WCAG 1.4.6 Contrast (Enhanced), level AAA: the audit asks for enhanced contrast for the text of high contrast themes.
+
+Where their colors come from, and what it means for a change:
+
+- **Set by the theme:** the value is in the theme file, or in a file that it includes.
+- **VS Code default, or extension default:** the theme leaves this key out. A value in its `colors` would be used instead of the default.
+- **Default that reads other keys:** it may change when they do, but not every key that it reads necessarily counts. A value for the key itself would be used instead.
+- **A key with no color:** the color comes from another key. A value for the first one would be used instead.
+- **Rule of `tokenColors`:** the rule that gives this color. It may be less specific than another rule for the same scope.
+- **Transparent:** the color measured also depends on the color under it.
+
+<a id="methodology"></a>
+
+## Methodology and limitations
+
+- **Colors** are resolved statically, from the theme files, following how VS Code `1.147.0` (commit `8a14f0cc1b`) reads them, with its defaults and those of the extension. Another version may have other defaults. In strict mode, defaults count only for a few checks.
+- **Transparent colors** are composed over the color behind them in their default place. A highlighted line, a selection or a moved view can put another color behind them.
+- **Syntax colors** are those of one representative TextMate scope for each category, and those of the semantic rules. Real code has more scopes, and grammars differ.
+- **Terminal text** is measured as the theme sets it, in strict mode.
+- **Color vision** is simulated with models of dichromacy, the complete forms of color blindness. The models disagree with one another, and the smallest difference counts. The partial forms, which are more common, are not evaluated.
+- **Project-defined thresholds** are practical. The CIEDE2000 difference of 7 was chosen from measures on one family of themes, not from a perception study. See [where the minimums come from](https://github.com/mickaellherminez/vscode-theme-audit/blob/v0.2.2/docs/checks.md#where-the-minimums-come-from).
+- **Not covered:** testing with people, actual rendering, fonts and antialiasing, user settings, other extensions, and anything that the extension changes when it runs.
+
+<a id="technical"></a>
+
+## Technical audit result
+
+The result that the same audit gives to a program, such as a CI job. It counts the results that block under the current policy: those below their applied minimum, and what strict mode expects and does not find. Exceptions of the configuration and information do not count. It is not a verdict on the quality of the themes.
+
+- **Status:** FAIL, exit code 1, the same for every profile.
+- **Themes:** 4, 4 with failures, 0 that cannot be read.
+- **Failures:** 798: 793 failed checks, 5 pair–vision results under the minimum.
+
+<a id="reproduce"></a>
+
+## How to reproduce this review
+
+```sh
+npx vscode-theme-audit@0.2.2 path/to/surfaces --strict --profile maintainer > review.md
+npx vscode-theme-audit@0.2.2 path/to/surfaces --strict --json > audit.json  # every measure, for a program
+```
+
+- The commands are written for a POSIX shell, such as bash or zsh. Quotes and redirections can differ in another one, such as PowerShell or cmd.exe. Replace `path/to` with the folder of the files.
+- `surfaces`: no fingerprint, because the hash of a folder depends on its content at that time. The same files are needed for the same review.
+- In the JSON report, the last digits of the measures can differ between versions of Node.js and between systems.

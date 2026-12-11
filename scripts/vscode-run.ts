@@ -4,7 +4,7 @@
 
 import { spawn } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 
 /** The VS Code executable on macOS, when it is installed in /Applications. */
@@ -94,6 +94,29 @@ export async function until<T>(read: () => Promise<T>, ok: (value: T) => boolean
     const value = await read();
     if (ok(value) || Date.now() > end) return value;
     await sleep(100);
+  }
+}
+
+/**
+ * Stops VS Code, then deletes its temporary folder. VS Code writes in its profile until it ends, and its other processes
+ * a little longer, so the deletion starts again for 10 seconds. A folder that stays is named, without an error: the
+ * script has done its work.
+ */
+export async function stop(child: ChildProcess, work: string): Promise<void> {
+  child.kill();
+  const ended = () => Promise.resolve(child.exitCode !== null || child.signalCode !== null);
+  if (!await until(ended, Boolean, 10000)) child.kill('SIGKILL');
+  for (let attempt = 1; ; attempt++) {
+    try {
+      rmSync(work, { recursive: true, force: true });
+      return;
+    } catch (error) {
+      if (attempt === 20) {
+        process.stderr.write(`the temporary folder could not be deleted, delete it by hand: ${work} (${error instanceof Error ? error.message : String(error)})\n`);
+        return;
+      }
+    }
+    await sleep(500);
   }
 }
 
